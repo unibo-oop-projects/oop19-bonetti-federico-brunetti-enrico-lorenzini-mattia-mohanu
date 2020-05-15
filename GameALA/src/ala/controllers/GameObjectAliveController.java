@@ -1,0 +1,52 @@
+package ala.controllers;
+
+import java.util.List;
+import ala.models.GameObjectAliveModel;
+import ala.views.GameObjectAliveView;
+
+public class GameObjectAliveController extends DynamicGameObjectController{
+	//Attributes:
+	private GameObjectAliveModel gameObjectAliveModel;
+	private GameObjectAliveView gameObjectAliveView;
+	
+	private static List<DynamicGameObjectController> dynamicObjectsInScene;
+	
+	//Constructor:
+	public GameObjectAliveController( GameObjectAliveModel gameObjectAliveModel, GameObjectAliveView gameObjectAliveView, List<DynamicGameObjectController> dynamicObjectsInScene) {
+		super(gameObjectAliveModel, gameObjectAliveView);
+		
+		GameObjectAliveController.dynamicObjectsInScene = dynamicObjectsInScene;
+		this.gameObjectAliveModel = gameObjectAliveModel;
+		this.gameObjectAliveView = gameObjectAliveView;
+	}
+	
+	//Getters&Setters:
+	public static List<DynamicGameObjectController> getDynamicObjectsInScene() {
+		return dynamicObjectsInScene;
+	}
+
+	public static void setObjectsInScene(List<DynamicGameObjectController> dynamicObjectsInScene) {
+		GameObjectAliveController.dynamicObjectsInScene = dynamicObjectsInScene;
+	}
+	
+	public GameObjectAliveModel getGameObjectAliveModel() {
+		return gameObjectAliveModel;
+	}
+	public void setGameObjectAliveModel(GameObjectAliveModel gameObjectAliveModel) {
+		this.gameObjectAliveModel = gameObjectAliveModel;
+	}
+	public GameObjectAliveView getGameObjectAliveView() {
+		return gameObjectAliveView;
+	}
+	public void setGameObjectAliveView(GameObjectAliveView gameObjectAliveView) {
+		this.gameObjectAliveView = gameObjectAliveView;
+	}
+	
+	//Methods:
+	public void gettingDamaged(double damage) {
+    	this.gameObjectAliveModel.setHealth(this.gameObjectAliveModel.getHealth() - damage);
+	}
+	public void addNewObjectInScene(DynamicGameObjectController newDynamicGameObjectController) {
+		GameObjectAliveController.dynamicObjectsInScene.add(newDynamicGameObjectController);
+	}
+}

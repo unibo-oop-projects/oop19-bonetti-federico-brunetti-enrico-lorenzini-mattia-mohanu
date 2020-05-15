@@ -1,0 +1,82 @@
+package ala.views;
+
+import ala.models.GameBossLevelModel;
+import javafx.scene.Group;
+import javafx.scene.Scene;
+import javafx.scene.layout.Pane;
+import javafx.stage.Stage;
+
+public class GameBossLevelView extends GameLevelView{
+	
+	//Attributes:
+	private Pane BOSS_LAYER = new Pane();//Layer that contains all the things related to enemy boss: life bar, attacks and himself.
+	private Pane FIREBALL_CERBERO_LAYER = new Pane();//SHOULD USE A SINGLE LAYER
+	private Pane FIRERAIN_CERBERO_LAYER = new Pane();
+	private Pane HEALTH_CERBERO_LAYER = new Pane();
+	
+	private final static double HEALTH_BAR_X = 140;
+	private final static double HEALTH_BAR_Y = 50;
+	
+	//private GameObjectModel gameObjectModel;SHOULD USE THIS!
+	//Cerbero Model Variables:
+	
+	private CerberoView cerberoView;
+	
+	//Constructor:
+	public GameBossLevelView(Group sceneRoot, Scene levelScene, Stage stage, Scene menuScene, GameBossLevelModel gameBossLevelModel) {
+		super(sceneRoot, levelScene, stage, menuScene, gameBossLevelModel);
+		
+		//Set up Cerbero Model variables:
+		
+		//Va in cerbero this.healthBarr = new BossHealthModel(HEALTH_CERBERO_LAYER ,100, 50);
+		sceneRoot.getChildren().add( BOSS_LAYER);
+		sceneRoot.getChildren().add( FIRERAIN_CERBERO_LAYER);
+		sceneRoot.getChildren().add( FIREBALL_CERBERO_LAYER);
+		sceneRoot.getChildren().add( HEALTH_CERBERO_LAYER);
+
+		
+		this.cerberoView = new CerberoView(BOSS_LAYER, gameBossLevelModel.getCerberoModel(), new FireBallView(FIREBALL_CERBERO_LAYER, gameBossLevelModel.getCerberoModel().getFireBallModel()), new FireRainView(FIRERAIN_CERBERO_LAYER, gameBossLevelModel.getCerberoModel().getFireRainModel()), new BossHealthView(HEALTH_CERBERO_LAYER, HEALTH_BAR_X, HEALTH_BAR_Y));
+	}
+
+	
+	//Getters&Setters:
+	public Pane getBOSS_LAYER() {
+		return BOSS_LAYER;
+	}
+
+	public void setBOSS_LAYER(Pane bOSS_LAYER) {
+		BOSS_LAYER = bOSS_LAYER;
+	}
+
+	public Pane getFIREBALL_CERBERO_LAYER() {
+		return FIREBALL_CERBERO_LAYER;
+	}
+
+	public void setFIREBALL_CERBERO_LAYER(Pane fIREBALL_CERBERO_LAYER) {
+		FIREBALL_CERBERO_LAYER = fIREBALL_CERBERO_LAYER;
+	}
+
+	public Pane getFIRERAIN_CERBERO_LAYER() {
+		return FIRERAIN_CERBERO_LAYER;
+	}
+
+	public void setFIRERAIN_CERBERO_LAYER(Pane fIRERAIN_CERBERO_LAYER) {
+		FIRERAIN_CERBERO_LAYER = fIRERAIN_CERBERO_LAYER;
+	}
+
+	public Pane getHEALTH_CERBERO_LAYER() {
+		return HEALTH_CERBERO_LAYER;
+	}
+
+	public void setHEALTH_CERBERO_LAYER(Pane hEALTH_CERBERO_LAYER) {
+		HEALTH_CERBERO_LAYER = hEALTH_CERBERO_LAYER;
+	}
+	public CerberoView getCerberoView() {
+		return cerberoView;
+	}
+
+	public void setCerberoView(CerberoView cerberoView) {
+		this.cerberoView = cerberoView;
+	}
+
+}

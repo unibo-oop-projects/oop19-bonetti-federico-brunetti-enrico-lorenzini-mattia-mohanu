@@ -1,0 +1,56 @@
+package ala.models;
+
+public class CerberoModel {
+	//Attributes:
+	private CerberoImportantHeadModel firstHead;
+	private CerberoOtherHeadModel secondHead;
+	private CerberoOtherHeadModel thirdHead;
+	private CerberoBodyModel cerberoBody;
+	
+	private FireBallModel fireBallModel;
+	private FireRainModel fireRainModel;
+	
+	//Constructor:
+	public CerberoModel(double x, double y, FireBallModel fireBallModel, FireRainModel fireRainModel) {
+		firstHead = new CerberoImportantHeadModel(x, y);
+		secondHead = new CerberoOtherHeadModel(x+100, y);
+		thirdHead = new CerberoOtherHeadModel(x+200, y);
+		cerberoBody = new CerberoBodyModel(x+600, y);
+		
+		this.fireBallModel = fireBallModel;
+		this.fireRainModel = fireRainModel;
+	}
+
+	//Getters&Setters:
+	public CerberoImportantHeadModel getFirstHead() {
+		return firstHead;
+	}
+
+	public CerberoOtherHeadModel getSecondHead() {
+		return secondHead;
+	}
+
+	public CerberoOtherHeadModel getThirdHead() {
+		return thirdHead;
+	}
+
+	public CerberoBodyModel getCerberoBody() {
+		return cerberoBody;
+	}
+
+	public FireBallModel getFireBallModel() {
+		return fireBallModel;
+	}
+
+	public void setFireBallModel(FireBallModel fireBallModel) {
+		this.fireBallModel = fireBallModel;
+	}
+
+	public FireRainModel getFireRainModel() {
+		return fireRainModel;
+	}
+
+	public void setFireRainModel(FireRainModel fireRainModel) {
+		this.fireRainModel = fireRainModel;
+	}
+}
