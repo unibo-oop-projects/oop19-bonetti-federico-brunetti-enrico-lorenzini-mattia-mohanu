@@ -187,8 +187,8 @@ public class CerberoView implements Boss{
     	    		
     	    		for(int i = 0; i < 3; i++) {
 
-						//rand = random.nextInt(3);
-    	    			rand = 1;
+						rand = random.nextInt(3);
+    	    			
     	    			if(!cerberoModel.getFirstHead().isAlive()) {
     	    				rand = -1;
     	    			}

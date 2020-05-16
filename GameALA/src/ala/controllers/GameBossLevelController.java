@@ -14,7 +14,7 @@ public class GameBossLevelController extends GameLevelController{//FARE CLASSE P
 	public GameBossLevelController(GameBossLevelModel gameBossLevelModel, GameBossLevelView gameBossLevelView) {
 		super(gameBossLevelModel, gameBossLevelView);
 
-		this.cerberoController = new CerberoController(gameBossLevelModel.getCerberoModel(), gameBossLevelView.getCerberoView(),new FireBallController(gameBossLevelModel.getCerberoModel().getFireBallModel(), gameBossLevelView.getCerberoView().getFireBallView()),new FireRainController(gameBossLevelModel.getCerberoModel().getFireRainModel(), gameBossLevelView.getCerberoView().getFireRainView()), this.getDynamicObjectsInScene());
+		this.cerberoController = new CerberoController(gameBossLevelModel.getCerberoModel(), gameBossLevelView.getCerberoView(), this.getDynamicObjectsInScene());
 		getDynamicObjectsInScene().add(this.cerberoController.getFireBallController());
 		getDynamicObjectsInScene().add(this.cerberoController.getFireRainController().getFireBallControllerA());
 		getDynamicObjectsInScene().add(this.cerberoController.getFireRainController().getFireBallControllerB());

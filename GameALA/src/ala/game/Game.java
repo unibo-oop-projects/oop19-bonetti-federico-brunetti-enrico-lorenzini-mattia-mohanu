@@ -1,6 +1,6 @@
 package ala.game;
  
-import ala.models.DisplayManagerModel;
+import ala.views.DisplayManagerModel;
 import javafx.application.Application;
 import javafx.stage.Stage;
 

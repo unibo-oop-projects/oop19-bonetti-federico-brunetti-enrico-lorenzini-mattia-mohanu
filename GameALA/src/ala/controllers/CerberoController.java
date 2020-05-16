@@ -5,6 +5,7 @@ import ala.models.*;
 import ala.views.CerberoView;
 
 public class CerberoController {
+	
 	//Attributes:
 	private CerberoModel cerberoModel;
 	private CerberoView cerberoView;
@@ -15,11 +16,32 @@ public class CerberoController {
 	private FireRainController fireRainController;
 	
 	//Constructor:
-	public CerberoController(CerberoModel cerberoModel, CerberoView cerberoView, FireBallController fireBallController, FireRainController fireRainController, List<DynamicGameObjectController> dynamicObjectsInScene) {
+	/**
+	 * @param cerberoModel
+	 *        A refer to all the model components which are part of Cerbero
+	 * @param cerberoView
+	 *        A refer to all the view components which are part of Cerbero
+	 * @param dynamicObjectsInScene
+	 *        A refer to the list that contains all the attacks, in this way Cerbero can add his attacks on this list
+	 *        in order to let the main loop to menage the collisions.
+	 *        This connects the Federico to the Mattia part.
+	 */
+	public CerberoController(CerberoModel cerberoModel, CerberoView cerberoView, List<DynamicGameObjectController> dynamicObjectsInScene) {
+		//Set the local refer to the CerberoModel
 		this.cerberoModel = cerberoModel;
+		//Set the local refer to the CerberoView
 		this.cerberoView = cerberoView;
-		this.fireBallController = fireBallController;
-		this.fireRainController = fireRainController;
+		
+		//Create the controllers for the attacks of Cerbero connecting data from model and graphic from view:
+		//Create the fireball attack controller
+		this.fireBallController = new FireBallController(this.cerberoModel.getFireBallModel(), this.cerberoView.getFireBallView());
+		//Create the firerain attack controller
+		this.fireRainController = new FireRainController(this.cerberoModel.getFireRainModel(), this.cerberoView.getFireRainView());
+		
+		/*
+		 * Create the controller for the important head which is the real important component of Cerbero that
+		 * represent the entity on screen that take and get damage and menage the life
+		 */
 		this.importantHeadController = new CerberoImportantHeadController(cerberoModel.getFirstHead(), cerberoView.getFirstHead(), dynamicObjectsInScene);
 	}
 
@@ -65,25 +87,26 @@ public class CerberoController {
 	}
 
 	//Methods:
+	//Update the positions 
     public void checkPosition() {
     	this.checkCerberoPosition();
     	this.checkFireBall();
     	this.checkFireRain();
     }
 
-    public void checkCerberoPosition() {
+    private void checkCerberoPosition() {
     	this.cerberoModel.getFirstHead().setX(1200 + this.cerberoView.getCerberoLayer().translateXProperty().getValue());
 	    this.cerberoModel.getFirstHead().setY(300 + this.cerberoView.getCerberoLayer().translateYProperty().getValue());
         this.cerberoModel.getFirstHead().manualHitBoxMovement(1200 + cerberoView.getCerberoLayer().translateXProperty().getValue() + 100, 1200 + cerberoView.getCerberoLayer().translateXProperty().getValue() + this.cerberoModel.getFirstHead().getWidth(), 100 + 300 + cerberoView.getCerberoLayer().translateYProperty().getValue(), 300 + cerberoView.getCerberoLayer().translateYProperty().getValue() + this.cerberoModel.getFirstHead().getHeight());
 	}
  
-    public void checkFireBall() {
+    private void checkFireBall() {
     	this.cerberoModel.getFireBallModel().setX(-400 + this.cerberoView.getFireBallView().getLayer().translateXProperty().getValue());
 	   	this.cerberoModel.getFireBallModel().setY(400 + this.cerberoView.getFireBallView().getLayer().translateYProperty().getValue());
 	    this.cerberoModel.getFireBallModel().manualHitBoxMovement(this.getCerberoModel().getFireBallModel().getX(), this.getCerberoModel().getFireBallModel().getX() + 128, this.getCerberoModel().getFireBallModel().getY(), this.getCerberoModel().getFireBallModel().getY() + 78);
 	}
 
-	public void checkFireRain() {
+	private void checkFireRain() {
      	this.cerberoModel.getFireRainModel().getFireBallModelA().setX(this.cerberoView.getFireRainView().getFireBallViewA().getLayer().translateXProperty().getValue());
      	this.cerberoModel.getFireRainModel().getFireBallModelA().setY(this.cerberoView.getFireRainView().getFireBallViewA().getLayer().translateXProperty().getValue());
      	this.cerberoModel.getFireRainModel().getFireBallModelB().setX(this.cerberoView.getFireRainView().getFireBallViewA().getLayer().translateXProperty().getValue());

@@ -1,7 +1,7 @@
-package ala.models;
+package ala.views;
 
 import ala.controllers.GameBossLevelController;
-import ala.views.GameBossLevelView;
+import ala.models.GameBossLevelModel;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Group;
