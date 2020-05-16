@@ -1,11 +1,13 @@
 package ala.views;
 
+import ala.models.LuciferBasicModel;
 import ala.models.LuciferModel;
 import javafx.scene.image.Image;
 import javafx.scene.layout.Pane;
 
 public class LuciferView extends GameObjectAliveView{
 	//Attributes:
+    //Standard Lucifer sprites
     private static final Image IMG_LUCIFER_CALM_POSE_RIGHT = new Image(LuciferView.class.getResource("/LuciferCalmPoseRight.gif").toExternalForm());//Initial Pose.
 	private static final Image IMG_LUCIFER_CALM_POSE_LEFT = new Image(LuciferView.class.getResource( "/LuciferCalmPoseLeft.gif").toExternalForm());
     private static final Image IMG_LUCIFER_WALK_LEFT = new Image(LuciferView.class.getResource( "/LuciferWalkLeft.gif").toExternalForm());
@@ -14,17 +16,31 @@ public class LuciferView extends GameObjectAliveView{
     private static final Image IMG_LUCIFER_FIREBALL_RIGHT = new Image(LuciferView.class.getResource( "/LuciferFireballRight.gif").toExternalForm());
     private static final Image IMG_LUCIFER_SCRATCH_LEFT = new Image(LuciferView.class.getResource( "/LuciferScratchLeft.gif").toExternalForm());
     private static final Image IMG_LUCIFER_SCRATCH_RIGHT = new Image(LuciferView.class.getResource( "/LuciferScratchRight.gif").toExternalForm());
-    private static final double X_BARS_POSITION = 10;
+    
+    //Flying Lucifer sprites
+    private static final Image IMG_LUCIFER_FLY = new Image(LuciferView.class.getResource( "/LuciferFly.gif").toExternalForm());
+	private static final Image IMG_LUCIFER_FLY_SCRATCH = new Image(LuciferView.class.getResource( "/LuciferFlyScratch.gif").toExternalForm());
+	private static final Image IMG_LUCIFER_FLY_FIREBALL = new Image(LuciferView.class.getResource( "/LuciferFlyFireball.gif").toExternalForm());
+    
+	private static final double X_BARS_POSITION = 10;
     private static final double Y_HEALTH_BAR_POSITION = 650;
     private static final double Y_STAMINA_BAR_POSITION = 670;    
     
     private LuciferModel luciferModel;
+    private LuciferBasicModel luciferBasicModel;
     LuciferHealthView luciferHealthView;
     LuciferStaminaView luciferStaminaView;
     
     public LuciferView(Pane layer, LuciferModel luciferModel) {
     	super(layer, IMG_LUCIFER_CALM_POSE_RIGHT, luciferModel);
     	this.luciferModel = luciferModel;
+    	this.luciferHealthView = new LuciferHealthView(layer, X_BARS_POSITION, Y_HEALTH_BAR_POSITION); //change the zero
+    	this.luciferStaminaView = new LuciferStaminaView(layer, X_BARS_POSITION, Y_STAMINA_BAR_POSITION);
+    }
+    
+    public LuciferView(Pane layer, LuciferBasicModel luciferBasicModel) {
+    	super(layer, IMG_LUCIFER_CALM_POSE_RIGHT, luciferBasicModel);
+    	this.luciferBasicModel = luciferBasicModel;
     	this.luciferHealthView = new LuciferHealthView(layer, X_BARS_POSITION, Y_HEALTH_BAR_POSITION); //change the zero
     	this.luciferStaminaView = new LuciferStaminaView(layer, X_BARS_POSITION, Y_STAMINA_BAR_POSITION);
     }
@@ -62,6 +78,18 @@ public class LuciferView extends GameObjectAliveView{
     	this.getImageView().setImage(IMG_LUCIFER_SCRATCH_LEFT);  
     }
     
+    public void luciferFly() {
+    	this.getImageView().setImage(IMG_LUCIFER_FLY);
+    }
+    
+    public void luciferFlyScratch() {
+    	this.getImageView().setImage(IMG_LUCIFER_FLY_SCRATCH);    	
+    }
+    
+    public void luciferFlyFireball() {
+    	this.getImageView().setImage(IMG_LUCIFER_FLY_FIREBALL);  
+    }
+    
     public static Image getImgLuciferCalmPoseRight() {
 		return IMG_LUCIFER_CALM_POSE_RIGHT;
 	}
@@ -93,12 +121,33 @@ public class LuciferView extends GameObjectAliveView{
 	public static Image getImgLuciferScratchRight() {
 		return IMG_LUCIFER_SCRATCH_RIGHT;
 	}
+	
+	public static Image getImgLuciferFly() {
+		return IMG_LUCIFER_FLY;
+	}
+
+	public static Image getImgLuciferFlyScratch() {
+		return IMG_LUCIFER_FLY_SCRATCH;
+	}
+
+	public static Image getImgLuciferFlyFireball() {
+		return IMG_LUCIFER_FLY_FIREBALL;
+	}
+	
 	public LuciferModel getLuciferModel() {
 		return luciferModel;
 	}
 
 	public void setLuciferModel(LuciferModel luciferModel) {
 		this.luciferModel = luciferModel;
+	}
+
+	public LuciferBasicModel getLuciferFlyModel() {
+		return luciferBasicModel;
+	}
+
+	public void setLuciferFlyModel(LuciferBasicModel luciferFlyModel) {
+		this.luciferBasicModel = luciferFlyModel;
 	}
 
 	public LuciferHealthView getLuciferHealthView() {

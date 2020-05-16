@@ -7,7 +7,7 @@ import ala.views.FireBallView;
 import ala.views.LuciferView;
 import ala.models.LuciferModel;
 
-public class LuciferController extends GameObjectAliveController {
+public class LuciferController extends LuciferBasicController {
 	//Attributes:
     private LuciferModel luciferModel;
     private LuciferView luciferView;
@@ -35,7 +35,6 @@ public class LuciferController extends GameObjectAliveController {
 	public void setLuciferView(LuciferView luciferView) {
 		this.luciferView = luciferView;
 	}
-	
 	
 	//Methods:
 	public void moveLucifer(boolean isLeftPressed, boolean isRightPressed, boolean isJumpPressed) {
@@ -127,20 +126,4 @@ public class LuciferController extends GameObjectAliveController {
 		}
 	}
 
-	public void gettingDamaged(double damage) {
-		super.gettingDamaged(damage);
-		this.luciferView.getLuciferHealthView().getStatusBar().setWidth(this.luciferView.getLuciferHealthView().getStatusBar().getWidth() - (damage*100)/this.luciferModel.getMaxHealth());
-    	if(!this.luciferModel.isAlive()) {
-    		this.luciferView.explode();
-    	}
-	}
-	
-	public void updateLuciferData() {//Increments charge counters each frames
-		luciferModel.setRangedAttackChargeCounter(luciferModel.getRangedAttackChargeCounter()+1);
-		luciferModel.setFinalAttackChargeCounter(luciferModel.getFinalAttackChargeCounter()+1);
-		luciferModel.setAnimationCounter(luciferModel.getAnimationCounter()+1);
-		if(luciferView.getLuciferStaminaView().getStatusBar().getWidth() <= 60) {
-			luciferView.getLuciferStaminaView().getStatusBar().setWidth(luciferView.getLuciferStaminaView().getStatusBar().getWidth()+1);
-		}
-	}
 }
