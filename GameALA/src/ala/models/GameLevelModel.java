@@ -26,7 +26,6 @@ public class GameLevelModel {
     
     //Constructor:
     public GameLevelModel() {
-    	
     	this.debugInformations = new DebugInformations();
     	this.deathAnimationCounter = STANDARD_DEATH_ANIMATION_COUNTER_VALUE;
     	this.animationTimerStopped = STANDARD_ANIMATION_TIMER_STOPPED_VALUE;
@@ -82,6 +81,5 @@ public class GameLevelModel {
 	public void setHellPlatformModel(HellPlatformModel hellPlatformModel) {
 		this.hellPlatformModel = hellPlatformModel;
 	}
-	
 	
 }
