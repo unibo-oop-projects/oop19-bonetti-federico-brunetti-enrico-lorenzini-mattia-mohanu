@@ -4,16 +4,16 @@ import java.util.List;
 
 import ala.models.FireBallModel;
 import ala.views.FireBallView;
-import ala.views.LuciferView;
+import ala.views.LuciferBasicView;
 import ala.models.LuciferModel;
 
 public class LuciferController extends LuciferBasicController {
 	//Attributes:
     private LuciferModel luciferModel;
-    private LuciferView luciferView;
+    private LuciferBasicView luciferView;
 
     //Constructors:
-	public LuciferController(LuciferModel luciferModel, LuciferView luciferView, List<DynamicGameObjectController> dynamicObjectsInScene) {
+	public LuciferController(LuciferModel luciferModel, LuciferBasicView luciferView, List<DynamicGameObjectController> dynamicObjectsInScene) {
 		super(luciferModel, luciferView, dynamicObjectsInScene); //make this variable constants
 		this.luciferModel = luciferModel;
 		this.luciferView = luciferView;
@@ -28,11 +28,11 @@ public class LuciferController extends LuciferBasicController {
 		this.luciferModel = luciferModel;
 	}
 
-	public LuciferView getLuciferView() {
+	public LuciferBasicView getLuciferView() {
 		return luciferView;
 	}
 
-	public void setLuciferView(LuciferView luciferView) {
+	public void setLuciferView(LuciferBasicView luciferView) {
 		this.luciferView = luciferView;
 	}
 	

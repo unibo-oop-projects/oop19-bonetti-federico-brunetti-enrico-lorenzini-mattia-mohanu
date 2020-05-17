@@ -5,22 +5,22 @@ import ala.models.LuciferModel;
 import javafx.scene.image.Image;
 import javafx.scene.layout.Pane;
 
-public class LuciferView extends GameObjectAliveView{
+public class LuciferBasicView extends GameObjectAliveView{
 	//Attributes:
     //Standard Lucifer sprites
-    private static final Image IMG_LUCIFER_CALM_POSE_RIGHT = new Image(LuciferView.class.getResource("/LuciferCalmPoseRight.gif").toExternalForm());//Initial Pose.
-	private static final Image IMG_LUCIFER_CALM_POSE_LEFT = new Image(LuciferView.class.getResource( "/LuciferCalmPoseLeft.gif").toExternalForm());
-    private static final Image IMG_LUCIFER_WALK_LEFT = new Image(LuciferView.class.getResource( "/LuciferWalkLeft.gif").toExternalForm());
-    private static final Image IMG_LUCIFER_WALK_RIGHT = new Image(LuciferView.class.getResource( "/LuciferWalkRight.gif").toExternalForm());
-    private static final Image IMG_LUCIFER_FIREBALL_LEFT = new Image(LuciferView.class.getResource( "/LuciferFireballLeft.gif").toExternalForm());
-    private static final Image IMG_LUCIFER_FIREBALL_RIGHT = new Image(LuciferView.class.getResource( "/LuciferFireballRight.gif").toExternalForm());
-    private static final Image IMG_LUCIFER_SCRATCH_LEFT = new Image(LuciferView.class.getResource( "/LuciferScratchLeft.gif").toExternalForm());
-    private static final Image IMG_LUCIFER_SCRATCH_RIGHT = new Image(LuciferView.class.getResource( "/LuciferScratchRight.gif").toExternalForm());
+    private static final Image IMG_LUCIFER_CALM_POSE_RIGHT = new Image(LuciferBasicView.class.getResource("/LuciferCalmPoseRight.gif").toExternalForm());//Initial Pose.
+	private static final Image IMG_LUCIFER_CALM_POSE_LEFT = new Image(LuciferBasicView.class.getResource( "/LuciferCalmPoseLeft.gif").toExternalForm());
+    private static final Image IMG_LUCIFER_WALK_LEFT = new Image(LuciferBasicView.class.getResource( "/LuciferWalkLeft.gif").toExternalForm());
+    private static final Image IMG_LUCIFER_WALK_RIGHT = new Image(LuciferBasicView.class.getResource( "/LuciferWalkRight.gif").toExternalForm());
+    private static final Image IMG_LUCIFER_FIREBALL_LEFT = new Image(LuciferBasicView.class.getResource( "/LuciferFireballLeft.gif").toExternalForm());
+    private static final Image IMG_LUCIFER_FIREBALL_RIGHT = new Image(LuciferBasicView.class.getResource( "/LuciferFireballRight.gif").toExternalForm());
+    private static final Image IMG_LUCIFER_SCRATCH_LEFT = new Image(LuciferBasicView.class.getResource( "/LuciferScratchLeft.gif").toExternalForm());
+    private static final Image IMG_LUCIFER_SCRATCH_RIGHT = new Image(LuciferBasicView.class.getResource( "/LuciferScratchRight.gif").toExternalForm());
     
     //Flying Lucifer sprites
-    private static final Image IMG_LUCIFER_FLY = new Image(LuciferView.class.getResource( "/LuciferFly.gif").toExternalForm());
-	private static final Image IMG_LUCIFER_FLY_SCRATCH = new Image(LuciferView.class.getResource( "/LuciferFlyScratch.gif").toExternalForm());
-	private static final Image IMG_LUCIFER_FLY_FIREBALL = new Image(LuciferView.class.getResource( "/LuciferFlyFireball.gif").toExternalForm());
+    private static final Image IMG_LUCIFER_FLY = new Image(LuciferBasicView.class.getResource( "/LuciferFly.gif").toExternalForm());
+	private static final Image IMG_LUCIFER_FLY_SCRATCH = new Image(LuciferBasicView.class.getResource( "/LuciferFlyScratch.gif").toExternalForm());
+	private static final Image IMG_LUCIFER_FLY_FIREBALL = new Image(LuciferBasicView.class.getResource( "/LuciferFlyFireball.gif").toExternalForm());
     
 	private static final double X_BARS_POSITION = 10;
     private static final double Y_HEALTH_BAR_POSITION = 650;
@@ -31,14 +31,14 @@ public class LuciferView extends GameObjectAliveView{
     LuciferHealthView luciferHealthView;
     LuciferStaminaView luciferStaminaView;
     
-    public LuciferView(Pane layer, LuciferModel luciferModel) {
+    public LuciferBasicView(Pane layer, LuciferModel luciferModel) {
     	super(layer, IMG_LUCIFER_CALM_POSE_RIGHT, luciferModel);
     	this.luciferModel = luciferModel;
     	this.luciferHealthView = new LuciferHealthView(layer, X_BARS_POSITION, Y_HEALTH_BAR_POSITION); //change the zero
     	this.luciferStaminaView = new LuciferStaminaView(layer, X_BARS_POSITION, Y_STAMINA_BAR_POSITION);
     }
     
-    public LuciferView(Pane layer, LuciferBasicModel luciferBasicModel) {
+    public LuciferBasicView(Pane layer, LuciferBasicModel luciferBasicModel) {
     	super(layer, IMG_LUCIFER_CALM_POSE_RIGHT, luciferBasicModel);
     	this.luciferBasicModel = luciferBasicModel;
     	this.luciferHealthView = new LuciferHealthView(layer, X_BARS_POSITION, Y_HEALTH_BAR_POSITION); //change the zero

@@ -23,7 +23,7 @@ public class GameLevelView {
   	
     //Lucifer variables:
     private Pane LUCIFER_LAYER = new Pane(); //Layer that contains every Lucifer related entities: attacks, himself, helath and stamina bars.
-    private LuciferView luciferView;
+    private LuciferBasicView luciferView;
     Group level;//Root node.
 
     //Scenario variables:
@@ -68,7 +68,7 @@ public class GameLevelView {
         
 		
     	//Set up Lucifer View components:
-    	this.luciferView = new LuciferView(LUCIFER_LAYER, this.gameLevelModel.getLuciferModel());
+    	this.luciferView = new LuciferBasicView(LUCIFER_LAYER, this.gameLevelModel.getLuciferModel());
     	sceneRoot.getChildren().add( LUCIFER_LAYER);
     	
 		//Set up debug components:
@@ -116,11 +116,11 @@ public class GameLevelView {
 		this.menuScene = menuScene;
 	}
 
-	public LuciferView getLuciferView() {
+	public LuciferBasicView getLuciferView() {
 		return luciferView;
 	}
 
-	public void setLuciferView(LuciferView luciferView) {
+	public void setLuciferView(LuciferBasicView luciferView) {
 		this.luciferView = luciferView;
 	}
 	
