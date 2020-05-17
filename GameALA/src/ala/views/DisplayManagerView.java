@@ -21,9 +21,17 @@ import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
 import javafx.stage.Stage;
+<<<<<<< HEAD
 import ala.controllers.HellGameBossLevelController;
 import ala.models.CurrentLevelModel;
 import ala.models.HellGameBossLevelModel;
+=======
+import ala.controllers.GameBossLevelController;
+import ala.controllers.GameNormalLevelController;
+import ala.models.CurrentLevelModel;
+import ala.models.GameBossLevelModel;
+import ala.models.GameLevelModel;
+>>>>>>> 3de308fac638f38a05938d3096173a62bcf42639
 import ala.models.SaveGameModel;
 
 public class DisplayManagerView {	
@@ -169,7 +177,16 @@ public class DisplayManagerView {
 			this.buttonStyle(this.level2);
 			this.levelButtonList.add(level2);
 			this.level2.setOnAction(e->unlock());
-
+			this.level2.setOnAction(e->{
+				GameLevelModel demoBossFightModel = new GameLevelModel();
+				GameLevelView demoBossFightView = new GameLevelView(this.gameDemoLevelRoot,this.gameDemoLevelScene,currentDisplayed,this.chooseLevelMenuScene,demoBossFightModel);
+				GameNormalLevelController demoBossFightController = new GameNormalLevelController(demoBossFightModel, demoBossFightView);
+				currentDisplayed.setScene(gameDemoLevelScene);
+				demoBossFightController.createGameLoop();
+				
+				level.setCurrentLevel(levelButtonList.indexOf(level3));
+				this.unlock();
+			});
 			
 			//level3
 			this.level3=new Button("Level 3");
