@@ -1,13 +1,12 @@
 package ala.views;
 
-import ala.models.GameBossLevelModel;
+import ala.models.HellGameBossLevelModel;
 import javafx.scene.Group;
 import javafx.scene.Scene;
 import javafx.scene.layout.Pane;
 import javafx.stage.Stage;
 
-public class GameBossLevelView extends GameLevelView{
-	
+public class HellGameBossLevelView extends GameLevelView{
 	//Attributes:
 	private Pane BOSS_LAYER = new Pane();//Layer that contains all the things related to enemy boss: life bar, attacks and himself.
 	private Pane FIREBALL_CERBERO_LAYER = new Pane();//SHOULD USE A SINGLE LAYER
@@ -23,8 +22,8 @@ public class GameBossLevelView extends GameLevelView{
 	private CerberoView cerberoView;
 	
 	//Constructor:
-	public GameBossLevelView(Group sceneRoot, Scene levelScene, Stage stage, Scene menuScene, GameBossLevelModel gameBossLevelModel) {
-		super(sceneRoot, levelScene, stage, menuScene, gameBossLevelModel);
+	public HellGameBossLevelView(Group sceneRoot, Scene levelScene, Stage stage, Scene menuScene, HellGameBossLevelModel hellGameBossLevelModel) {
+		super(sceneRoot, levelScene, stage, menuScene, hellGameBossLevelModel);
 		
 		//Set up Cerbero Model variables:
 		
@@ -35,7 +34,7 @@ public class GameBossLevelView extends GameLevelView{
 		sceneRoot.getChildren().add( HEALTH_CERBERO_LAYER);
 
 		
-		this.cerberoView = new CerberoView(BOSS_LAYER, gameBossLevelModel.getCerberoModel(), new FireBallView(FIREBALL_CERBERO_LAYER, gameBossLevelModel.getCerberoModel().getFireBallModel()), new FireRainView(FIRERAIN_CERBERO_LAYER, gameBossLevelModel.getCerberoModel().getFireRainModel()), new BossHealthView(HEALTH_CERBERO_LAYER, HEALTH_BAR_X, HEALTH_BAR_Y));
+		this.cerberoView = new CerberoView(BOSS_LAYER, hellGameBossLevelModel.getCerberoModel(), new FireBallView(FIREBALL_CERBERO_LAYER, hellGameBossLevelModel.getCerberoModel().getFireBallModel()), new FireRainView(FIRERAIN_CERBERO_LAYER, hellGameBossLevelModel.getCerberoModel().getFireRainModel()), new BossHealthView(HEALTH_CERBERO_LAYER, HEALTH_BAR_X, HEALTH_BAR_Y));
 	}
 
 	
@@ -78,5 +77,4 @@ public class GameBossLevelView extends GameLevelView{
 	public void setCerberoView(CerberoView cerberoView) {
 		this.cerberoView = cerberoView;
 	}
-
 }

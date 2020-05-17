@@ -1,35 +1,19 @@
 package ala.controllers;
 
-import ala.models.GameBossLevelModel;
-import ala.views.GameBossLevelView;
+import ala.models.PurgatoryGameBossLevelModel;
+import ala.views.PurgatoryGameBossLevelView;
 import javafx.animation.AnimationTimer;
 
-public class GameBossLevelController extends GameLevelController{//FARE CLASSE PADRE CHE UNISCA I TRATTI COMUNI DI GAMEBOSSLEVELCONTROLLER E GAMELEVELCONTROLLER.
-
+public class PurgatoryGameBossLevelController extends GameLevelController{
 	//Attributes:
-	private CerberoController cerberoController;//private GameObjectBossController gameObjectBossController; SHOULD USE THIS!
-	
 	
 	//Constructor:
-	public GameBossLevelController(GameBossLevelModel gameBossLevelModel, GameBossLevelView gameBossLevelView) {
-		super(gameBossLevelModel, gameBossLevelView);
+	public PurgatoryGameBossLevelController(PurgatoryGameBossLevelModel purgatoryGameBossLevelModel, PurgatoryGameBossLevelView purgatoryGameBossLevelView) {
+		super(purgatoryGameBossLevelModel, purgatoryGameBossLevelView);
 
-		this.cerberoController = new CerberoController(gameBossLevelModel.getCerberoModel(), gameBossLevelView.getCerberoView(), this.getDynamicObjectsInScene());
-		getDynamicObjectsInScene().add(this.cerberoController.getFireBallController());
-		getDynamicObjectsInScene().add(this.cerberoController.getFireRainController().getFireBallControllerA());
-		getDynamicObjectsInScene().add(this.cerberoController.getFireRainController().getFireBallControllerB());
-		getDynamicObjectsInScene().add(this.cerberoController.getFireRainController().getFireBallControllerC());
 	}
 	
     //Getters & Setters:
-	public CerberoController getCerberoController() {
-		return this.cerberoController;
-	}
-
-	public void setCerberoController(CerberoController cerberoController) {
-		this.cerberoController = cerberoController;//!PROBLEM! if we pass a general parent class instead of the specific boss we can't call specific boss methods.
-	
-	}
 	
 
 	//Methods:
@@ -52,7 +36,6 @@ public class GameBossLevelController extends GameLevelController{//FARE CLASSE P
 		        getLuciferController().getDynamicGameObjectView().updateUI();
 		        
    			    //Update the positions of all cerbero components.
-   			    cerberoController.checkPosition();//Check the position of cerbero the fireball and the firerain
    				   
    				// check GameObjects visibility
    				// remove every GameObjects that's not visible anymore
@@ -60,20 +43,11 @@ public class GameBossLevelController extends GameLevelController{//FARE CLASSE P
    				   
    				//Check collisions between all the objects into objectInScene list.
    				checkAliveObjectInSceneCollisions();
-   				checkCerberoCollisions(cerberoController);
-   				checkLuciferCollisions(cerberoController);
    				
    			     //Update and show debug info:
    				 getGameLevelModel().getDebugInformations().calculateFPS();
 		         getGameLevelView().getDebugLabel().setText("FPS: " + getGameLevelModel().getDebugInformations().getFpsCurrent());//Number of sprites current on the screen and the overall fps of the game. 
 	               
-				 if(!getCerberoController().getCerberoModel().getFirstHead().isAlive() || !getLuciferController().getLuciferModel().isAlive()) {
-					 getGameLevelModel().setDeathAnimationCounter(getGameLevelModel().getDeathAnimationCounter() + 1);
-					 if( getGameLevelModel().getDeathAnimationCounter() == 120) {
-						 getGameLevelModel().getGameLoop().stop();
-						 getGameLevelView().backToMenuScene();
-					 }
-				 }
    	         }
    	        
    	});
@@ -81,6 +55,4 @@ public class GameBossLevelController extends GameLevelController{//FARE CLASSE P
 		getGameLevelModel().getGameLoop().start();
 	        
 	}
-
 }
-

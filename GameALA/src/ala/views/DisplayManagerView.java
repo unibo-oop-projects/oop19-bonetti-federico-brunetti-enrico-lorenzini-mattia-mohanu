@@ -21,9 +21,9 @@ import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
 import javafx.stage.Stage;
-import ala.controllers.GameBossLevelController;
+import ala.controllers.HellGameBossLevelController;
 import ala.models.CurrentLevelModel;
-import ala.models.GameBossLevelModel;
+import ala.models.HellGameBossLevelModel;
 import ala.models.SaveGameModel;
 
 public class DisplayManagerView {	
@@ -154,9 +154,9 @@ public class DisplayManagerView {
 			this.buttonStyle(this.level1);
 			levelButtonList.add(level1);
 			this.level1.setOnAction(e->{
-				GameBossLevelModel demoBossFightModel = new GameBossLevelModel();
-				GameBossLevelView demoBossFightView = new GameBossLevelView(this.gameDemoLevelRoot,this.gameDemoLevelScene,currentDisplayed,this.chooseLevelMenuScene,demoBossFightModel);
-				GameBossLevelController demoBossFightController = new GameBossLevelController(demoBossFightModel, demoBossFightView);
+				HellGameBossLevelModel demoBossFightModel = new HellGameBossLevelModel();
+				HellGameBossLevelView demoBossFightView = new HellGameBossLevelView(this.gameDemoLevelRoot,this.gameDemoLevelScene,currentDisplayed,this.chooseLevelMenuScene,demoBossFightModel);
+				HellGameBossLevelController demoBossFightController = new HellGameBossLevelController(demoBossFightModel, demoBossFightView);
 				currentDisplayed.setScene(gameDemoLevelScene);
 				demoBossFightController.createGameLoop();
 				
