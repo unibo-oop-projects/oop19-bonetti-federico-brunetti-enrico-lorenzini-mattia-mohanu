@@ -1,0 +1,12 @@
+package ala.models;
+
+public class ShootingEnemyModel extends StandardEnemyModel {
+	
+	private static final String TYPE = "Shooting Angel";
+	private static final double HEALTH = 10;
+	private static final double DAMAGE_ON_CONTACT = 0;
+
+	public ShootingEnemyModel(double x, double y, double r) {
+		super(x, y, r, TYPE, HEALTH, DAMAGE_ON_CONTACT);
+	}
+}
