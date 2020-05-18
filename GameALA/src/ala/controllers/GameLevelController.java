@@ -122,6 +122,14 @@ public abstract class GameLevelController {
 		}
 	}
 	
+	public void enemiesAttack() {
+		for(GameObjectAliveController gameObjectAliveController: this.aliveCharactersInScene) {
+		    if(gameObjectAliveController.getDynamicGameObjectModel().getType() == "Shooting Angel") {
+		    	((ShootingEnemyController)gameObjectAliveController).fire();
+		    }
+		}
+	}
+	
 	public void removeGameObjectsIfNotVisible() {
 		Iterator<DynamicGameObjectController> iterOnDynamicObjects = dynamicObjectsInScene.iterator();
 		   while( iterOnDynamicObjects.hasNext()) {
@@ -207,16 +215,13 @@ public abstract class GameLevelController {
 						    DynamicGameObjectController dynamicObjectHitted = iterOnDynamicObjects.next();
 					    	if( luciferController.getGameObjectModel().getHitBox().checkCollision(dynamicObjectHitted.getGameObjectModel().getHitBox()) && luciferController.getGameObjectView().getLayer() != dynamicObjectHitted.getGameObjectView().getLayer()){
 							    	 System.out.println(dynamicObjectHitted.getGameObjectModel().getType() + "Is Hit by " + luciferController.getGameObjectModel().getType());
-							    	 if(dynamicObjectHitted.getGameObjectModel().getType() == "FireBall")//FireBall will be ATTACK for including also other attacks ex. arrow of angels ecc...
-								    	{
-							    		 	 //The alive object get damage
-							    		     luciferController.gettingDamaged(dynamicObjectHitted.getGameObjectModel().getDamageOnContact());
-							    		     //The dynamic object is deleted
-								    		 iterOnDynamicObjects.remove();
-								    		 dynamicObjectHitted.getGameObjectView().removeFromLayer();
-								    	}
+							    	 //The alive object get damage
+							    	 luciferController.gettingDamaged(dynamicObjectHitted.getGameObjectModel().getDamageOnContact());
+							    	 //The dynamic object is deleted
+								     iterOnDynamicObjects.remove();
+								     dynamicObjectHitted.getGameObjectView().removeFromLayer();
 							    	
-							    	 }
+							}
 							    	 
 							     
 					    }

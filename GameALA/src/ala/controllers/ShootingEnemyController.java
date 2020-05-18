@@ -2,7 +2,9 @@ package ala.controllers;
 
 import java.util.List;
 
+import ala.models.ArrowModel;
 import ala.models.ShootingEnemyModel;
+import ala.views.ArrowView;
 import ala.views.StandardEnemyView;
 
 public class ShootingEnemyController extends StandardEnemyController {
@@ -36,6 +38,9 @@ public class ShootingEnemyController extends StandardEnemyController {
 				this.fireRate = 0;
 				this.tempDx = this.shootingEnemyModel.getDx();
 				this.shootingEnemyModel.setDx(0);
+				ArrowModel newArrowModel = new ArrowModel(this.getStandardEnemyModel().getX(), this.getStandardEnemyModel().getY() + this.getStandardEnemyModel().getHeight() / 2);
+				ArrowView newArrowView = new ArrowView(this.getStandardEnemyView().getLayer(), newArrowModel);
+				getDynamicObjectsInScene().add(new ArrowController(newArrowModel, newArrowView));
 		} 		
 	}
 }

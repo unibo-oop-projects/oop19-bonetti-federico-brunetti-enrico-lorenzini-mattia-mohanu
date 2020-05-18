@@ -51,6 +51,9 @@ public class HellGameBossLevelController extends GameLevelController{//FARE CLAS
    	        	getLuciferController().getDynamicGameObjectModel().move();
 		        getLuciferController().getDynamicGameObjectView().updateUI();
 		        
+		        //Enemy fire test
+		        enemiesAttack();
+		        
    			    //Update the positions of all cerbero components.
    			    cerberoController.checkPosition();//Check the position of cerbero the fireball and the firerain
    				   
