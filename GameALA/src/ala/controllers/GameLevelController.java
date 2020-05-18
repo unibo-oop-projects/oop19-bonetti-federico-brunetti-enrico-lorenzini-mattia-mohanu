@@ -30,7 +30,8 @@ public abstract class GameLevelController {
     	this.gameLevelView = gameLevelView;
     	
     	this.luciferController = new LuciferController(gameLevelModel.getLuciferModel(), gameLevelView.getLuciferView(), dynamicObjectsInScene);
-    	//this.shootingEnemyController = new ShootingEnemyController(gameLevelModel.getShootingEnemyModel(), gameLevelView.getStandardEnemyView(), dynamicObjectsInScene);
+    	this.shootingEnemyController = new ShootingEnemyController(gameLevelModel.getShootingEnemyModel(), gameLevelView.getStandardEnemyView(), dynamicObjectsInScene);
+    	this.aliveCharactersInScene.add(this.shootingEnemyController);
     }
     
     //Getters&Setters:
@@ -98,9 +99,6 @@ public abstract class GameLevelController {
         // move GameObjects internally
 		for(DynamicGameObjectController dynamicGameObjectController: this.dynamicObjectsInScene) {
 		    dynamicGameObjectController.getDynamicGameObjectModel().move();
-		    if(dynamicGameObjectController.getDynamicGameObjectModel().getType() == "Shooting Angel") {
-		    	this.shootingEnemyController.getStandardEnemyModel().moveEnemy();
-		    }
 		}
 
 		// move GameObjects on screen
@@ -108,6 +106,19 @@ public abstract class GameLevelController {
 			if(dynamicGameObjectController.getDynamicGameObjectModel().getType() != "CerberoFireBall") {
 				dynamicGameObjectController.getDynamicGameObjectView().getImageView().relocate( dynamicGameObjectController.getGameObjectModel().getX(), dynamicGameObjectController.getGameObjectModel().getY());
 			}
+		}
+        
+		// move GameObjects internally
+		for(GameObjectAliveController gameObjectAliveController: this.aliveCharactersInScene) {
+		    if(gameObjectAliveController.getDynamicGameObjectModel().getType() == "Shooting Angel") {
+		    	((ShootingEnemyController)gameObjectAliveController).getStandardEnemyModel().moveEnemy();
+		    }
+		    gameObjectAliveController.getDynamicGameObjectModel().move();
+		}
+
+		// move GameObjects on screen
+		for(GameObjectAliveController gameObjectAliveController: this.aliveCharactersInScene ) {
+			gameObjectAliveController.getDynamicGameObjectView().getImageView().relocate( gameObjectAliveController.getGameObjectModel().getX(), gameObjectAliveController.getGameObjectModel().getY());
 		}
 	}
 	
