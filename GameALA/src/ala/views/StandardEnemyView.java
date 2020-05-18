@@ -1,6 +1,6 @@
 package ala.views;
 
-import ala.models.GameObjectAliveModel;
+import ala.models.StandardEnemyModel;
 import javafx.scene.image.Image;
 import javafx.scene.layout.Pane;
 
@@ -13,8 +13,8 @@ public class StandardEnemyView extends GameObjectAliveView {
 
 	private Pane layer;
 	
-	public StandardEnemyView(Pane layer, GameObjectAliveModel gameObjectAliveModel) {
-		super(layer, ARCHANGEL, gameObjectAliveModel);
+	public StandardEnemyView(Pane layer, StandardEnemyModel standardEnemyModel) {
+		super(layer, ARCHANGEL, standardEnemyModel);
 		this.layer = layer;
 	}
 
