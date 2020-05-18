@@ -277,6 +277,13 @@ public abstract class GameLevelController {
 						    		//The alive object get damage
 					    		     luciferController.gettingDamaged(dynamicObjectHitted.getGameObjectModel().getDamageOnContact());
 						    	 }
+						    	 else if(dynamicObjectHitted.getGameObjectModel().getType() == "Arrow") {
+						    		//The alive object get damage
+					    		     luciferController.gettingDamaged(dynamicObjectHitted.getGameObjectModel().getDamageOnContact());
+					    		     //The dynamic object is deleted
+						    		 iterOnDynamicObjects.remove();
+						    		 dynamicObjectHitted.getGameObjectView().removeFromLayer();
+						    	 }
 						    	
 						 }
 						    	 

@@ -88,7 +88,7 @@ public class CerberoController {
 
 	//Methods:
 	//Update the positions 
-    public void checkPosition() {
+	public void checkPosition() {
     	this.checkCerberoPosition();
     	this.checkFireBall();
     	this.checkFireRain();
@@ -113,9 +113,9 @@ public class CerberoController {
      	this.cerberoModel.getFireRainModel().getFireBallModelB().setY(this.cerberoView.getFireRainView().getFireBallViewA().getLayer().translateXProperty().getValue());
      	this.cerberoModel.getFireRainModel().getFireBallModelC().setX(this.cerberoView.getFireRainView().getFireBallViewA().getLayer().translateXProperty().getValue());
      	this.cerberoModel.getFireRainModel().getFireBallModelC().setY(this.cerberoView.getFireRainView().getFireBallViewA().getLayer().translateXProperty().getValue());
-     	this.cerberoModel.getFireRainModel().getFireBallModelA().getHitBox().manualHitBoxMovement(cerberoView.getFireRainView().getFireBallViewA().getLayer().translateXProperty().getValue(), cerberoView.getFireRainView().getFireBallViewA().getLayer().translateXProperty().getValue() + 128, cerberoView.getFireRainView().getFireBallViewA().getLayer().translateYProperty().getValue(), cerberoView.getFireRainView().getFireBallViewA().getLayer().translateYProperty().getValue() + 78);
-     	this.cerberoModel.getFireRainModel().getFireBallModelB().getHitBox().manualHitBoxMovement(cerberoView.getFireRainView().getFireBallViewB().getLayer().translateXProperty().getValue(), cerberoView.getFireRainView().getFireBallViewA().getLayer().translateXProperty().getValue() + 128, cerberoView.getFireRainView().getFireBallViewA().getLayer().translateYProperty().getValue(), cerberoView.getFireRainView().getFireBallViewA().getLayer().translateYProperty().getValue() + 78);
-     	this.cerberoModel.getFireRainModel().getFireBallModelC().getHitBox().manualHitBoxMovement(cerberoView.getFireRainView().getFireBallViewC().getLayer().translateXProperty().getValue(), cerberoView.getFireRainView().getFireBallViewA().getLayer().translateXProperty().getValue() + 128, cerberoView.getFireRainView().getFireBallViewA().getLayer().translateYProperty().getValue(), cerberoView.getFireRainView().getFireBallViewA().getLayer().translateYProperty().getValue() + 78);		
+     	this.cerberoModel.getFireRainModel().getFireBallModelA().getHitBox().manualHitBoxMovement(cerberoView.getFireRainView().getFireBallViewA().getLayer().translateXProperty().getValue(), cerberoView.getFireRainView().getFireBallViewA().getLayer().translateXProperty().getValue() + 128, -400 + cerberoView.getFireRainView().getFireBallViewA().getLayer().translateYProperty().getValue(), -400 + cerberoView.getFireRainView().getFireBallViewA().getLayer().translateYProperty().getValue() + 78);
+     	this.cerberoModel.getFireRainModel().getFireBallModelB().getHitBox().manualHitBoxMovement(300 + cerberoView.getFireRainView().getFireBallViewA().getLayer().translateXProperty().getValue(), 300 + cerberoView.getFireRainView().getFireBallViewA().getLayer().translateXProperty().getValue() + 128, -400 + cerberoView.getFireRainView().getFireBallViewA().getLayer().translateYProperty().getValue(), -400 + cerberoView.getFireRainView().getFireBallViewA().getLayer().translateYProperty().getValue() + 78);
+     	this.cerberoModel.getFireRainModel().getFireBallModelC().getHitBox().manualHitBoxMovement(600 + cerberoView.getFireRainView().getFireBallViewA().getLayer().translateXProperty().getValue(), 600 + cerberoView.getFireRainView().getFireBallViewA().getLayer().translateXProperty().getValue() + 128, -400 + cerberoView.getFireRainView().getFireBallViewA().getLayer().translateYProperty().getValue(), -400 + cerberoView.getFireRainView().getFireBallViewA().getLayer().translateYProperty().getValue() + 78);		
 	}
 	
 	public void gettingDamaged(double damage) {
