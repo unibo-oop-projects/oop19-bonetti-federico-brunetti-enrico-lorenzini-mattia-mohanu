@@ -9,6 +9,7 @@ public class GameLevelModel {
 	private static final double LUCIFER_MODEL_Y = 500;
 	private static final double LUCIFER_MODEL_R = 0;
 	private LuciferModel luciferModel;
+	private ShootingEnemyModel shootingEnemyModel;
 	
 	//Debug variable:
     private DebugInformations debugInformations;
@@ -30,6 +31,7 @@ public class GameLevelModel {
     	this.deathAnimationCounter = STANDARD_DEATH_ANIMATION_COUNTER_VALUE;
     	this.animationTimerStopped = STANDARD_ANIMATION_TIMER_STOPPED_VALUE;
     	this.luciferModel = new LuciferModel(LUCIFER_MODEL_X, LUCIFER_MODEL_Y, LUCIFER_MODEL_R);
+    	this.shootingEnemyModel = new ShootingEnemyModel(300, 20, 0);
     	this.hellPlatformModel = new HellPlatformModel(PLATFORM_X, PLATFORM_Y);
     }
     
@@ -81,5 +83,15 @@ public class GameLevelModel {
 	public void setHellPlatformModel(HellPlatformModel hellPlatformModel) {
 		this.hellPlatformModel = hellPlatformModel;
 	}
+
+	public ShootingEnemyModel getShootingEnemyModel() {
+		return shootingEnemyModel;
+	}
+
+	public void setShootingEnemyModel(ShootingEnemyModel shootingEnemyModel) {
+		this.shootingEnemyModel = shootingEnemyModel;
+	}
+	
+	
 	
 }

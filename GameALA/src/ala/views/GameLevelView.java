@@ -31,6 +31,7 @@ public class GameLevelView {
        
     //Enemies Variables:
     private Pane ENEMIES_LAYER = new Pane();//Layer that contains all the things related to common enemies: themself and attacks
+    private StandardEnemyView standardEnemyView;
     
     //Background variables:
     private Pane BACKGROUND_LAYER = new Pane();//Layer that contains all the backgrounds backgrounds.
@@ -79,6 +80,7 @@ public class GameLevelView {
 		sceneRoot.getChildren().add( DEBUG_LAYER);
 		
 		//Set up enemies components:
+		this.standardEnemyView = new StandardEnemyView(ENEMIES_LAYER, this.gameLevelModel.getShootingEnemyModel());
 		sceneRoot.getChildren().add( ENEMIES_LAYER);
 		
   	}
@@ -163,6 +165,14 @@ public class GameLevelView {
 
 	public void setDebugInformations(DebugInformations debugInformations) {
 		this.debugInformations = debugInformations;
+	}
+
+	public StandardEnemyView getStandardEnemyView() {
+		return standardEnemyView;
+	}
+
+	public void setStandardEnemyView(StandardEnemyView standardEnemyView) {
+		this.standardEnemyView = standardEnemyView;
 	}
 
 	//Methods:

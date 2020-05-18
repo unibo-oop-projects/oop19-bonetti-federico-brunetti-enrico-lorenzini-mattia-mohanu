@@ -18,6 +18,7 @@ public abstract class GameLevelController {
     /*Enemies, static objects and platforms variables:
     To implements by Andrei for the spawn.
    */
+  	private ShootingEnemyController shootingEnemyController;
 
     //Sprites(GameObjects) container except for Boss related objects:
     private List<GameObjectController> staticObjectsInScene = new ArrayList<GameObjectController>(); //to pass at every controller for permit their to generate gameobjects.
@@ -29,6 +30,7 @@ public abstract class GameLevelController {
     	this.gameLevelView = gameLevelView;
     	
     	this.luciferController = new LuciferController(gameLevelModel.getLuciferModel(), gameLevelView.getLuciferView(), dynamicObjectsInScene);
+    	//this.shootingEnemyController = new ShootingEnemyController(gameLevelModel.getShootingEnemyModel(), gameLevelView.getStandardEnemyView(), dynamicObjectsInScene);
     }
     
     //Getters&Setters:
@@ -40,6 +42,14 @@ public abstract class GameLevelController {
 		this.luciferController = luciferController;
 	}
 	
+	public ShootingEnemyController getShootingEnemyController() {
+		return shootingEnemyController;
+	}
+
+	public void setShootingEnemyController(ShootingEnemyController shootingEnemyController) {
+		this.shootingEnemyController = shootingEnemyController;
+	}
+
 	public GameLevelModel getGameLevelModel() {
 		return gameLevelModel;
 	}
@@ -88,6 +98,9 @@ public abstract class GameLevelController {
         // move GameObjects internally
 		for(DynamicGameObjectController dynamicGameObjectController: this.dynamicObjectsInScene) {
 		    dynamicGameObjectController.getDynamicGameObjectModel().move();
+		    if(dynamicGameObjectController.getDynamicGameObjectModel().getType() == "Shooting Angel") {
+		    	this.shootingEnemyController.getStandardEnemyModel().moveEnemy();
+		    }
 		}
 
 		// move GameObjects on screen
