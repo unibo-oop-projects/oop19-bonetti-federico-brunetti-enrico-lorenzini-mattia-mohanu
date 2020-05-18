@@ -95,8 +95,6 @@ public class GameLevelModel {
 		this.shootingEnemyModel = shootingEnemyModel;
 	}
 	
-	
-	
 	public String getZona() {
 		return zona;
 	}
