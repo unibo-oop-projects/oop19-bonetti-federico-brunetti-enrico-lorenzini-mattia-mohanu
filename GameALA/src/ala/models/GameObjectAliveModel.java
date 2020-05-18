@@ -11,7 +11,7 @@ public abstract class GameObjectAliveModel extends DynamicGameObjectModel {
     public GameObjectAliveModel() {}
     
 	public GameObjectAliveModel( double x, double y, double r, String type, double width, double height, double dx, double dy, double dr, double maxHealth, double damageOnContact) {
-		super( x, y, r, type, height, width, dx, dy, dr, damageOnContact);
+		super( x, y, r, type, width, height, dx, dy, dr, damageOnContact);
 		
 		this.maxHealth = maxHealth;
 		this.health = maxHealth;

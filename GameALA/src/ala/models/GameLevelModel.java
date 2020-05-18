@@ -33,12 +33,9 @@ public class GameLevelModel {
     	this.deathAnimationCounter = STANDARD_DEATH_ANIMATION_COUNTER_VALUE;
     	this.animationTimerStopped = STANDARD_ANIMATION_TIMER_STOPPED_VALUE;
     	this.luciferModel = new LuciferModel(LUCIFER_MODEL_X, LUCIFER_MODEL_Y, LUCIFER_MODEL_R);
-<<<<<<< HEAD
     	this.shootingEnemyModel = new ShootingEnemyModel(300, 20, 0);
     	this.hellPlatformModel = new HellPlatformModel(PLATFORM_X, PLATFORM_Y);
-=======
 		this.hellPlatformModel = new HellPlatformModel(PLATFORM_X, PLATFORM_Y);
->>>>>>> fc345e013c63f620a703244c84515e6635924d36
     }
     
     //Getters&Setterss:
