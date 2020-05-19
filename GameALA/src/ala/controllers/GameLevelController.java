@@ -203,7 +203,7 @@ public abstract class GameLevelController {
 						     if( luciferController.getGameObjectModel().getHitBox().checkCollision(aliveCharacterHitted.getGameObjectModel().getHitBox()) && aliveCharacterHitted.getGameObjectAliveModel().isAlive()) { 
 						    	 System.out.println(aliveCharacterHitted.getGameObjectModel().getType() + "Is Hit by " + luciferController.getGameObjectModel().getType());
 							     if(aliveCharacterHitted.getGameObjectAliveModel().getType() == "Walking Angel") {
-							    	 ((WalkingEnemyController)aliveCharacterHitted).getStandardEnemyView().angelAttack();
+							    	 ((WalkingEnemyController)aliveCharacterHitted).setAttack(true);
 							     }
 						    	 luciferController.gettingDamaged(aliveCharacterHitted.getGameObjectModel().getDamageOnContact());
 						     }
