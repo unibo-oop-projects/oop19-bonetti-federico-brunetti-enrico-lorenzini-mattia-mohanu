@@ -52,7 +52,7 @@ public class CerberoView implements Boss{
     	
     	alignThreeHeads(cerberoModel.getFirstHead().getX(), cerberoModel.getFirstHead().getY());
     	
-    	//run();
+    	run();
     }
 
     //Getters&Setters:
