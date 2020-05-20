@@ -1,6 +1,6 @@
 package ala.models;
 
-public class PurgatoryGameBossLevelModel extends GameLevelModel{
+public class BossPurgatoryLevelGeneratorModel extends LevelGeneratorPatternModel{
 	//Attributes:
 	
 	//Inferno Boss static variables:
@@ -8,7 +8,7 @@ public class PurgatoryGameBossLevelModel extends GameLevelModel{
 	private final static double CAINO_SPAWN_Y = 250;
 
 	//Constructor:
-	public PurgatoryGameBossLevelModel() {
+	public BossPurgatoryLevelGeneratorModel() {
 		super();
 	}
 

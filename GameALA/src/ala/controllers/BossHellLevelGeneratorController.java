@@ -1,20 +1,26 @@
 package ala.controllers;
 
-import ala.models.HellGameBossLevelModel;
-import ala.views.HellGameBossLevelView;
+import ala.models.BossHellLevelGeneratorModel;
+import ala.views.BossHellLevelGeneratorView;
 import javafx.animation.AnimationTimer;
 
-public class HellGameBossLevelController extends GameLevelController{//FARE CLASSE PADRE CHE UNISCA I TRATTI COMUNI DI GAMEBOSSLEVELCONTROLLER E GAMELEVELCONTROLLER.
+public class BossHellLevelGeneratorController extends NormalHellLevelGeneratorController{//FARE CLASSE PADRE CHE UNISCA I TRATTI COMUNI DI GAMEBOSSLEVELCONTROLLER E GAMELEVELCONTROLLER.
 
 	//Attributes:
+	private BossHellLevelGeneratorModel bossHellLevelGeneratorModel;
+	private BossHellLevelGeneratorView bossHellLevelGeneratorView;
+	
 	private CerberoController cerberoController;//private GameObjectBossController gameObjectBossController; SHOULD USE THIS!
 	
 	
 	//Constructor:
-	public HellGameBossLevelController(HellGameBossLevelModel hellGameBossLevelModel, HellGameBossLevelView hellGameBossLevelView) {
-		super(hellGameBossLevelModel, hellGameBossLevelView);
+	public BossHellLevelGeneratorController(BossHellLevelGeneratorModel bossHellLevelGeneratorModel, BossHellLevelGeneratorView bossHellLevelGeneratorView) {
+		super(bossHellLevelGeneratorModel, bossHellLevelGeneratorView);
 
-		this.cerberoController = new CerberoController(hellGameBossLevelModel.getCerberoModel(), hellGameBossLevelView.getCerberoView(), this.getDynamicObjectsInScene());
+		this.bossHellLevelGeneratorModel = bossHellLevelGeneratorModel;
+		this.bossHellLevelGeneratorView = bossHellLevelGeneratorView;
+
+		this.cerberoController = new CerberoController(bossHellLevelGeneratorModel.getCerberoModel(), bossHellLevelGeneratorView.getCerberoView(), this.getDynamicObjectsInScene());
 		getDynamicObjectsInScene().add(this.cerberoController.getFireBallController());
 		getDynamicObjectsInScene().add(this.cerberoController.getFireRainController().getFireBallControllerA());
 		getDynamicObjectsInScene().add(this.cerberoController.getFireRainController().getFireBallControllerB());
@@ -34,7 +40,7 @@ public class HellGameBossLevelController extends GameLevelController{//FARE CLAS
 
 	//Methods:
 	public void createGameLoop() {
-		this.gameLevelModel.setGameLoop(new AnimationTimer()  {
+		this.bossHellLevelGeneratorModel.setGameLoop(new AnimationTimer()  {
       	     
    	        @Override
    	        public void handle(long l) {
@@ -44,9 +50,9 @@ public class HellGameBossLevelController extends GameLevelController{//FARE CLAS
    			    //Updates lucifer and Cerbero internal and on screen position and variables:
    			    // get keyboard input for: horizontal and jump movements
    			    
-   	        	getLuciferController().moveLucifer(getGameLevelView().getInputManager().isMovingLeft(), getGameLevelView().getInputManager().isMovingRight(), getGameLevelView().getInputManager().isJumping());
+   	        	getLuciferController().moveLucifer(bossHellLevelGeneratorView.getInputManager().isMovingLeft(), bossHellLevelGeneratorView.getInputManager().isMovingRight(), bossHellLevelGeneratorView.getInputManager().isJumping());
    	        	getLuciferController().getLuciferModel().jumpManager();
-   	        	getLuciferController().luciferAttack(getDynamicObjectsInScene(), getGameLevelView().getInputManager().isUsingMeleeAttack(), getGameLevelView().getInputManager().isUsingRangedAttack(), getGameLevelView().getInputManager().isUsingFinalAttack());
+   	        	getLuciferController().luciferAttack(getDynamicObjectsInScene(), bossHellLevelGeneratorView.getInputManager().isUsingMeleeAttack(), bossHellLevelGeneratorView.getInputManager().isUsingRangedAttack(), bossHellLevelGeneratorView.getInputManager().isUsingFinalAttack());
    	        	getLuciferController().updateLuciferData();
    	        	getLuciferController().getDynamicGameObjectModel().move();
 		        getLuciferController().getDynamicGameObjectView().updateUI();
@@ -67,21 +73,21 @@ public class HellGameBossLevelController extends GameLevelController{//FARE CLAS
    				checkLuciferCollisions(cerberoController);
    				
    			     //Update and show debug info:
-   				 getGameLevelModel().getDebugInformations().calculateFPS();
-		         getGameLevelView().getDebugLabel().setText("FPS: " + getGameLevelModel().getDebugInformations().getFpsCurrent());//Number of sprites current on the screen and the overall fps of the game. 
+   				 bossHellLevelGeneratorModel.getDebugInformations().calculateFPS();
+   				 bossHellLevelGeneratorView.getDebugLabel().setText("FPS: " + bossHellLevelGeneratorModel.getDebugInformations().getFpsCurrent());//Number of sprites current on the screen and the overall fps of the game. 
 	               
 				 if(!getCerberoController().getCerberoModel().getFirstHead().isAlive() || !getLuciferController().getLuciferModel().isAlive()) {
-					 getGameLevelModel().setDeathAnimationCounter(getGameLevelModel().getDeathAnimationCounter() + 1);
-					 if( getGameLevelModel().getDeathAnimationCounter() == 120) {
-						 getGameLevelModel().getGameLoop().stop();
-						 getGameLevelView().backToMenuScene();
+					 bossHellLevelGeneratorModel.setDeathAnimationCounter(bossHellLevelGeneratorModel.getDeathAnimationCounter() + 1);
+					 if( bossHellLevelGeneratorModel.getDeathAnimationCounter() == 120) {
+						 bossHellLevelGeneratorModel.getGameLoop().stop();
+						 bossHellLevelGeneratorView.backToMenuScene();
 					 }
 				 }
    	         }
    	        
    	});
 	        
-		getGameLevelModel().getGameLoop().start();
+		bossHellLevelGeneratorModel.getGameLoop().start();
 	        
 	}
 

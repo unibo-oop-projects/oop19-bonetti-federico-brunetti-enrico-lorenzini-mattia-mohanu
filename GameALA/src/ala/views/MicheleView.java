@@ -1,0 +1,344 @@
+package ala.views;
+
+import java.util.Random;
+import java.util.concurrent.TimeUnit;
+
+import ala.models.MicheleModel;
+import javafx.animation.PathTransition;
+import javafx.animation.TranslateTransition;
+import javafx.scene.image.Image;
+import javafx.scene.layout.Pane;
+import javafx.scene.shape.LineTo;
+import javafx.scene.shape.MoveTo;
+import javafx.scene.shape.Path;
+import javafx.util.Duration;
+
+public class MicheleView implements Boss{
+	private final static Image imgMicheleCalmPose = new Image(MicheleView.class.getResource("/Michele.gif").toExternalForm()); //"calm" pose
+	private final static Image imgMicheleFireAttack = new Image(MicheleView.class.getResource("/MicheleAtt.gif").toExternalForm());
+	private final static Image imgMicheleSwordAttack = new Image(MicheleView.class.getResource("/MicheleSwordAtt.gif").toExternalForm());
+
+	private MicheleVisualEntity michele;
+	private BossHealthView micheleHealthBar;
+	private FireBallView fireBallView;
+
+	private Pane micheleLayer;
+	private Thread thread;
+	private Thread thread2;
+	private TranslateTransition transition;
+	private PathTransition pTransition;
+    private Random random = new Random();
+	private MicheleModel micheleModel;
+    private Path path1;
+    private Path path2;
+    private Path pathSword;
+    private boolean fireAttacksRunning;
+
+	public MicheleView(Pane micheleLayer, MicheleModel micheleModel, FireBallView fireBallView, BossHealthView micheleHealthBar) {
+		this.micheleModel = micheleModel;
+		this.michele = new MicheleVisualEntity(micheleLayer, imgMicheleCalmPose, micheleModel);
+		
+		this.fireBallView = fireBallView;
+		
+		this.micheleLayer = micheleLayer;
+		
+		transition = new TranslateTransition();
+		pTransition = new PathTransition();
+		
+		path1 = new Path();
+		path2 = new Path();
+		pathSword = new Path();
+		
+		this.micheleHealthBar = micheleHealthBar;
+		
+		this.fireAttacksRunning = false;
+		
+		run();
+	}
+
+	public void micheleFire() {
+		michele.getImageView().setImage(imgMicheleFireAttack);
+		fireBall();
+	}
+	
+	public void micheleCalmPose() {
+		michele.getImageView().setImage(imgMicheleCalmPose);
+	}
+	
+	@Override
+	public void run() {
+       	thread = new Thread() {
+    		public void run() {
+    			int rand;
+    	    	enterStageMichelePath();
+        		try {
+					Thread.sleep(4000);
+				} catch (InterruptedException e) {
+					// TODO Auto-generated catch block
+					e.printStackTrace();
+				}
+
+    			transition.stop();
+    			while(true) {
+    				rand = random.nextInt(2);
+    			
+    				switch(rand) {
+    					case 0:
+    		    			micheleGoLeftFirstTime();
+
+    		    			try {
+    							Thread.sleep(1000);
+    						} catch (InterruptedException e) {
+    							// TODO Auto-generated catch block
+    							e.printStackTrace();
+    						}
+    		    	
+    		    			pTransition.stop();
+    						
+    	        			movingMichele();
+    	        			setFireAttackRunning(true);
+    	        			fireCounter();
+    	        			
+    	    				try {
+    							Thread.sleep(4020);
+    						} catch (InterruptedException e) {
+    							// TODO Auto-generated catch block
+    							e.printStackTrace();
+    						}
+    	    				
+    	    				setFireAttackRunning(false);
+    	    				micheleFromLeftToCenter();
+    	    				
+    	    				try {
+    							Thread.sleep(1000);
+    						} catch (InterruptedException e) {
+    							// TODO Auto-generated catch block
+    							e.printStackTrace();
+    						}
+    	    				
+    						break;
+    					case 1:
+    	    				micheleSwordAttack();
+    	    				
+    	    				try {
+    							Thread.sleep(6000);
+    						} catch (InterruptedException e) {
+    							// TODO Auto-generated catch block
+    							e.printStackTrace();
+    						}
+    	    				
+    	    				break;
+    				}
+    				pTransition.stop();
+    			}
+    		}
+		};
+		thread.start();
+	}
+	
+	public void fireCounter() {
+		thread2 = new Thread() {
+			public void run() {
+				int rand;
+				while(isFireAttacksRunning()) {
+					
+					rand = random.nextInt(3);
+					try {
+						TimeUnit.SECONDS.sleep(rand);
+					} catch (InterruptedException e) {
+						// TODO Auto-generated catch block
+						e.printStackTrace(); 
+					}
+					if(isFireAttacksRunning()) {
+						micheleFire();
+					
+						try {
+							TimeUnit.SECONDS.sleep(1);
+						} catch (InterruptedException e) {
+							// TODO Auto-generated catch block
+							e.printStackTrace();
+						}
+					
+						transition.stop();
+					}
+					micheleCalmPose();
+				}
+			}
+		};
+		thread2.start();
+	}
+	
+	public void enterStageMichelePath(){
+		transition.setNode(getMichele());
+	   	transition.setDuration(Duration.millis(4000));
+	   	transition.setToY(+400);
+	   	transition.play();
+	}
+
+	public void micheleGoLeftFirstTime() {
+	   	pTransition.setNode(getMichele());
+	   	pTransition.setDuration(Duration.millis(1000));
+	   	pTransition.setAutoReverse(false);
+	    
+	   	path1.getElements().add(new MoveTo(360, 625));
+	   	path1.getElements().add(new LineTo(-100, 625));
+	    
+	    pTransition.setPath(path1);
+	    	
+	   	pTransition.play();
+	   	path1.getElements().clear();
+	}
+	    
+	public void micheleFromLeftToCenter() {
+	   	pTransition.setNode(getMichele());
+	   	pTransition.setDuration(Duration.millis(1000));
+	   	pTransition.setAutoReverse(false);
+	   	pTransition.setCycleCount(1);
+	    
+	   	path1.getElements().add(new MoveTo(-100, 625));
+	   	path1.getElements().add(new LineTo(360, 625));
+	    
+	    pTransition.setPath(path1);
+	    	
+	   	pTransition.play();
+	   	path1.getElements().clear();
+	}
+	
+	public void movingMichele() {
+	   	pTransition.setNode(getMichele());
+	   	pTransition.setDuration(Duration.millis(2000));
+	   	pTransition.setAutoReverse(true);
+	   	pTransition.setCycleCount(2);
+	    
+	   	path2.getElements().add(new MoveTo(-100, 625));
+	   	path2.getElements().add(new LineTo(900, 625));
+	    
+	    pTransition.setPath(path2);
+	    
+	   	pTransition.play();
+	   	path2.getElements().clear();
+	}
+	
+	public void fireBall() {
+		transition.setNode(fireBallView.getLayer());
+	   	transition.setDuration(Duration.millis(1000));
+		
+		transition.setFromY(300);
+		transition.setFromX(micheleModel.getX()+100);
+		transition.setToY(1000);
+		transition.setToX(micheleModel.getX()+100);
+		transition.play();
+	}
+	
+	public void micheleSwordAttack() {
+		michele.getImageView().setImage(MicheleView.imgMicheleSwordAttack);
+		int rand = random.nextInt(6);
+		
+	   	pTransition.setNode(getMichele());
+	   	pTransition.setDuration(Duration.millis(3000));
+	   	pTransition.setAutoReverse(true);
+	   	
+		switch(rand) {
+			case 0:
+			   	pathSword.getElements().add(new MoveTo(360, 625));
+			   	pathSword.getElements().add(new LineTo(-100, 1125));
+			   	pathSword.getElements().add(new LineTo(700, 1125));
+			   	pathSword.getElements().add(new LineTo(700, 625));
+			   	pathSword.getElements().add(new LineTo(1000,1125));
+			   	
+			   	pTransition.setPath(pathSword);
+			   	break;
+			case 1:
+			   	pathSword.getElements().add(new MoveTo(360, 625));
+			   	pathSword.getElements().add(new LineTo(1000, 1125));
+			   	pathSword.getElements().add(new LineTo(300, 1125));
+			   	pathSword.getElements().add(new LineTo(300, 625));
+			   	pathSword.getElements().add(new LineTo(0,1125));
+			   	
+			   	pTransition.setPath(pathSword);
+			   	break;
+			case 2:
+			   	pathSword.getElements().add(new MoveTo(360, 625));
+			   	pathSword.getElements().add(new LineTo(-100, 1525));
+			   	pathSword.getElements().add(new LineTo(1000, 625));
+			   	pathSword.getElements().add(new LineTo(1000, 1125));
+			   	pathSword.getElements().add(new LineTo(-100, 625));
+			   	
+			   	pTransition.setPath(pathSword);
+			   	break;
+			case 3:
+			   	pathSword.getElements().add(new MoveTo(360, 625));
+			   	pathSword.getElements().add(new LineTo(1000, 1125));
+			   	pathSword.getElements().add(new LineTo(1000, 625));
+			   	pathSword.getElements().add(new LineTo(-100, 1525));
+			   	pathSword.getElements().add(new LineTo(-100, 625));
+			   	 
+			   	pTransition.setPath(pathSword);
+			   	break;
+			case 4:
+			   	pathSword.getElements().add(new MoveTo(360, 625));
+			   	pathSword.getElements().add(new LineTo(-100, 1125));
+			   	pathSword.getElements().add(new LineTo(500, 500));
+			   	pathSword.getElements().add(new LineTo(500, 1125));
+			   	pathSword.getElements().add(new LineTo(500, 500));
+			   	pathSword.getElements().add(new LineTo(1000, 1125));
+			   	
+			   	pTransition.setPath(pathSword);
+			   	break;
+			case 5:
+			   	pathSword.getElements().add(new MoveTo(360, 625));
+			   	pathSword.getElements().add(new LineTo(1000, 1125));
+			   	pathSword.getElements().add(new LineTo(500, 500));
+			   	pathSword.getElements().add(new LineTo(500, 1125));
+			   	pathSword.getElements().add(new LineTo(500, 500));
+			   	pathSword.getElements().add(new LineTo(-100, 1125));
+			   	
+			   	pTransition.setPath(pathSword);
+			   	break;
+			}
+		
+	   	pTransition.setCycleCount(2);
+	   	pTransition.play();
+	   	pathSword.getElements().clear();
+	}
+	
+	public static Image getImgMicheleCalmPose() {
+		return imgMicheleCalmPose;
+	}
+	
+	public Pane getMichele() {
+		return this.micheleLayer;
+	}
+
+	public MicheleModel getMicheleModel() {
+		return micheleModel;
+	}
+
+	public BossHealthView getMicheleHealthBar() {
+		return micheleHealthBar;
+	}
+
+	public MicheleVisualEntity getMicheleVisualEntity() {
+		return michele;
+	}
+
+	public void setMichele(MicheleVisualEntity michele) {
+		this.michele = michele;
+	}
+	
+	public static Image getImgMicheleFireAttack() {
+		return imgMicheleFireAttack;
+	}
+
+	public static Image getImgMicheleSwordAttack() {
+		return imgMicheleSwordAttack;
+	}
+
+	public boolean isFireAttacksRunning() {
+		return fireAttacksRunning;
+	}
+	
+	public void setFireAttackRunning(boolean fireAttackRunning) {
+		this.fireAttacksRunning = fireAttackRunning;
+	}
+}

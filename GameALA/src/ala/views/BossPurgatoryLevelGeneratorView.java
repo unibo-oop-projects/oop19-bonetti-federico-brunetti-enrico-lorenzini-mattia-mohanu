@@ -1,12 +1,12 @@
 package ala.views;
 
-import ala.models.PurgatoryGameBossLevelModel;
+import ala.models.BossPurgatoryLevelGeneratorModel;
 import javafx.scene.Group;
 import javafx.scene.Scene;
 import javafx.scene.layout.Pane;
 import javafx.stage.Stage;
 
-public class PurgatoryGameBossLevelView extends GameLevelView{
+public class BossPurgatoryLevelGeneratorView extends LevelGeneratorPatternView{
 	
 	//Attributes:
 	private Pane BOSS_LAYER = new Pane();//Layer that contains all the things related to enemy boss: life bar, attacks and himself.
@@ -20,7 +20,7 @@ public class PurgatoryGameBossLevelView extends GameLevelView{
 	
 	
 	//Constructor:
-	public PurgatoryGameBossLevelView(Group sceneRoot, Scene levelScene, Stage stage, Scene menuScene, PurgatoryGameBossLevelModel purgatoryGameBossLevelModel) {
+	public BossPurgatoryLevelGeneratorView(Group sceneRoot, Scene levelScene, Stage stage, Scene menuScene, BossPurgatoryLevelGeneratorModel purgatoryGameBossLevelModel) {
 		super(sceneRoot, levelScene, stage, menuScene, purgatoryGameBossLevelModel);
 		
 		//Set up Cerbero Model variables:
