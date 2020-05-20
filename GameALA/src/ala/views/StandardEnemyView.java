@@ -10,7 +10,7 @@ public class StandardEnemyView extends GameObjectAliveView {
 	private static final Image ARCHANGEL_ATTACK = new Image(StandardEnemyView.class.getResource( "/ArchangelAttack.gif").toExternalForm());
 	private static final Image ANGEL = new Image(StandardEnemyView.class.getResource( "/Angel.gif").toExternalForm());
 	private static final Image ANGEL_ATTACK = new Image(StandardEnemyView.class.getResource( "/AngelAttack.gif").toExternalForm());
-
+	
 	private Pane layer;
 	
 	public StandardEnemyView(Pane layer, StandardEnemyModel standardEnemyModel) {
