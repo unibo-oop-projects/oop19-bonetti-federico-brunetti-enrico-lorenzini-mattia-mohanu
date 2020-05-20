@@ -1,6 +1,9 @@
 package ala.controllers;
 
+import java.util.Iterator;
+
 import ala.models.BossHellLevelGeneratorModel;
+import ala.models.LuciferModel;
 import ala.views.BossHellLevelGeneratorView;
 import javafx.animation.AnimationTimer;
 
@@ -47,7 +50,6 @@ public class BossHellLevelGeneratorController extends NormalHellLevelGeneratorCo
    			    // move GameObjects internally and on Screen
    			    moveObjectsInScene();
    			    
-   			    //Updates lucifer and Cerbero internal and on screen position and variables:
    			    // get keyboard input for: horizontal and jump movements
    			    
    	        	getLuciferController().moveLucifer(bossHellLevelGeneratorView.getInputManager().isMovingLeft(), bossHellLevelGeneratorView.getInputManager().isMovingRight(), bossHellLevelGeneratorView.getInputManager().isJumping());
@@ -69,8 +71,8 @@ public class BossHellLevelGeneratorController extends NormalHellLevelGeneratorCo
    				   
    				//Check collisions between all the objects into objectInScene list.
    				checkAliveObjectInSceneCollisions();
-   				checkCerberoCollisions(cerberoController);
-   				checkLuciferCollisions(cerberoController);
+   				checkCerberoCollisions();
+   				checkLuciferCollisions();
    				
    			     //Update and show debug info:
    				 bossHellLevelGeneratorModel.getDebugInformations().calculateFPS();
@@ -91,5 +93,108 @@ public class BossHellLevelGeneratorController extends NormalHellLevelGeneratorCo
 	        
 	}
 
+	//Collisions between Lucifer and Other enemies , staticObjects or Dynamic objects and Bosses:
+	public void checkLuciferCollisions() {
+			       //check the collisions between all the GameObjects in the list objectInscene and them whit Lucifer, these collisions will be always in all levels.
+			       Iterator<GameObjectAliveController> iterOnAliveHittedObjects = getAliveCharactersInScene().iterator();
+			       while( iterOnAliveHittedObjects.hasNext()) {
+				    //Search for collisions with static objects in scene.
+			    	     GameObjectAliveController aliveCharacterHitted = iterOnAliveHittedObjects.next();
+					     if( getLuciferController().getGameObjectModel().getHitBox().checkCollision(aliveCharacterHitted.getGameObjectModel().getHitBox()) && aliveCharacterHitted.getGameObjectAliveModel().isAlive()) { 
+					    	 System.out.println(aliveCharacterHitted.getGameObjectModel().getType() + "Is Hit by " + getLuciferController().getGameObjectModel().getType());
+						    
+					    	 getLuciferController().gettingDamaged(aliveCharacterHitted.getGameObjectModel().getDamageOnContact());
+					     }
+					    	 
+				   }
+			 
+				   //menage the collsionos between 2 attacks.
+				   //Search for collisions with dynamic objects in scene.
+				   Iterator<DynamicGameObjectController> iterOnDynamicObjects = getDynamicObjectsInScene().iterator();
+				   while(iterOnDynamicObjects.hasNext()) {
+					    DynamicGameObjectController dynamicObjectHitted = iterOnDynamicObjects.next();
+				    	if( getLuciferController().getGameObjectModel().getHitBox().checkCollision(dynamicObjectHitted.getGameObjectModel().getHitBox()) && getLuciferController().getGameObjectView().getLayer() != dynamicObjectHitted.getGameObjectView().getLayer()){
+						    	 System.out.println(dynamicObjectHitted.getGameObjectModel().getType() + "Is Hit by " + getLuciferController().getGameObjectModel().getType());
+						    	 if(dynamicObjectHitted.getGameObjectModel().getType() == "FireBall")//FireBall will be ATTACK for including also other attacks ex. arrow of angels ecc...
+							    	{
+						    		 	 //The alive object get damage
+						    		     getLuciferController().gettingDamaged(dynamicObjectHitted.getGameObjectModel().getDamageOnContact());
+						    		     //The dynamic object is deleted
+							    		 iterOnDynamicObjects.remove();
+							    		 dynamicObjectHitted.getGameObjectView().removeFromLayer();
+							    	}
+						    	 else if(dynamicObjectHitted.getGameObjectModel().getType() == "CerberoFireBall") {//This will be Boss Attack if we don't find a way to guve the power of creation at the bosses.
+						    		//The alive object get damage
+						    		 getLuciferController().gettingDamaged(dynamicObjectHitted.getGameObjectModel().getDamageOnContact());
+						    	 }
+						    	 else if(dynamicObjectHitted.getGameObjectModel().getType() == "Arrow") {
+						    		//The alive object get damage
+						    		 getLuciferController().gettingDamaged(dynamicObjectHitted.getGameObjectModel().getDamageOnContact());
+					    		     //The dynamic object is deleted
+						    		 iterOnDynamicObjects.remove();
+						    		 dynamicObjectHitted.getGameObjectView().removeFromLayer();
+						    	 }
+						    	
+						 }
+						    	 
+						     
+				    }
+				    
+				    //Search for collisions with static objects in scene.
+				    Iterator<GameObjectController> iterOnStaticObjects = getStaticObjectsInScene().iterator();
+				    while(iterOnStaticObjects.hasNext()) {
+				    	 GameObjectController staticObjectHitted = iterOnDynamicObjects.next();
+					     if( getLuciferController().getGameObjectModel().getHitBox().checkCollision(staticObjectHitted.getGameObjectModel().getHitBox())) { 
+					    	 System.out.println(staticObjectHitted.getGameObjectModel().getType() + "Is Hit by " + getLuciferController().getGameObjectModel().getType());
+					    	 if(staticObjectHitted.getGameObjectModel().getType() == "Platform")//FireBall will be ATTACK for including also other attacks ex. arrow of angels ecc...
+						    	{
+					    		 	//block lucifer Y if he is on a new platform.
+									if(this.getLuciferController().getGameObjectModel().getY() <= staticObjectHitted.getGameObjectModel().getY() - LuciferModel.getLuciferHeight()) {
+						    			 this.getLuciferController().getLuciferModel().setY(staticObjectHitted.getGameObjectModel().getY() - LuciferModel.getLuciferHeight());
+						    		 }
+						    	}
+					     }
+				    }
+				    
+				    //check the collisions with Lucifer:
+				    //Search for collisions with static objects in scene.
+				     if( getLuciferController().getGameObjectModel().getHitBox().checkCollision(cerberoController.getImportantHeadController().getGameObjectModel().getHitBox()) && cerberoController.getImportantHeadController().getGameObjectAliveModel().isAlive()) { 
+				    	 System.out.println(getLuciferController().getGameObjectModel().getType() + "Is Hit by " + cerberoController.getImportantHeadController().getGameObjectModel().getType());
+					    
+				    	 getLuciferController().gettingDamaged(cerberoController.getImportantHeadController().getGameObjectModel().getDamageOnContact());
+				     }
+	}
+		     
+	//Collisions between Cerbero and Other In Scene entities:
+	public void checkCerberoCollisions() {
+		       //check the collisions with Lucifer:
+			    //Search for collisions with static objects in scene.
+			     if( cerberoController.getImportantHeadController().getGameObjectModel().getHitBox().checkCollision(getLuciferController().getGameObjectModel().getHitBox()) && getLuciferController().getGameObjectAliveModel().isAlive()) { 
+			    	 System.out.println(getLuciferController().getGameObjectModel().getType() + "Is Hit by " + cerberoController.getImportantHeadController().getGameObjectModel().getType());
+				    
+			    	 cerberoController.gettingDamaged(getLuciferController().getGameObjectModel().getDamageOnContact());
+			     }
+				    	 
+			   //menage the collsionos between 2 attacks.
+			   //Search for collisions with dynamic objects in scene.
+			   Iterator<DynamicGameObjectController> iterOnDynamicObjects = getDynamicObjectsInScene().iterator();
+			   while(iterOnDynamicObjects.hasNext()) {
+				    DynamicGameObjectController dynamicObjectHitted = iterOnDynamicObjects.next();
+			    	if( cerberoController.getImportantHeadController().getGameObjectModel().getHitBox().checkCollision(dynamicObjectHitted.getGameObjectModel().getHitBox()) && cerberoController.getImportantHeadController().getGameObjectView().getLayer() != dynamicObjectHitted.getGameObjectView().getLayer()){
+					    	 System.out.println(dynamicObjectHitted.getGameObjectModel().getType() + "Is Hit by " + cerberoController.getImportantHeadController().getGameObjectModel().getType());
+					    	    if(dynamicObjectHitted.getGameObjectModel().getType() == "FireBall")//FireBall will be ATTACK for including also other attacks ex. arrow of angels ecc...
+						    	{
+					    		 	 //The alive object get damage
+					    		     cerberoController.gettingDamaged(dynamicObjectHitted.getGameObjectModel().getDamageOnContact());
+					    		     //The dynamic object is deleted
+						    		 iterOnDynamicObjects.remove();
+						    		 dynamicObjectHitted.getGameObjectView().removeFromLayer();
+						    	}
+					    	
+					 }
+					    	 
+					     
+			    }
+	     }
 }
 

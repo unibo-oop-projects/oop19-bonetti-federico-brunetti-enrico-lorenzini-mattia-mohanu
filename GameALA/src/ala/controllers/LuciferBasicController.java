@@ -9,36 +9,36 @@ public class LuciferBasicController extends GameObjectAliveController {
 
 	//Attributes:
 	private LuciferBasicModel luciferBasicModel;
-	private LuciferBasicView luciferView;
+	private LuciferBasicView luciferBasicView;
 	
 	//Constructors:
-	public LuciferBasicController(LuciferBasicModel luciferBasicModel, LuciferBasicView luciferView, List<DynamicGameObjectController> dynamicObjectsInScene) {
-		super(luciferBasicModel, luciferView, dynamicObjectsInScene);
+	public LuciferBasicController(LuciferBasicModel luciferBasicModel, LuciferBasicView luciferBasicView, List<DynamicGameObjectController> dynamicObjectsInScene) {
+		super(luciferBasicModel, luciferBasicView, dynamicObjectsInScene);
 		this.luciferBasicModel = luciferBasicModel;
-		this.luciferView = luciferView;
+		this.luciferBasicView = luciferBasicView;
 	}
 
 	public LuciferBasicModel getLuciferBasicModel() {
 		return luciferBasicModel;
 	}
 
-	public LuciferBasicView getLuciferView() {
-		return luciferView;
+	public LuciferBasicView getLuciferBasicView() {
+		return luciferBasicView;
 	}
 
 	public void setLuciferBasicModel(LuciferBasicModel luciferBasicModel) {
 		this.luciferBasicModel = luciferBasicModel;
 	}
 
-	public void setLuciferView(LuciferBasicView luciferView) {
-		this.luciferView = luciferView;
+	public void setLuciferBasicView(LuciferBasicView luciferBasicView) {
+		this.luciferBasicView = luciferBasicView;
 	}
 	
 	public void gettingDamaged(double damage) {
 		super.gettingDamaged(damage);
-		this.luciferView.getLuciferHealthView().getStatusBar().setWidth(this.luciferView.getLuciferHealthView().getStatusBar().getWidth() - (damage*100)/this.luciferBasicModel.getMaxHealth());
+		this.luciferBasicView.getLuciferHealthView().getStatusBar().setWidth(this.luciferBasicView.getLuciferHealthView().getStatusBar().getWidth() - (damage*100)/this.luciferBasicModel.getMaxHealth());
     	if(!this.luciferBasicModel.isAlive()) {
-    		this.luciferView.explode();
+    		this.luciferBasicView.explode();
     	}
 	}
 	
@@ -46,8 +46,8 @@ public class LuciferBasicController extends GameObjectAliveController {
 		this.luciferBasicModel.setRangedAttackChargeCounter(this.luciferBasicModel.getRangedAttackChargeCounter()+1);
 		this.luciferBasicModel.setFinalAttackChargeCounter(this.luciferBasicModel.getFinalAttackChargeCounter()+1);
 		this.luciferBasicModel.setAnimationCounter(this.luciferBasicModel.getAnimationCounter()+1);
-		if(this.luciferView.getLuciferStaminaView().getStatusBar().getWidth() <= 60) {
-			this.luciferView.getLuciferStaminaView().getStatusBar().setWidth(this.luciferView.getLuciferStaminaView().getStatusBar().getWidth()+1);
+		if(this.luciferBasicView.getLuciferStaminaView().getStatusBar().getWidth() <= 60) {
+			this.luciferBasicView.getLuciferStaminaView().getStatusBar().setWidth(this.luciferBasicView.getLuciferStaminaView().getStatusBar().getWidth()+1);
 		}
 	}
 }

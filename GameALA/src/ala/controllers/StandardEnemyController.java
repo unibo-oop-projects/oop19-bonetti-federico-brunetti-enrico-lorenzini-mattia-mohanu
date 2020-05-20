@@ -32,10 +32,11 @@ public class StandardEnemyController extends GameObjectAliveController {
 		this.standardEnemyView = standardEnemyView;
 	}
 	
-	public void checkLife() {
-		if(!this.standardEnemyModel.isAlive()) {
-			this.standardEnemyView.explode();
-		}
+	public void gettingDamaged(double damage) {
+		super.gettingDamaged(damage);
+    	if(!this.standardEnemyModel.isAlive()) {
+    		this.standardEnemyView.explode();
+    	}
 	}
 	
 }

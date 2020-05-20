@@ -28,10 +28,6 @@ public class LuciferBasicModel extends GameObjectAliveModel {
 	//Ranged Attack Bonus Variables(Possible Final Attack)
 	private static final double RANGED_ATTACKS = 9; // number of bullets which the cannon can fire in 1 shot (center, left, right)
 	private static final double RANGED_ATTACKS_SPREAD = 0.6; // dx of left and right bullets
-	/*private static final double MAX_JUMP_HEIGHT = 400;
-	private double currentJumpHeight = 0;
-	private static final double DELTA_JUMP_MAX_VELOCITY = 50; //Lucifer sprite move up of this value every frame.
-	private static final double DELTA_JUMP_MED_VELOCITY = 20;*/
 	
 	//Constructor:
 	LuciferBasicModel(double x, double y, double r, double luciferSpeed) {

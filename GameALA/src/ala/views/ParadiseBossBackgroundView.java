@@ -1,0 +1,27 @@
+package ala.views;
+
+import ala.models.BackgroundPatternModel;
+import ala.models.GameObjectModel;
+import javafx.scene.image.Image;
+import javafx.scene.layout.Pane;
+
+public class ParadiseBossBackgroundView extends GameObjectView{
+    
+	private static final Image PARADISE_BOSS_BACKGROUND = new Image(HellBossBackgroundView.class.getResource( "/backgroundSky.png").toExternalForm());
+	
+	private BackgroundPatternModel backgroundPatternModel;
+	
+	public ParadiseBossBackgroundView(Pane backgroundLayer, GameObjectModel gameObjectModel) {
+		super(backgroundLayer, PARADISE_BOSS_BACKGROUND, gameObjectModel);
+	}
+	
+	//Getters&Setters:
+	public BackgroundPatternModel getBackgroundPatternModel() {
+		return backgroundPatternModel;
+	}
+
+	public void setBackgroundPatternModel(BackgroundPatternModel backgroundPatternModel) {
+		this.backgroundPatternModel = backgroundPatternModel;
+	}
+	
+}

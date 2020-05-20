@@ -19,12 +19,17 @@ public class BossParadiseLevelGeneratorView extends NormalParadiseLevelGenerator
 	
 	private BossParadiseLevelGeneratorModel bossParadiseLevelGeneratorView;
 	
+	//private BossBackgroundView bossBackgroundView; da mettere nel boss
+    private ParadiseBossBackgroundView paradiseBossBackgroundView;
+    
 	//Constructor:
 	public BossParadiseLevelGeneratorView(Group sceneRoot, Scene levelScene, Stage stage, Scene menuScene, BossParadiseLevelGeneratorModel bossParadiseLevelGeneratorModel) {
 		super(sceneRoot, levelScene, stage, menuScene, bossParadiseLevelGeneratorModel);
 		
 		this.micheleView = new MicheleView(BOSS_LAYER, bossParadiseLevelGeneratorModel.getMicheleModel(), new FireBallView(FIREBALL_LAYER, bossParadiseLevelGeneratorModel.getMicheleModel().getFireBallModel()), new BossHealthView(MICHELE_HEALTH_LAYER, HEALTH_BAR_X, HEALTH_BAR_Y));
 		
+		paradiseBossBackgroundView = new ParadiseBossBackgroundView(getBACKGROUND_LAYER(), bossParadiseLevelGeneratorModel.getBackgroundPatternModel());
+    	
 		sceneRoot.getChildren().add( FIREBALL_LAYER);
 		sceneRoot.getChildren().add( MICHELE_HEALTH_LAYER);
 		sceneRoot.getChildren().add( BOSS_LAYER);
@@ -36,6 +41,21 @@ public class BossParadiseLevelGeneratorView extends NormalParadiseLevelGenerator
 	public Pane getBOSS_LAYER() {
 		return BOSS_LAYER;
 	}
+
+	public ParadiseBossBackgroundView getParadiseBossBackgroundView() {
+		return paradiseBossBackgroundView;
+	}
+
+
+	public void setParadiseBossBackgroundView(ParadiseBossBackgroundView paradiseBossBackgroundView) {
+		this.paradiseBossBackgroundView = paradiseBossBackgroundView;
+	}
+
+
+	public void setMicheleView(MicheleView micheleView) {
+		this.micheleView = micheleView;
+	}
+
 
 	public void setBOSS_LAYER(Pane bOSS_LAYER) {
 		BOSS_LAYER = bOSS_LAYER;
@@ -50,7 +70,6 @@ public class BossParadiseLevelGeneratorView extends NormalParadiseLevelGenerator
 	public void setMICHELE_HEALTH_LAYER(Pane mICHELE_HEALTH_LAYER) {
 		MICHELE_HEALTH_LAYER = mICHELE_HEALTH_LAYER;
 	}
-
 
 	public static double getHealthBarX() {
 		return HEALTH_BAR_X;

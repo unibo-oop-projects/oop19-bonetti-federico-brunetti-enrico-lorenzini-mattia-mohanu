@@ -9,6 +9,7 @@ public class NormalHellLevelGeneratorModel extends LevelGeneratorPatternModel{
     private DebugInformations debugInformations;
     
     //Game loop variables that is called 60 times per second.
+    //These must be in lucifer and in all the characters than can explode.
     private static final int STANDARD_DEATH_ANIMATION_COUNTER_VALUE = 0;
     private static final boolean STANDARD_ANIMATION_TIMER_STOPPED_VALUE = false;
     

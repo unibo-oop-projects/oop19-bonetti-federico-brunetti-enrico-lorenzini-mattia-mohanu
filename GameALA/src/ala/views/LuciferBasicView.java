@@ -159,10 +159,6 @@ public class LuciferBasicView extends GameObjectAliveView{
 	}
 
 	//Methods:
-	public void incrementStaminaBar() {
-		//this.getstamina.getQuadStamina().setWidth(stamina.getQuadStamina().getWidth()+1);
-	}
-	
 	public boolean luciferDirection() {//true RIGHT | false LEFT
 		return (this.getImageView().getImage().equals(IMG_LUCIFER_CALM_POSE_RIGHT) || this.getImageView().getImage().equals(IMG_LUCIFER_WALK_RIGHT) || this.getImageView().getImage().equals(IMG_LUCIFER_FIREBALL_RIGHT) || this.getImageView().getImage().equals(IMG_LUCIFER_SCRATCH_RIGHT));
 	}

@@ -17,7 +17,7 @@ public class NormalParadiseLevelGeneratorView extends LevelGeneratorPatternView 
   
     
     //private BossBackgroundView bossBackgroundView; da mettere nel boss
-    private HellLevelBackgroundView hellLevelBackgroundView;//Da implementare. sarà identica al background del boss ma si 
+    private ParadiseBossBackgroundView paradiseBossBackgroundView;//Da implementare. sarà identica al background del boss ma si 
                                                             //potrà muovere quindi sara dinamica in vosta dello scorrimento del livello.
 
     public NormalParadiseLevelGeneratorView(Group sceneRoot, Scene gameLevelScene, Stage stage, Scene menuScene, NormalParadiseLevelGeneratorModel normalParadiseLevelGeneratorModel) {
@@ -25,7 +25,7 @@ public class NormalParadiseLevelGeneratorView extends LevelGeneratorPatternView 
     	
     	this.normalParadiseLevelGeneratorModel = normalParadiseLevelGeneratorModel;
     	//Set up Background components:
-    	hellLevelBackgroundView = new HellLevelBackgroundView(getBACKGROUND_LAYER(), normalParadiseLevelGeneratorModel.getBackgroundPatternModel());
+    	paradiseBossBackgroundView = new ParadiseBossBackgroundView(getBACKGROUND_LAYER(), normalParadiseLevelGeneratorModel.getBackgroundPatternModel());
     	
     	//Set up starting Platform View component:
     	getStaticObjectsInSceneViews().add(new HellPlatformView(getSCENARIO_LAYER(), (PlatformModel)normalParadiseLevelGeneratorModel.getStaticObjectsInSceneModels().get(0)));//This will be a method that generate every platforms on the level.
@@ -39,19 +39,23 @@ public class NormalParadiseLevelGeneratorView extends LevelGeneratorPatternView 
 
 	
     //getters&Setters:
-	public HellLevelBackgroundView getHellLevelBackgroundView() {
-		return hellLevelBackgroundView;
-	}
-
 	public NormalParadiseLevelGeneratorModel getNormalParadiseLevelGeneratorModel() {
 		return normalParadiseLevelGeneratorModel;
+	}
+
+	public ParadiseBossBackgroundView getParadiseBossBackgroundView() {
+		return paradiseBossBackgroundView;
+	}
+
+
+	public void setParadiseBossBackgroundView(ParadiseBossBackgroundView paradiseBossBackgroundView) {
+		this.paradiseBossBackgroundView = paradiseBossBackgroundView;
 	}
 
 
 	public void setNormalParadiseLevelGeneratorModel(NormalParadiseLevelGeneratorModel normalParadiseLevelGeneratorModel) {
 		this.normalParadiseLevelGeneratorModel = normalParadiseLevelGeneratorModel;
 	}
-
 
 	public LuciferBasicView getLuciferBasicView() {
 		return luciferBasicView;
@@ -60,10 +64,5 @@ public class NormalParadiseLevelGeneratorView extends LevelGeneratorPatternView 
 
 	public void setLuciferBasicView(LuciferBasicView luciferBasicView) {
 		this.luciferBasicView = luciferBasicView;
-	}
-
-
-	public void setHellLevelBackgroundView(HellLevelBackgroundView hellLevelBackgroundView) {
-		this.hellLevelBackgroundView = hellLevelBackgroundView;
 	}
 }

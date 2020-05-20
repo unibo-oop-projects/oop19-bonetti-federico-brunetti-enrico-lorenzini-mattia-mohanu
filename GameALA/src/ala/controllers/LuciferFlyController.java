@@ -39,15 +39,20 @@ public class LuciferFlyController extends LuciferBasicController {
 
 	//Getters&Setters:
 	public void luciferMoveFly(boolean isLeftPressed, boolean isRightPressed) {
-		if(isLeftPressed && !isRightPressed) {
-			this.luciferBasicModel.setDx(-this.luciferBasicModel.getLuciferSpeed());
-		} else if(!isLeftPressed && isRightPressed) {
-			this.luciferBasicModel.setDx(this.luciferBasicModel.getLuciferSpeed());
-		} else if(!isLeftPressed && !isRightPressed) {
-			this.luciferBasicModel.setDx(0);
-		}
-		if(this.luciferBasicModel.getAnimationCounter() >= LuciferBasicModel.getAnimationTime()) {
-			this.luciferBasicView.luciferFly();
+		if(luciferBasicModel.isAlive()) {
+			if(isLeftPressed && !isRightPressed) {
+				this.luciferBasicModel.setDx(-this.luciferBasicModel.getLuciferSpeed());
+			} else if(!isLeftPressed && isRightPressed) {
+				this.luciferBasicModel.setDx(this.luciferBasicModel.getLuciferSpeed());
+			} else if(!isLeftPressed && !isRightPressed) {
+				this.luciferBasicModel.setDx(0);
+			}
+			if(this.luciferBasicModel.getAnimationCounter() >= LuciferBasicModel.getAnimationTime()) {
+				this.luciferBasicView.luciferFly();
+			}
+		}else {
+			luciferBasicModel.setDx(0);
+			luciferBasicModel.setDy(0);
 		}
 	}
 	
@@ -63,14 +68,12 @@ public class LuciferFlyController extends LuciferBasicController {
     		FireBallModel newFireBallModel = new FireBallModel(luciferBasicView.getImageView().getLayoutX() + luciferBasicView.getImageView().getImage().getWidth() / 2.0 - FireBallView.getImgFireBall().getWidth() / 2.0, luciferBasicView.getImageView().getLayoutY(), 90, 0, -LuciferBasicModel.getRangedAttackSpeed(), LuciferBasicModel.getRangedAttackDamage());
 			FireBallView newFireBallView = new FireBallView(luciferBasicView.getLayer(), newFireBallModel);
 		    this.addNewObjectInScene(new FireBallController(newFireBallModel, newFireBallView));
+		    luciferBasicModel.setRangedAttackChargeCounter(0);
+		 	luciferBasicModel.setAnimationCounter(0);
+		    luciferBasicView.getLuciferStaminaView().getStatusBar().setWidth(0);
 		} else if(isFinalAttackPressed) {
 			//To implement
 		}
 	}
 	
-	public void gettingDamaged(double damage) {
-		super.gettingDamaged(damage);
-		this.luciferBasicView.getLuciferHealthView().getStatusBar().setWidth(this.luciferBasicView.getLuciferHealthView().getStatusBar().getWidth() - (damage*100)/this.luciferBasicModel.getMaxHealth());
-    } 
-
 }
