@@ -1,12 +1,12 @@
 package ala.views;
 
-import ala.models.ParadiseGameBossLevelModel;
+import ala.models.BossParadiseLevelGeneratorModel;
 import javafx.scene.Group;
 import javafx.scene.Scene;
 import javafx.scene.layout.Pane;
 import javafx.stage.Stage;
 
-public class ParadiseGameBossLevelView extends GameLevelView{
+public class BossParadiseLevelGeneratorView extends NormalParadiseLevelGeneratorView{
 	//Attributes:
 	private Pane BOSS_LAYER = new Pane();//Layer that contains all the things related to enemy boss: life bar, attacks and himself.
 	private Pane MICHELE_HEALTH_LAYER = new Pane();
@@ -14,13 +14,15 @@ public class ParadiseGameBossLevelView extends GameLevelView{
 	private final static double HEALTH_BAR_X = 140;
 	private final static double HEALTH_BAR_Y = 50;
 	
+	private BossParadiseLevelGeneratorModel bossParadiseLevelGeneratorView;
+	
 	//Constructor:
-	public ParadiseGameBossLevelView(Group sceneRoot, Scene levelScene, Stage stage, Scene menuScene, ParadiseGameBossLevelModel paradiseGameBossLevelModel) {
-		super(sceneRoot, levelScene, stage, menuScene, paradiseGameBossLevelModel);
+	public BossParadiseLevelGeneratorView(Group sceneRoot, Scene levelScene, Stage stage, Scene menuScene, BossParadiseLevelGeneratorModel bossParadiseLevelGeneratorView) {
+		super(sceneRoot, levelScene, stage, menuScene, bossParadiseLevelGeneratorView);
 		
-		//Set up Cerbero Model variables:
+		//Set up Michele Model variables:
 		
-		//Va in cerbero this.healthBarr = new BossHealthModel(HEALTH_CERBERO_LAYER ,100, 50);
+		//Va in Michele 
 		sceneRoot.getChildren().add( BOSS_LAYER);
 		sceneRoot.getChildren().add( MICHELE_HEALTH_LAYER);
 
@@ -55,6 +57,16 @@ public class ParadiseGameBossLevelView extends GameLevelView{
 
 	public static double getHealthBarY() {
 		return HEALTH_BAR_Y;
+	}
+
+
+	public BossParadiseLevelGeneratorModel getBossParadiseLevelGeneratorView() {
+		return bossParadiseLevelGeneratorView;
+	}
+
+
+	public void setBossParadiseLevelGeneratorView(BossParadiseLevelGeneratorModel bossParadiseLevelGeneratorView) {
+		this.bossParadiseLevelGeneratorView = bossParadiseLevelGeneratorView;
 	}
     
 	

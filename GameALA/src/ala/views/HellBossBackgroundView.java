@@ -1,13 +1,27 @@
 package ala.views;
 
+import ala.models.BackgroundPatternModel;
+import ala.models.GameObjectModel;
 import javafx.scene.image.Image;
 import javafx.scene.layout.Pane;
 
-public class HellBossBackgroundView extends BossBackgroundView{
+public class HellBossBackgroundView extends GameObjectView{
 
-	private static final Image HELL_BACKGROUND = new Image( BossBackgroundView.class.getResource( "/background.png").toExternalForm());
+	private static final Image HELL_BACKGROUND = new Image(HellBossBackgroundView.class.getResource( "/background.png").toExternalForm());
 	
-	public HellBossBackgroundView(Pane backgroundLayer) {
-		super(backgroundLayer, HELL_BACKGROUND);
+	private BackgroundPatternModel backgroundPatternModel;
+	
+	public HellBossBackgroundView(Pane backgroundLayer, GameObjectModel gameObjectModel) {
+		super(backgroundLayer, HELL_BACKGROUND, gameObjectModel);
 	}
+	
+	//Getters&Setters:
+	public BackgroundPatternModel getBackgroundPatternModel() {
+		return backgroundPatternModel;
+	}
+
+	public void setBackgroundPatternModel(BackgroundPatternModel backgroundPatternModel) {
+		this.backgroundPatternModel = backgroundPatternModel;
+	}
+	
 }

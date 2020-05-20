@@ -1,16 +1,17 @@
 package ala.controllers;
 
-import java.util.ArrayList;
 import java.util.Iterator;
-import java.util.List;
-import ala.models.GameLevelModel;
-import ala.models.LuciferModel;
-import ala.views.GameLevelView;
 
-public abstract class GameLevelController {
+import ala.models.LuciferModel;
+import ala.models.NormalHellLevelGeneratorModel;
+import ala.models.ShootingEnemyModel;
+import ala.views.NormalHellLevelGeneratorView;
+import javafx.animation.AnimationTimer;
+
+public class NormalHellLevelGeneratorController extends LevelGeneratorPatternController{
 	//Attributes:
-	GameLevelModel gameLevelModel;
-	GameLevelView gameLevelView;
+	NormalHellLevelGeneratorModel normalHellLevelGeneratorModel;
+	NormalHellLevelGeneratorView normalHellLevelGeneratorView;
 	
     //Lucifer entity variable:
   	private LuciferController luciferController;
@@ -20,18 +21,16 @@ public abstract class GameLevelController {
    */
   	private ShootingEnemyController shootingEnemyController;
 
-    //Sprites(GameObjects) container except for Boss related objects:
-    private List<GameObjectController> staticObjectsInScene = new ArrayList<GameObjectController>(); //to pass at every controller for permit their to generate gameobjects.
-    private List<DynamicGameObjectController> dynamicObjectsInScene = new ArrayList<DynamicGameObjectController>(); //to pass at every controller for permit their to generate gameobjects.
-    private List<GameObjectAliveController> aliveCharactersInScene = new ArrayList<GameObjectAliveController>();
-    
-    public GameLevelController(GameLevelModel gameLevelModel, GameLevelView gameLevelView) {
-    	this.gameLevelModel = gameLevelModel;
-    	this.gameLevelView = gameLevelView;
+    public NormalHellLevelGeneratorController(NormalHellLevelGeneratorModel normalHellLevelGeneratorModel, NormalHellLevelGeneratorView normalHellLevelGeneratorView) {
+    	super();
+    	this.normalHellLevelGeneratorModel = normalHellLevelGeneratorModel;
+    	this.normalHellLevelGeneratorView = normalHellLevelGeneratorView;
     	
-    	this.luciferController = new LuciferController(gameLevelModel.getLuciferModel(), gameLevelView.getLuciferView(), dynamicObjectsInScene);
-    	this.shootingEnemyController = new ShootingEnemyController(gameLevelModel.getShootingEnemyModel(), gameLevelView.getStandardEnemyView(), dynamicObjectsInScene);
-    	this.aliveCharactersInScene.add(this.shootingEnemyController);
+    	//Set Up lucifer controller variables:
+    	this.luciferController = new LuciferController(normalHellLevelGeneratorModel.getLuciferModel(), normalHellLevelGeneratorView.getLuciferView(), getDynamicObjectsInScene());
+    	
+    	//Set Up enemy controller variables: this is just for testing the final way should be automatized.
+    	getAliveCharactersInScene().add(new ShootingEnemyController((ShootingEnemyModel)(normalHellLevelGeneratorModel.getStandardEnemyModels().get(0)), normalHellLevelGeneratorView.getStandardEnemyViews().get(0), getDynamicObjectsInScene()));
     }
     
     //Getters&Setters:
@@ -51,65 +50,72 @@ public abstract class GameLevelController {
 		this.shootingEnemyController = shootingEnemyController;
 	}
 
-	public GameLevelModel getGameLevelModel() {
-		return gameLevelModel;
-	}
-
-	public void setGameLevelModel(GameLevelModel gameLevelModel) {
-		this.gameLevelModel = gameLevelModel;
-	}
-
-	public GameLevelView getGameLevelView() {
-		return gameLevelView;
-	}
-
-	public void setGameLevelView(GameLevelView gameLevelView) {
-		this.gameLevelView = gameLevelView;
-	}
-
-	public List<DynamicGameObjectController> getDynamicObjectsInScene() {
-		return dynamicObjectsInScene;
-	}
-
-	public void setDynamicObjectsInScene(List<DynamicGameObjectController> dynamicObjectsInScene) {
-		this.dynamicObjectsInScene = dynamicObjectsInScene;
-	}
-
-	public void setStaticObjectsInScene(List<GameObjectController> staticObjectsInScene) {
-		this.staticObjectsInScene = staticObjectsInScene;
-	}
-
-	public List<GameObjectController> getStaticObjectsInScene() {
-		return staticObjectsInScene;
-	}
-
-	public List<GameObjectAliveController> getAliveCharactersInScene() {
-		return aliveCharactersInScene;
-	}
-
-	public void setAliveCharactersInScene(List<GameObjectAliveController> aliveCharactersInScene) {
-		this.aliveCharactersInScene = aliveCharactersInScene;
-	}
+	
 
 	//Methods:
-	public abstract void createGameLoop();
+	public  void createGameLoop() {
+		this.normalHellLevelGeneratorModel.setGameLoop(new AnimationTimer()  {
+     	     
+   	        @Override
+   	        public void handle(long l) {
+		    // move GameObjects internally and on Screen
+		    moveObjectsInScene();
+		    
+		    //Updates lucifer and Cerbero internal and on screen position and variables:
+		    // get keyboard input for: horizontal and jump movements
+		    
+        	getLuciferController().moveLucifer( normalHellLevelGeneratorView.getInputManager().isMovingLeft(), normalHellLevelGeneratorView.getInputManager().isMovingRight(), normalHellLevelGeneratorView.getInputManager().isJumping());
+        	getLuciferController().getLuciferModel().jumpManager();
+        	getLuciferController().luciferAttack(getDynamicObjectsInScene(), normalHellLevelGeneratorView.getInputManager().isUsingMeleeAttack(), normalHellLevelGeneratorView.getInputManager().isUsingRangedAttack(), normalHellLevelGeneratorView.getInputManager().isUsingFinalAttack());
+        	getLuciferController().updateLuciferData();
+        	getLuciferController().getDynamicGameObjectModel().move();
+	        getLuciferController().getDynamicGameObjectView().updateUI();
+	        
+	        //Enemy fire test
+	        enemiesAttack();
+	        
+			// check GameObjects visibility
+			// remove every GameObjects that's not visible anymore
+			removeGameObjectsIfNotVisible();
+			   
+			//Check collisions between all the objects into objectInScene list.
+			checkAliveObjectInSceneCollisions();
+			checkLuciferCollisions();
+			
+		     //Update and show debug info:
+			 normalHellLevelGeneratorModel.getDebugInformations().calculateFPS();
+			 normalHellLevelGeneratorView.getDebugLabel().setText("FPS: " + normalHellLevelGeneratorModel.getDebugInformations().getFpsCurrent());//Number of sprites current on the screen and the overall fps of the game. 
+               
+			 if(!getLuciferController().getLuciferModel().isAlive()) {
+				 normalHellLevelGeneratorModel.setDeathAnimationCounter(normalHellLevelGeneratorModel.getDeathAnimationCounter() + 1);
+				 if( normalHellLevelGeneratorModel.getDeathAnimationCounter() == 120) {
+					 normalHellLevelGeneratorModel.getGameLoop().stop();
+					 normalHellLevelGeneratorView.backToMenuScene();
+				 }
+			 }
+         }
+   	        
+   	});
+	        
+		normalHellLevelGeneratorModel.getGameLoop().start();
+	}
 	
 	//The following methods are used in the CreateGameLoop method.
 	public void moveObjectsInScene() {
         // move GameObjects internally
-		for(DynamicGameObjectController dynamicGameObjectController: this.dynamicObjectsInScene) {
+		for(DynamicGameObjectController dynamicGameObjectController: getDynamicObjectsInScene()) {
 		    dynamicGameObjectController.getDynamicGameObjectModel().move();
 		}
 
 		// move GameObjects on screen
-		for(DynamicGameObjectController dynamicGameObjectController: this.dynamicObjectsInScene ) {
+		for(DynamicGameObjectController dynamicGameObjectController: getDynamicObjectsInScene() ) {
 			if(dynamicGameObjectController.getDynamicGameObjectModel().getType() != "CerberoFireBall") {
 				dynamicGameObjectController.getDynamicGameObjectView().getImageView().relocate( dynamicGameObjectController.getGameObjectModel().getX(), dynamicGameObjectController.getGameObjectModel().getY());
 			}
 		}
         
 		// move GameObjects internally
-		for(GameObjectAliveController gameObjectAliveController: this.aliveCharactersInScene) {
+		for(GameObjectAliveController gameObjectAliveController: getAliveCharactersInScene()) {
 		    if(gameObjectAliveController.getDynamicGameObjectModel().getType() == "Shooting Angel") {
 		    	((ShootingEnemyController)gameObjectAliveController).getStandardEnemyModel().moveEnemy();
 		    }
@@ -117,13 +123,13 @@ public abstract class GameLevelController {
 		}
 
 		// move GameObjects on screen
-		for(GameObjectAliveController gameObjectAliveController: this.aliveCharactersInScene ) {
+		for(GameObjectAliveController gameObjectAliveController: getAliveCharactersInScene() ) {
 			gameObjectAliveController.getDynamicGameObjectView().getImageView().relocate( gameObjectAliveController.getGameObjectModel().getX(), gameObjectAliveController.getGameObjectModel().getY());
 		}
 	}
 	
 	public void enemiesAttack() {
-		for(GameObjectAliveController gameObjectAliveController: this.aliveCharactersInScene) {
+		for(GameObjectAliveController gameObjectAliveController: getAliveCharactersInScene()) {
 		    if(gameObjectAliveController.getDynamicGameObjectModel().getType() == "Shooting Angel") {
 		    	((ShootingEnemyController)gameObjectAliveController).fire();
 		    }
@@ -131,13 +137,13 @@ public abstract class GameLevelController {
 	}
 	
 	public void removeGameObjectsIfNotVisible() {
-		Iterator<DynamicGameObjectController> iterOnDynamicObjects = dynamicObjectsInScene.iterator();
+		Iterator<DynamicGameObjectController> iterOnDynamicObjects = getDynamicObjectsInScene().iterator();
 		   while( iterOnDynamicObjects.hasNext()) {
 
 			 DynamicGameObjectController dynamicGameObjectController = iterOnDynamicObjects.next();
 
 			 // check lower screen bounds
-			 if( dynamicGameObjectController.getGameObjectModel().getY() > this.gameLevelView.getGameLevelScene().getHeight() && dynamicGameObjectController.getDynamicGameObjectModel().getType() != "CerberoFireBall") {
+			 if( dynamicGameObjectController.getGameObjectModel().getY() > this.normalHellLevelGeneratorView.getGameLevelScene().getHeight() && dynamicGameObjectController.getDynamicGameObjectModel().getType() != "CerberoFireBall") {
 				 dynamicGameObjectController.getGameObjectView().removeFromLayer();
 				 iterOnDynamicObjects.remove();
 			 }
@@ -149,7 +155,7 @@ public abstract class GameLevelController {
 			 }
 			 
 			 // check right screen bounds
-			 if( dynamicGameObjectController.getGameObjectModel().getX() > this.gameLevelView.getGameLevelScene().getWidth() && dynamicGameObjectController.getDynamicGameObjectModel().getType() != "CerberoFireBall") {
+			 if( dynamicGameObjectController.getGameObjectModel().getX() > this.normalHellLevelGeneratorView.getGameLevelScene().getWidth() && dynamicGameObjectController.getDynamicGameObjectModel().getType() != "CerberoFireBall") {
 				 dynamicGameObjectController.getGameObjectView().removeFromLayer();
 				 iterOnDynamicObjects.remove();
 			 }
@@ -161,13 +167,13 @@ public abstract class GameLevelController {
 			 }
 
 		   }
-		   Iterator<GameObjectController> iterOnStaticObjects = staticObjectsInScene.iterator();
+		   Iterator<GameObjectController> iterOnStaticObjects = getStaticObjectsInScene().iterator();
 		   while( iterOnStaticObjects.hasNext()) {
 
 			 GameObjectController gameObjectController = iterOnStaticObjects.next();
 
 			 // check lower screen bounds
-			 if( gameObjectController.getGameObjectModel().getY() > this.gameLevelView.getGameLevelScene().getHeight()) {
+			 if( gameObjectController.getGameObjectModel().getY() > this.normalHellLevelGeneratorView.getGameLevelScene().getHeight()) {
 			  gameObjectController.getGameObjectView().removeFromLayer();
 			  iterOnStaticObjects.remove();
 			 }
@@ -179,7 +185,7 @@ public abstract class GameLevelController {
 			 }
 			 
 			 // check right screen bounds
-			 if( gameObjectController.getGameObjectModel().getX() > this.gameLevelView.getGameLevelScene().getWidth()) {
+			 if( gameObjectController.getGameObjectModel().getX() > this.normalHellLevelGeneratorView.getGameLevelScene().getWidth()) {
 			  gameObjectController.getGameObjectView().removeFromLayer();
 			  iterOnStaticObjects.remove();
 			 }
@@ -196,7 +202,7 @@ public abstract class GameLevelController {
 	//Collisions between Lucifer and Other enemies , staticObjects or Dynamic objects:
 		public void checkLuciferCollisions() {
 				       //check the collisions between all the GameObjects in the list objectInscene and them whit Lucifer, these collisions will be always in all levels.
-				       Iterator<GameObjectAliveController> iterOnAliveHittedObjects = aliveCharactersInScene.iterator();
+				       Iterator<GameObjectAliveController> iterOnAliveHittedObjects = getAliveCharactersInScene().iterator();
 				       while( iterOnAliveHittedObjects.hasNext()) {
 					    //Search for collisions with static objects in scene.
 				    	     GameObjectAliveController aliveCharacterHitted = iterOnAliveHittedObjects.next();
@@ -210,7 +216,7 @@ public abstract class GameLevelController {
 				 
 					   //menage the collsionos between 2 attacks.
 					   //Search for collisions with dynamic objects in scene.
-					   Iterator<DynamicGameObjectController> iterOnDynamicObjects = dynamicObjectsInScene.iterator();
+					   Iterator<DynamicGameObjectController> iterOnDynamicObjects = getDynamicObjectsInScene().iterator();
 					   while(iterOnDynamicObjects.hasNext()) {
 						    DynamicGameObjectController dynamicObjectHitted = iterOnDynamicObjects.next();
 					    	if( luciferController.getGameObjectModel().getHitBox().checkCollision(dynamicObjectHitted.getGameObjectModel().getHitBox()) && luciferController.getGameObjectView().getLayer() != dynamicObjectHitted.getGameObjectView().getLayer()){
@@ -227,7 +233,7 @@ public abstract class GameLevelController {
 					    }
 					    
 					    //Search for collisions with static objects in scene.
-					    Iterator<GameObjectController> iterOnStaticObjects = staticObjectsInScene.iterator();
+					    Iterator<GameObjectController> iterOnStaticObjects = getStaticObjectsInScene().iterator();
 					    while(iterOnStaticObjects.hasNext()) {
 					    	 GameObjectController staticObjectHitted = iterOnDynamicObjects.next();
 						     if( luciferController.getGameObjectModel().getHitBox().checkCollision(staticObjectHitted.getGameObjectModel().getHitBox())) { 
@@ -246,7 +252,7 @@ public abstract class GameLevelController {
 	//Collisions between Lucifer and Other enemies , staticObjects or Dynamic objects and Bosses:
 	public void checkLuciferCollisions(CerberoController cerberoController) {
 			       //check the collisions between all the GameObjects in the list objectInscene and them whit Lucifer, these collisions will be always in all levels.
-			       Iterator<GameObjectAliveController> iterOnAliveHittedObjects = aliveCharactersInScene.iterator();
+			       Iterator<GameObjectAliveController> iterOnAliveHittedObjects = getAliveCharactersInScene().iterator();
 			       while( iterOnAliveHittedObjects.hasNext()) {
 				    //Search for collisions with static objects in scene.
 			    	     GameObjectAliveController aliveCharacterHitted = iterOnAliveHittedObjects.next();
@@ -260,7 +266,7 @@ public abstract class GameLevelController {
 			 
 				   //menage the collsionos between 2 attacks.
 				   //Search for collisions with dynamic objects in scene.
-				   Iterator<DynamicGameObjectController> iterOnDynamicObjects = dynamicObjectsInScene.iterator();
+				   Iterator<DynamicGameObjectController> iterOnDynamicObjects = getDynamicObjectsInScene().iterator();
 				   while(iterOnDynamicObjects.hasNext()) {
 					    DynamicGameObjectController dynamicObjectHitted = iterOnDynamicObjects.next();
 				    	if( luciferController.getGameObjectModel().getHitBox().checkCollision(dynamicObjectHitted.getGameObjectModel().getHitBox()) && luciferController.getGameObjectView().getLayer() != dynamicObjectHitted.getGameObjectView().getLayer()){
@@ -291,7 +297,7 @@ public abstract class GameLevelController {
 				    }
 				    
 				    //Search for collisions with static objects in scene.
-				    Iterator<GameObjectController> iterOnStaticObjects = staticObjectsInScene.iterator();
+				    Iterator<GameObjectController> iterOnStaticObjects = getStaticObjectsInScene().iterator();
 				    while(iterOnStaticObjects.hasNext()) {
 				    	 GameObjectController staticObjectHitted = iterOnDynamicObjects.next();
 					     if( luciferController.getGameObjectModel().getHitBox().checkCollision(staticObjectHitted.getGameObjectModel().getHitBox())) { 
@@ -327,7 +333,7 @@ public abstract class GameLevelController {
 				    	 
 			   //menage the collsionos between 2 attacks.
 			   //Search for collisions with dynamic objects in scene.
-			   Iterator<DynamicGameObjectController> iterOnDynamicObjects = dynamicObjectsInScene.iterator();
+			   Iterator<DynamicGameObjectController> iterOnDynamicObjects = getDynamicObjectsInScene().iterator();
 			   while(iterOnDynamicObjects.hasNext()) {
 				    DynamicGameObjectController dynamicObjectHitted = iterOnDynamicObjects.next();
 			    	if( cerberoController.getImportantHeadController().getGameObjectModel().getHitBox().checkCollision(dynamicObjectHitted.getGameObjectModel().getHitBox()) && cerberoController.getImportantHeadController().getGameObjectView().getLayer() != dynamicObjectHitted.getGameObjectView().getLayer()){
@@ -349,12 +355,12 @@ public abstract class GameLevelController {
 	
 	//Collisions between Enemies and Other enemies , staticObjects or Dynamic objects:
 	public void checkAliveObjectInSceneCollisions() {
-		Iterator<GameObjectAliveController> iterOnAliveObjects = aliveCharactersInScene.iterator();
+		Iterator<GameObjectAliveController> iterOnAliveObjects = getAliveCharactersInScene().iterator();
 		while(iterOnAliveObjects.hasNext()) {
 			
 		       GameObjectAliveController aliveCharacterInScene = iterOnAliveObjects.next();
 		       //check the collisions between all the GameObjects in the list objectInscene and them whit Lucifer, these collisions will be always in all levels.
-		       Iterator<GameObjectAliveController> iterOnAliveHittedObjects = aliveCharactersInScene.iterator();
+		       Iterator<GameObjectAliveController> iterOnAliveHittedObjects = getAliveCharactersInScene().iterator();
 		       while( iterOnAliveHittedObjects.hasNext()) {
 			    //Search for collisions with static objects in scene.
 		    	     GameObjectAliveController aliveCharacterHitted = iterOnAliveHittedObjects.next();
@@ -368,7 +374,7 @@ public abstract class GameLevelController {
 		 
 			   //menage the collsionos between 2 attacks.
 			   //Search for collisions with dynamic objects in scene.
-			   Iterator<DynamicGameObjectController> iterOnDynamicObjects = dynamicObjectsInScene.iterator();
+			   Iterator<DynamicGameObjectController> iterOnDynamicObjects = getDynamicObjectsInScene().iterator();
 			   while(iterOnDynamicObjects.hasNext()) {
 				    DynamicGameObjectController dynamicObjectHitted = iterOnDynamicObjects.next();
 			    	if( aliveCharacterInScene.getGameObjectModel().getHitBox().checkCollision(dynamicObjectHitted.getGameObjectModel().getHitBox()) && aliveCharacterInScene.getGameObjectView().getLayer() != dynamicObjectHitted.getGameObjectView().getLayer()){
@@ -388,7 +394,7 @@ public abstract class GameLevelController {
 			    }
 			    
 			    //Search for collisions with static objects in scene.
-			    Iterator<GameObjectController> iterOnStaticObjects = staticObjectsInScene.iterator();
+			    Iterator<GameObjectController> iterOnStaticObjects = getStaticObjectsInScene().iterator();
 			    while(iterOnStaticObjects.hasNext()) {
 			    	 GameObjectController staticObjectHitted = iterOnDynamicObjects.next();
 				     if( aliveCharacterInScene.getGameObjectModel().getHitBox().checkCollision(staticObjectHitted.getGameObjectModel().getHitBox())) { 
@@ -404,7 +410,4 @@ public abstract class GameLevelController {
 			    }
 	     }
 	}
-
-	
-	
 }

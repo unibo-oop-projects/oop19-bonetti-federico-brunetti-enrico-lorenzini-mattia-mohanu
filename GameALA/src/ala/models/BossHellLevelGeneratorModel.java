@@ -1,6 +1,6 @@
 package ala.models;
 
-public class HellGameBossLevelModel extends GameLevelModel{
+public class BossHellLevelGeneratorModel extends NormalHellLevelGeneratorModel{
 	//Attributes:
 	
 	//Inferno Boss static variables:
@@ -17,7 +17,7 @@ public class HellGameBossLevelModel extends GameLevelModel{
 	private CerberoModel cerberoModel;
 	
 	//Constructor:
-	public HellGameBossLevelModel() {
+	public BossHellLevelGeneratorModel() {
 		super();
 	    this.cerberoModel = new CerberoModel(CERBERO_SPAWN_X, CERBERO_SPAWN_Y, new FireBallModel(FIREBALL_X, FIREBALL_Y, FIREBALL_R), new FireRainModel(FIRERAIN_X, FIRERAIN_Y));
 		

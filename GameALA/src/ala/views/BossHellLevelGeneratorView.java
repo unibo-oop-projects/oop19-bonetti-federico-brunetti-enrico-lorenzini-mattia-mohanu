@@ -1,13 +1,15 @@
 package ala.views;
 
-import ala.models.HellGameBossLevelModel;
+import ala.models.BossHellLevelGeneratorModel;
 import javafx.scene.Group;
 import javafx.scene.Scene;
 import javafx.scene.layout.Pane;
 import javafx.stage.Stage;
 
-public class HellGameBossLevelView extends GameLevelView{
+public class BossHellLevelGeneratorView extends NormalHellLevelGeneratorView{
 	//Attributes:
+	private BossHellLevelGeneratorModel bossHellLevelGeneratorModel;
+	
 	private Pane BOSS_LAYER = new Pane();//Layer that contains all the things related to enemy boss: life bar, attacks and himself.
 	private Pane FIREBALL_CERBERO_LAYER = new Pane();//SHOULD USE A SINGLE LAYER
 	private Pane FIRERAIN_CERBERO_LAYER = new Pane();
@@ -22,19 +24,18 @@ public class HellGameBossLevelView extends GameLevelView{
 	private CerberoView cerberoView;
 	
 	//Constructor:
-	public HellGameBossLevelView(Group sceneRoot, Scene levelScene, Stage stage, Scene menuScene, HellGameBossLevelModel hellGameBossLevelModel) {
-		super(sceneRoot, levelScene, stage, menuScene, hellGameBossLevelModel);
+	public BossHellLevelGeneratorView(Group sceneRoot, Scene levelScene, Stage stage, Scene menuScene, BossHellLevelGeneratorModel bossHellLevelGeneratorModel) {
+		super(sceneRoot, levelScene, stage, menuScene, bossHellLevelGeneratorModel);
 		
 		//Set up Cerbero Model variables:
-		
+		this.bossHellLevelGeneratorModel = bossHellLevelGeneratorModel;
 		//Va in cerbero this.healthBarr = new BossHealthModel(HEALTH_CERBERO_LAYER ,100, 50);
 		sceneRoot.getChildren().add( BOSS_LAYER);
 		sceneRoot.getChildren().add( FIRERAIN_CERBERO_LAYER);
 		sceneRoot.getChildren().add( FIREBALL_CERBERO_LAYER);
 		sceneRoot.getChildren().add( HEALTH_CERBERO_LAYER);
 
-		
-		this.cerberoView = new CerberoView(BOSS_LAYER, hellGameBossLevelModel.getCerberoModel(), new FireBallView(FIREBALL_CERBERO_LAYER, hellGameBossLevelModel.getCerberoModel().getFireBallModel()), new FireRainView(FIRERAIN_CERBERO_LAYER, hellGameBossLevelModel.getCerberoModel().getFireRainModel()), new BossHealthView(HEALTH_CERBERO_LAYER, HEALTH_BAR_X, HEALTH_BAR_Y));
+		this.cerberoView = new CerberoView(BOSS_LAYER, bossHellLevelGeneratorModel.getCerberoModel(), new FireBallView(FIREBALL_CERBERO_LAYER, bossHellLevelGeneratorModel.getCerberoModel().getFireBallModel()), new FireRainView(FIRERAIN_CERBERO_LAYER, bossHellLevelGeneratorModel.getCerberoModel().getFireRainModel()), new BossHealthView(HEALTH_CERBERO_LAYER, HEALTH_BAR_X, HEALTH_BAR_Y));
 	}
 
 	
@@ -77,4 +78,14 @@ public class HellGameBossLevelView extends GameLevelView{
 	public void setCerberoView(CerberoView cerberoView) {
 		this.cerberoView = cerberoView;
 	}
+
+
+	public BossHellLevelGeneratorModel getBossHellLevelGeneratorModel() {
+		return bossHellLevelGeneratorModel;
+	}
+
+	public void setBossHellLevelGeneratorModel(BossHellLevelGeneratorModel bossHellLevelGeneratorModel) {
+		this.bossHellLevelGeneratorModel = bossHellLevelGeneratorModel;
+	}
+	
 }
