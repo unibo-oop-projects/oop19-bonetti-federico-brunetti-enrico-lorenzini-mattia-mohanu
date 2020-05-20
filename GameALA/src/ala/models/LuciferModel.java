@@ -6,10 +6,11 @@ public class LuciferModel extends LuciferBasicModel {
 	private double currentJumpHeight = 0;
 	private static final double DELTA_JUMP_MAX_VELOCITY = 50; //Lucifer sprite move up of this value every frame.
 	private static final double DELTA_JUMP_MED_VELOCITY = 20;
+	private static final double LUCIFER_SPEED = 4;
 
 	//Constructor:
 	LuciferModel(double x, double y, double r) {
-		super(x, y, r);
+		super(x, y, r, LUCIFER_SPEED);
 	}
 
 	//Getters&Setters:
