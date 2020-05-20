@@ -10,7 +10,7 @@ public class LuciferBasicModel extends GameObjectAliveModel {
 	private static final double LUCIFER_HEIGHT = 172;
 	
 	private static final double DELTA_JUMP_MIN_VELOCITY = 5;
-    private static final double LUCIFER_SPEED = 4;
+    private double luciferSpeed;
     private int lastDirection = 0;
 	private static final double LUCIFER_MAX_X = 1280 - LUCIFER_WIDTH;
 	private static final double LUCIFER_MIN_X = 0;
@@ -34,8 +34,9 @@ public class LuciferBasicModel extends GameObjectAliveModel {
 	private static final double DELTA_JUMP_MED_VELOCITY = 20;*/
 	
 	//Constructor:
-	LuciferBasicModel(double x, double y, double r) {
+	LuciferBasicModel(double x, double y, double r, double luciferSpeed) {
 		super(x, y, r, "lucifer", LUCIFER_WIDTH, LUCIFER_HEIGHT, START_D, START_D, START_D, LUCIFER_MAX_HEALTH, LUCIFER_DAMAGE_ON_CONTACT);
+		this.luciferSpeed = luciferSpeed;
 	}
 
 	public static double getLuciferMaxHealth() {
@@ -62,8 +63,8 @@ public class LuciferBasicModel extends GameObjectAliveModel {
 		return DELTA_JUMP_MIN_VELOCITY;
 	}
 
-	public static double getLuciferSpeed() {
-		return LUCIFER_SPEED;
+	public double getLuciferSpeed() {
+		return luciferSpeed;
 	}
 
 	public int getLastDirection() {
