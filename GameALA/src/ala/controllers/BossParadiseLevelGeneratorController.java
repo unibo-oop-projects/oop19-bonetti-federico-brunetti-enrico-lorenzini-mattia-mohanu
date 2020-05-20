@@ -140,7 +140,7 @@ public class BossParadiseLevelGeneratorController extends NormalParadiseLevelGen
 							    	 if(dynamicObjectHitted.getGameObjectModel().getType() == "FireBall")//FireBall will be ATTACK for including also other attacks ex. arrow of angels ecc...
 								    	{
 							    		 	 //The alive object get damage
-							    		 getLuciferFlyController().gettingDamaged(dynamicObjectHitted.getGameObjectModel().getDamageOnContact());
+							    		 	getLuciferFlyController().gettingDamaged(dynamicObjectHitted.getGameObjectModel().getDamageOnContact());
 							    		     //The dynamic object is deleted
 								    		 iterOnDynamicObjects.remove();
 								    		 dynamicObjectHitted.getGameObjectView().removeFromLayer();

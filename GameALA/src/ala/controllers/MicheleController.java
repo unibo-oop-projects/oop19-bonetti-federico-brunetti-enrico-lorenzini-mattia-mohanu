@@ -52,4 +52,9 @@ public class MicheleController extends GameObjectAliveController{
 	public MicheleView getMicheleView() {
 		return micheleView;
 	}
+	
+	public void gettingDamaged(double damage) {
+		super.gettingDamaged(damage);
+		micheleView.getMicheleHealthBar().getStatusBar().setWidth(micheleView.getMicheleHealthBar().getStatusBar().getWidth() - (damage*1000)/micheleModel.getMaxHealth());
+	}
 }
