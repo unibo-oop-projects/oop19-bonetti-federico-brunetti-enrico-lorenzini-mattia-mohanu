@@ -22,10 +22,10 @@ import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
 import javafx.stage.Stage;
 import ala.controllers.BossHellLevelGeneratorController;
-import ala.controllers.NormalHellLevelGeneratorController;
+import ala.controllers.BossParadiseLevelGeneratorController;
 import ala.models.CurrentLevelModel;
-import ala.models.NormalHellLevelGeneratorModel;
 import ala.models.BossHellLevelGeneratorModel;
+import ala.models.BossParadiseLevelGeneratorModel;
 import ala.models.SaveGameModel;
 
 public class DisplayManagerView {	
@@ -172,9 +172,9 @@ public class DisplayManagerView {
 			this.levelButtonList.add(level2);
 			this.level2.setOnAction(e->unlock());
 			this.level2.setOnAction(e->{
-				NormalHellLevelGeneratorModel demoBossFightModel = new NormalHellLevelGeneratorModel();
-				NormalHellLevelGeneratorView demoBossFightView = new NormalHellLevelGeneratorView(this.gameDemoLevelRoot,this.gameDemoLevelScene,currentDisplayed,this.chooseLevelMenuScene,demoBossFightModel);
-				NormalHellLevelGeneratorController demoBossFightController = new NormalHellLevelGeneratorController(demoBossFightModel, demoBossFightView);
+				BossParadiseLevelGeneratorModel demoBossFightModel = new BossParadiseLevelGeneratorModel();
+				BossParadiseLevelGeneratorView demoBossFightView = new BossParadiseLevelGeneratorView(this.gameDemoLevelRoot,this.gameDemoLevelScene,currentDisplayed,this.chooseLevelMenuScene,demoBossFightModel);
+				BossParadiseLevelGeneratorController demoBossFightController = new BossParadiseLevelGeneratorController(demoBossFightModel, demoBossFightView);
 				currentDisplayed.setScene(gameDemoLevelScene);
 				demoBossFightController.createGameLoop();
 				

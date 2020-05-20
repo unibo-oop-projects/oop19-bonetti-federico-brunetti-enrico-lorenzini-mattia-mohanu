@@ -4,15 +4,20 @@ public class BossParadiseLevelGeneratorModel extends NormalParadiseLevelGenerato
 	//Attributes:
 	
 	//Inferno Boss static variables:
-	private final static double MICHELE_SPAWN_X = 1200;
-	private final static double MICHELE_SPAWN_Y = 250;
+	private final static double MICHELE_SPAWN_X = 400;
+	private final static double MICHELE_SPAWN_Y = -450;
+	
+	private final static double FIREBALL_SPAWN_X = 0;
+	private final static double FIREBALL_SPAWN_Y = -200;
+	private final static double FIREBALL_ROTATION = 270;
+	
+	private MicheleModel micheleModel;
 	
 	//Constructor:
 	public BossParadiseLevelGeneratorModel() {
 		super();
+		this.micheleModel = new MicheleModel(MICHELE_SPAWN_X, MICHELE_SPAWN_Y, new FireBallModel(FIREBALL_SPAWN_X, FIREBALL_SPAWN_Y, FIREBALL_ROTATION));
 	}
-
-	
 
 	//Getters&Setters:
 	public static double getMicheleSpawnX() {
@@ -21,6 +26,10 @@ public class BossParadiseLevelGeneratorModel extends NormalParadiseLevelGenerato
 
 	public static double getMicheleSpawnY() {
 		return MICHELE_SPAWN_Y;
+	}
+
+	public MicheleModel getMicheleModel() {
+		return micheleModel;
 	}
 	
 }

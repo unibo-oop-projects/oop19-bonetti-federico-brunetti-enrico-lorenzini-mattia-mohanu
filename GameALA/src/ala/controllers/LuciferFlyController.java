@@ -59,10 +59,6 @@ public class LuciferFlyController extends LuciferBasicController {
 		} else if(isRangedAttackPressed && this.luciferBasicModel.getRangedAttackChargeCounter() >= LuciferBasicModel.getRangedAttackChargeTime()) {
 			this.luciferBasicView.luciferFlyFireball();
 			this.luciferBasicModel.setRangedAttackChargeCounter(0);
-			this.luciferBasicView.luciferFlyScratch();
-		} else if(isRangedAttackPressed && this.luciferBasicModel.getRangedAttackChargeCounter() >= LuciferBasicModel.getRangedAttackChargeTime()) {
-			this.luciferBasicView.luciferFlyFireball();
-			this.luciferBasicModel.setRangedAttackChargeCounter(0);
 			this.luciferBasicModel.setAnimationCounter(0);
     		FireBallModel newFireBallModel = new FireBallModel(luciferBasicView.getImageView().getLayoutX() + luciferBasicView.getImageView().getImage().getWidth() / 2.0 - FireBallView.getImgFireBall().getWidth() / 2.0, luciferBasicView.getImageView().getLayoutY(), 90, 0, -LuciferBasicModel.getRangedAttackSpeed(), LuciferBasicModel.getRangedAttackDamage());
 			FireBallView newFireBallView = new FireBallView(luciferBasicView.getLayer(), newFireBallModel);

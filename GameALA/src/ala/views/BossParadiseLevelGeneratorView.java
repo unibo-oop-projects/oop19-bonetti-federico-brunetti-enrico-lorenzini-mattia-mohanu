@@ -9,23 +9,25 @@ import javafx.stage.Stage;
 public class BossParadiseLevelGeneratorView extends NormalParadiseLevelGeneratorView{
 	//Attributes:
 	private Pane BOSS_LAYER = new Pane();//Layer that contains all the things related to enemy boss: life bar, attacks and himself.
+	private Pane FIREBALL_LAYER = new Pane();
 	private Pane MICHELE_HEALTH_LAYER = new Pane();
 	
 	private final static double HEALTH_BAR_X = 140;
 	private final static double HEALTH_BAR_Y = 50;
 	
+	private MicheleView micheleView;
+	
 	private BossParadiseLevelGeneratorModel bossParadiseLevelGeneratorView;
 	
 	//Constructor:
-	public BossParadiseLevelGeneratorView(Group sceneRoot, Scene levelScene, Stage stage, Scene menuScene, BossParadiseLevelGeneratorModel bossParadiseLevelGeneratorView) {
-		super(sceneRoot, levelScene, stage, menuScene, bossParadiseLevelGeneratorView);
+	public BossParadiseLevelGeneratorView(Group sceneRoot, Scene levelScene, Stage stage, Scene menuScene, BossParadiseLevelGeneratorModel bossParadiseLevelGeneratorModel) {
+		super(sceneRoot, levelScene, stage, menuScene, bossParadiseLevelGeneratorModel);
 		
-		//Set up Michele Model variables:
+		this.micheleView = new MicheleView(BOSS_LAYER, bossParadiseLevelGeneratorModel.getMicheleModel(), new FireBallView(FIREBALL_LAYER, bossParadiseLevelGeneratorModel.getMicheleModel().getFireBallModel()), new BossHealthView(MICHELE_HEALTH_LAYER, HEALTH_BAR_X, HEALTH_BAR_Y));
 		
-		//Va in Michele 
-		sceneRoot.getChildren().add( BOSS_LAYER);
+		sceneRoot.getChildren().add( FIREBALL_LAYER);
 		sceneRoot.getChildren().add( MICHELE_HEALTH_LAYER);
-
+		sceneRoot.getChildren().add( BOSS_LAYER);
 		
 	}
 
@@ -67,6 +69,11 @@ public class BossParadiseLevelGeneratorView extends NormalParadiseLevelGenerator
 
 	public void setBossParadiseLevelGeneratorView(BossParadiseLevelGeneratorModel bossParadiseLevelGeneratorView) {
 		this.bossParadiseLevelGeneratorView = bossParadiseLevelGeneratorView;
+	}
+
+
+	public MicheleView getMicheleView() {
+		return micheleView;
 	}
     
 	

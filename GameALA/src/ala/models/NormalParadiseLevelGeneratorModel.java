@@ -3,7 +3,7 @@ package ala.models;
 public class NormalParadiseLevelGeneratorModel extends LevelGeneratorPatternModel{
 
 	//Attributes:
-	private LuciferBasicModel luciferBasicModel;
+	private LuciferFlyModel luciferFlyModel;
 	
 	//Debug variable:
     private DebugInformations debugInformations;
@@ -32,7 +32,7 @@ public class NormalParadiseLevelGeneratorModel extends LevelGeneratorPatternMode
     	this.animationTimerStopped = STANDARD_ANIMATION_TIMER_STOPPED_VALUE;
     	
     	//Inizialize Lucifer Model:
-    	this.luciferBasicModel = new LuciferModel(LUCIFER_MODEL_X, LUCIFER_MODEL_Y, LUCIFER_MODEL_R);
+    	this.luciferFlyModel = new LuciferFlyModel(LUCIFER_MODEL_X, LUCIFER_MODEL_Y, LUCIFER_MODEL_R);
     	
     	//Inizialize all the enemies models:
     	//Dipende come sono fatte le mappe del livello di andrei, comunque bisogna aggiungere le coordinate di spawn al
@@ -70,19 +70,15 @@ public class NormalParadiseLevelGeneratorModel extends LevelGeneratorPatternMode
 		this.animationTimerStopped = animationTimerStopped;
 	}
 
-	public LuciferBasicModel getLuciferBasicModel() {
-		return luciferBasicModel;
-	}
-
-	public void setLuciferBasicModel(LuciferBasicModel luciferBasicModel) {
-		this.luciferBasicModel = luciferBasicModel;
-	}
-
 	public PlatformModel getHellPlatformModel() {
 		return hellPlatformModel;
 	}
 
 	public void setHellPlatformModel(PlatformModel hellPlatformModel) {
 		this.hellPlatformModel = hellPlatformModel;
+	}
+
+	public LuciferFlyModel getLuciferFlyModel() {
+		return luciferFlyModel;
 	}
 }
