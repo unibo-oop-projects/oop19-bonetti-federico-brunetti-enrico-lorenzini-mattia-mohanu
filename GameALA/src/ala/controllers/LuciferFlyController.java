@@ -40,9 +40,9 @@ public class LuciferFlyController extends LuciferBasicController {
 	//Getters&Setters:
 	public void luciferMoveFly(boolean isLeftPressed, boolean isRightPressed) {
 		if(luciferBasicModel.isAlive()) {
-			if(isLeftPressed && !isRightPressed) {
+			if(isLeftPressed && !isRightPressed && !luciferBasicModel.checkBounds(isLeftPressed, isRightPressed)) {
 				this.luciferBasicModel.setDx(-this.luciferBasicModel.getLuciferSpeed());
-			} else if(!isLeftPressed && isRightPressed) {
+			} else if(!isLeftPressed && isRightPressed && !luciferBasicModel.checkBounds(isLeftPressed, isRightPressed)) {
 				this.luciferBasicModel.setDx(this.luciferBasicModel.getLuciferSpeed());
 			} else if(!isLeftPressed && !isRightPressed) {
 				this.luciferBasicModel.setDx(0);

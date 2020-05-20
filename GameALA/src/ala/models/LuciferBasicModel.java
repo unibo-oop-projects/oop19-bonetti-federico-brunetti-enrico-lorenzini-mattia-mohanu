@@ -131,4 +131,21 @@ public class LuciferBasicModel extends GameObjectAliveModel {
 		this.animationCounter = animationCounter;
 	}
 	
+	//Methods:
+	public boolean checkBounds(boolean isLeftPressed, boolean isRightPressed) {
+		double newX = this.getX();
+    	// horizontal
+    	if(Double.compare(newX, LuciferBasicModel.getLuciferMinX()) <= 0 && isLeftPressed) {
+    	  this.setX(LuciferBasicModel.getLuciferMinX());
+    	  this.setDx(0);
+    	  return true;
+    	} else if(Double.compare(newX, LuciferBasicModel.getLuciferMaxX()) >= 0 && isRightPressed) {
+    	  this.setX(LuciferBasicModel.getLuciferMaxX());
+    	  this.setDx(0);
+    	  return true;
+    	}
+    	else {
+    		return false;
+    	}
+	}
 }
