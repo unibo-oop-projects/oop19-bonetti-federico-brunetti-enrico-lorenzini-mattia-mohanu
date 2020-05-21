@@ -11,28 +11,29 @@ public class StandardEnemyModel extends GameObjectAliveModel{
 	private int currentPosition;
 	private boolean firing;
 	private boolean hitting;
+	private double dx;
 	
 	public StandardEnemyModel(double x, double y, double r, double dx, double dy, double dr, String type, double health, double damageOnContact) {
 		super(x, y, r, type, WIDTH, HEIGHT, dx, dy, dr, health, damageOnContact);
-		
 		this.deathAnimationCounter = STANDARD_DEATH_ANIMATION_COUNTER_VALUE;
-		
 		this.currentPosition = 0;
 		this.firing = false;
 		this.hitting = false;
+		this.dx = dx;
 	}
+	
 	public void moveEnemy() {
 		if(!this.firing && !this.hitting) {
 			if(this.getDx() < 0) {
 				this.currentPosition--;
 				if(this.currentPosition < -MAX_DISTANCE) {
-					this.setDx(DX);
+					this.setDx(dx);
 				}
 			} 
 			else if(this.getDx() > 0) {
 				this.currentPosition++;
 				if(this.currentPosition > MAX_DISTANCE) {
-					this.setDx(-DX);
+					this.setDx(-dx);
 				}
 			}
 		}
