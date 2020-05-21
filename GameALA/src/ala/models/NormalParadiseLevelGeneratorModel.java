@@ -38,7 +38,7 @@ public class NormalParadiseLevelGeneratorModel extends LevelGeneratorPatternMode
     	//Dipende come sono fatte le mappe del livello di andrei, comunque bisogna aggiungere le coordinate di spawn al
     	//nemico e aggiungere il suo modello alla lista dei modelli.
     	
-    	getStandardEnemyModels().add(new ShootingEnemyModel(300, 20, 0));//per ora ne abbiamo uno solo quindi lo aggiungo a mano.
+    	//getStandardEnemyModels().add(new ShootingEnemyModel(300, 20, 0));//per ora ne abbiamo uno solo quindi lo aggiungo a mano.
     	
     	//Inizialize all the static items of the level, also this dipends from how the level map is implemented. 
     	//At the start inizialize only the platforms in which lucifer has to start:

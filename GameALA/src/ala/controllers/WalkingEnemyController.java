@@ -29,7 +29,7 @@ public class WalkingEnemyController extends StandardEnemyController {
 			if(this.counter == 60) {
 				this.attack = false;
 				this.counter = 0;
-				this.paradiseWalkingEnemyView.archangelAttack();
+				this.paradiseWalkingEnemyView.archangelWalk();
 			}
 		}
 	}
