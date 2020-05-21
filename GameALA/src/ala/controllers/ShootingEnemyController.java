@@ -1,7 +1,6 @@
 package ala.controllers;
 
 import java.util.List;
-
 import ala.models.ArrowModel;
 import ala.models.ShootingEnemyModel;
 import ala.views.ArrowView;
