@@ -102,9 +102,7 @@ public class BossHellLevelGeneratorController extends NormalHellLevelGeneratorCo
 			    	     GameObjectAliveController aliveCharacterHitted = iterOnAliveHittedObjects.next();
 					     if( getLuciferController().getGameObjectModel().getHitBox().checkCollision(aliveCharacterHitted.getGameObjectModel().getHitBox()) && aliveCharacterHitted.getGameObjectAliveModel().isAlive()) { 
 					    	 System.out.println(aliveCharacterHitted.getGameObjectModel().getType() + "Is Hit by " + getLuciferController().getGameObjectModel().getType());
-					    	 if(aliveCharacterHitted.getGameObjectAliveModel().getType() == "Walking Angel") {
-						    	 ((WalkingEnemyController)aliveCharacterHitted).setAttack(true);
-						     }
+						    
 					    	 getLuciferController().gettingDamaged(aliveCharacterHitted.getGameObjectModel().getDamageOnContact());
 					     }
 					    	 
