@@ -3,6 +3,7 @@ package ala.views;
 import ala.models.NormalHellLevelGeneratorModel;
 import ala.models.PlatformModel;
 import ala.models.ShootingEnemyModel;
+import ala.models.WalkingEnemyModel;
 import javafx.scene.Group;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
@@ -34,7 +35,9 @@ public class NormalHellLevelGeneratorView extends LevelGeneratorPatternView{
     	this.luciferView = new LuciferBasicView(getLUCIFER_LAYER(), this.normalHellLevelgeneratorModel.getLuciferModel());
     	
     	//Set up enemies components: this is just for testing, the final way should be dynamically generated.
-    	getStandardEnemyViews().add(new ParadiseShootingEnemyView(getENEMIES_LAYER(), (ShootingEnemyModel)this.normalHellLevelgeneratorModel.getStandardEnemyModels().get(0)));
+    	//getStandardEnemyViews().add(new ParadiseShootingEnemyView(getENEMIES_LAYER(), (ShootingEnemyModel)this.normalHellLevelgeneratorModel.getStandardEnemyModels().get(0)));
+    	getStandardEnemyViews().add(new ParadiseWalkingEnemyView(getENEMIES_LAYER(), (WalkingEnemyModel)this.normalHellLevelgeneratorModel.getStandardEnemyModels().get(0)));
+
     }
 
 	
