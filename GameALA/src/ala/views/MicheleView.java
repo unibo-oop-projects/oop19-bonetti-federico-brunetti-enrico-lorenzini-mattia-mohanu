@@ -80,8 +80,9 @@ public class MicheleView implements Boss{
 
     			transition.stop();
     			while(true) {
-    				rand = random.nextInt(2);
-    			
+    				//rand = random.nextInt(2);
+    				rand = 0;
+    				
     				switch(rand) {
     					case 0:
     		    			micheleGoLeftFirstTime();
@@ -340,5 +341,9 @@ public class MicheleView implements Boss{
 	
 	public void setFireAttackRunning(boolean fireAttackRunning) {
 		this.fireAttacksRunning = fireAttackRunning;
+	}
+
+	public FireBallView getFireBallView() {
+		return this.fireBallView;
 	}
 }
