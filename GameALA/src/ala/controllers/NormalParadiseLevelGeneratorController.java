@@ -6,6 +6,7 @@ import ala.models.LuciferModel;
 import ala.models.NormalParadiseLevelGeneratorModel;
 import ala.models.ShootingEnemyModel;
 import ala.views.NormalParadiseLevelGeneratorView;
+import ala.views.ParadiseShootingEnemyView;
 import javafx.animation.AnimationTimer;
 
 public class NormalParadiseLevelGeneratorController extends LevelGeneratorPatternController {
@@ -31,7 +32,6 @@ public class NormalParadiseLevelGeneratorController extends LevelGeneratorPatter
     	this.luciferFlyController = new LuciferFlyController(normalParadiseLevelGeneratorModel.getLuciferFlyModel(), normalParadiseLevelGeneratorView.getLuciferBasicView(), getDynamicObjectsInScene());
     	
     	//Set Up enemy controller variables: this is just for testing the final way should be automatized.
-    	getAliveCharactersInScene().add(new ShootingEnemyController((ShootingEnemyModel)(normalParadiseLevelGeneratorModel.getStandardEnemyModels().get(0)), ((ParadiseShootingEnemyView)normalParadiseLevelGeneratorView.getStandardEnemyViews().get(0)), getDynamicObjectsInScene()));
     	getAliveCharactersInScene().add(new ShootingEnemyController((ShootingEnemyModel)normalParadiseLevelGeneratorModel.getStandardEnemyModels().get(0), (ParadiseShootingEnemyView)normalParadiseLevelGeneratorView.getStandardEnemyViews().get(0), getDynamicObjectsInScene()));
     }
     
