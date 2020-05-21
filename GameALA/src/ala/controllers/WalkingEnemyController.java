@@ -3,19 +3,19 @@ package ala.controllers;
 import java.util.List;
 
 import ala.models.WalkingEnemyModel;
-import ala.views.StandardEnemyView;
+import ala.views.ParadiseWalkingEnemyView;
 
 public class WalkingEnemyController extends StandardEnemyController {
 	
-	private StandardEnemyView standardEnemyView;
+	private ParadiseWalkingEnemyView paradiseWalkingEnemyView;
 	
 	private boolean attack;
 	private int counter;
 		
-	public WalkingEnemyController(WalkingEnemyModel walkingEnemyModel, StandardEnemyView standardEnemyView, List<DynamicGameObjectController> dynamicObjectsInScene) {
-		super(walkingEnemyModel, standardEnemyView, dynamicObjectsInScene);
-		this.standardEnemyView = standardEnemyView;
-		this.standardEnemyView.archangelWalk();
+	public WalkingEnemyController(WalkingEnemyModel walkingEnemyModel, ParadiseWalkingEnemyView paradiseWalkingEnemyView, List<DynamicGameObjectController> dynamicObjectsInScene) {
+		super(walkingEnemyModel, paradiseWalkingEnemyView, dynamicObjectsInScene);
+		this.paradiseWalkingEnemyView = paradiseWalkingEnemyView;
+		this.paradiseWalkingEnemyView.archangelWalk();
 		this.attack = false;
 		this.counter = 0;
 	}
@@ -23,13 +23,13 @@ public class WalkingEnemyController extends StandardEnemyController {
 	public void walkingEnemyAttack() {
 		if(this.attack) {
 			if(this.counter == 0) {
-				this.standardEnemyView.archangelAttack();
+				this.paradiseWalkingEnemyView.archangelAttack();
 			}
 			this.counter++;
 			if(this.counter == 60) {
 				this.attack = false;
 				this.counter = 0;
-				this.standardEnemyView.archangelAttack();
+				this.paradiseWalkingEnemyView.archangelAttack();
 			}
 		}
 	}

@@ -5,23 +5,23 @@ import java.util.List;
 import ala.models.ArrowModel;
 import ala.models.ShootingEnemyModel;
 import ala.views.ArrowView;
-import ala.views.StandardEnemyView;
+import ala.views.ParadiseShootingEnemyView;
 
 public class ShootingEnemyController extends StandardEnemyController {
 	
 	private ShootingEnemyModel shootingEnemyModel;
-	private StandardEnemyView standardEnemyView;
+	private ParadiseShootingEnemyView paradiseShootingEnemyView;
 	
 	private int fireRate;
 	private double tempDx;
 
-	public ShootingEnemyController(ShootingEnemyModel shootingEnemyModel, StandardEnemyView standardEnemyView, List<DynamicGameObjectController> dynamicObjectsInScene) {
-		super(shootingEnemyModel, standardEnemyView, dynamicObjectsInScene);
+	public ShootingEnemyController(ShootingEnemyModel shootingEnemyModel, ParadiseShootingEnemyView paradiseShootingEnemyView, List<DynamicGameObjectController> dynamicObjectsInScene) {
+		super(shootingEnemyModel, paradiseShootingEnemyView, dynamicObjectsInScene);
 		this.shootingEnemyModel = shootingEnemyModel;
-		this.standardEnemyView = standardEnemyView;
+		this.paradiseShootingEnemyView = paradiseShootingEnemyView;
 		this.fireRate = 0;
 		this.tempDx = 0;
-		this.standardEnemyView.angelWalk();
+		this.paradiseShootingEnemyView.angelWalk();
 	}
 	
 	public void fire() {
@@ -30,12 +30,12 @@ public class ShootingEnemyController extends StandardEnemyController {
 				this.fireRate++;
 				if(this.fireRate == 60) {
 					this.shootingEnemyModel.setFiring(false);
-					this.standardEnemyView.angelWalk();
+					this.paradiseShootingEnemyView.angelWalk();
 					this.shootingEnemyModel.setDx(this.tempDx);
 				}
 			} else if(this.shootingEnemyModel.getCurrentPosition() % 50 == 0) {
 					this.shootingEnemyModel.setFiring(true);
-					this.standardEnemyView.angelAttack();
+					this.paradiseShootingEnemyView.angelAttack();
 					this.fireRate = 0;
 					this.tempDx = this.shootingEnemyModel.getDx();
 					this.shootingEnemyModel.setDx(0);
@@ -45,7 +45,7 @@ public class ShootingEnemyController extends StandardEnemyController {
 			} 		
 		}else {
 			if(this.shootingEnemyModel.getDeathAnimationCounter() >= 60) {
-				this.standardEnemyView.getLayer().getChildren().remove(this.standardEnemyView.getImageView());
+				this.paradiseShootingEnemyView.getLayer().getChildren().remove(this.paradiseShootingEnemyView.getImageView());
 			}
 			else {
 				this.shootingEnemyModel.setDeathAnimationCounter(this.shootingEnemyModel.getDeathAnimationCounter() + 1);

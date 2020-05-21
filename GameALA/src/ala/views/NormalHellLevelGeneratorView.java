@@ -34,7 +34,7 @@ public class NormalHellLevelGeneratorView extends LevelGeneratorPatternView{
     	this.luciferView = new LuciferBasicView(getLUCIFER_LAYER(), this.normalHellLevelgeneratorModel.getLuciferModel());
     	
     	//Set up enemies components: this is just for testing, the final way should be dynamically generated.
-    	getStandardEnemyViews().add(new StandardEnemyView(getENEMIES_LAYER(), (ShootingEnemyModel)this.normalHellLevelgeneratorModel.getStandardEnemyModels().get(0)));
+    	getStandardEnemyViews().add(new ParadiseShootingEnemyView(getENEMIES_LAYER(), (ShootingEnemyModel)this.normalHellLevelgeneratorModel.getStandardEnemyModels().get(0)));
     }
 
 	

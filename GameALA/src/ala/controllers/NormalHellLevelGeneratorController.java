@@ -30,7 +30,7 @@ public class NormalHellLevelGeneratorController extends LevelGeneratorPatternCon
     	this.luciferController = new LuciferController(normalHellLevelGeneratorModel.getLuciferModel(), normalHellLevelGeneratorView.getLuciferView(), getDynamicObjectsInScene());
     	
     	//Set Up enemy controller variables: this is just for testing the final way should be automatized.
-    	getAliveCharactersInScene().add(new ShootingEnemyController((ShootingEnemyModel)(normalHellLevelGeneratorModel.getStandardEnemyModels().get(0)), normalHellLevelGeneratorView.getStandardEnemyViews().get(0), getDynamicObjectsInScene()));
+    	getAliveCharactersInScene().add(new ShootingEnemyController(normalHellLevelGeneratorModel.getStandardEnemyModels().get(0), normalHellLevelGeneratorView.getStandardEnemyViews().get(0), getDynamicObjectsInScene());
     }
     
     //Getters&Setters:
