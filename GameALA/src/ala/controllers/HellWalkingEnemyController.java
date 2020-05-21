@@ -1,5 +1,26 @@
 package ala.controllers;
 
-public class HellWalkingEnemyController {
+import java.util.List;
 
+import ala.models.HellWalkingEnemyModel;
+import ala.views.HellWalkingEnemyView;
+
+public class HellWalkingEnemyController extends StandardEnemyController {
+
+	private HellWalkingEnemyView hellWalkingEnemyView;
+		
+	public HellWalkingEnemyController(HellWalkingEnemyModel hellWalkingEnemyModel, HellWalkingEnemyView hellWalkingEnemyView, List<DynamicGameObjectController> dynamicObjectsInScene) {
+		super(hellWalkingEnemyModel, hellWalkingEnemyView, dynamicObjectsInScene);
+		this.hellWalkingEnemyView = hellWalkingEnemyView;
+		this.hellWalkingEnemyView.hellEnemyWalking();
+	}
+
+	public HellWalkingEnemyView getHellWalkingEnemyView() {
+		return hellWalkingEnemyView;
+	}
+
+	public void setHellWalkingEnemyView(HellWalkingEnemyView hellWalkingEnemyView) {
+		this.hellWalkingEnemyView = hellWalkingEnemyView;
+	}
+	
 }
