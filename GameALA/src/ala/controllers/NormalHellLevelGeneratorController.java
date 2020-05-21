@@ -4,8 +4,8 @@ import java.util.Iterator;
 
 import ala.models.LuciferModel;
 import ala.models.NormalHellLevelGeneratorModel;
-import ala.models.ShootingEnemyModel;
-import ala.models.WalkingEnemyModel;
+import ala.models.ParadiseShootingEnemyModel;
+import ala.models.ParadiseWalkingEnemyModel;
 import ala.views.NormalHellLevelGeneratorView;
 import ala.views.ParadiseShootingEnemyView;
 import ala.views.ParadiseWalkingEnemyView;
@@ -22,7 +22,7 @@ public class NormalHellLevelGeneratorController extends LevelGeneratorPatternCon
     /*Enemies, static objects and platforms variables:
     To implements by Andrei for the spawn.
    */
-  	private ShootingEnemyController shootingEnemyController;
+  	private ParadiseShootingEnemyController shootingEnemyController;
 
     public NormalHellLevelGeneratorController(NormalHellLevelGeneratorModel normalHellLevelGeneratorModel, NormalHellLevelGeneratorView normalHellLevelGeneratorView) {
     	super();
@@ -34,7 +34,7 @@ public class NormalHellLevelGeneratorController extends LevelGeneratorPatternCon
     	
     	//Set Up enemy controller variables: this is just for testing the final way should be automatized.
         //getAliveCharactersInScene().add(new ShootingEnemyController((ShootingEnemyModel)normalHellLevelGeneratorModel.getStandardEnemyModels().get(0), (ParadiseShootingEnemyView)normalHellLevelGeneratorView.getStandardEnemyViews().get(0), getDynamicObjectsInScene()));
-        getAliveCharactersInScene().add(new WalkingEnemyController((WalkingEnemyModel)normalHellLevelGeneratorModel.getStandardEnemyModels().get(0), (ParadiseWalkingEnemyView)normalHellLevelGeneratorView.getStandardEnemyViews().get(0), getDynamicObjectsInScene()));
+        getAliveCharactersInScene().add(new ParadiseWalkingEnemyController((ParadiseWalkingEnemyModel)normalHellLevelGeneratorModel.getStandardEnemyModels().get(0), (ParadiseWalkingEnemyView)normalHellLevelGeneratorView.getStandardEnemyViews().get(0), getDynamicObjectsInScene()));
 
     }
     
@@ -47,11 +47,11 @@ public class NormalHellLevelGeneratorController extends LevelGeneratorPatternCon
 		this.luciferController = luciferController;
 	}
 	
-	public ShootingEnemyController getShootingEnemyController() {
+	public ParadiseShootingEnemyController getShootingEnemyController() {
 		return shootingEnemyController;
 	}
 
-	public void setShootingEnemyController(ShootingEnemyController shootingEnemyController) {
+	public void setShootingEnemyController(ParadiseShootingEnemyController shootingEnemyController) {
 		this.shootingEnemyController = shootingEnemyController;
 	}
 
@@ -122,10 +122,10 @@ public class NormalHellLevelGeneratorController extends LevelGeneratorPatternCon
 		// move GameObjects internally
 		for(GameObjectAliveController gameObjectAliveController: getAliveCharactersInScene()) {
 		    if(gameObjectAliveController.getDynamicGameObjectModel().getType() == "Shooting Angel") {
-		    	((ShootingEnemyController)gameObjectAliveController).getStandardEnemyModel().moveEnemy();
+		    	((ParadiseShootingEnemyController)gameObjectAliveController).getStandardEnemyModel().moveEnemy();
 		    }
 		    if(gameObjectAliveController.getDynamicGameObjectModel().getType() == "Walking Angel") {
-		    	((WalkingEnemyController)gameObjectAliveController).getStandardEnemyModel().moveEnemy();
+		    	((ParadiseWalkingEnemyController)gameObjectAliveController).getStandardEnemyModel().moveEnemy();
 		    }
 		    gameObjectAliveController.getDynamicGameObjectModel().move();
 		}
@@ -139,10 +139,10 @@ public class NormalHellLevelGeneratorController extends LevelGeneratorPatternCon
 	public void enemiesAttack() {
 		for(GameObjectAliveController gameObjectAliveController: getAliveCharactersInScene()) {
 		    if(gameObjectAliveController.getDynamicGameObjectModel().getType() == "Shooting Angel") {
-		    	((ShootingEnemyController)gameObjectAliveController).fire();
+		    	((ParadiseShootingEnemyController)gameObjectAliveController).fire();
 		    }
 		    if(gameObjectAliveController.getDynamicGameObjectModel().getType() == "Walking Angel") {
-		    	((WalkingEnemyController)gameObjectAliveController).walkingEnemyAttack();
+		    	((ParadiseWalkingEnemyController)gameObjectAliveController).walkingEnemyAttack();
 		    }
 		}
 	}
@@ -220,7 +220,7 @@ public class NormalHellLevelGeneratorController extends LevelGeneratorPatternCon
 						     if( luciferController.getGameObjectModel().getHitBox().checkCollision(aliveCharacterHitted.getGameObjectModel().getHitBox()) && aliveCharacterHitted.getGameObjectAliveModel().isAlive()) { 
 						    	 System.out.println(aliveCharacterHitted.getGameObjectModel().getType() + "Is Hit by " + luciferController.getGameObjectModel().getType());
 							     if(aliveCharacterHitted.getGameObjectAliveModel().getType() == "Walking Angel") {
-							    	 ((WalkingEnemyController)aliveCharacterHitted).setAttack(true);
+							    	 ((ParadiseWalkingEnemyController)aliveCharacterHitted).setAttack(true);
 							     }
 						    	 luciferController.gettingDamaged(aliveCharacterHitted.getGameObjectModel().getDamageOnContact());
 						     }

@@ -3,7 +3,7 @@ package ala.views;
 import java.util.List;
 import ala.models.DrawLevelModel;
 import ala.models.PlatformModel;
-import ala.models.ShootingEnemyModel;
+import ala.models.ParadiseShootingEnemyModel;
 import ala.views.ParadiseShootingEnemyView;
 import javafx.scene.layout.Pane;
 
@@ -35,7 +35,7 @@ public class DrawLevelView {
     for(int i=0; i<this.drawLevelModel.getAliveCharactersInSceneModels().size();i++) {
     		switch(this.drawLevelModel.getAliveCharactersInSceneModels().get(i).getType()) {
     		case "Shooting Angel":
-    			this.aliveCharactersInSceneViews.add(new ParadiseShootingEnemyView(this.enemiesPane,(ShootingEnemyModel)(this.drawLevelModel.getAliveCharactersInSceneModels().get(i))));
+    			this.aliveCharactersInSceneViews.add(new ParadiseShootingEnemyView(this.enemiesPane,(ParadiseShootingEnemyModel)(this.drawLevelModel.getAliveCharactersInSceneModels().get(i))));
     			break;
     		//ecc... for all enemies
     			

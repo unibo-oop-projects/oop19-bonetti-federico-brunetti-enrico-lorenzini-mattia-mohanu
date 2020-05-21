@@ -19,7 +19,7 @@ public class NormalParadiseLevelGeneratorController extends LevelGeneratorPatter
     /*Enemies, static objects and platforms variables:
     To implements by Andrei for the spawn.
    */
-  	private ShootingEnemyController shootingEnemyController;
+  	private ParadiseShootingEnemyController shootingEnemyController;
 
     public NormalParadiseLevelGeneratorController(NormalParadiseLevelGeneratorModel normalParadiseLevelGeneratorModel, NormalParadiseLevelGeneratorView normalParadiseLevelGeneratorView) {
     	super();
@@ -34,7 +34,7 @@ public class NormalParadiseLevelGeneratorController extends LevelGeneratorPatter
     }
     
     //Getters&Setters:
-	public ShootingEnemyController getShootingEnemyController() {
+	public ParadiseShootingEnemyController getShootingEnemyController() {
 		return shootingEnemyController;
 	}
 
@@ -62,7 +62,7 @@ public class NormalParadiseLevelGeneratorController extends LevelGeneratorPatter
 		this.luciferFlyController = luciferFlyController;
 	}
 
-	public void setShootingEnemyController(ShootingEnemyController shootingEnemyController) {
+	public void setShootingEnemyController(ParadiseShootingEnemyController shootingEnemyController) {
 		this.shootingEnemyController = shootingEnemyController;
 	}
 
@@ -132,7 +132,7 @@ public class NormalParadiseLevelGeneratorController extends LevelGeneratorPatter
 		// move GameObjects internally
 		for(GameObjectAliveController gameObjectAliveController: getAliveCharactersInScene()) {
 		    if(gameObjectAliveController.getDynamicGameObjectModel().getType() == "Shooting Angel") {
-		    	((ShootingEnemyController)gameObjectAliveController).getStandardEnemyModel().moveEnemy();
+		    	((ParadiseShootingEnemyController)gameObjectAliveController).getStandardEnemyModel().moveEnemy();
 		    }
 		    gameObjectAliveController.getDynamicGameObjectModel().move();
 		}
@@ -146,7 +146,7 @@ public class NormalParadiseLevelGeneratorController extends LevelGeneratorPatter
 	public void enemiesAttack() {
 		for(GameObjectAliveController gameObjectAliveController: getAliveCharactersInScene()) {
 		    if(gameObjectAliveController.getDynamicGameObjectModel().getType() == "Shooting Angel") {
-		    	((ShootingEnemyController)gameObjectAliveController).fire();
+		    	((ParadiseShootingEnemyController)gameObjectAliveController).fire();
 		    }
 		}
 	}

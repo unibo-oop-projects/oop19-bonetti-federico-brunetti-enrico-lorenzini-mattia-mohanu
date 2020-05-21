@@ -36,7 +36,7 @@ public class DrawLevelModel  {
 	                    	staticObjectsInSceneModels.add(new PlatformModel(j*60,i*60));
 	                        break;
 	                    case '2':	//spawn shooting enemy chunk
-	                    	aliveCharactersInSceneModels.add(new ShootingEnemyModel(j*60,i*60,0));
+	                    	aliveCharactersInSceneModels.add(new ParadiseShootingEnemyModel(j*60,i*60,0));
 	                        break;
 	                        //ecc...
 	                }

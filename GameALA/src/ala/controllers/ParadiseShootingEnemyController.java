@@ -2,19 +2,19 @@ package ala.controllers;
 
 import java.util.List;
 import ala.models.ArrowModel;
-import ala.models.ShootingEnemyModel;
+import ala.models.ParadiseShootingEnemyModel;
 import ala.views.ArrowView;
 import ala.views.ParadiseShootingEnemyView;
 
-public class ShootingEnemyController extends StandardEnemyController {
+public class ParadiseShootingEnemyController extends StandardEnemyController {
 	
-	private ShootingEnemyModel shootingEnemyModel;
+	private ParadiseShootingEnemyModel shootingEnemyModel;
 	private ParadiseShootingEnemyView paradiseShootingEnemyView;
 	
 	private int fireRate;
 	private double tempDx;
 
-	public ShootingEnemyController(ShootingEnemyModel shootingEnemyModel, ParadiseShootingEnemyView paradiseShootingEnemyView, List<DynamicGameObjectController> dynamicObjectsInScene) {
+	public ParadiseShootingEnemyController(ParadiseShootingEnemyModel shootingEnemyModel, ParadiseShootingEnemyView paradiseShootingEnemyView, List<DynamicGameObjectController> dynamicObjectsInScene) {
 		super(shootingEnemyModel, paradiseShootingEnemyView, dynamicObjectsInScene);
 		this.shootingEnemyModel = shootingEnemyModel;
 		this.paradiseShootingEnemyView = paradiseShootingEnemyView;

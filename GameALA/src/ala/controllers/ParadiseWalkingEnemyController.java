@@ -2,17 +2,17 @@ package ala.controllers;
 
 import java.util.List;
 
-import ala.models.WalkingEnemyModel;
+import ala.models.ParadiseWalkingEnemyModel;
 import ala.views.ParadiseWalkingEnemyView;
 
-public class WalkingEnemyController extends StandardEnemyController {
+public class ParadiseWalkingEnemyController extends StandardEnemyController {
 	
 	private ParadiseWalkingEnemyView paradiseWalkingEnemyView;
 	
 	private boolean attack;
 	private int counter;
 		
-	public WalkingEnemyController(WalkingEnemyModel walkingEnemyModel, ParadiseWalkingEnemyView paradiseWalkingEnemyView, List<DynamicGameObjectController> dynamicObjectsInScene) {
+	public ParadiseWalkingEnemyController(ParadiseWalkingEnemyModel walkingEnemyModel, ParadiseWalkingEnemyView paradiseWalkingEnemyView, List<DynamicGameObjectController> dynamicObjectsInScene) {
 		super(walkingEnemyModel, paradiseWalkingEnemyView, dynamicObjectsInScene);
 		this.paradiseWalkingEnemyView = paradiseWalkingEnemyView;
 		this.paradiseWalkingEnemyView.archangelWalk();
