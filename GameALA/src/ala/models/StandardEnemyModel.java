@@ -4,9 +4,6 @@ public class StandardEnemyModel extends GameObjectAliveModel{
 	
 	private static final double WIDTH = 64;
 	private static final double HEIGHT = 128;
-	private static final double DX = 2;
-	private static final double DY = 0;
-	private static final double DR = 0;
 	private static final double MAX_DISTANCE = 100;
 	private static final int STANDARD_DEATH_ANIMATION_COUNTER_VALUE = 0;
 	private int deathAnimationCounter;
@@ -15,8 +12,8 @@ public class StandardEnemyModel extends GameObjectAliveModel{
 	private boolean firing;
 	private boolean hitting;
 	
-	public StandardEnemyModel(double x, double y, double r, String type, double health, double damageOnContact) {
-		super(x, y, r, type, WIDTH, HEIGHT, DX, DY, DR, health, damageOnContact);
+	public StandardEnemyModel(double x, double y, double r, double dx, double dy, double dr, String type, double health, double damageOnContact) {
+		super(x, y, r, type, WIDTH, HEIGHT, dx, dy, dr, health, damageOnContact);
 		
 		this.deathAnimationCounter = STANDARD_DEATH_ANIMATION_COUNTER_VALUE;
 		
