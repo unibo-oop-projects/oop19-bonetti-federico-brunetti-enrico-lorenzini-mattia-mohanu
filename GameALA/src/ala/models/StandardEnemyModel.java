@@ -27,13 +27,13 @@ public class StandardEnemyModel extends GameObjectAliveModel{
 			if(this.getDx() < 0) {
 				this.currentPosition--;
 				if(this.currentPosition < -MAX_DISTANCE) {
-					this.setDx(dx);
+					this.setDx(this.dx);
 				}
 			} 
 			else if(this.getDx() > 0) {
 				this.currentPosition++;
 				if(this.currentPosition > MAX_DISTANCE) {
-					this.setDx(-dx);
+					this.setDx(-this.dx);
 				}
 			}
 		}

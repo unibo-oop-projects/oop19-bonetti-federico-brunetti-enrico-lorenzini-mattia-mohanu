@@ -5,6 +5,7 @@ import java.util.List;
 import ala.models.DrawLevelModel;
 import ala.models.ShootingEnemyModel;
 import ala.views.DrawLevelView;
+import ala.views.ParadiseShootingEnemyView;
 import ala.views.StandardEnemyView;
 
 public class DrawLevelController {
@@ -33,7 +34,7 @@ public class DrawLevelController {
 	    		case "Shooting Angel":
 	    			this.aliveCharactersInSceneControllers.add(
 	    					new ShootingEnemyController((ShootingEnemyModel)(this.drawLevelModel.getAliveCharactersInSceneModels().get(i)),
-	    					(StandardEnemyView)(this.drawLevelView.getAliveCharactersInSceneViews().get(i)),
+	    					(ParadiseShootingEnemyView)(this.drawLevelView.getAliveCharactersInSceneViews().get(i)),
 	    					this.dynamicObjectsInScene));
 	    			break;
 	    		//ecc... for all enemies
