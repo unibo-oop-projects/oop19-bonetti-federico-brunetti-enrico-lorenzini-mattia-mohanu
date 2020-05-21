@@ -12,7 +12,7 @@ public class HellShootingEnemyController extends StandardEnemyController {
 	private static final double R = 0;
 	private static final double DX = 2;
 	private static final double DY = 0;
-	private static final double DAMAGE_ON_CONTACT = 5;
+	private static final double FIREBALL_DAMAGE_ON_CONTACT = 5;
 
 	private HellShootingEnemyModel hellShootingEnemyModel;
 	private HellShootingEnemyView hellShootingEnemyView;
@@ -32,10 +32,10 @@ public class HellShootingEnemyController extends StandardEnemyController {
 			if(this.fireRate == 0) {
 				FireBallModel fireballModel;
 				if(x <= this.hellShootingEnemyModel.getX()) {
-					fireballModel = new FireBallModel(this.getStandardEnemyModel().getX(), this.getStandardEnemyModel().getY() + this.getStandardEnemyModel().getHeight() / 2, R, -DX, DY, DAMAGE_ON_CONTACT);
+					fireballModel = new FireBallModel(this.getStandardEnemyModel().getX(), this.getStandardEnemyModel().getY() + this.getStandardEnemyModel().getHeight() / 2, R, -DX, DY, FIREBALL_DAMAGE_ON_CONTACT);
 					
 				} else {
-					fireballModel = new FireBallModel(this.getStandardEnemyModel().getX(), this.getStandardEnemyModel().getY() + this.getStandardEnemyModel().getHeight() / 2, R, DX, DY, DAMAGE_ON_CONTACT);
+					fireballModel = new FireBallModel(this.getStandardEnemyModel().getX(), this.getStandardEnemyModel().getY() + this.getStandardEnemyModel().getHeight() / 2, R, DX, DY, FIREBALL_DAMAGE_ON_CONTACT);
 				}
 				FireBallView fireballView = new FireBallView(this.getStandardEnemyView().getLayer(), fireballModel);
 				getDynamicObjectsInScene().add(new FireBallController(fireballModel, fireballView));

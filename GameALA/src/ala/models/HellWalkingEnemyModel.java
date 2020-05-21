@@ -12,4 +12,8 @@ public class HellWalkingEnemyModel extends StandardEnemyModel {
 	public HellWalkingEnemyModel(double x, double y, double r) {
 		super(x, y, r, DX, DY, DR, TYPE, HEALTH, DAMAGE_ON_CONTACT);
 	}
+	
+	public HellWalkingEnemyModel(double x, double y, double r, double dx, double dy, double dr, String type, double health, double damageOnContact) {
+		super(x, y, r, dx, dy, dr, type, health, damageOnContact);
+	}
 }
