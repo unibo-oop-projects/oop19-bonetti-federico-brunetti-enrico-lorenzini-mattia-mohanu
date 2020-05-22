@@ -4,10 +4,8 @@ import java.util.List;
 
 import ala.models.FireBallModel;
 import ala.models.PurgatoryShootingEnemyModel;
-import ala.models.PurgatoryShootingMiniBossModel;
 import ala.views.FireBallView;
 import ala.views.PurgatoryShootingEnemyView;
-import ala.views.PurgatoryShootingMiniBossView;
 
 public class PurgatoryShootingEnemyController extends StandardEnemyController {
 
@@ -29,51 +27,6 @@ public class PurgatoryShootingEnemyController extends StandardEnemyController {
 		this.purgatoryShootingEnemyView.purgatoryEnemyShooting();
 	}
 	
-	public PurgatoryShootingEnemyController(PurgatoryShootingMiniBossModel purgatoryShootingMiniBossModel, PurgatoryShootingMiniBossView purgatoryShootingMiniBossView, List<DynamicGameObjectController> dynamicObjectsInScene) {
-		super(purgatoryShootingMiniBossModel, purgatoryShootingMiniBossView, dynamicObjectsInScene);
-		this.fireRate = 0;
-	}
-	
-	public static double getR() {
-		return R;
-	}
-
-	public static double getDx() {
-		return DX;
-	}
-
-	public static double getDy() {
-		return DY;
-	}
-
-	public static double getFireballDamageOnContact() {
-		return FIREBALL_DAMAGE_ON_CONTACT;
-	}
-
-	public PurgatoryShootingEnemyModel getPurgatoryShootingEnemyModel() {
-		return purgatoryShootingEnemyModel;
-	}
-
-	public PurgatoryShootingEnemyView getPurgatoryShootingEnemyView() {
-		return purgatoryShootingEnemyView;
-	}
-
-	public int getFireRate() {
-		return fireRate;
-	}
-
-	public void setPurgatoryShootingEnemyModel(PurgatoryShootingEnemyModel purgatoryShootingEnemyModel) {
-		this.purgatoryShootingEnemyModel = purgatoryShootingEnemyModel;
-	}
-
-	public void setPurgatoryShootingEnemyView(PurgatoryShootingEnemyView purgatoryShootingEnemyView) {
-		this.purgatoryShootingEnemyView = purgatoryShootingEnemyView;
-	}
-
-	public void setFireRate(int fireRate) {
-		this.fireRate = fireRate;
-	}
-
 	public void fire(double x, double y) {
 		if(this.purgatoryShootingEnemyModel.isAlive()) {
 			if(this.fireRate == 0) {
