@@ -7,6 +7,7 @@ import javafx.scene.layout.Pane;
 public class ParadiseShootingMiniBossView extends StandardEnemyView {
 
 	private static final Image PARADISE_MINI_BOSS_SHOOTING = new Image(HellShootingMiniBossView.class.getResource( "/HellEnemy3.gif").toExternalForm());
+	private static final Image PARADISE_MINI_BOSS_SHOOTING_ATTACK = new Image(HellShootingMiniBossView.class.getResource( "/HellEnemy3.gif").toExternalForm());
 
 	private Pane layer;
 	
@@ -26,8 +27,16 @@ public class ParadiseShootingMiniBossView extends StandardEnemyView {
 	public static Image getParadiseMiniBossShooting() {
 		return PARADISE_MINI_BOSS_SHOOTING;
 	}
+	
+	public static Image getParadiseMiniBossShootingAttack() {
+		return PARADISE_MINI_BOSS_SHOOTING_ATTACK;
+	}
 
 	public void paradiseMiniBossShooting() {
     	this.getImageView().setImage(PARADISE_MINI_BOSS_SHOOTING);
+    }
+	
+	public void paradiseMiniBossShootingAttack() {
+    	this.getImageView().setImage(PARADISE_MINI_BOSS_SHOOTING_ATTACK);
     }
 }

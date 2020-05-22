@@ -2,9 +2,13 @@ package ala.controllers;
 
 import java.util.List;
 import ala.models.ArrowModel;
+import ala.models.HellShootingMiniBossModel;
 import ala.models.ParadiseShootingEnemyModel;
+import ala.models.ParadiseShootingMiniBossModel;
 import ala.views.ArrowView;
+import ala.views.HellShootingMiniBossView;
 import ala.views.ParadiseShootingEnemyView;
+import ala.views.ParadiseShootingMiniBossView;
 
 public class ParadiseShootingEnemyController extends StandardEnemyController {
 	
@@ -23,6 +27,43 @@ public class ParadiseShootingEnemyController extends StandardEnemyController {
 		this.paradiseShootingEnemyView.angelWalk();
 	}
 	
+	public ParadiseShootingEnemyController(ParadiseShootingMiniBossModel paradiseShootingMiniBossModel, ParadiseShootingMiniBossView paradiseShootingMiniBossView, List<DynamicGameObjectController> dynamicObjectsInScene) {
+		super(paradiseShootingMiniBossModel, paradiseShootingMiniBossView, dynamicObjectsInScene);
+		this.fireRate = 0;
+	}
+	
+	public ParadiseShootingEnemyModel getShootingEnemyModel() {
+		return shootingEnemyModel;
+	}
+
+	public ParadiseShootingEnemyView getParadiseShootingEnemyView() {
+		return paradiseShootingEnemyView;
+	}
+
+	public int getFireRate() {
+		return fireRate;
+	}
+
+	public double getTempDx() {
+		return tempDx;
+	}
+
+	public void setShootingEnemyModel(ParadiseShootingEnemyModel shootingEnemyModel) {
+		this.shootingEnemyModel = shootingEnemyModel;
+	}
+
+	public void setParadiseShootingEnemyView(ParadiseShootingEnemyView paradiseShootingEnemyView) {
+		this.paradiseShootingEnemyView = paradiseShootingEnemyView;
+	}
+
+	public void setFireRate(int fireRate) {
+		this.fireRate = fireRate;
+	}
+
+	public void setTempDx(double tempDx) {
+		this.tempDx = tempDx;
+	}
+
 	public void fire() {
 		if(this.shootingEnemyModel.isAlive()) {
 			if(this.shootingEnemyModel.isFiring()) {

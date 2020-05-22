@@ -3,7 +3,9 @@ package ala.controllers;
 import java.util.List;
 
 import ala.models.ParadiseWalkingEnemyModel;
+import ala.models.ParadiseWalkingMiniBossModel;
 import ala.views.ParadiseWalkingEnemyView;
+import ala.views.ParadiseWalkingMiniBossView;
 
 public class ParadiseWalkingEnemyController extends StandardEnemyController {
 	
@@ -18,6 +20,10 @@ public class ParadiseWalkingEnemyController extends StandardEnemyController {
 		this.paradiseWalkingEnemyView.archangelWalk();
 		this.attack = false;
 		this.counter = 0;
+	}
+	
+	public ParadiseWalkingEnemyController(ParadiseWalkingMiniBossModel paradiseWalkingMiniBossModel, ParadiseWalkingMiniBossView paradiseWalkingMiniBossView, List<DynamicGameObjectController> dynamicObjectsInScene) {
+		super(paradiseWalkingMiniBossModel, paradiseWalkingMiniBossView, dynamicObjectsInScene);
 	}
 	
 	public void walkingEnemyAttack() {
