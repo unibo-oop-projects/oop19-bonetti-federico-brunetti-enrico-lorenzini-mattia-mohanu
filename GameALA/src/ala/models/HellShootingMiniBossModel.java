@@ -1,6 +1,6 @@
 package ala.models;
 
-public class HellShootingMiniBossModel extends HellWalkingEnemyModel {
+public class HellShootingMiniBossModel extends HellShootingEnemyModel {
 
 	private static final String TYPE = "Shooting Hell Mini Boss";
 	private static final double HEALTH = 20;

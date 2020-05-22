@@ -3,7 +3,9 @@ package ala.controllers;
 import java.util.List;
 
 import ala.models.HellWalkingEnemyModel;
+import ala.models.HellWalkingMiniBossModel;
 import ala.views.HellWalkingEnemyView;
+import ala.views.HellWalkingMiniBossView;
 
 public class HellWalkingEnemyController extends StandardEnemyController {
 
@@ -13,6 +15,10 @@ public class HellWalkingEnemyController extends StandardEnemyController {
 		super(hellWalkingEnemyModel, hellWalkingEnemyView, dynamicObjectsInScene);
 		this.hellWalkingEnemyView = hellWalkingEnemyView;
 		this.hellWalkingEnemyView.hellEnemyWalking();
+	}
+	
+	public HellWalkingEnemyController(HellWalkingMiniBossModel hellWalkingMiniBossModel, HellWalkingMiniBossView hellWalkingMiniBossView, List<DynamicGameObjectController> dynamicObjectsInScene) {
+		super(hellWalkingMiniBossModel, hellWalkingMiniBossView, dynamicObjectsInScene);
 	}
 
 	public HellWalkingEnemyView getHellWalkingEnemyView() {
