@@ -6,6 +6,7 @@ import javafx.animation.PathTransition;
 import javafx.animation.TranslateTransition;
 import javafx.scene.image.Image;
 import javafx.scene.layout.Pane;
+import javafx.scene.shape.CubicCurveTo;
 import javafx.scene.shape.LineTo;
 import javafx.scene.shape.MoveTo;
 import javafx.scene.shape.Path;
@@ -51,6 +52,14 @@ public class CainoView implements Boss {
 					e.printStackTrace();
 				}
 				transition.stop();
+				
+				cainoGoToBattlefield();
+				try {
+					Thread.sleep(2000);
+				} catch (InterruptedException e) {
+					e.printStackTrace();
+				}
+				pathTransition.stop();
 			}
 		};
 	}
@@ -69,7 +78,7 @@ public class CainoView implements Boss {
 	   	pathTransition.setCycleCount(1);
 	    
 	   	path1.getElements().add(new MoveTo(this.cainoModel.getX(), this.cainoModel.getY()));
-	   	path1.getElements().add(new LineTo(0, 0));
+	   	path1.getElements().add(new CubicCurveTo(240f, 230f, 500f, 340f, 600, 50f));
 	    
 	    pathTransition.setPath(path1);
 	    	
