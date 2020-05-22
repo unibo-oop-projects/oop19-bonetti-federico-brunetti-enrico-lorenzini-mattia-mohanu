@@ -1,13 +1,22 @@
 package ala.models;
 
-public class CainoModel {
-	private static final String CAINO_TYPE = "Michele";
-	private static final double CAINO_HEIGHT = 100;
-	private static final double CAINO_WIDTH = 256;
+public class CainoModel extends GameObjectAliveModel {
+	private static final String CAINO_TYPE = "Caino";
+	private static final double CAINO_HEIGHT = 142;
+	private static final double CAINO_WIDTH = 100;
 	private static final double CAINO_D = 0;
 	private static final double CAINO_ROTATION = 0;
 	private static final double CAINO_MAX_HEALTH = 500;
 	private static final double CAINO_ON_CONTACT = 0;
 	
+	private MoonModel moonModel;
 	
+	public CainoModel(double x, double y, MoonModel moonModel) {
+		super(x, y, CAINO_ROTATION , CAINO_TYPE, CAINO_WIDTH, CAINO_HEIGHT, CAINO_D, CAINO_D, CAINO_D, CAINO_MAX_HEALTH, CAINO_ON_CONTACT);
+		this.moonModel = moonModel;
+	}
+	
+	public MoonModel getMoonModel() {
+		return moonModel;
+	}
 }
