@@ -79,13 +79,14 @@ public class MicheleView implements Boss{
 				}
 
     			transition.stop();
-    			while(true) {
-    				//rand = random.nextInt(2);
-    				rand = 0;
+    			while(micheleModel.isAlive()) {
+    				rand = random.nextInt(2);
     				
     				switch(rand) {
     					case 0:
-    		    			micheleGoLeftFirstTime();
+    						if(micheleModel.isAlive()) {
+    							micheleGoLeftFirstTime();
+    						}
 
     		    			try {
     							Thread.sleep(1000);
@@ -96,9 +97,11 @@ public class MicheleView implements Boss{
     		    	
     		    			pTransition.stop();
     						
-    	        			movingMichele();
-    	        			setFireAttackRunning(true);
-    	        			fireCounter();
+    		    			if(micheleModel.isAlive()) {
+    		    				movingMichele();
+    	        				setFireAttackRunning(true);
+    	        				fireCounter();
+    		    			}
     	        			
     	    				try {
     							Thread.sleep(4020);
@@ -107,8 +110,10 @@ public class MicheleView implements Boss{
     							e.printStackTrace();
     						}
     	    				
-    	    				setFireAttackRunning(false);
-    	    				micheleFromLeftToCenter();
+    	    				if(micheleModel.isAlive()) {
+    	    					setFireAttackRunning(false);
+    	    					micheleFromLeftToCenter();
+    	    				}
     	    				
     	    				try {
     							Thread.sleep(1000);
@@ -119,8 +124,10 @@ public class MicheleView implements Boss{
     	    				
     						break;
     					case 1:
-    	    				micheleSwordAttack();
-    	    				
+    						if(micheleModel.isAlive()) {
+    							micheleSwordAttack();
+    						}
+    						
     	    				try {
     							Thread.sleep(6000);
     						} catch (InterruptedException e) {
@@ -142,7 +149,7 @@ public class MicheleView implements Boss{
 			public void run() {
 				int rand;
 				while(isFireAttacksRunning()) {
-					
+
 					rand = random.nextInt(3);
 					try {
 						TimeUnit.SECONDS.sleep(rand);
@@ -150,7 +157,7 @@ public class MicheleView implements Boss{
 						// TODO Auto-generated catch block
 						e.printStackTrace(); 
 					}
-					if(isFireAttacksRunning()) {
+					if(isFireAttacksRunning() && micheleModel.isAlive()) {
 						micheleFire();
 					
 						try {
@@ -162,11 +169,19 @@ public class MicheleView implements Boss{
 					
 						transition.stop();
 					}
-					micheleCalmPose();
+
+					if(micheleModel.isAlive()) {
+						micheleCalmPose();
+					}
 				}
 			}
 		};
 		thread2.start();
+	}
+	
+	public void stop() {
+		pTransition.stop();
+		transition.stop();
 	}
 	
 	public void enterStageMichelePath(){
