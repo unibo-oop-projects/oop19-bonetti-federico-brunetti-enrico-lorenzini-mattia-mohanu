@@ -5,10 +5,10 @@ public class BossPurgatoryLevelGeneratorModel extends NormalPurgatoryLevelGenera
 	
 	//Inferno Boss static variables:
 	private final static double CAINO_SPAWN_X = 640;
-	private final static double CAINO_SPAWN_Y = -100;
+	private final static double CAINO_SPAWN_Y = -200;
 	
 	private final static double MOON_SPAWN_X = 0;
-	private final static double MOON_SPAWN_Y = -142;
+	private final static double MOON_SPAWN_Y = -100;
 
 	private CainoModel cainoModel;
 	

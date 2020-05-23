@@ -1,7 +1,6 @@
 package ala.views;
 
 import ala.models.CainoModel;
-import ala.models.MoonModel;
 import javafx.animation.PathTransition;
 import javafx.animation.TranslateTransition;
 import javafx.scene.image.Image;
@@ -21,6 +20,7 @@ public class CainoView implements Boss {
 	
 	private Thread thread;
 	private TranslateTransition transition;
+	private TranslateTransition moonTransition;
 	private Pane cainoLayer;
 	private PathTransition pathTransition;
 	private Path path1;
@@ -34,40 +34,46 @@ public class CainoView implements Boss {
 		this.caino = new CainoVisualEntity(cainoLayer, imgCainoCalmPoseLeft, cainoModel);
 		this.cainoLayer = cainoLayer;
 		this.cainoModel = cainoModel;
-		
+
 		this.pathTransition = new PathTransition();
 		this.path1 = new Path();
 		this.transition = new TranslateTransition();
-		
+		this.moonTransition = new TranslateTransition();
+
 		this.moonView = moonView;
-		
+
 		run();
 	}
-	
+
 	@Override
 	public void run() {
 		thread = new Thread() {
 			public void run() {
 				cainoEnterWithMoon();
-				System.out.println("aaaaaa");
 				try {
-					Thread.sleep(2000);
+					Thread.sleep(4000);
 				} catch (InterruptedException e) {
+					// TODO Auto-generated catch block
 					e.printStackTrace();
 				}
-				transition.stop();
 			}
 		};
-		thread.run();
+		thread.start();
 	}
 	
+
 	public void cainoEnterWithMoon() {
 		transition.setNode(getCainoLayer());
-	   	transition.setDuration(Duration.millis(1000));
+	   	transition.setDuration(Duration.millis(4000));
 	   	transition.setToY(+100);
 	   	transition.play();
+	   	
+	   	moonTransition.setNode(moonView.getLayer());
+	   	moonTransition.setDuration(Duration.millis(4000));
+	   	moonTransition.setToY(+100);
+	   	moonTransition.play();
 	}
-	
+
 	public void cainoGoToBattlefield() {
 		pathTransition.setNode(getCainoLayer());
 	   	pathTransition.setDuration(Duration.millis(4000));
@@ -98,6 +104,5 @@ public class CainoView implements Boss {
 	public void setCainoLayer(Pane cainoLayer) {
 		this.cainoLayer = cainoLayer;
 	}
-	
 	
 }

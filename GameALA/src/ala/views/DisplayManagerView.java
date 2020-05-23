@@ -196,7 +196,7 @@ public class DisplayManagerView {
 				currentDisplayed.setScene(gameDemoLevelScene);
 				demoBossFightController.createGameLoop();
 				
-				level.setCurrentLevel(levelButtonList.indexOf(level3));
+				level.setCurrentLevel(levelButtonList.indexOf(level4));
 				this.unlock();
 			});
 			

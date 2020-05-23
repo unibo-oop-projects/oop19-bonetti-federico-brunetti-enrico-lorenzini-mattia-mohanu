@@ -1,5 +1,6 @@
 package ala.views;
 
+
 import ala.models.BossPurgatoryLevelGeneratorModel;
 import javafx.scene.Group;
 import javafx.scene.Scene;
@@ -18,22 +19,21 @@ public class BossPurgatoryLevelGeneratorView extends NormalPurgatoryLevelGenerat
 	
 	private CainoView cainoView;
 	
-	//private GameObjectModel gameObjectModel;SHOULD USE THIS!
+	private BossPurgatoryLevelGeneratorModel bossPurgatoryLevelGeneratorModel;
 	//Cerbero Model Variables:
-	
-	
+    private ParadiseBossBackgroundView paradiseBossBackgroundView;
+    
 	//Constructor:
 	public BossPurgatoryLevelGeneratorView(Group sceneRoot, Scene levelScene, Stage stage, Scene menuScene, BossPurgatoryLevelGeneratorModel purgatoryGameBossLevelModel) {
 		super(sceneRoot, levelScene, stage, menuScene, purgatoryGameBossLevelModel);
-		
-		cainoView = new CainoView(BOSS_LAYER, purgatoryGameBossLevelModel.getCainoModel(), new MoonView(MOON_LAYER, purgatoryGameBossLevelModel.getCainoModel().getMoonModel()), new BossHealthView(CAINO_HEALTH_LAYER, HEALTH_BAR_X, HEALTH_BAR_Y));
-		
-		//Va in cerbero this.healthBarr = new BossHealthModel(HEALTH_CERBERO_LAYER ,100, 50);
-		sceneRoot.getChildren().add( BOSS_LAYER);
+
+		this.cainoView = new CainoView(BOSS_LAYER, purgatoryGameBossLevelModel.getCainoModel(), new MoonView(MOON_LAYER, purgatoryGameBossLevelModel.getCainoModel().getMoonModel()), new BossHealthView(CAINO_HEALTH_LAYER, HEALTH_BAR_X, HEALTH_BAR_Y));
+
+		//paradiseBossBackgroundView = new ParadiseBossBackgroundView(getBACKGROUND_LAYER(), bossPurgatoryLevelGeneratorModel.getBackgroundPatternModel());
+
 		sceneRoot.getChildren().add( CAINO_HEALTH_LAYER);
 		sceneRoot.getChildren().add( MOON_LAYER);
-
-		
+		sceneRoot.getChildren().add( BOSS_LAYER);
 	}
 
 	
@@ -68,6 +68,11 @@ public class BossPurgatoryLevelGeneratorView extends NormalPurgatoryLevelGenerat
 
 	public CainoView getCainoView() {
 		return cainoView;
+	}
+
+
+	public BossPurgatoryLevelGeneratorModel getBossPurgatoryLevelGeneratorModel() {
+		return bossPurgatoryLevelGeneratorModel;
 	}
 
 	
