@@ -1,15 +1,21 @@
 package ala.models;
 
-public class BossPurgatoryLevelGeneratorModel extends LevelGeneratorPatternModel{
+public class BossPurgatoryLevelGeneratorModel extends NormalPurgatoryLevelGeneratorModel {
 	//Attributes:
 	
 	//Inferno Boss static variables:
-	private final static double CAINO_SPAWN_X = 1200;
-	private final static double CAINO_SPAWN_Y = 250;
+	private final static double CAINO_SPAWN_X = 640;
+	private final static double CAINO_SPAWN_Y = -100;
+	
+	private final static double MOON_SPAWN_X = 0;
+	private final static double MOON_SPAWN_Y = -100;
 
+	private CainoModel caino;
+	
 	//Constructor:
 	public BossPurgatoryLevelGeneratorModel() {
 		super();
+		caino = new CainoModel(CAINO_SPAWN_X, CAINO_SPAWN_Y, new MoonModel(MOON_SPAWN_X, MOON_SPAWN_Y));
 	}
 
 	//Getters&Setters:
@@ -20,6 +26,9 @@ public class BossPurgatoryLevelGeneratorModel extends LevelGeneratorPatternModel
 	public static double getCainoSpawnY() {
 		return CAINO_SPAWN_Y;
 	}
-	
+
+	public CainoModel getCaino() {
+		return caino;
+	}
 
 }
