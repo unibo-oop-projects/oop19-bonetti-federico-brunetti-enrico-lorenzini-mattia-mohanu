@@ -1,12 +1,10 @@
 package ala.views;
 
 import ala.models.CainoModel;
-import ala.models.MoonModel;
 import javafx.animation.PathTransition;
 import javafx.animation.TranslateTransition;
 import javafx.scene.image.Image;
 import javafx.scene.layout.Pane;
-import javafx.scene.shape.CubicCurveTo;
 import javafx.scene.shape.LineTo;
 import javafx.scene.shape.MoveTo;
 import javafx.scene.shape.Path;
@@ -22,6 +20,7 @@ public class CainoView implements Boss {
 	
 	private Thread thread;
 	private TranslateTransition transition;
+	private TranslateTransition moonTransition;
 	private Pane cainoLayer;
 	private PathTransition pathTransition;
 	private Path path1;
@@ -33,44 +32,48 @@ public class CainoView implements Boss {
 	
 	public CainoView(Pane cainoLayer, CainoModel cainoModel, MoonView moonView, BossHealthView cerberoHealthBar) {
 		this.caino = new CainoVisualEntity(cainoLayer, imgCainoCalmPoseLeft, cainoModel);
-		this.cainoModel = cainoModel;
 		this.cainoLayer = cainoLayer;
+		this.cainoModel = cainoModel;
+
 		this.pathTransition = new PathTransition();
 		this.path1 = new Path();
-		
+		this.transition = new TranslateTransition();
+		this.moonTransition = new TranslateTransition();
+
 		this.moonView = moonView;
+
+		run();
 	}
-	
+
 	@Override
 	public void run() {
 		thread = new Thread() {
 			public void run() {
 				cainoEnterWithMoon();
 				try {
-					Thread.sleep(2000);
+					Thread.sleep(4000);
 				} catch (InterruptedException e) {
+					// TODO Auto-generated catch block
 					e.printStackTrace();
 				}
-				transition.stop();
-				
-				cainoGoToBattlefield();
-				try {
-					Thread.sleep(2000);
-				} catch (InterruptedException e) {
-					e.printStackTrace();
-				}
-				pathTransition.stop();
 			}
 		};
+		thread.start();
 	}
 	
+
 	public void cainoEnterWithMoon() {
 		transition.setNode(getCainoLayer());
-	   	transition.setDuration(Duration.millis(1000));
+	   	transition.setDuration(Duration.millis(4000));
 	   	transition.setToY(+100);
 	   	transition.play();
+	   	
+	   	moonTransition.setNode(moonView.getLayer());
+	   	moonTransition.setDuration(Duration.millis(4000));
+	   	moonTransition.setToY(+100);
+	   	moonTransition.play();
 	}
-	
+
 	public void cainoGoToBattlefield() {
 		pathTransition.setNode(getCainoLayer());
 	   	pathTransition.setDuration(Duration.millis(4000));
@@ -78,7 +81,7 @@ public class CainoView implements Boss {
 	   	pathTransition.setCycleCount(1);
 	    
 	   	path1.getElements().add(new MoveTo(this.cainoModel.getX(), this.cainoModel.getY()));
-	   	path1.getElements().add(new CubicCurveTo(240f, 230f, 500f, 340f, 600, 50f));
+	   	path1.getElements().add(new LineTo(0, 0));
 	    
 	    pathTransition.setPath(path1);
 	    	
@@ -101,6 +104,5 @@ public class CainoView implements Boss {
 	public void setCainoLayer(Pane cainoLayer) {
 		this.cainoLayer = cainoLayer;
 	}
-	
 	
 }

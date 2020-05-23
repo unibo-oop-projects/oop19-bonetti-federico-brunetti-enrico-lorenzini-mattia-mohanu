@@ -12,7 +12,7 @@ public class NormalParadiseLevelGeneratorView extends LevelGeneratorPatternView 
 	//Attributes:
   	private NormalParadiseLevelGeneratorModel normalParadiseLevelGeneratorModel;
     //Lucifer variables:
-    private LuciferBasicView luciferBasicView;
+    private LuciferFlyView luciferFlyView;
     
   
     
@@ -31,7 +31,7 @@ public class NormalParadiseLevelGeneratorView extends LevelGeneratorPatternView 
     	getStaticObjectsInSceneViews().add(new HellPlatformView(getSCENARIO_LAYER(), (PlatformModel)normalParadiseLevelGeneratorModel.getStaticObjectsInSceneModels().get(0)));//This will be a method that generate every platforms on the level.
             	
     	//Set up Lucifer View components:
-    	this.luciferBasicView = new LuciferBasicView(getLUCIFER_LAYER(), this.normalParadiseLevelGeneratorModel.getLuciferFlyModel());
+    	this.luciferFlyView = new LuciferFlyView(getLUCIFER_LAYER(), this.normalParadiseLevelGeneratorModel.getLuciferFlyModel());
     	
     	//Set up enemies components: this is just for testing, the final way should be dynamically generated.
     	//getStandardEnemyViews().add(new ParadiseShootingEnemyView(getENEMIES_LAYER(), (ShootingEnemyModel)this.normalParadiseLevelGeneratorModel.getStandardEnemyModels().get(0)));
@@ -57,12 +57,13 @@ public class NormalParadiseLevelGeneratorView extends LevelGeneratorPatternView 
 		this.normalParadiseLevelGeneratorModel = normalParadiseLevelGeneratorModel;
 	}
 
-	public LuciferBasicView getLuciferBasicView() {
-		return luciferBasicView;
+
+	public LuciferFlyView getLuciferFlyView() {
+		return luciferFlyView;
 	}
 
 
-	public void setLuciferBasicView(LuciferBasicView luciferBasicView) {
-		this.luciferBasicView = luciferBasicView;
+	public void setLuciferFlyView(LuciferFlyView luciferFlyView) {
+		this.luciferFlyView = luciferFlyView;
 	}
 }

@@ -27,7 +27,7 @@ public class NormalParadiseLevelGeneratorController extends LevelGeneratorPatter
     	this.normalParadiseLevelGeneratorView = normalParadiseLevelGeneratorView;
     	
     	//Set Up lucifer controller variables:
-    	this.luciferFlyController = new LuciferFlyController(normalParadiseLevelGeneratorModel.getLuciferFlyModel(), normalParadiseLevelGeneratorView.getLuciferBasicView(), getDynamicObjectsInScene());
+    	this.luciferFlyController = new LuciferFlyController(normalParadiseLevelGeneratorModel.getLuciferFlyModel(), normalParadiseLevelGeneratorView.getLuciferFlyView(), getDynamicObjectsInScene());
     	
     	//Matti matti sorry sorry
     	//getAliveCharactersInScene().add(new ShootingEnemyController((ShootingEnemyModel)normalParadiseLevelGeneratorModel.getStandardEnemyModels().get(0), (ParadiseShootingEnemyView)normalParadiseLevelGeneratorView.getStandardEnemyViews().get(0), getDynamicObjectsInScene()));

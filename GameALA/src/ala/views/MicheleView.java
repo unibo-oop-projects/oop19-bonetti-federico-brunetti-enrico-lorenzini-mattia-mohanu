@@ -44,15 +44,15 @@ public class MicheleView implements Boss{
 		
 		transition = new TranslateTransition();
 		pTransition = new PathTransition();
-		
+
 		path1 = new Path();
 		path2 = new Path();
 		pathSword = new Path();
-		
+
 		this.micheleHealthBar = micheleHealthBar;
-		
+
 		this.fireAttacksRunning = false;
-		
+
 		run();
 	}
 
