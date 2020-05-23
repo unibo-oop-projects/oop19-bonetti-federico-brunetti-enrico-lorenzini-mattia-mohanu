@@ -4,10 +4,8 @@ import java.util.Iterator;
 
 import ala.models.LuciferModel;
 import ala.models.NormalHellLevelGeneratorModel;
-import ala.models.ParadiseShootingEnemyModel;
 import ala.models.ParadiseWalkingEnemyModel;
 import ala.views.NormalHellLevelGeneratorView;
-import ala.views.ParadiseShootingEnemyView;
 import ala.views.ParadiseWalkingEnemyView;
 import javafx.animation.AnimationTimer;
 

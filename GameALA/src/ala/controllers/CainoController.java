@@ -17,4 +17,16 @@ public class CainoController extends GameObjectAliveController{
 		
 		this.moonController = new MoonController(cainoModel.getMoonModel(), cainoView.getMoonView());
 	}
+
+	public MoonController getMoonController() {
+		return moonController;
+	}
+
+	public CainoView getCainoView() {
+		return cainoView;
+	}
+
+	public CainoModel getCainoModel() {
+		return cainoModel;
+	}
 }

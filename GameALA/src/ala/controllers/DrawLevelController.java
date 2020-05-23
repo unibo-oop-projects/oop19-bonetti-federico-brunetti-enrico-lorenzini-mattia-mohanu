@@ -6,7 +6,6 @@ import ala.models.DrawLevelModel;
 import ala.models.ParadiseShootingEnemyModel;
 import ala.views.DrawLevelView;
 import ala.views.ParadiseShootingEnemyView;
-import ala.views.StandardEnemyView;
 
 public class DrawLevelController {
 	
