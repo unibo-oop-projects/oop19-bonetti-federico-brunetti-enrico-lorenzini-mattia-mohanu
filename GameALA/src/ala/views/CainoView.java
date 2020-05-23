@@ -32,12 +32,16 @@ public class CainoView implements Boss {
 	
 	public CainoView(Pane cainoLayer, CainoModel cainoModel, MoonView moonView, BossHealthView cerberoHealthBar) {
 		this.caino = new CainoVisualEntity(cainoLayer, imgCainoCalmPoseLeft, cainoModel);
-		this.cainoModel = cainoModel;
 		this.cainoLayer = cainoLayer;
+		this.cainoModel = cainoModel;
+		
 		this.pathTransition = new PathTransition();
 		this.path1 = new Path();
+		this.transition = new TranslateTransition();
 		
 		this.moonView = moonView;
+		
+		run();
 	}
 	
 	@Override
@@ -45,6 +49,7 @@ public class CainoView implements Boss {
 		thread = new Thread() {
 			public void run() {
 				cainoEnterWithMoon();
+				System.out.println("aaaaaa");
 				try {
 					Thread.sleep(2000);
 				} catch (InterruptedException e) {
@@ -53,6 +58,7 @@ public class CainoView implements Boss {
 				transition.stop();
 			}
 		};
+		thread.run();
 	}
 	
 	public void cainoEnterWithMoon() {

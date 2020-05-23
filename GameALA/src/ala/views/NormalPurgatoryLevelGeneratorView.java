@@ -12,7 +12,7 @@ public class NormalPurgatoryLevelGeneratorView extends LevelGeneratorPatternView
 	//Attributes:
   	private NormalPurgatoryLevelGeneratorModel normalPurgatoryLevelgeneratorModel;
     //Lucifer variables:
-    private LuciferBasicView luciferView;
+    private LuciferView luciferView;
     
     
     //private BossBackgroundView bossBackgroundView; da mettere nel boss
@@ -30,7 +30,7 @@ public class NormalPurgatoryLevelGeneratorView extends LevelGeneratorPatternView
     	getStaticObjectsInSceneViews().add(new HellPlatformView(getSCENARIO_LAYER(), (PlatformModel)normalPurgatoryLevelGeneratorModel.getStaticObjectsInSceneModels().get(0)));//This will be a method that generate every platforms on the level.
             	
     	//Set up Lucifer View components:
-    	this.luciferView = new LuciferBasicView(getLUCIFER_LAYER(), this.normalPurgatoryLevelgeneratorModel.getLuciferModel());
+    	this.luciferView = new LuciferView(getLUCIFER_LAYER(), this.normalPurgatoryLevelgeneratorModel.getLuciferModel());
     	
     	//Set up enemies components: this is just for testing, the final way should be dynamically generated.
     	//getStandardEnemyViews().add(new ParadiseShootingEnemyView(getENEMIES_LAYER(), (ShootingEnemyModel)this.normalPurgatoryLevelGeneratorModel.getStandardEnemyModels().get(0)));
@@ -48,11 +48,11 @@ public class NormalPurgatoryLevelGeneratorView extends LevelGeneratorPatternView
 		this.normalPurgatoryLevelgeneratorModel = normalPurgatoryLevelGeneratorModel;
 	}
 
-	public LuciferBasicView getLuciferView() {
+	public LuciferView getLuciferView() {
 		return luciferView;
 	}
 
-	public void setLuciferView(LuciferBasicView luciferView) {
+	public void setLuciferView(LuciferView luciferView) {
 		this.luciferView = luciferView;
 	}
 
