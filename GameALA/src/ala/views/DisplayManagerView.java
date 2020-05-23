@@ -23,9 +23,11 @@ import javafx.scene.text.Font;
 import javafx.stage.Stage;
 import ala.controllers.BossHellLevelGeneratorController;
 import ala.controllers.BossParadiseLevelGeneratorController;
+import ala.controllers.BossPurgatoryLevelGeneratorController;
 import ala.models.CurrentLevelModel;
 import ala.models.BossHellLevelGeneratorModel;
 import ala.models.BossParadiseLevelGeneratorModel;
+import ala.models.BossPurgatoryLevelGeneratorModel;
 import ala.models.SaveGameModel;
 
 public class DisplayManagerView {	
@@ -187,6 +189,16 @@ public class DisplayManagerView {
 			this.buttonStyle(this.level3);
 			this.levelButtonList.add(level3);
 			this.level3.setOnAction(e->unlock());
+			this.level3.setOnAction(e->{
+				BossPurgatoryLevelGeneratorModel demoBossFightModel = new BossPurgatoryLevelGeneratorModel();
+				BossPurgatoryLevelGeneratorView demoBossFightView = new BossPurgatoryLevelGeneratorView(this.gameDemoLevelRoot,this.gameDemoLevelScene,currentDisplayed,this.chooseLevelMenuScene,demoBossFightModel);
+				BossPurgatoryLevelGeneratorController demoBossFightController = new BossPurgatoryLevelGeneratorController(demoBossFightModel, demoBossFightView);
+				currentDisplayed.setScene(gameDemoLevelScene);
+				demoBossFightController.createGameLoop();
+				
+				level.setCurrentLevel(levelButtonList.indexOf(level3));
+				this.unlock();
+			});
 			
 			//level4
 			this.level4=new Button("Level 4");

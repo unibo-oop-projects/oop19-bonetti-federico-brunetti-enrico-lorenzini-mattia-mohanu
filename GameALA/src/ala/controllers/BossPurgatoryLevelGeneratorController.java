@@ -15,7 +15,7 @@ public class BossPurgatoryLevelGeneratorController extends NormalPurgatoryLevelG
 		this.bossPurgatoryLevelGeneratorModel = bossPurgatoryLevelGeneratorModel;
 		this.bossPurgatoryLevelGeneratorView = bossPurgatoryLevelGeneratorView;
 
-		this.cainoController = new CainoController(bossPurgatoryLevelGeneratorModel.getCaino(), bossPurgatoryLevelGeneratorView.getCainoView(), getDynamicObjectsInScene());
+		this.cainoController = new CainoController(bossPurgatoryLevelGeneratorModel.getCainoModel(), bossPurgatoryLevelGeneratorView.getCainoView(), getDynamicObjectsInScene());
 		getDynamicObjectsInScene().add(cainoController.getMoonController());
 	}
 
