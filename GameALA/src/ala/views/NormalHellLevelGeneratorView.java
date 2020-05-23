@@ -2,7 +2,6 @@ package ala.views;
 
 import ala.models.NormalHellLevelGeneratorModel;
 import ala.models.PlatformModel;
-import ala.models.ParadiseShootingEnemyModel;
 import ala.models.ParadiseWalkingEnemyModel;
 import javafx.scene.Group;
 import javafx.scene.Scene;
@@ -13,7 +12,7 @@ public class NormalHellLevelGeneratorView extends LevelGeneratorPatternView{
 	//Attributes:
   	private NormalHellLevelGeneratorModel normalHellLevelgeneratorModel;
     //Lucifer variables:
-    private LuciferBasicView luciferView;
+    private LuciferView luciferView;
     
   
     
@@ -32,7 +31,7 @@ public class NormalHellLevelGeneratorView extends LevelGeneratorPatternView{
     	getStaticObjectsInSceneViews().add(new HellPlatformView(getSCENARIO_LAYER(), (PlatformModel)normalHellLevelGeneratorModel.getStaticObjectsInSceneModels().get(0)));//This will be a method that generate every platforms on the level.
             	
     	//Set up Lucifer View components:
-    	this.luciferView = new LuciferBasicView(getLUCIFER_LAYER(), this.normalHellLevelgeneratorModel.getLuciferModel());
+    	this.luciferView = new LuciferView(getLUCIFER_LAYER(), this.normalHellLevelgeneratorModel.getLuciferModel());
     	
     	//Set up enemies components: this is just for testing, the final way should be dynamically generated.
     	//getStandardEnemyViews().add(new ParadiseShootingEnemyView(getENEMIES_LAYER(), (ShootingEnemyModel)this.normalHellLevelgeneratorModel.getStandardEnemyModels().get(0)));
@@ -50,11 +49,11 @@ public class NormalHellLevelGeneratorView extends LevelGeneratorPatternView{
 		this.normalHellLevelgeneratorModel = normalHellLevelgeneratorModel;
 	}
 
-	public LuciferBasicView getLuciferView() {
+	public LuciferView getLuciferView() {
 		return luciferView;
 	}
 
-	public void setLuciferView(LuciferBasicView luciferView) {
+	public void setLuciferView(LuciferView luciferView) {
 		this.luciferView = luciferView;
 	}
 
@@ -65,7 +64,5 @@ public class NormalHellLevelGeneratorView extends LevelGeneratorPatternView{
 	public void setHellLevelBackgroundView(HellLevelBackgroundView hellLevelBackgroundView) {
 		this.hellLevelBackgroundView = hellLevelBackgroundView;
 	}
-
-    
 
 }
