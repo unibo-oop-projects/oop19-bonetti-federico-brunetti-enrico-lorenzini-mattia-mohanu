@@ -16,12 +16,12 @@ import javafx.scene.shape.Path;
 import javafx.util.Duration;
 
 public class CainoView implements Boss {
-	private final static Image imgCainoCalmPoseLeft = new Image(MicheleView.class.getResource("/LuciferCalmPoseLeft.gif").toExternalForm()); 
-	private final static Image imgCainoAttackLeft = new Image(MicheleView.class.getResource("/LuciferScratchLeft.gif").toExternalForm());
-	private final static Image imgCainoKnockBackLeft = new Image(MicheleView.class.getResource("/cainoKnockBackLeft.gif").toExternalForm());
-	private final static Image imgCainoCalmPoseRight = new Image(MicheleView.class.getResource("/LuciferCalmPoseRight.gif").toExternalForm());
-	private final static Image imgCainoAttackRight = new Image(MicheleView.class.getResource("/LuciferScratchRight.gif").toExternalForm());
-	private final static Image imgCainoKnockBackRight = new Image(MicheleView.class.getResource("/cainoKnockBackRight.gif").toExternalForm());
+	private final static Image imgCainoCalmPoseLeft = new Image(MicheleView.class.getResource("/CainoLeft.gif").toExternalForm()); 
+	private final static Image imgCainoAttackLeft = new Image(MicheleView.class.getResource("/cainoAttackLeft.gif").toExternalForm());
+	private final static Image imgCainoKnockBackLeft = new Image(MicheleView.class.getResource("/knockbackCainoLeft.gif").toExternalForm());
+	private final static Image imgCainoCalmPoseRight = new Image(MicheleView.class.getResource("/CainoRight.gif").toExternalForm());
+	private final static Image imgCainoAttackRight = new Image(MicheleView.class.getResource("/cainoAttackRight.gif").toExternalForm());
+	private final static Image imgCainoKnockBackRight = new Image(MicheleView.class.getResource("/knockbackCainoRight.gif").toExternalForm());
 	
 	private Thread thread;
 	private TranslateTransition transition;

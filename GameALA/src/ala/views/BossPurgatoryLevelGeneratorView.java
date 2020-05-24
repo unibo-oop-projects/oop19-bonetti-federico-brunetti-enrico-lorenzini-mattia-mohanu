@@ -28,7 +28,7 @@ public class BossPurgatoryLevelGeneratorView extends NormalPurgatoryLevelGenerat
 	public BossPurgatoryLevelGeneratorView(Group sceneRoot, Scene levelScene, Stage stage, Scene menuScene, BossPurgatoryLevelGeneratorModel purgatoryGameBossLevelModel) {
 		super(sceneRoot, levelScene, stage, menuScene, purgatoryGameBossLevelModel);
 
-		this.cainoView = new CainoView(BOSS_LAYER, purgatoryGameBossLevelModel.getCainoModel(), purgatoryGameBossLevelModel.getLuciferModel(), new MoonView(MOON_LAYER, purgatoryGameBossLevelModel.getCainoModel().getMoonModel()), new FireBallView(FIREBALL_LAYER, bossPurgatoryLevelGeneratorModel.getCainoModel().getFireBallModel()), new BossHealthView(CAINO_HEALTH_LAYER, HEALTH_BAR_X, HEALTH_BAR_Y));
+		this.cainoView = new CainoView(BOSS_LAYER, purgatoryGameBossLevelModel.getCainoModel(), purgatoryGameBossLevelModel.getLuciferModel(), new MoonView(MOON_LAYER, purgatoryGameBossLevelModel.getCainoModel().getMoonModel()),new FireBallView(FIREBALL_LAYER, purgatoryGameBossLevelModel.getCainoModel().getFireBallModel()), new BossHealthView(CAINO_HEALTH_LAYER, HEALTH_BAR_X, HEALTH_BAR_Y));
 
 		//paradiseBossBackgroundView = new ParadiseBossBackgroundView(getBACKGROUND_LAYER(), bossPurgatoryLevelGeneratorModel.getBackgroundPatternModel());
 
