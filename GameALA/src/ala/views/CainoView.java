@@ -1,11 +1,15 @@
 package ala.views;
 
 import ala.models.CainoModel;
+import ala.models.LuciferModel;
 import javafx.animation.PathTransition;
 import javafx.animation.TranslateTransition;
 import javafx.scene.image.Image;
 import javafx.scene.layout.Pane;
 import javafx.scene.shape.CubicCurve;
+import javafx.scene.shape.LineTo;
+import javafx.scene.shape.MoveTo;
+import javafx.scene.shape.Path;
 import javafx.util.Duration;
 
 public class CainoView implements Boss {
@@ -21,20 +25,26 @@ public class CainoView implements Boss {
 	private TranslateTransition moonTransition;
 	private Pane cainoLayer;
 	private PathTransition pathTransition;
+	private PathTransition pathTransitionAttack;
+	private Path path1;
 	private CubicCurve cubicCurve;
 	
 	private CainoVisualEntity caino;
 	private MoonView moonView;
 	
 	private CainoModel cainoModel;
+	private LuciferModel luciferModel;
 	
-	public CainoView(Pane cainoLayer, CainoModel cainoModel, MoonView moonView, BossHealthView cerberoHealthBar) {
+	public CainoView(Pane cainoLayer, CainoModel cainoModel, LuciferModel luciferModel, MoonView moonView, BossHealthView cerberoHealthBar) {
 		this.caino = new CainoVisualEntity(cainoLayer, imgCainoCalmPoseLeft, cainoModel);
 		this.cainoLayer = cainoLayer;
 		this.cainoModel = cainoModel;
+		this.luciferModel = luciferModel;
 		this.cubicCurve = new CubicCurve();
 
 		this.pathTransition = new PathTransition();
+		this.pathTransitionAttack = new PathTransition();
+		this.path1 = new Path();
 		this.transition = new TranslateTransition();
 		this.moonTransition = new TranslateTransition();
 
@@ -61,12 +71,26 @@ public class CainoView implements Boss {
 					e.printStackTrace();
 				}
 				pathTransition.stop();
+				try {
+					Thread.sleep(1000);
+				} catch (InterruptedException e) {
+					e.printStackTrace();
+				}
+				
+				cainoAttack(luciferModel.getX());
+				try {
+					Thread.sleep(1000);
+				} catch (InterruptedException e) {
+					e.printStackTrace();
+				}
+				pathTransitionAttack.stop();
+				setImgCainoCalmPoseLeft();
+				
 			}
 		};
 		thread.start();
 	}
 	
-
 	public void cainoEnterWithMoon() {
 		transition.setNode(getCainoLayer());
 	   	transition.setDuration(Duration.millis(4000));
@@ -98,6 +122,20 @@ public class CainoView implements Boss {
 	   	pathTransition.play();
 	}
 	
+	public void cainoAttack(double luciferX) {
+		pathTransitionAttack.setNode(getCainoLayer());
+	   	pathTransitionAttack.setDuration(Duration.millis(1000));
+	   	pathTransitionAttack.setAutoReverse(false);
+	   	pathTransitionAttack.setCycleCount(1);
+	   	
+   		path1.getElements().add(new MoveTo(this.cainoModel.getX(), this.cainoModel.getY()));
+	   	path1.getElements().add(new LineTo(luciferX, this.cainoModel.getY()));
+	   	
+	   	pathTransitionAttack.setPath(path1);	    	
+	   	pathTransitionAttack.play();
+	}
+	
+	
 	public CainoVisualEntity getCainoVisualEntity() {
 		return caino;
 	}
@@ -113,6 +151,30 @@ public class CainoView implements Boss {
 	public void setCainoLayer(Pane cainoLayer) {
 		this.cainoLayer = cainoLayer;
 	}
+	
+	public void setImgCainoCalmPoseLeft() {
+    	this.caino.getImageView().setImage(imgCainoCalmPoseLeft);  
+    }
+    
+    public void setImgCainoAttackLeft() {
+    	this.caino.getImageView().setImage(imgCainoAttackLeft);  
+    }
+    
+    public void setImgCainoKnockBackLeft() {
+    	this.caino.getImageView().setImage(imgCainoKnockBackLeft);  
+    }
+    
+    public void setImgCainoCalmPoseRight() {
+    	this.caino.getImageView().setImage(imgCainoCalmPoseRight);  
+    }
+    
+    public void setImgCainoAttackRight() {
+    	this.caino.getImageView().setImage(imgCainoAttackRight);  
+    }
+    
+    public void setImgCainoKnockBackRight() {
+    	this.caino.getImageView().setImage(imgCainoKnockBackRight);  
+    }
 
 	public static Image getImgcainocalmposeleft() {
 		return imgCainoCalmPoseLeft;
@@ -144,6 +206,14 @@ public class CainoView implements Boss {
 
 	public void setCainoModel(CainoModel cainoModel) {
 		this.cainoModel = cainoModel;
+	}
+
+	public LuciferModel getLuciferModel() {
+		return luciferModel;
+	}
+
+	public void setLuciferModel(LuciferModel luciferModel) {
+		this.luciferModel = luciferModel;
 	}
 	
 }
