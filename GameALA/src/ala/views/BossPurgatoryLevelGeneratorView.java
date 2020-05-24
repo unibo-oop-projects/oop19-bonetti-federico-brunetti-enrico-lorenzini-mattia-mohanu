@@ -31,9 +31,9 @@ public class BossPurgatoryLevelGeneratorView extends NormalPurgatoryLevelGenerat
 
 		//paradiseBossBackgroundView = new ParadiseBossBackgroundView(getBACKGROUND_LAYER(), bossPurgatoryLevelGeneratorModel.getBackgroundPatternModel());
 
-		sceneRoot.getChildren().add( CAINO_HEALTH_LAYER);
 		sceneRoot.getChildren().add( MOON_LAYER);
 		sceneRoot.getChildren().add( BOSS_LAYER);
+		sceneRoot.getChildren().add( CAINO_HEALTH_LAYER);
 	}
 
 	

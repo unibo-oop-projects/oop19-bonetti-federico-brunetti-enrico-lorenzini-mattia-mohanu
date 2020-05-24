@@ -71,20 +71,25 @@ public class CainoView implements Boss {
 					e.printStackTrace();
 				}
 				pathTransition.stop();
-				try {
-					Thread.sleep(1000);
-				} catch (InterruptedException e) {
-					e.printStackTrace();
-				}
 				
-				cainoAttack(luciferModel.getX());
-				try {
-					Thread.sleep(1000);
-				} catch (InterruptedException e) {
-					e.printStackTrace();
+				while(true) {
+				
+					cainoAttack();
+					try {
+						Thread.sleep(1000);
+					} catch (InterruptedException e) {
+						e.printStackTrace();
+					}
+					pathTransitionAttack.stop();
+					
+					cainoAttackAnimation();
+					try {
+						Thread.sleep(3000);
+					} catch (InterruptedException e) {
+						e.printStackTrace();
+					}
+					cainoCalmPose();
 				}
-				pathTransitionAttack.stop();
-				setImgCainoCalmPoseLeft();
 				
 			}
 		};
@@ -122,17 +127,34 @@ public class CainoView implements Boss {
 	   	pathTransition.play();
 	}
 	
-	public void cainoAttack(double luciferX) {
+	public void cainoAttack() {
 		pathTransitionAttack.setNode(getCainoLayer());
 	   	pathTransitionAttack.setDuration(Duration.millis(1000));
 	   	pathTransitionAttack.setAutoReverse(false);
 	   	pathTransitionAttack.setCycleCount(1);
 	   	
-   		path1.getElements().add(new MoveTo(this.cainoModel.getX(), this.cainoModel.getY()));
-	   	path1.getElements().add(new LineTo(luciferX, this.cainoModel.getY()));
+   		path1.getElements().add(new MoveTo(cainoModel.getX() - 300, 825));
+	   	path1.getElements().add(new LineTo(luciferModel.getX() - 300, 825));
 	   	
 	   	pathTransitionAttack.setPath(path1);	    	
 	   	pathTransitionAttack.play();
+	   	path1.getElements().clear();
+	}
+	
+	public void cainoAttackAnimation(){
+		if(luciferModel.getX() > cainoModel.getX()) {
+			caino.getImageView().setImage(imgCainoAttackLeft);
+		} else {
+			caino.getImageView().setImage(imgCainoAttackRight);
+		}
+	}
+	
+	public void cainoCalmPose(){
+		if(luciferModel.getX() > cainoModel.getX()) {
+			caino.getImageView().setImage(imgCainoCalmPoseLeft);
+		} else {
+			caino.getImageView().setImage(imgCainoCalmPoseRight);
+		}
 	}
 	
 	
