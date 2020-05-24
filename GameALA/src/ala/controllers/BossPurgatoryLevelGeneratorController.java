@@ -3,6 +3,7 @@ package ala.controllers;
 import java.util.Iterator;
 
 import ala.models.BossPurgatoryLevelGeneratorModel;
+import ala.models.CurrentLevelModel;
 import ala.models.LuciferModel;
 import ala.views.BossPurgatoryLevelGeneratorView;
 import javafx.animation.AnimationTimer;
@@ -31,7 +32,7 @@ public class BossPurgatoryLevelGeneratorController extends NormalPurgatoryLevelG
 		return bossPurgatoryLevelGeneratorModel;
 	}
 	
-	public void createGameLoop() {
+	public void createGameLoop(CurrentLevelModel level) {
 		this.bossPurgatoryLevelGeneratorModel.setGameLoop(new AnimationTimer()  {
       	     
    	        @Override
@@ -68,6 +69,9 @@ public class BossPurgatoryLevelGeneratorController extends NormalPurgatoryLevelG
    				 bossPurgatoryLevelGeneratorView.getDebugLabel().setText("FPS: " + bossPurgatoryLevelGeneratorModel.getDebugInformations().getFpsCurrent());//Number of sprites current on the screen and the overall fps of the game. 
 	               
 				 if(!getMicheleController().getMicheleModel().isAlive() || !getLuciferFlyController().getLuciferBasicModel().isAlive()) {
+				 if (getLuciferFlyController().getLuciferBasicModel().isAlive()) {
+						level.setCurrentLevel(level.getCurrentLevel()+1);
+					 }
 					 bossPurgatoryLevelGeneratorModel.setDeathAnimationCounter(bossPurgatoryLevelGeneratorModel.getDeathAnimationCounter() + 1);
 					 if( bossPurgatoryLevelGeneratorModel.getDeathAnimationCounter() == 120) {
 						 bossPurgatoryLevelGeneratorModel.getGameLoop().stop();

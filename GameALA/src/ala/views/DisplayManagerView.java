@@ -3,14 +3,16 @@ package ala.views;
 import java.io.FileNotFoundException;
 import java.util.ArrayList;
 import java.util.List;
-
+import javafx.event.EventHandler;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Group;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.effect.DropShadow;
 import javafx.scene.image.Image;
+import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.Background;
 import javafx.scene.layout.BackgroundImage;
 import javafx.scene.layout.BackgroundPosition;
@@ -20,6 +22,7 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
+import javafx.scene.text.FontWeight;
 import javafx.stage.Stage;
 import ala.controllers.BossHellLevelGeneratorController;
 import ala.controllers.BossParadiseLevelGeneratorController;
@@ -36,26 +39,41 @@ public class DisplayManagerView {
 		Scene gameDemoLevelScene = new Scene(this.gameDemoLevelRoot, SCENE_WIDTH, SCENE_HEIGHT);
 	
 	//Scene background 
-	private static final Image MAIN_MENU_BACKGROUND = new Image( DisplayManagerView.class.getResource( "/menuBackground.png").toExternalForm());
+	private static final Image MAIN_MENU_BACKGROUND = new Image( DisplayManagerView.class.getResource( "/Menu_Background.jpg").toExternalForm());
 	private BackgroundImage mainMenuImage=new BackgroundImage(MAIN_MENU_BACKGROUND, BackgroundRepeat.NO_REPEAT, BackgroundRepeat.NO_REPEAT, BackgroundPosition.DEFAULT, BackgroundSize.DEFAULT);
 	private Background mainMenuBackground= new Background(mainMenuImage);
 	
-	//Button background
-	private static final Image BUTTONS_BACKGROUND = new Image( DisplayManagerView.class.getResource( "/button.gif").toExternalForm());
-	private BackgroundImage buttonImage=new BackgroundImage(BUTTONS_BACKGROUND, BackgroundRepeat.NO_REPEAT, BackgroundRepeat.NO_REPEAT, BackgroundPosition.DEFAULT, BackgroundSize.DEFAULT);
-	private Background buttonBackground= new Background(buttonImage);
+	//Menu Button background
+	private static final Image MENU_BUTTONS_BACKGROUND = new Image( DisplayManagerView.class.getResource( "/Menu_Button.jpg").toExternalForm());
+	private BackgroundImage menuButtonImage=new BackgroundImage(MENU_BUTTONS_BACKGROUND, BackgroundRepeat.NO_REPEAT, BackgroundRepeat.NO_REPEAT, BackgroundPosition.DEFAULT, BackgroundSize.DEFAULT);
+	private Background menuButtonBackground= new Background(menuButtonImage);
+		
+	//Hell Button background
+	private static final Image HELL_BUTTONS_BACKGROUND = new Image( DisplayManagerView.class.getResource( "/Hell_Button.jpg").toExternalForm());
+	private BackgroundImage hellButtonImage=new BackgroundImage(HELL_BUTTONS_BACKGROUND, BackgroundRepeat.NO_REPEAT, BackgroundRepeat.NO_REPEAT, BackgroundPosition.DEFAULT, BackgroundSize.DEFAULT);
+	private Background hellButtonBackground= new Background(hellButtonImage);
 	
+	//Earthly Button background
+	private static final Image EARTHLY_BUTTONS_BACKGROUND = new Image( DisplayManagerView.class.getResource( "/Earthly_Button.jpg").toExternalForm());
+	private BackgroundImage earthlyButtonImage=new BackgroundImage(EARTHLY_BUTTONS_BACKGROUND, BackgroundRepeat.NO_REPEAT, BackgroundRepeat.NO_REPEAT, BackgroundPosition.DEFAULT, BackgroundSize.DEFAULT);
+	private Background earthlyButtonBackground= new Background(earthlyButtonImage);
+		
+	//Heaven Button background
+	private static final Image HEAVEN_BUTTONS_BACKGROUND = new Image( DisplayManagerView.class.getResource( "/Heaven_Button.jpg").toExternalForm());
+	private BackgroundImage heavenButtonImage=new BackgroundImage(HEAVEN_BUTTONS_BACKGROUND, BackgroundRepeat.NO_REPEAT, BackgroundRepeat.NO_REPEAT, BackgroundPosition.DEFAULT, BackgroundSize.DEFAULT);
+	private Background heavenButtonBackground= new Background(heavenButtonImage);
+		
 	//Attributes:
 	private static final double SCENE_WIDTH = 1280;
     private static final double SCENE_HEIGHT = 720;
 	private static final int BUTTON_WIDTH = 150;
 	private static final int BUTTON_HEIGHT =40;
 	
-	//Save and load game
-	private SaveGameModel game=new SaveGameModel();
+		//Save and load game
+		private SaveGameModel game=new SaveGameModel();
 	
-	//Current level
-	private CurrentLevelModel level=new CurrentLevelModel();
+		//Current level
+		private CurrentLevelModel level=new CurrentLevelModel();
 		
 		//Main Menu Contents:
 		private Button newGameButton;
@@ -100,6 +118,7 @@ public class DisplayManagerView {
 	    	//New game button: start a new game.
 	    	this.newGameButton = new Button("New Game");
 	    	this.buttonStyle(this.newGameButton);
+	    	this.newGameButton.setBackground(this.menuButtonBackground);
 			this.newGameButton.setOnAction(e->{
 				currentDisplayed.setScene(this.chooseLevelMenuScene);
 				this.level.setCurrentLevel(levelButtonList.indexOf(level1));
@@ -109,6 +128,7 @@ public class DisplayManagerView {
 			//Load game button: load the last save you did.
 			this.loadGameButton = new Button("Load Game");
 			this.buttonStyle(this.loadGameButton);
+			this.loadGameButton.setBackground(this.menuButtonBackground);
 			this.loadGameButton.setOnAction(e->{
 				try {
 					level.setCurrentLevel(game.loadGame());
@@ -121,8 +141,9 @@ public class DisplayManagerView {
 
 			
 			//Exit game button: to click if u want to go out to the application without clicking the red X.
-			this.exitGameButton =new Button("Exit");
+			this.exitGameButton =new Button("Exit Game");
 			this.buttonStyle(this.exitGameButton);
+			this.exitGameButton.setBackground(this.menuButtonBackground);
 			this.exitGameButton.setOnAction(e->currentDisplayed.setScene(this.exitGameMenuScene));
 			
 			//The box which contains all the preview buttons.
@@ -137,13 +158,16 @@ public class DisplayManagerView {
 			//----------------------------------------------
 			
 			//Create choose level menu:
-			
+			//Save game button
 			this.saveGameButton = new Button("Save Game");
 			this.buttonStyle(this.saveGameButton);
+			this.saveGameButton.setBackground(this.menuButtonBackground);
 			this.saveGameButton.setOnAction(e->game.saveGame(level));
 			
+			//Retrun to main menu Button
 			this.mainMenuButton = new Button("Main Menu");
 			this.buttonStyle(this.mainMenuButton);
+			this.mainMenuButton.setBackground(this.menuButtonBackground);
 			this.mainMenuButton.setOnAction(e->currentDisplayed.setScene(this.mainMenuScene));
 			
 			//Menu box (left)
@@ -156,21 +180,22 @@ public class DisplayManagerView {
 			//level1
 			this.level1=new Button("Level 1");
 			this.buttonStyle(this.level1);
+			this.level1.setBackground(this.hellButtonBackground);
 			levelButtonList.add(level1);
 			this.level1.setOnAction(e->{
 				BossHellLevelGeneratorModel demoBossFightModel = new BossHellLevelGeneratorModel();
 				BossHellLevelGeneratorView demoBossFightView = new BossHellLevelGeneratorView(this.gameDemoLevelRoot,this.gameDemoLevelScene,currentDisplayed,this.chooseLevelMenuScene,demoBossFightModel);
 				BossHellLevelGeneratorController demoBossFightController = new BossHellLevelGeneratorController(demoBossFightModel, demoBossFightView);
 				currentDisplayed.setScene(gameDemoLevelScene);
-				demoBossFightController.createGameLoop();
+				demoBossFightController.createGameLoop(this.level);
 				
-				level.setCurrentLevel(levelButtonList.indexOf(level2));
 				this.unlock();
 			});
 			
 			//level2
 			this.level2=new Button("Level 2");
 			this.buttonStyle(this.level2);
+			this.level2.setBackground(this.hellButtonBackground);
 			this.levelButtonList.add(level2);
 			this.level2.setOnAction(e->unlock());
 			this.level2.setOnAction(e->{
@@ -178,31 +203,30 @@ public class DisplayManagerView {
 				BossParadiseLevelGeneratorView demoBossFightView = new BossParadiseLevelGeneratorView(this.gameDemoLevelRoot,this.gameDemoLevelScene,currentDisplayed,this.chooseLevelMenuScene,demoBossFightModel);
 				BossParadiseLevelGeneratorController demoBossFightController = new BossParadiseLevelGeneratorController(demoBossFightModel, demoBossFightView);
 				currentDisplayed.setScene(gameDemoLevelScene);
-				demoBossFightController.createGameLoop();
+				demoBossFightController.createGameLoop(this.level);
 				
-				level.setCurrentLevel(levelButtonList.indexOf(level3));
 				this.unlock();
 			});
 			
 			//level3
 			this.level3=new Button("Level 3");
 			this.buttonStyle(this.level3);
+			this.level3.setBackground(this.earthlyButtonBackground);
 			this.levelButtonList.add(level3);
-			this.level3.setOnAction(e->unlock());
 			this.level3.setOnAction(e->{
 				BossPurgatoryLevelGeneratorModel demoBossFightModel = new BossPurgatoryLevelGeneratorModel();
 				BossPurgatoryLevelGeneratorView demoBossFightView = new BossPurgatoryLevelGeneratorView(this.gameDemoLevelRoot,this.gameDemoLevelScene,currentDisplayed,this.chooseLevelMenuScene,demoBossFightModel);
 				BossPurgatoryLevelGeneratorController demoBossFightController = new BossPurgatoryLevelGeneratorController(demoBossFightModel, demoBossFightView);
 				currentDisplayed.setScene(gameDemoLevelScene);
-				demoBossFightController.createGameLoop();
+				demoBossFightController.createGameLoop(this.level);
 				
-				level.setCurrentLevel(levelButtonList.indexOf(level4));
-				this.unlock();
+				unlock();
 			});
 			
 			//level4
 			this.level4=new Button("Level 4");
 			this.buttonStyle(this.level4);
+			this.level4.setBackground(this.earthlyButtonBackground);
 			this.levelButtonList.add(level4);
 			this.level4.setOnAction(e->unlock());
 		
@@ -210,12 +234,14 @@ public class DisplayManagerView {
 			//level5
 			this.level5=new Button("Level 5");
 			this.buttonStyle(this.level5);
+			this.level5.setBackground(this.heavenButtonBackground);
 			this.levelButtonList.add(level5);
 			this.level5.setOnAction(e->unlock());
 			
 			//level6
 			this.level6=new Button("Level 6");
 			this.buttonStyle(this.level6);
+			this.level6.setBackground(this.heavenButtonBackground);
 			this.levelButtonList.add(level6);
 			this.level6.setOnAction(e->unlock());
 			this.unlock();
@@ -238,18 +264,25 @@ public class DisplayManagerView {
 			//----------------------------------------------
 			
 			//Create the exit to game menu:
-			
+			//Exit Label
 			this.exitGameLabel = new Label();
-			this.exitGameLabel.setText("Are you sure you want to close Apocalypse Lucifero Acclamat?");
-			this.exitGameLabel.setFont(new Font("Times New Roman",24));
+			this.exitGameLabel.setText("Are you sure you want to close the game?");
+			this.exitGameLabel.setFont(Font.font("Helvetica", FontWeight.BOLD,30));
+			this.exitGameLabel.setStyle("-fx-background-color: rgba(100,100,100,0.7);" +
+					"-fx-background-radius: 10;" +
+					"-fx-opacity: 20;");
 			this.exitGameLabel.setTextFill(Color.BLACK);
 			
+			//Exit game button
 			this.exitGameYes = new Button("Yes");
 			this.buttonStyle(this.exitGameYes);
+			this.exitGameYes.setBackground(this.menuButtonBackground);
 			this.exitGameYes.setOnAction(e->currentDisplayed.close());
 			
+			//Return to menu button
 			this.exitGameNo = new Button("No");
 			this.buttonStyle(this.exitGameNo);
+			this.exitGameNo.setBackground(this.menuButtonBackground);
 			this.exitGameNo.setOnAction(e->currentDisplayed.setScene(this.mainMenuScene));
 			
 			//yes && no box
@@ -257,7 +290,7 @@ public class DisplayManagerView {
 			this.exitGameHBox.getChildren().addAll(this.exitGameNo, this.exitGameYes);
 			this.exitGameHBox.setAlignment(Pos.CENTER);
 			
-			//The box which contains all the preview buttons.
+			//The main box which contains all the preview buttons.
 			this.exitGameMainBox = new VBox(BUTTON_HEIGHT);
 			this.exitGameMainBox.getChildren().addAll(this.exitGameLabel, this.exitGameHBox);
 			this.exitGameMainBox.setPadding(new Insets(BUTTON_WIDTH));
@@ -281,12 +314,27 @@ public class DisplayManagerView {
 			});
 		}
 		
-		//Buttons style
+		//Buttons styles
 		public void buttonStyle(Button b){
 			b.setMinSize( BUTTON_WIDTH, BUTTON_HEIGHT);
-			b.setBackground(buttonBackground);
 			b.setTextFill(Color.BLACK);
-			b.setStyle("-fx-font-size: 2em;");
+			b.setFont(Font.font("Helvetica", FontWeight.BOLD,20));
+		
+			//Button Shadow
+			b.addEventHandler(MouseEvent.MOUSE_ENTERED,
+			        new EventHandler<MouseEvent>() {
+			          @Override
+			          public void handle(MouseEvent e) {
+			            b.setEffect(new DropShadow());
+			          }
+			        });
+			    b.addEventHandler(MouseEvent.MOUSE_EXITED,
+			        new EventHandler<MouseEvent>() {
+			          @Override
+			          public void handle(MouseEvent e) {
+			            b.setEffect(null);
+			          }
+			        });
 		}
 		//----------------------------------------------
 

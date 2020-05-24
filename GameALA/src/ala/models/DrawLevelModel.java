@@ -26,8 +26,8 @@ public class DrawLevelModel  {
 		switch (this.lvlNumber) {
 		case 1:
 			//this cycle generate the level from top to bottom
-	        for (int i = 0; i < LevelDataModel.LEVEL1.length; i++) {
-	            String line = LevelDataModel.LEVEL1[i];
+	        for (int i = 0; i < LevelDataModel.getLevel1().length; i++) {
+	            String line = LevelDataModel.getLevel1()[i];
 	            for (int j = 0; j < line.length(); j++) {
 	                switch (line.charAt(j)) {
 	                    case '0':	//let empty chunk
