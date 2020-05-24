@@ -2,6 +2,7 @@ package ala.controllers;
 
 import java.util.Iterator;
 
+import ala.models.CurrentLevelModel;
 import ala.models.LuciferModel;
 import ala.models.NormalParadiseLevelGeneratorModel;
 import ala.views.NormalParadiseLevelGeneratorView;
@@ -69,7 +70,7 @@ public class NormalParadiseLevelGeneratorController extends LevelGeneratorPatter
 	
 
 	//Methods:
-	public  void createGameLoop() {
+	public  void createGameLoop(CurrentLevelModel level) {
 		this.normalParadiseLevelGeneratorModel.setGameLoop(new AnimationTimer()  {
      	     
    	        @Override
@@ -100,7 +101,12 @@ public class NormalParadiseLevelGeneratorController extends LevelGeneratorPatter
 		     //Update and show debug info:
 			normalParadiseLevelGeneratorModel.getDebugInformations().calculateFPS();
 			 normalParadiseLevelGeneratorView.getDebugLabel().setText("FPS: " + normalParadiseLevelGeneratorModel.getDebugInformations().getFpsCurrent());//Number of sprites current on the screen and the overall fps of the game. 
-               
+             
+			//unlock next level if Lucifer arrive at the top
+			 if(getLuciferFlyController().getLuciferBasicModel().getX()==normalParadiseLevelGeneratorView.getLUCIFER_LAYER().getLayoutY()-200) {
+				 level.setCurrentLevel(level.getCurrentLevel()+1);
+			 }
+			 
 			 if(!getLuciferFlyController().getLuciferBasicModel().isAlive()) {
 				 normalParadiseLevelGeneratorModel.setDeathAnimationCounter(normalParadiseLevelGeneratorModel.getDeathAnimationCounter() + 1);
 				 if( normalParadiseLevelGeneratorModel.getDeathAnimationCounter() == 120) {

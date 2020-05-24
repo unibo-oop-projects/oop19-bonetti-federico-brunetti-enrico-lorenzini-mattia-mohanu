@@ -22,7 +22,7 @@ public class NormalHellLevelGeneratorView extends LevelGeneratorPatternView{
 
     public NormalHellLevelGeneratorView(Group sceneRoot, Scene gameLevelScene, Stage stage, Scene menuScene, NormalHellLevelGeneratorModel normalHellLevelGeneratorModel) {
     	super(sceneRoot, gameLevelScene, stage, menuScene, normalHellLevelGeneratorModel);
-    	
+   
     	this.normalHellLevelgeneratorModel = normalHellLevelGeneratorModel;
     	//Set up Background components:
     	hellLevelBackgroundView = new HellLevelBackgroundView(getBACKGROUND_LAYER(), normalHellLevelGeneratorModel.getBackgroundPatternModel());

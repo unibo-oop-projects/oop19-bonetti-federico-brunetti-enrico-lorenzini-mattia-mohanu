@@ -2,6 +2,7 @@ package ala.controllers;
 
 import java.util.Iterator;
 
+import ala.models.CurrentLevelModel;
 import ala.models.LuciferModel;
 import ala.models.NormalPurgatoryLevelGeneratorModel;
 import ala.views.NormalPurgatoryLevelGeneratorView;
@@ -54,7 +55,7 @@ public class NormalPurgatoryLevelGeneratorController extends LevelGeneratorPatte
 	
 
 	//Methods:
-	public  void createGameLoop() {
+	public  void createGameLoop(CurrentLevelModel level) {
 		this.normalPurgatoryLevelGeneratorModel.setGameLoop(new AnimationTimer()  {
      	     
    	        @Override
@@ -86,7 +87,12 @@ public class NormalPurgatoryLevelGeneratorController extends LevelGeneratorPatte
 		     //Update and show debug info:
 			 normalPurgatoryLevelGeneratorModel.getDebugInformations().calculateFPS();
 			 normalPurgatoryLevelGeneratorView.getDebugLabel().setText("FPS: " + normalPurgatoryLevelGeneratorModel.getDebugInformations().getFpsCurrent());//Number of sprites current on the screen and the overall fps of the game. 
-               
+             
+			//unlock next level if Lucifer arrive at the top
+			 if(getLuciferController().getLuciferModel().getX()==normalPurgatoryLevelGeneratorView.getLUCIFER_LAYER().getLayoutY()-200) {
+				 level.setCurrentLevel(level.getCurrentLevel()+1);
+			 }
+			 
 			 if(!getLuciferController().getLuciferModel().isAlive()) {
 				 normalPurgatoryLevelGeneratorModel.setDeathAnimationCounter(normalPurgatoryLevelGeneratorModel.getDeathAnimationCounter() + 1);
 				 if( normalPurgatoryLevelGeneratorModel.getDeathAnimationCounter() == 120) {

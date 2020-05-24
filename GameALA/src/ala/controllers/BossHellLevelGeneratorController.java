@@ -3,6 +3,7 @@ package ala.controllers;
 import java.util.Iterator;
 
 import ala.models.BossHellLevelGeneratorModel;
+import ala.models.CurrentLevelModel;
 import ala.models.LuciferModel;
 import ala.views.BossHellLevelGeneratorView;
 import javafx.animation.AnimationTimer;
@@ -42,7 +43,7 @@ public class BossHellLevelGeneratorController extends NormalHellLevelGeneratorCo
 	
 
 	//Methods:
-	public void createGameLoop() {
+	public void createGameLoop(CurrentLevelModel level) {
 		this.bossHellLevelGeneratorModel.setGameLoop(new AnimationTimer()  {
       	     
    	        @Override
@@ -77,8 +78,11 @@ public class BossHellLevelGeneratorController extends NormalHellLevelGeneratorCo
    			     //Update and show debug info:
    				 bossHellLevelGeneratorModel.getDebugInformations().calculateFPS();
    				 bossHellLevelGeneratorView.getDebugLabel().setText("FPS: " + bossHellLevelGeneratorModel.getDebugInformations().getFpsCurrent());//Number of sprites current on the screen and the overall fps of the game. 
-	               
+	              
 				 if(!getCerberoController().getCerberoModel().getFirstHead().isAlive() || !getLuciferController().getLuciferModel().isAlive()) {
+					 if (getLuciferController().getLuciferBasicModel().isAlive()) {
+						level.setCurrentLevel(level.getCurrentLevel()+1);
+					 }
 					 bossHellLevelGeneratorModel.setDeathAnimationCounter(bossHellLevelGeneratorModel.getDeathAnimationCounter() + 1);
 					 if( bossHellLevelGeneratorModel.getDeathAnimationCounter() == 120) {
 						 bossHellLevelGeneratorModel.getGameLoop().stop();
