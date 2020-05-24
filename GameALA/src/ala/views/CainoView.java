@@ -5,9 +5,7 @@ import javafx.animation.PathTransition;
 import javafx.animation.TranslateTransition;
 import javafx.scene.image.Image;
 import javafx.scene.layout.Pane;
-import javafx.scene.shape.LineTo;
-import javafx.scene.shape.MoveTo;
-import javafx.scene.shape.Path;
+import javafx.scene.shape.CubicCurve;
 import javafx.util.Duration;
 
 public class CainoView implements Boss {
@@ -23,7 +21,7 @@ public class CainoView implements Boss {
 	private TranslateTransition moonTransition;
 	private Pane cainoLayer;
 	private PathTransition pathTransition;
-	private Path path1;
+	private CubicCurve cubicCurve;
 	
 	private CainoVisualEntity caino;
 	private MoonView moonView;
@@ -34,9 +32,9 @@ public class CainoView implements Boss {
 		this.caino = new CainoVisualEntity(cainoLayer, imgCainoCalmPoseLeft, cainoModel);
 		this.cainoLayer = cainoLayer;
 		this.cainoModel = cainoModel;
+		this.cubicCurve = new CubicCurve();
 
 		this.pathTransition = new PathTransition();
-		this.path1 = new Path();
 		this.transition = new TranslateTransition();
 		this.moonTransition = new TranslateTransition();
 
@@ -53,9 +51,16 @@ public class CainoView implements Boss {
 				try {
 					Thread.sleep(4000);
 				} catch (InterruptedException e) {
-					// TODO Auto-generated catch block
 					e.printStackTrace();
 				}
+				transition.stop();
+				cainoGoToBattlefield();
+				try {
+					Thread.sleep(1000);
+				} catch (InterruptedException e) {
+					e.printStackTrace();
+				}
+				pathTransition.stop();
 			}
 		};
 		thread.start();
@@ -76,17 +81,21 @@ public class CainoView implements Boss {
 
 	public void cainoGoToBattlefield() {
 		pathTransition.setNode(getCainoLayer());
-	   	pathTransition.setDuration(Duration.millis(4000));
+	   	pathTransition.setDuration(Duration.millis(1000));
 	   	pathTransition.setAutoReverse(false);
 	   	pathTransition.setCycleCount(1);
 	    
-	   	path1.getElements().add(new MoveTo(this.cainoModel.getX(), this.cainoModel.getY()));
-	   	path1.getElements().add(new LineTo(0, 0));
-	    
-	    pathTransition.setPath(path1);
-	    	
+	    this.cubicCurve.setStartX(370);
+	    this.cubicCurve.setStartY(200);
+	    this.cubicCurve.setControlX1(700);
+	    this.cubicCurve.setControlY1(500);
+	    this.cubicCurve.setControlX2(800);
+	    this.cubicCurve.setControlY2(600);
+	    this.cubicCurve.setEndX(600);
+	    this.cubicCurve.setEndY(825);
+
+	   	pathTransition.setPath(cubicCurve);	    	
 	   	pathTransition.play();
-	   	path1.getElements().clear();
 	}
 	
 	public CainoVisualEntity getCainoVisualEntity() {
@@ -103,6 +112,38 @@ public class CainoView implements Boss {
 
 	public void setCainoLayer(Pane cainoLayer) {
 		this.cainoLayer = cainoLayer;
+	}
+
+	public static Image getImgcainocalmposeleft() {
+		return imgCainoCalmPoseLeft;
+	}
+
+	public static Image getImgcainoattackleft() {
+		return imgCainoAttackLeft;
+	}
+
+	public static Image getImgcainoknockbackleft() {
+		return imgCainoKnockBackLeft;
+	}
+
+	public static Image getImgcainocalmposeright() {
+		return imgCainoCalmPoseRight;
+	}
+
+	public static Image getImgcainoattackright() {
+		return imgCainoAttackRight;
+	}
+
+	public static Image getImgcainoknockbackright() {
+		return imgCainoKnockBackRight;
+	}
+
+	public CainoModel getCainoModel() {
+		return cainoModel;
+	}
+
+	public void setCainoModel(CainoModel cainoModel) {
+		this.cainoModel = cainoModel;
 	}
 	
 }
