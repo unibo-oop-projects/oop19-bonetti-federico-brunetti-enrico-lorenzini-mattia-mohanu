@@ -9,13 +9,18 @@ public class BossPurgatoryLevelGeneratorModel extends NormalPurgatoryLevelGenera
 	
 	private final static double MOON_SPAWN_X = 0;
 	private final static double MOON_SPAWN_Y = -100;
+	
+	private final static double FIREBALL_SPAWN_X = 0;
+	private final static double FIREBALL_SPAWN_Y = -200;
+	private final static double FIREBALL_ROTATION = 270;
+	
 
 	private CainoModel cainoModel;
 	
 	//Constructor:
 	public BossPurgatoryLevelGeneratorModel() {
 		super();
-		cainoModel = new CainoModel(CAINO_SPAWN_X, CAINO_SPAWN_Y, new MoonModel(MOON_SPAWN_X, MOON_SPAWN_Y));
+		cainoModel = new CainoModel(CAINO_SPAWN_X, CAINO_SPAWN_Y, new MoonModel(MOON_SPAWN_X, MOON_SPAWN_Y), new FireBallModel(FIREBALL_SPAWN_X, FIREBALL_SPAWN_Y, FIREBALL_ROTATION));
 	}
 
 	//Getters&Setters:

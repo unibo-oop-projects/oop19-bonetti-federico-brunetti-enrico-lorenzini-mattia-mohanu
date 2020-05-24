@@ -1,6 +1,9 @@
 package ala.views;
 
+import ala.controllers.FireBallController;
 import ala.models.CainoModel;
+import ala.models.FireBallModel;
+import ala.models.LuciferBasicModel;
 import ala.models.LuciferModel;
 import javafx.animation.PathTransition;
 import javafx.animation.TranslateTransition;
@@ -13,11 +16,11 @@ import javafx.scene.shape.Path;
 import javafx.util.Duration;
 
 public class CainoView implements Boss {
-	private final static Image imgCainoCalmPoseLeft = new Image(MicheleView.class.getResource("/cainoCalmPoseLeft.gif").toExternalForm()); 
-	private final static Image imgCainoAttackLeft = new Image(MicheleView.class.getResource("/cainoAttackLeft.gif").toExternalForm());
+	private final static Image imgCainoCalmPoseLeft = new Image(MicheleView.class.getResource("/LuciferCalmPoseLeft.gif").toExternalForm()); 
+	private final static Image imgCainoAttackLeft = new Image(MicheleView.class.getResource("/LuciferScratchLeft.gif").toExternalForm());
 	private final static Image imgCainoKnockBackLeft = new Image(MicheleView.class.getResource("/cainoKnockBackLeft.gif").toExternalForm());
-	private final static Image imgCainoCalmPoseRight = new Image(MicheleView.class.getResource("/cainoCalmPoseRight.gif").toExternalForm());
-	private final static Image imgCainoAttackRight = new Image(MicheleView.class.getResource("/cainoAttackRight.gif").toExternalForm());
+	private final static Image imgCainoCalmPoseRight = new Image(MicheleView.class.getResource("/LuciferCalmPoseRight.gif").toExternalForm());
+	private final static Image imgCainoAttackRight = new Image(MicheleView.class.getResource("/LuciferScratchRight.gif").toExternalForm());
 	private final static Image imgCainoKnockBackRight = new Image(MicheleView.class.getResource("/cainoKnockBackRight.gif").toExternalForm());
 	
 	private Thread thread;
@@ -26,7 +29,9 @@ public class CainoView implements Boss {
 	private Pane cainoLayer;
 	private PathTransition pathTransition;
 	private PathTransition pathTransitionAttack;
+	private PathTransition pathTransitionToMoon;
 	private Path path1;
+	private Path path2;
 	private CubicCurve cubicCurve;
 	
 	private CainoVisualEntity caino;
@@ -34,17 +39,23 @@ public class CainoView implements Boss {
 	
 	private CainoModel cainoModel;
 	private LuciferModel luciferModel;
+	private BossHealthView cainoHealthView;
+	private FireBallView fireBallView;
 	
-	public CainoView(Pane cainoLayer, CainoModel cainoModel, LuciferModel luciferModel, MoonView moonView, BossHealthView cerberoHealthBar) {
+	public CainoView(Pane cainoLayer, CainoModel cainoModel, LuciferModel luciferModel, MoonView moonView, FireBallView fireBallView, BossHealthView cainoHealthBar) {
 		this.caino = new CainoVisualEntity(cainoLayer, imgCainoCalmPoseLeft, cainoModel);
 		this.cainoLayer = cainoLayer;
 		this.cainoModel = cainoModel;
+		this.cainoHealthView = cainoHealthBar;
 		this.luciferModel = luciferModel;
+		this.fireBallView = fireBallView;
 		this.cubicCurve = new CubicCurve();
 
 		this.pathTransition = new PathTransition();
 		this.pathTransitionAttack = new PathTransition();
+		this.pathTransitionToMoon = new PathTransition();
 		this.path1 = new Path();
+		this.path2 = new Path();
 		this.transition = new TranslateTransition();
 		this.moonTransition = new TranslateTransition();
 
@@ -72,8 +83,7 @@ public class CainoView implements Boss {
 				}
 				pathTransition.stop();
 				
-				while(true) {
-				
+				while(cainoModel.getHealth() > 400) {
 					cainoAttack();
 					try {
 						Thread.sleep(1000);
@@ -89,6 +99,27 @@ public class CainoView implements Boss {
 						e.printStackTrace();
 					}
 					cainoCalmPose();
+				}
+				
+				backToTheMoon();
+				try {
+					Thread.sleep(3000);
+				} catch (InterruptedException e) {
+					e.printStackTrace();
+				}
+				pathTransitionToMoon.stop();
+				
+				moonAttack();
+				try {
+					Thread.sleep(2000);
+				} catch (InterruptedException e) {
+					e.printStackTrace();
+				}
+				moonAttack();
+				try {
+					Thread.sleep(2000);
+				} catch (InterruptedException e) {
+					e.printStackTrace();
 				}
 				
 			}
@@ -121,7 +152,7 @@ public class CainoView implements Boss {
 	    this.cubicCurve.setControlX2(800);
 	    this.cubicCurve.setControlY2(600);
 	    this.cubicCurve.setEndX(600);
-	    this.cubicCurve.setEndY(825);
+	    this.cubicCurve.setEndY(800);
 
 	   	pathTransition.setPath(cubicCurve);	    	
 	   	pathTransition.play();
@@ -133,16 +164,31 @@ public class CainoView implements Boss {
 	   	pathTransitionAttack.setAutoReverse(false);
 	   	pathTransitionAttack.setCycleCount(1);
 	   	
-   		path1.getElements().add(new MoveTo(cainoModel.getX() - 300, 825));
-	   	path1.getElements().add(new LineTo(luciferModel.getX() - 300, 825));
+   		path1.getElements().add(new MoveTo(cainoModel.getX() - 300, 800));
+	   	path1.getElements().add(new LineTo(luciferModel.getX() - 200, 800));
 	   	
 	   	pathTransitionAttack.setPath(path1);	    	
 	   	pathTransitionAttack.play();
 	   	path1.getElements().clear();
 	}
 	
+	public void backToTheMoon() {
+		pathTransitionToMoon.setNode(getCainoLayer());
+	   	pathTransitionToMoon.setDuration(Duration.millis(3000));
+	   	pathTransitionToMoon.setAutoReverse(false);
+	   	pathTransitionToMoon.setCycleCount(1);
+	   	
+   		path2.getElements().add(new MoveTo(cainoModel.getX() - 300, 800));
+	   	path2.getElements().add(new LineTo(370, 800));
+	   	path2.getElements().add(new LineTo(370, 200));
+	   	
+	   	pathTransitionAttack.setPath(path2);	    	
+	   	pathTransitionAttack.play();
+	   	path2.getElements().clear();
+	}
+	
 	public void cainoAttackAnimation(){
-		if(luciferModel.getX() > cainoModel.getX()) {
+		if(luciferModel.getX() < cainoModel.getX()) {
 			caino.getImageView().setImage(imgCainoAttackLeft);
 		} else {
 			caino.getImageView().setImage(imgCainoAttackRight);
@@ -150,13 +196,30 @@ public class CainoView implements Boss {
 	}
 	
 	public void cainoCalmPose(){
-		if(luciferModel.getX() > cainoModel.getX()) {
+		if(luciferModel.getX() < cainoModel.getX()) {
 			caino.getImageView().setImage(imgCainoCalmPoseLeft);
 		} else {
 			caino.getImageView().setImage(imgCainoCalmPoseRight);
 		}
 	}
 	
+	public void moonAttack() {
+		transition.setNode(fireBallView.getLayer());
+	   	transition.setDuration(Duration.millis(1000));
+		
+		transition.setFromY(200);
+		transition.setFromX(luciferModel.getX());
+		transition.setToY(800);
+		transition.setToX(luciferModel.getX());
+		transition.play();
+	}
+	
+	public void stop() {
+		pathTransition.stop();
+		pathTransitionAttack.stop();
+		pathTransitionToMoon.stop();
+		transition.stop();
+	}
 	
 	public CainoVisualEntity getCainoVisualEntity() {
 		return caino;
@@ -236,6 +299,14 @@ public class CainoView implements Boss {
 
 	public void setLuciferModel(LuciferModel luciferModel) {
 		this.luciferModel = luciferModel;
+	}
+
+	public BossHealthView getCainoHealthView() {
+		return cainoHealthView;
+	}
+
+	public void setCainoHealthView(BossHealthView cainoHealthView) {
+		this.cainoHealthView = cainoHealthView;
 	}
 	
 }

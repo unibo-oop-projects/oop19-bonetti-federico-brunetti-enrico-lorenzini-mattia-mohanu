@@ -40,6 +40,16 @@ public class CainoController extends GameObjectAliveController{
 	    this.cainoModel.setY(-200 + this.cainoView.getCainoLayer().translateYProperty().getValue());
 	    this.cainoModel.manualHitBoxMovement(640 + cainoView.getCainoLayer().translateXProperty().getValue(), 640 + cainoView.getCainoLayer().translateXProperty().getValue() + this.cainoModel.getWidth(), -200 + cainoView.getCainoLayer().translateYProperty().getValue(), -200 + cainoView.getCainoLayer().translateYProperty().getValue() + this.cainoModel.getHeight());	
 	}
+	
+	public void gettingDamaged(double damage) {
+		super.gettingDamaged(damage);
+		cainoView.getCainoHealthView().getStatusBar().setWidth(cainoView.getCainoHealthView().getStatusBar().getWidth() - (damage*1000)/cainoModel.getMaxHealth());
+		if(!this.cainoModel.isAlive()) {
+			this.cainoView.getCainoVisualEntity().explode();
+			this.cainoView.stop();
+		}
+	}
+
 
 /*	    private void checkFireBall() {
 	    	this.cainoModel.getFireBallModel().setX(-400 + this.cerberoView.getFireBallView().getLayer().translateXProperty().getValue());
