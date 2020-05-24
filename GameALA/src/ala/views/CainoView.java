@@ -121,6 +121,53 @@ public class CainoView implements Boss {
 				} catch (InterruptedException e) {
 					e.printStackTrace();
 				}
+				moonAttack();
+				try {
+					Thread.sleep(2000);
+				} catch (InterruptedException e) {
+					e.printStackTrace();
+				}
+				moonAttack();
+				try {
+					Thread.sleep(2000);
+				} catch (InterruptedException e) {
+					e.printStackTrace();
+				}
+				moonAttack();
+				try {
+					Thread.sleep(2000);
+				} catch (InterruptedException e) {
+					e.printStackTrace();
+				}
+				transition.stop();
+				
+				cainoGoToBattlefield();
+				try {
+					Thread.sleep(1000);
+				} catch (InterruptedException e) {
+					e.printStackTrace();
+				}
+				pathTransition.stop();
+				
+				while(cainoModel.getHealth() > 0) {
+					cainoAttack();
+					try {
+						Thread.sleep(1000);
+					} catch (InterruptedException e) {
+						e.printStackTrace();
+					}
+					pathTransitionAttack.stop();
+					
+					cainoAttackAnimation();
+					try {
+						Thread.sleep(3000);
+					} catch (InterruptedException e) {
+						e.printStackTrace();
+					}
+					cainoCalmPose();
+					moonAttack();
+				}
+				transition.stop();
 				
 			}
 		};
