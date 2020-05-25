@@ -12,6 +12,8 @@ public class LuciferBasicController extends GameObjectAliveController {
 	private LuciferBasicView luciferBasicView;
 	
 	//Constructors:
+	public LuciferBasicController() {}
+	
 	public LuciferBasicController(LuciferBasicModel luciferBasicModel, LuciferBasicView luciferBasicView, List<DynamicGameObjectController> dynamicObjectsInScene) {
 		super(luciferBasicModel, luciferBasicView, dynamicObjectsInScene);
 		this.luciferBasicModel = luciferBasicModel;

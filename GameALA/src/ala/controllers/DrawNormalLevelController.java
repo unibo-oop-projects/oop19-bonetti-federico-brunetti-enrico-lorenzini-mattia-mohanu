@@ -22,7 +22,8 @@ import ala.views.HellShootingEnemyView;
 import ala.views.HellShootingMiniBossView;
 import ala.views.HellWalkingEnemyView;
 import ala.views.HellWalkingMiniBossView;
-import ala.views.LuciferBasicView;
+import ala.views.LuciferFlyView;
+import ala.views.LuciferView;
 import ala.views.ParadiseShootingEnemyView;
 import ala.views.ParadiseShootingMiniBossView;
 import ala.views.ParadiseWalkingEnemyView;
@@ -134,11 +135,11 @@ public class DrawNormalLevelController {
 	    
 	        //Lucifer:
 	    	switch(this.drawLevelModel.getLvlType()) {
-	    	    case 1: this.luciferBasicController = new LuciferController((LuciferModel)this.drawLevelModel.getLuciferBasicModel(), this.drawLevelView.getLuciferBasicView(), this.dynamicObjectsInScene);
+	    	    case 1: this.luciferBasicController = new LuciferController((LuciferModel)this.drawLevelModel.getLuciferBasicModel(), (LuciferView)this.drawLevelView.getLuciferBasicView(), this.dynamicObjectsInScene);
         	    break;
-                case 2: this.luciferBasicController = new LuciferController((LuciferModel)this.drawLevelModel.getLuciferBasicModel(), this.drawLevelView.getLuciferBasicView(), this.dynamicObjectsInScene);
+                case 2: this.luciferBasicController = new LuciferController((LuciferModel)this.drawLevelModel.getLuciferBasicModel(), (LuciferView)this.drawLevelView.getLuciferBasicView(), this.dynamicObjectsInScene);
         	    break;
-                case 3: this.luciferBasicController = new LuciferFlyController((LuciferFlyModel)this.drawLevelModel.getLuciferBasicModel(), this.drawLevelView.getLuciferBasicView(), this.dynamicObjectsInScene);
+                case 3: this.luciferBasicController = new LuciferFlyController((LuciferFlyModel)this.drawLevelModel.getLuciferBasicModel(), (LuciferFlyView)this.drawLevelView.getLuciferBasicView(), this.dynamicObjectsInScene);
         	    break;
 	    	}
 	    

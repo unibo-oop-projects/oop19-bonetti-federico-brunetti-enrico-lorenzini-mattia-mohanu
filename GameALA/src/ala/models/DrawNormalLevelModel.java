@@ -20,7 +20,7 @@ public class DrawNormalLevelModel  {
 		this.staticObjectsInSceneModels = staticObjectsInSceneModels;
 		this.aliveCharactersInSceneModels = aliveCharactersInSceneModels;
 		this.lvlNumber = lvlNumber;
-		this.lvlType = lvlType;
+		this.lvlType = 1;
 		
 		this.luciferBasicModel = luciferBasicModel;
 		this.initContentModel();
@@ -90,8 +90,6 @@ public class DrawNormalLevelModel  {
                               case 3: this.luciferBasicModel = new LuciferFlyModel(j*CHUNK_WIDTH, i*CHUNCK_HEIGHT);
                               }
                     	      break;
-                    case '8':
-                    	break;
                 }
             }
         }

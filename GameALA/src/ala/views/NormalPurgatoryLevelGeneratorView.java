@@ -1,10 +1,6 @@
 package ala.views;
 
 import ala.models.NormalPurgatoryLevelGeneratorModel;
-<<<<<<< HEAD
-=======
-import ala.models.PlatformModel;
->>>>>>> eac7165c79a7045c15224432deb9b4949dee964c
 import javafx.scene.Group;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
@@ -38,20 +34,6 @@ public class NormalPurgatoryLevelGeneratorView extends LevelGeneratorPatternView
 		this.normalPurgatoryLevelgeneratorModel = normalPurgatoryLevelGeneratorModel;
 	}
 
-<<<<<<< HEAD
-	public HellLevelBackgroundView getHellLevelBackgroundView() {
-		return hellLevelBackgroundView;
-	}
-=======
-	public LuciferView getLuciferView() {
-		return luciferView;
-	}
-
-	public void setLuciferView(LuciferView luciferView) {
-		this.luciferView = luciferView;
-	}
-
->>>>>>> eac7165c79a7045c15224432deb9b4949dee964c
 
 	public PurgatoryBossBackgroundView getPurgatoryLevelBackgroundView() {
 		return purgatoryLevelBackgroundView;

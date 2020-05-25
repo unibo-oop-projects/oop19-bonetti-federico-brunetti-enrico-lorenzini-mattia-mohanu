@@ -31,6 +31,9 @@ public class CerberoView implements Boss{
     private FireBallView fireBallView;
     private FireRainView fireRainView;
 
+    //Constructors:
+    public CerberoView() {}
+    
     public CerberoView(Pane cerberoLayer, CerberoModel cerberoModel, FireBallView fireBallView, FireRainView fireRainView, BossHealthView cerberoHealthBar) {
     	this.cerberoLayer = cerberoLayer;
       	body = new CerberoBodyPartView(cerberoLayer, imgCerberoBody, cerberoModel.getCerberoBody());

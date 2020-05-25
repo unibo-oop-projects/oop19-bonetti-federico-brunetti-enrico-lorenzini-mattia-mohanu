@@ -107,7 +107,7 @@ public class BossPurgatoryLevelGeneratorController extends NormalPurgatoryLevelG
 			    DynamicGameObjectController dynamicObjectHitted = iterOnDynamicObjects.next();
 		    	if( getLuciferController().getGameObjectModel().getHitBox().checkCollision(dynamicObjectHitted.getGameObjectModel().getHitBox()) && getLuciferController().getGameObjectView().getLayer() != dynamicObjectHitted.getGameObjectView().getLayer()){
 				    	 System.out.println(dynamicObjectHitted.getGameObjectModel().getType() + "Is Hit by " + getLuciferController().getGameObjectModel().getType());
-				    	 if(dynamicObjectHitted.getGameObjectModel().getType() == "FireBall")//FireBall will be ATTACK for including also other attacks ex. arrow of angels ecc...
+				    	 if(dynamicObjectHitted.getGameObjectModel().getType() != 8)//FireBall will be ATTACK for including also other attacks ex. arrow of angels ecc...
 					    	{
 				    		 	 //The alive object get damage
 				    		     getLuciferController().gettingDamaged(dynamicObjectHitted.getGameObjectModel().getDamageOnContact());
@@ -115,18 +115,10 @@ public class BossPurgatoryLevelGeneratorController extends NormalPurgatoryLevelG
 					    		 iterOnDynamicObjects.remove();
 					    		 dynamicObjectHitted.getGameObjectView().removeFromLayer();
 					    	}
-				    	 else if(dynamicObjectHitted.getGameObjectModel().getType() == "CerberoFireBall") {//This will be Boss Attack if we don't find a way to guve the power of creation at the bosses.
+				    	 else {//This will be Boss Attack if we don't find a way to guve the power of creation at the bosses.
 				    		//The alive object get damage
 				    		 getLuciferController().gettingDamaged(dynamicObjectHitted.getGameObjectModel().getDamageOnContact());
 				    	 }
-				    	 else if(dynamicObjectHitted.getGameObjectModel().getType() == "Arrow") {
-				    		//The alive object get damage
-				    		 getLuciferController().gettingDamaged(dynamicObjectHitted.getGameObjectModel().getDamageOnContact());
-			    		     //The dynamic object is deleted
-				    		 iterOnDynamicObjects.remove();
-				    		 dynamicObjectHitted.getGameObjectView().removeFromLayer();
-				    	 }
-				    	
 				 }
 				    	 
 				     
@@ -138,7 +130,7 @@ public class BossPurgatoryLevelGeneratorController extends NormalPurgatoryLevelG
 		    	 GameObjectController staticObjectHitted = iterOnDynamicObjects.next();
 			     if( getLuciferController().getGameObjectModel().getHitBox().checkCollision(staticObjectHitted.getGameObjectModel().getHitBox())) { 
 			    	 System.out.println(staticObjectHitted.getGameObjectModel().getType() + "Is Hit by " + getLuciferController().getGameObjectModel().getType());
-			    	 if(staticObjectHitted.getGameObjectModel().getType() == "Platform")//FireBall will be ATTACK for including also other attacks ex. arrow of angels ecc...
+			    	 if(staticObjectHitted.getGameObjectModel().getType() == 1)//FireBall will be ATTACK for including also other attacks ex. arrow of angels ecc...
 				    	{
 			    		 	//block lucifer Y if he is on a new platform.
 							if(this.getLuciferController().getGameObjectModel().getY() <= staticObjectHitted.getGameObjectModel().getY() - LuciferModel.getLuciferHeight()) {
@@ -174,14 +166,11 @@ public class BossPurgatoryLevelGeneratorController extends NormalPurgatoryLevelG
 			    DynamicGameObjectController dynamicObjectHitted = iterOnDynamicObjects.next();
 		    	if( cainoController.getGameObjectModel().getHitBox().checkCollision(dynamicObjectHitted.getGameObjectModel().getHitBox()) && cainoController.getGameObjectView().getLayer() != dynamicObjectHitted.getGameObjectView().getLayer()){
 				    	 System.out.println(dynamicObjectHitted.getGameObjectModel().getType() + "Is Hit by " + cainoController.getGameObjectModel().getType());
-				    	    if(dynamicObjectHitted.getGameObjectModel().getType() == "FireBall")//FireBall will be ATTACK for including also other attacks ex. arrow of angels ecc...
-					    	{
-				    		 	 //The alive object get damage
-				    		     cainoController.gettingDamaged(dynamicObjectHitted.getGameObjectModel().getDamageOnContact());
-				    		     //The dynamic object is deleted
-					    		 iterOnDynamicObjects.remove();
-					    		 dynamicObjectHitted.getGameObjectView().removeFromLayer();
-					    	}
+				    	 //The alive object get damage
+				    	 cainoController.gettingDamaged(dynamicObjectHitted.getGameObjectModel().getDamageOnContact());
+				         //The dynamic object is deleted
+					     iterOnDynamicObjects.remove();
+					     dynamicObjectHitted.getGameObjectView().removeFromLayer();
 				    	
 				 }
 				    	 
