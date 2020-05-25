@@ -1,7 +1,7 @@
 package ala.models;
 
 public class CerberoBodyModel extends DynamicGameObjectModel {
-	private static final int TYPE = 101;
+	private static final String TYPE = "CerberoHead";
 	private static final double START_ROTATION = 0;
 	private static final double HEIGHT = 512;
 	private static final double WIDTH = 512;

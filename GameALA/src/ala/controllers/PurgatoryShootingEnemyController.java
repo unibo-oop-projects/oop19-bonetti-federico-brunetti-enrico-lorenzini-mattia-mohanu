@@ -79,10 +79,10 @@ public class PurgatoryShootingEnemyController extends StandardEnemyController {
 			if(this.fireRate == 0) {
 				FireBallModel fireballModel ;
 				if(x <= this.purgatoryShootingEnemyModel.getX()) {
-					fireballModel = new FireBallModel(this.getStandardEnemyModel().getX(), this.getStandardEnemyModel().getY() + this.getStandardEnemyModel().getHeight() / 2, R, this.purgatoryShootingEnemyModel.getType(), -DX, DY, FIREBALL_DAMAGE_ON_CONTACT);
+					fireballModel = new FireBallModel(this.getStandardEnemyModel().getX(), this.getStandardEnemyModel().getY() + this.getStandardEnemyModel().getHeight() / 2, R, -DX, DY, FIREBALL_DAMAGE_ON_CONTACT);
 					
 				} else {
-					fireballModel = new FireBallModel(this.getStandardEnemyModel().getX(), this.getStandardEnemyModel().getY() + this.getStandardEnemyModel().getHeight() / 2, R, this.purgatoryShootingEnemyModel.getType(), DX, DY, FIREBALL_DAMAGE_ON_CONTACT);
+					fireballModel = new FireBallModel(this.getStandardEnemyModel().getX(), this.getStandardEnemyModel().getY() + this.getStandardEnemyModel().getHeight() / 2, R, DX, DY, FIREBALL_DAMAGE_ON_CONTACT);
 				}
 				FireBallView fireballView = new FireBallView(this.getStandardEnemyView().getLayer(), fireballModel);
 				getDynamicObjectsInScene().add(new FireBallController(fireballModel, fireballView));

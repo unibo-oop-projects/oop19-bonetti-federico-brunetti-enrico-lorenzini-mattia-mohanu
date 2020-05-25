@@ -1,6 +1,9 @@
 package ala.views;
 
+import ala.controllers.FireBallController;
 import ala.models.CainoModel;
+import ala.models.FireBallModel;
+import ala.models.LuciferBasicModel;
 import ala.models.LuciferModel;
 import javafx.animation.PathTransition;
 import javafx.animation.TranslateTransition;

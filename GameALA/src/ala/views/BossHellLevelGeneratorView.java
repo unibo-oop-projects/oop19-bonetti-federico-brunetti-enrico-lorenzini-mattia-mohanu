@@ -15,12 +15,13 @@ public class BossHellLevelGeneratorView extends NormalHellLevelGeneratorView{
 	private Pane FIRERAIN_CERBERO_LAYER = new Pane();
 	private Pane HEALTH_CERBERO_LAYER = new Pane();
 	
+	private final static double HEALTH_BAR_X = 140;
+	private final static double HEALTH_BAR_Y = 50;
+	
 	//private GameObjectModel gameObjectModel;SHOULD USE THIS!
 	//Cerbero Model Variables:
 	
 	private CerberoView cerberoView;
-	
-	private DrawHellBossView drawHellBossView;
 	
 	//Constructor:
 	public BossHellLevelGeneratorView(Group sceneRoot, Scene levelScene, Stage stage, Scene menuScene, BossHellLevelGeneratorModel bossHellLevelGeneratorModel) {
@@ -33,11 +34,8 @@ public class BossHellLevelGeneratorView extends NormalHellLevelGeneratorView{
 		sceneRoot.getChildren().add( FIRERAIN_CERBERO_LAYER);
 		sceneRoot.getChildren().add( FIREBALL_CERBERO_LAYER);
 		sceneRoot.getChildren().add( HEALTH_CERBERO_LAYER);
-		
-		this.cerberoView = new CerberoView();//Used to have an object proper reference instead of nullPiionterException.
 
-		this.drawHellBossView = new DrawHellBossView(this.bossHellLevelGeneratorModel.getDrawBossHellModel(), BOSS_LAYER, FIREBALL_CERBERO_LAYER, FIRERAIN_CERBERO_LAYER, HEALTH_CERBERO_LAYER, this.cerberoView);
-		
+		this.cerberoView = new CerberoView(BOSS_LAYER, bossHellLevelGeneratorModel.getCerberoModel(), new FireBallView(FIREBALL_CERBERO_LAYER, bossHellLevelGeneratorModel.getCerberoModel().getFireBallModel()), new FireRainView(FIRERAIN_CERBERO_LAYER, bossHellLevelGeneratorModel.getCerberoModel().getFireRainModel()), new BossHealthView(HEALTH_CERBERO_LAYER, HEALTH_BAR_X, HEALTH_BAR_Y));
 	}
 
 	
@@ -89,8 +87,5 @@ public class BossHellLevelGeneratorView extends NormalHellLevelGeneratorView{
 	public void setBossHellLevelGeneratorModel(BossHellLevelGeneratorModel bossHellLevelGeneratorModel) {
 		this.bossHellLevelGeneratorModel = bossHellLevelGeneratorModel;
 	}
-
-	public DrawHellBossView getDrawHellBossView() {
-		return drawHellBossView;
-	}
+	
 }

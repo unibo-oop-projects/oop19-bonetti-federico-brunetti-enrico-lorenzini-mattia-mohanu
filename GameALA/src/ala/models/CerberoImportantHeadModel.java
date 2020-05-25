@@ -1,7 +1,7 @@
 package ala.models;
 
 public class CerberoImportantHeadModel extends GameObjectAliveModel {
-	private static final int TYPE = 101;//All the cerbero parts have the same type, this shouldn't get problems.
+	private static final String TYPE = "CerberoHead";
 	private static final double START_ROTATION = 0;
 	private static final double HEIGHT = 512;
 	private static final double WIDTH = 512;

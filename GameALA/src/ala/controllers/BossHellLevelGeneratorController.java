@@ -14,19 +14,21 @@ public class BossHellLevelGeneratorController extends NormalHellLevelGeneratorCo
 	private BossHellLevelGeneratorModel bossHellLevelGeneratorModel;
 	private BossHellLevelGeneratorView bossHellLevelGeneratorView;
 	
-	private CerberoController cerberoController;
+	private CerberoController cerberoController;//private GameObjectBossController gameObjectBossController; SHOULD USE THIS!
 	
-	private DrawHellBossController drawHellBossController;
+	
 	//Constructor:
 	public BossHellLevelGeneratorController(BossHellLevelGeneratorModel bossHellLevelGeneratorModel, BossHellLevelGeneratorView bossHellLevelGeneratorView) {
 		super(bossHellLevelGeneratorModel, bossHellLevelGeneratorView);
 
 		this.bossHellLevelGeneratorModel = bossHellLevelGeneratorModel;
 		this.bossHellLevelGeneratorView = bossHellLevelGeneratorView;
-		
-		this.cerberoController = new CerberoController();
-		this.drawHellBossController = new DrawHellBossController(this.bossHellLevelGeneratorModel.getDrawBossHellModel(), this.bossHellLevelGeneratorView.getDrawHellBossView(), this.getDynamicObjectsInScene(), this.cerberoController);
 
+		this.cerberoController = new CerberoController(bossHellLevelGeneratorModel.getCerberoModel(), bossHellLevelGeneratorView.getCerberoView(), this.getDynamicObjectsInScene());
+		getDynamicObjectsInScene().add(this.cerberoController.getFireBallController());
+		getDynamicObjectsInScene().add(this.cerberoController.getFireRainController().getFireBallControllerA());
+		getDynamicObjectsInScene().add(this.cerberoController.getFireRainController().getFireBallControllerB());
+		getDynamicObjectsInScene().add(this.cerberoController.getFireRainController().getFireBallControllerC());
 	}
 	
     //Getters & Setters:
@@ -35,13 +37,10 @@ public class BossHellLevelGeneratorController extends NormalHellLevelGeneratorCo
 	}
 
 	public void setCerberoController(CerberoController cerberoController) {
-		this.cerberoController = cerberoController;
+		this.cerberoController = cerberoController;//!PROBLEM! if we pass a general parent class instead of the specific boss we can't call specific boss methods.
 	
 	}
-
-	public DrawHellBossController getDrawHellBossController() {
-		return drawHellBossController;
-	}
+	
 
 	//Methods:
 	public void createGameLoop(CurrentLevelModel level) {
@@ -120,7 +119,7 @@ public class BossHellLevelGeneratorController extends NormalHellLevelGeneratorCo
 					    DynamicGameObjectController dynamicObjectHitted = iterOnDynamicObjects.next();
 				    	if( getLuciferController().getGameObjectModel().getHitBox().checkCollision(dynamicObjectHitted.getGameObjectModel().getHitBox()) && getLuciferController().getGameObjectView().getLayer() != dynamicObjectHitted.getGameObjectView().getLayer()){
 						    	 System.out.println(dynamicObjectHitted.getGameObjectModel().getType() + "Is Hit by " + getLuciferController().getGameObjectModel().getType());
-						    	 if(dynamicObjectHitted.getGameObjectModel().getType() != 8)//FireBall will be ATTACK for including also other attacks ex. arrow of angels ecc...
+						    	 if(dynamicObjectHitted.getGameObjectModel().getType() == "FireBall")//FireBall will be ATTACK for including also other attacks ex. arrow of angels ecc...
 							    	{
 						    		 	 //The alive object get damage
 						    		     getLuciferController().gettingDamaged(dynamicObjectHitted.getGameObjectModel().getDamageOnContact());
@@ -128,9 +127,16 @@ public class BossHellLevelGeneratorController extends NormalHellLevelGeneratorCo
 							    		 iterOnDynamicObjects.remove();
 							    		 dynamicObjectHitted.getGameObjectView().removeFromLayer();
 							    	}
-						    	 else {//This will be Boss Attack if we don't find a way to guve the power of creation at the bosses.
+						    	 else if(dynamicObjectHitted.getGameObjectModel().getType() == "CerberoFireBall") {//This will be Boss Attack if we don't find a way to guve the power of creation at the bosses.
 						    		//The alive object get damage
 						    		 getLuciferController().gettingDamaged(dynamicObjectHitted.getGameObjectModel().getDamageOnContact());
+						    	 }
+						    	 else if(dynamicObjectHitted.getGameObjectModel().getType() == "Arrow") {
+						    		//The alive object get damage
+						    		 getLuciferController().gettingDamaged(dynamicObjectHitted.getGameObjectModel().getDamageOnContact());
+					    		     //The dynamic object is deleted
+						    		 iterOnDynamicObjects.remove();
+						    		 dynamicObjectHitted.getGameObjectView().removeFromLayer();
 						    	 }
 						    	
 						 }
@@ -144,7 +150,7 @@ public class BossHellLevelGeneratorController extends NormalHellLevelGeneratorCo
 				    	 GameObjectController staticObjectHitted = iterOnDynamicObjects.next();
 					     if( getLuciferController().getGameObjectModel().getHitBox().checkCollision(staticObjectHitted.getGameObjectModel().getHitBox())) { 
 					    	 System.out.println(staticObjectHitted.getGameObjectModel().getType() + "Is Hit by " + getLuciferController().getGameObjectModel().getType());
-					    	 if(staticObjectHitted.getGameObjectModel().getType() == 1)//FireBall will be ATTACK for including also other attacks ex. arrow of angels ecc...
+					    	 if(staticObjectHitted.getGameObjectModel().getType() == "Platform")//FireBall will be ATTACK for including also other attacks ex. arrow of angels ecc...
 						    	{
 					    		 	//block lucifer Y if he is on a new platform.
 									if(this.getLuciferController().getGameObjectModel().getY() <= staticObjectHitted.getGameObjectModel().getY() - LuciferModel.getLuciferHeight()) {
@@ -180,12 +186,14 @@ public class BossHellLevelGeneratorController extends NormalHellLevelGeneratorCo
 				    DynamicGameObjectController dynamicObjectHitted = iterOnDynamicObjects.next();
 			    	if( cerberoController.getImportantHeadController().getGameObjectModel().getHitBox().checkCollision(dynamicObjectHitted.getGameObjectModel().getHitBox()) && cerberoController.getImportantHeadController().getGameObjectView().getLayer() != dynamicObjectHitted.getGameObjectView().getLayer()){
 					    	 System.out.println(dynamicObjectHitted.getGameObjectModel().getType() + "Is Hit by " + cerberoController.getImportantHeadController().getGameObjectModel().getType());
-			    	   	 	 //The alive object get damage
-			    		     cerberoController.gettingDamaged(dynamicObjectHitted.getGameObjectModel().getDamageOnContact());
-			    		     //The dynamic object is deleted
-				    		 iterOnDynamicObjects.remove();
-				    		 dynamicObjectHitted.getGameObjectView().removeFromLayer();
-						    	
+					    	    if(dynamicObjectHitted.getGameObjectModel().getType() == "FireBall")//FireBall will be ATTACK for including also other attacks ex. arrow of angels ecc...
+						    	{
+					    		 	 //The alive object get damage
+					    		     cerberoController.gettingDamaged(dynamicObjectHitted.getGameObjectModel().getDamageOnContact());
+					    		     //The dynamic object is deleted
+						    		 iterOnDynamicObjects.remove();
+						    		 dynamicObjectHitted.getGameObjectView().removeFromLayer();
+						    	}
 					    	
 					 }
 					    	 

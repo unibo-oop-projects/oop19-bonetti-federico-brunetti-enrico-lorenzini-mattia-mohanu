@@ -4,24 +4,30 @@ import java.util.List;
 
 import ala.models.FireBallModel;
 import ala.models.LuciferBasicModel;
-import ala.models.LuciferFlyModel;
 import ala.views.FireBallView;
 import ala.views.LuciferFlyView;
 
 public class LuciferFlyController extends LuciferBasicController {
 	
 	//attributes:
-	private LuciferFlyModel luciferFlyModel;
+	private LuciferBasicModel luciferBasicModel;
 	private LuciferFlyView luciferFlyView;
 	
 	//Constructor:
-	public LuciferFlyController(LuciferFlyModel luciferFlyModel, LuciferFlyView luciferFlyView, List<DynamicGameObjectController> dynamicObjectsInScene) {
-		super(luciferFlyModel, luciferFlyView, dynamicObjectsInScene);
-		this.luciferFlyModel = luciferFlyModel;
+	public LuciferFlyController(LuciferBasicModel luciferBasicModel, LuciferFlyView luciferFlyView, List<DynamicGameObjectController> dynamicObjectsInScene) {
+		super(luciferBasicModel, luciferFlyView, dynamicObjectsInScene);
+		this.luciferBasicModel = luciferBasicModel;
 		this.luciferFlyView = luciferFlyView;
 	}
 	
 	//Getters&Setters:
+	public LuciferBasicModel getLuciferBasicModel() {
+		return luciferBasicModel;
+	}
+
+	public void setLuciferBasicModel(LuciferBasicModel luciferBasicModel) {
+		this.luciferBasicModel = luciferBasicModel;
+	}
 
 	public LuciferFlyView getLuciferFlyView() {
 		return luciferFlyView;
@@ -33,20 +39,20 @@ public class LuciferFlyController extends LuciferBasicController {
 
 	//Getters&Setters:
 	public void luciferMoveFly(boolean isLeftPressed, boolean isRightPressed) {
-		if(luciferFlyModel.isAlive()) {
-			if(isLeftPressed && !isRightPressed && !luciferFlyModel.checkBounds(isLeftPressed, isRightPressed)) {
-				this.luciferFlyModel.setDx(-this.luciferFlyModel.getLuciferSpeed());
-			} else if(!isLeftPressed && isRightPressed && !luciferFlyModel.checkBounds(isLeftPressed, isRightPressed)) {
-				this.luciferFlyModel.setDx(this.luciferFlyModel.getLuciferSpeed());
+		if(luciferBasicModel.isAlive()) {
+			if(isLeftPressed && !isRightPressed && !luciferBasicModel.checkBounds(isLeftPressed, isRightPressed)) {
+				this.luciferBasicModel.setDx(-this.luciferBasicModel.getLuciferSpeed());
+			} else if(!isLeftPressed && isRightPressed && !luciferBasicModel.checkBounds(isLeftPressed, isRightPressed)) {
+				this.luciferBasicModel.setDx(this.luciferBasicModel.getLuciferSpeed());
 			} else if(!isLeftPressed && !isRightPressed) {
-				this.luciferFlyModel.setDx(0);
+				this.luciferBasicModel.setDx(0);
 			}
-			if(this.luciferFlyModel.getAnimationCounter() >= LuciferBasicModel.getAnimationTime()) {
+			if(this.luciferBasicModel.getAnimationCounter() >= LuciferBasicModel.getAnimationTime()) {
 				this.luciferFlyView.setImgLuciferFly();
 			}
 		}else {
-			luciferFlyModel.setDx(0);
-			luciferFlyModel.setDy(0);
+			luciferBasicModel.setDx(0);
+			luciferBasicModel.setDy(0);
 		}
 	}
 	
@@ -55,15 +61,15 @@ public class LuciferFlyController extends LuciferBasicController {
 	public void luciferAttackFly(List<DynamicGameObjectController> objectsInScene, boolean isMeleeAttackPressed, boolean isRangedAttackPressed, boolean isFinalAttackPressed) {
 		if(isMeleeAttackPressed) {
 			this.luciferFlyView.setImgLuciferFlyScratch();
-		} else if(isRangedAttackPressed && this.luciferFlyModel.getRangedAttackChargeCounter() >= LuciferBasicModel.getRangedAttackChargeTime()) {
+		} else if(isRangedAttackPressed && this.luciferBasicModel.getRangedAttackChargeCounter() >= LuciferBasicModel.getRangedAttackChargeTime()) {
 			this.luciferFlyView.setImgLuciferFlyFireball();
-			this.luciferFlyModel.setRangedAttackChargeCounter(0);
-			this.luciferFlyModel.setAnimationCounter(0);
-    		FireBallModel newFireBallModel = new FireBallModel(luciferFlyView.getImageView().getLayoutX() + luciferFlyView.getImageView().getImage().getWidth() / 2.0 - FireBallView.getImgFireBall().getWidth() / 2.0, luciferFlyView.getImageView().getLayoutY(), 90, this.luciferFlyModel.getType(), 0, -LuciferBasicModel.getRangedAttackSpeed(), LuciferBasicModel.getRangedAttackDamage());
+			this.luciferBasicModel.setRangedAttackChargeCounter(0);
+			this.luciferBasicModel.setAnimationCounter(0);
+    		FireBallModel newFireBallModel = new FireBallModel(luciferFlyView.getImageView().getLayoutX() + luciferFlyView.getImageView().getImage().getWidth() / 2.0 - FireBallView.getImgFireBall().getWidth() / 2.0, luciferFlyView.getImageView().getLayoutY(), 90, 0, -LuciferBasicModel.getRangedAttackSpeed(), LuciferBasicModel.getRangedAttackDamage());
 			FireBallView newFireBallView = new FireBallView(luciferFlyView.getLayer(), newFireBallModel);
 		    this.addNewObjectInScene(new FireBallController(newFireBallModel, newFireBallView));
-		    luciferFlyModel.setRangedAttackChargeCounter(0);
-		    luciferFlyModel.setAnimationCounter(0);
+		    luciferBasicModel.setRangedAttackChargeCounter(0);
+		 	luciferBasicModel.setAnimationCounter(0);
 		    luciferFlyView.getLuciferStaminaView().getStatusBar().setWidth(0);
 		} else if(isFinalAttackPressed) {
 			//To implement

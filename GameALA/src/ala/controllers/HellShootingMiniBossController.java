@@ -40,10 +40,10 @@ public class HellShootingMiniBossController extends HellShootingEnemyController 
 			if(this.getFireRate() == 0) {
 				FireBallModel fireballModel;
 				if(x <= this.hellShootingMiniBossModel.getX()) {
-					fireballModel = new FireBallModel(this.getStandardEnemyModel().getX(), this.getStandardEnemyModel().getY() + this.getStandardEnemyModel().getHeight() / 2, getR(), this.getHellShootingMiniBossModel().getType(), -getDx(), getDy(), getFireballDamageOnContact());
+					fireballModel = new FireBallModel(this.getStandardEnemyModel().getX(), this.getStandardEnemyModel().getY() + this.getStandardEnemyModel().getHeight() / 2, getR(), -getDx(), getDy(), getFireballDamageOnContact());
 					
 				} else {
-					fireballModel = new FireBallModel(this.getStandardEnemyModel().getX(), this.getStandardEnemyModel().getY() + this.getStandardEnemyModel().getHeight() / 2, getR(), this.getHellShootingMiniBossModel().getType(), getDx(), getDy(), getFireballDamageOnContact());
+					fireballModel = new FireBallModel(this.getStandardEnemyModel().getX(), this.getStandardEnemyModel().getY() + this.getStandardEnemyModel().getHeight() / 2, getR(), getDx(), getDy(), getFireballDamageOnContact());
 				}
 				FireBallView fireballView = new FireBallView(this.getStandardEnemyView().getLayer(), fireballModel);
 				getDynamicObjectsInScene().add(new FireBallController(fireballModel, fireballView));

@@ -1,7 +1,7 @@
 package ala.models;
 
 public class CainoModel extends GameObjectAliveModel {
-	private static final int CAINO_TYPE = 8;
+	private static final String CAINO_TYPE = "Caino";
 	private static final double CAINO_HEIGHT = 172;
 	private static final double CAINO_WIDTH = 86;
 	private static final double CAINO_D = 0;

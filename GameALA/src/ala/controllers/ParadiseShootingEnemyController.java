@@ -10,15 +10,15 @@ import ala.views.ParadiseShootingMiniBossView;
 
 public class ParadiseShootingEnemyController extends StandardEnemyController {
 	
-	private ParadiseShootingEnemyModel paradiseShootingEnemyModel;
+	private ParadiseShootingEnemyModel shootingEnemyModel;
 	private ParadiseShootingEnemyView paradiseShootingEnemyView;
 	
 	private int fireRate;
 	private double tempDx;
 
-	public ParadiseShootingEnemyController(ParadiseShootingEnemyModel paradiseShootingEnemyModel, ParadiseShootingEnemyView paradiseShootingEnemyView, List<DynamicGameObjectController> dynamicObjectsInScene) {
-		super(paradiseShootingEnemyModel, paradiseShootingEnemyView, dynamicObjectsInScene);
-		this.paradiseShootingEnemyModel = paradiseShootingEnemyModel;
+	public ParadiseShootingEnemyController(ParadiseShootingEnemyModel shootingEnemyModel, ParadiseShootingEnemyView paradiseShootingEnemyView, List<DynamicGameObjectController> dynamicObjectsInScene) {
+		super(shootingEnemyModel, paradiseShootingEnemyView, dynamicObjectsInScene);
+		this.shootingEnemyModel = shootingEnemyModel;
 		this.paradiseShootingEnemyView = paradiseShootingEnemyView;
 		this.fireRate = 0;
 		this.tempDx = 0;
@@ -30,6 +30,10 @@ public class ParadiseShootingEnemyController extends StandardEnemyController {
 		this.fireRate = 0;
 	}
 	
+	public ParadiseShootingEnemyModel getShootingEnemyModel() {
+		return shootingEnemyModel;
+	}
+
 	public ParadiseShootingEnemyView getParadiseShootingEnemyView() {
 		return paradiseShootingEnemyView;
 	}
@@ -40,6 +44,10 @@ public class ParadiseShootingEnemyController extends StandardEnemyController {
 
 	public double getTempDx() {
 		return tempDx;
+	}
+
+	public void setShootingEnemyModel(ParadiseShootingEnemyModel shootingEnemyModel) {
+		this.shootingEnemyModel = shootingEnemyModel;
 	}
 
 	public void setParadiseShootingEnemyView(ParadiseShootingEnemyView paradiseShootingEnemyView) {
@@ -55,32 +63,32 @@ public class ParadiseShootingEnemyController extends StandardEnemyController {
 	}
 
 	public void fire() {
-		if(this.paradiseShootingEnemyModel.isAlive()) {
-			if(this.paradiseShootingEnemyModel.isFiring()) {
+		if(this.shootingEnemyModel.isAlive()) {
+			if(this.shootingEnemyModel.isFiring()) {
 				this.fireRate++;
 				if(this.fireRate == 60) {
-					this.paradiseShootingEnemyModel.setFiring(false);
+					this.shootingEnemyModel.setFiring(false);
 					this.paradiseShootingEnemyView.angelWalk();
-					this.paradiseShootingEnemyModel.setDx(this.tempDx);
+					this.shootingEnemyModel.setDx(this.tempDx);
 				}
-			} else if(this.paradiseShootingEnemyModel.getCurrentPosition() % 50 == 0) {
-					this.paradiseShootingEnemyModel.setFiring(true);
+			} else if(this.shootingEnemyModel.getCurrentPosition() % 50 == 0) {
+					this.shootingEnemyModel.setFiring(true);
 					this.paradiseShootingEnemyView.angelAttack();
 					this.fireRate = 0;
-					this.tempDx = this.paradiseShootingEnemyModel.getDx();
-					this.paradiseShootingEnemyModel.setDx(0);
-					ArrowModel newArrowModel = new ArrowModel(this.getStandardEnemyModel().getX(), this.getStandardEnemyModel().getY() + this.getStandardEnemyModel().getHeight() / 2, this.paradiseShootingEnemyModel.getType());
+					this.tempDx = this.shootingEnemyModel.getDx();
+					this.shootingEnemyModel.setDx(0);
+					ArrowModel newArrowModel = new ArrowModel(this.getStandardEnemyModel().getX(), this.getStandardEnemyModel().getY() + this.getStandardEnemyModel().getHeight() / 2);
 					ArrowView newArrowView = new ArrowView(this.getStandardEnemyView().getLayer(), newArrowModel);
 					getDynamicObjectsInScene().add(new ArrowController(newArrowModel, newArrowView));
 			} 		
 		}else {
-			if(this.paradiseShootingEnemyModel.getDeathAnimationCounter() >= 60) {
+			if(this.shootingEnemyModel.getDeathAnimationCounter() >= 60) {
 				this.paradiseShootingEnemyView.getLayer().getChildren().remove(this.paradiseShootingEnemyView.getImageView());
 			}
 			else {
-				this.paradiseShootingEnemyModel.setDeathAnimationCounter(this.paradiseShootingEnemyModel.getDeathAnimationCounter() + 1);
-				paradiseShootingEnemyModel.setDx(0);
-				paradiseShootingEnemyModel.setDy(0);
+				this.shootingEnemyModel.setDeathAnimationCounter(this.shootingEnemyModel.getDeathAnimationCounter() + 1);
+				shootingEnemyModel.setDx(0);
+				shootingEnemyModel.setDy(0);
 			}
 			
 		}

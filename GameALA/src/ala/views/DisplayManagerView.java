@@ -183,7 +183,7 @@ public class DisplayManagerView {
 			this.level1.setBackground(this.hellButtonBackground);
 			levelButtonList.add(level1);
 			this.level1.setOnAction(e->{
-				BossHellLevelGeneratorModel demoBossFightModel = new BossHellLevelGeneratorModel(1);
+				BossHellLevelGeneratorModel demoBossFightModel = new BossHellLevelGeneratorModel();
 				BossHellLevelGeneratorView demoBossFightView = new BossHellLevelGeneratorView(this.gameDemoLevelRoot,this.gameDemoLevelScene,currentDisplayed,this.chooseLevelMenuScene,demoBossFightModel);
 				BossHellLevelGeneratorController demoBossFightController = new BossHellLevelGeneratorController(demoBossFightModel, demoBossFightView);
 				currentDisplayed.setScene(gameDemoLevelScene);
@@ -199,7 +199,7 @@ public class DisplayManagerView {
 			this.levelButtonList.add(level2);
 			this.level2.setOnAction(e->unlock());
 			this.level2.setOnAction(e->{
-				BossParadiseLevelGeneratorModel demoBossFightModel = new BossParadiseLevelGeneratorModel(2);
+				BossParadiseLevelGeneratorModel demoBossFightModel = new BossParadiseLevelGeneratorModel();
 				BossParadiseLevelGeneratorView demoBossFightView = new BossParadiseLevelGeneratorView(this.gameDemoLevelRoot,this.gameDemoLevelScene,currentDisplayed,this.chooseLevelMenuScene,demoBossFightModel);
 				BossParadiseLevelGeneratorController demoBossFightController = new BossParadiseLevelGeneratorController(demoBossFightModel, demoBossFightView);
 				currentDisplayed.setScene(gameDemoLevelScene);
@@ -214,7 +214,7 @@ public class DisplayManagerView {
 			this.level3.setBackground(this.earthlyButtonBackground);
 			this.levelButtonList.add(level3);
 			this.level3.setOnAction(e->{
-				BossPurgatoryLevelGeneratorModel demoBossFightModel = new BossPurgatoryLevelGeneratorModel(3);
+				BossPurgatoryLevelGeneratorModel demoBossFightModel = new BossPurgatoryLevelGeneratorModel();
 				BossPurgatoryLevelGeneratorView demoBossFightView = new BossPurgatoryLevelGeneratorView(this.gameDemoLevelRoot,this.gameDemoLevelScene,currentDisplayed,this.chooseLevelMenuScene,demoBossFightModel);
 				BossPurgatoryLevelGeneratorController demoBossFightController = new BossPurgatoryLevelGeneratorController(demoBossFightModel, demoBossFightView);
 				currentDisplayed.setScene(gameDemoLevelScene);

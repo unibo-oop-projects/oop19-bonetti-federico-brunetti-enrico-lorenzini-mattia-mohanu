@@ -8,12 +8,11 @@ public class FireRainModel {//FireBall Aggregator.
 	
 	private static final double ROTATION = 270;
 	
-	private static final int FIRERAIN_TYPE = 8;// this is astatic becausse fire rain ais a specific attack of cerbero.	
 	//Constructor:
     public FireRainModel( double x, double y) {
-    	this.fireBallModelA = new FireBallModel( x, y, ROTATION, FIRERAIN_TYPE);
-    	this.fireBallModelB = new FireBallModel( x+300, y, ROTATION, FIRERAIN_TYPE);
-    	this.fireBallModelC = new FireBallModel( x+600, y, ROTATION, FIRERAIN_TYPE);
+    	this.fireBallModelA = new FireBallModel( x, y, ROTATION);
+    	this.fireBallModelB = new FireBallModel( x+300, y, ROTATION);
+    	this.fireBallModelC = new FireBallModel( x+600, y, ROTATION);
     }
     
 	//Getters&Setters:
