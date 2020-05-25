@@ -93,17 +93,17 @@ public class NormalPurgatoryLevelGeneratorController extends LevelGeneratorPatte
 
 		// move GameObjects on screen
 		for(DynamicGameObjectController dynamicGameObjectController: getDynamicObjectsInScene() ) {
-			if(dynamicGameObjectController.getDynamicGameObjectModel().getType() != "CerberoFireBall") {
+			if(dynamicGameObjectController.getDynamicGameObjectModel().getType() != 8) {
 				dynamicGameObjectController.getDynamicGameObjectView().getImageView().relocate( dynamicGameObjectController.getGameObjectModel().getX(), dynamicGameObjectController.getGameObjectModel().getY());
 			}
 		}
         
 		// move GameObjects internally
 		for(GameObjectAliveController gameObjectAliveController: getAliveCharactersInScene()) {
-		    if(gameObjectAliveController.getDynamicGameObjectModel().getType() == "Shooting Angel") {
+		    if(gameObjectAliveController.getDynamicGameObjectModel().getType() == 4) {
 		    	((ParadiseShootingEnemyController)gameObjectAliveController).getStandardEnemyModel().moveEnemy();
 		    }
-		    if(gameObjectAliveController.getDynamicGameObjectModel().getType() == "Walking Angel") {
+		    if(gameObjectAliveController.getDynamicGameObjectModel().getType() == 3) {
 		    	((ParadiseWalkingEnemyController)gameObjectAliveController).getStandardEnemyModel().moveEnemy();
 		    }
 		    gameObjectAliveController.getDynamicGameObjectModel().move();
@@ -117,10 +117,10 @@ public class NormalPurgatoryLevelGeneratorController extends LevelGeneratorPatte
 	
 	public void enemiesAttack() {
 		for(GameObjectAliveController gameObjectAliveController: getAliveCharactersInScene()) {
-		    if(gameObjectAliveController.getDynamicGameObjectModel().getType() == "Shooting Angel") {
+		    if(gameObjectAliveController.getDynamicGameObjectModel().getType() == 4) {
 		    	((ParadiseShootingEnemyController)gameObjectAliveController).fire();
 		    }
-		    if(gameObjectAliveController.getDynamicGameObjectModel().getType() == "Walking Angel") {
+		    if(gameObjectAliveController.getDynamicGameObjectModel().getType() == 3) {
 		    	((ParadiseWalkingEnemyController)gameObjectAliveController).walkingEnemyAttack();
 		    }
 		}
@@ -133,25 +133,25 @@ public class NormalPurgatoryLevelGeneratorController extends LevelGeneratorPatte
 			 DynamicGameObjectController dynamicGameObjectController = iterOnDynamicObjects.next();
 
 			 // check lower screen bounds
-			 if( dynamicGameObjectController.getGameObjectModel().getY() > this.normalPurgatoryLevelGeneratorView.getGameLevelScene().getHeight() && dynamicGameObjectController.getDynamicGameObjectModel().getType() != "CerberoFireBall") {
+			 if( dynamicGameObjectController.getGameObjectModel().getY() > this.normalPurgatoryLevelGeneratorView.getGameLevelScene().getHeight() && dynamicGameObjectController.getDynamicGameObjectModel().getType() != 8) {
 				 dynamicGameObjectController.getGameObjectView().removeFromLayer();
 				 iterOnDynamicObjects.remove();
 			 }
 			 
 			 // check upper screen bounds
-			 if( (dynamicGameObjectController.getGameObjectModel().getY() + dynamicGameObjectController.getGameObjectView().getImageView().getImage().getHeight()) < 0  && dynamicGameObjectController.getDynamicGameObjectModel().getType() != "CerberoFireBall") {
+			 if( (dynamicGameObjectController.getGameObjectModel().getY() + dynamicGameObjectController.getGameObjectView().getImageView().getImage().getHeight()) < 0  && dynamicGameObjectController.getDynamicGameObjectModel().getType() != 8) {
 				 dynamicGameObjectController.getGameObjectView().removeFromLayer();
 				 iterOnDynamicObjects.remove();
 			 }
 			 
 			 // check right screen bounds
-			 if( dynamicGameObjectController.getGameObjectModel().getX() > this.normalPurgatoryLevelGeneratorView.getGameLevelScene().getWidth() && dynamicGameObjectController.getDynamicGameObjectModel().getType() != "CerberoFireBall") {
+			 if( dynamicGameObjectController.getGameObjectModel().getX() > this.normalPurgatoryLevelGeneratorView.getGameLevelScene().getWidth() && dynamicGameObjectController.getDynamicGameObjectModel().getType() != 8) {
 				 dynamicGameObjectController.getGameObjectView().removeFromLayer();
 				 iterOnDynamicObjects.remove();
 			 }
 
 			 // check left screen bounds
-			 if( (dynamicGameObjectController.getGameObjectModel().getX() + dynamicGameObjectController.getGameObjectView().getImageView().getImage().getWidth()) < 0 && dynamicGameObjectController.getDynamicGameObjectModel().getType() != "CerberoFireBall") {
+			 if( (dynamicGameObjectController.getGameObjectModel().getX() + dynamicGameObjectController.getGameObjectView().getImageView().getImage().getWidth()) < 0 && dynamicGameObjectController.getDynamicGameObjectModel().getType() != 8) {
 				 dynamicGameObjectController.getGameObjectView().removeFromLayer();
 				 iterOnDynamicObjects.remove();
 			 }
@@ -198,8 +198,8 @@ public class NormalPurgatoryLevelGeneratorController extends LevelGeneratorPatte
 				    	     GameObjectAliveController aliveCharacterHitted = iterOnAliveHittedObjects.next();
 						     if( luciferController.getGameObjectModel().getHitBox().checkCollision(aliveCharacterHitted.getGameObjectModel().getHitBox()) && aliveCharacterHitted.getGameObjectAliveModel().isAlive()) { 
 						    	 System.out.println(aliveCharacterHitted.getGameObjectModel().getType() + "Is Hit by " + luciferController.getGameObjectModel().getType());
-							     if(aliveCharacterHitted.getGameObjectAliveModel().getType() == "Walking Angel") {
-							    	 ((ParadiseWalkingEnemyController)aliveCharacterHitted).setAttack(true);
+							     if(aliveCharacterHitted.getGameObjectAliveModel().getType() == 3) {
+							    	 ((PurgatoryWalkingEnemyController)aliveCharacterHitted).setAttack(true);
 							     }
 						    	 luciferController.gettingDamaged(aliveCharacterHitted.getGameObjectModel().getDamageOnContact());
 						     }
