@@ -14,7 +14,6 @@ public class BossPurgatoryLevelGeneratorModel extends NormalPurgatoryLevelGenera
 	private final static double FIREBALL_SPAWN_Y = -200;
 	private final static double FIREBALL_ROTATION = 270;
 	
-
 	private CainoModel cainoModel;
 	
 	//Constructor:

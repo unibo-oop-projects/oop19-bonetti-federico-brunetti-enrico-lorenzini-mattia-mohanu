@@ -7,7 +7,7 @@ import javafx.scene.layout.Pane;
 
 public class ParadiseBossBackgroundView extends GameObjectView{
     
-	private static final Image PARADISE_BOSS_BACKGROUND = new Image(HellBossBackgroundView.class.getResource( "/backgroundSky.png").toExternalForm());
+	private static final Image PARADISE_BOSS_BACKGROUND = new Image(ParadiseBossBackgroundView.class.getResource( "/backgroundSky.png").toExternalForm());
 	
 	private BackgroundPatternModel backgroundPatternModel;
 	
