@@ -30,14 +30,8 @@ public class DrawNormalLevelModel  {
 	public void initContentModel() {
 		switch (this.lvlNumber) {
 		    case 1: readMapAndGenerateLevel(LevelDataModel.getLevel1());
-		    luciferBasicModel = new LuciferModel(0, 0);
-		    break;
 		    case 2: readMapAndGenerateLevel(LevelDataModel.getLevel2());
-		    luciferBasicModel = new LuciferModel(0, 0);
-		    break;
 		    case 3: readMapAndGenerateLevel(LevelDataModel.getLevel3());
-		    luciferBasicModel = new LuciferFlyModel(0, 0);
-		    break;
 		}
 	}
 

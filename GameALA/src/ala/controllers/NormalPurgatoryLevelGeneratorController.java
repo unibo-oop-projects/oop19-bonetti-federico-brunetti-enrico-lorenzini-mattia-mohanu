@@ -17,7 +17,7 @@ public class NormalPurgatoryLevelGeneratorController extends LevelGeneratorPatte
   	private LuciferController luciferController;
 
     public NormalPurgatoryLevelGeneratorController(NormalPurgatoryLevelGeneratorModel normalPurgatoryLevelGeneratorModel, NormalPurgatoryLevelGeneratorView normalPurgatoryLevelGeneratorView) {
-    	super(normalPurgatoryLevelGeneratorModel, normalPurgatoryLevelGeneratorView);
+    	super();
     	this.normalPurgatoryLevelGeneratorModel = normalPurgatoryLevelGeneratorModel;
     	this.normalPurgatoryLevelGeneratorView = normalPurgatoryLevelGeneratorView;
     }
