@@ -2,6 +2,7 @@ package ala.controllers;
 
 import java.util.Iterator;
 
+import ala.models.CurrentLevelModel;
 import ala.models.LuciferModel;
 import ala.models.NormalHellLevelGeneratorModel;
 import ala.views.NormalHellLevelGeneratorView;
@@ -14,11 +15,6 @@ public class NormalHellLevelGeneratorController extends LevelGeneratorPatternCon
 	
     //Lucifer entity variable:
   	private LuciferController luciferController;
-
-    /*Enemies, static objects and platforms variables:
-    To implements by Andrei for the spawn.
-   */
-  	private ParadiseShootingEnemyController shootingEnemyController;
 
     public NormalHellLevelGeneratorController(NormalHellLevelGeneratorModel normalHellLevelGeneratorModel, NormalHellLevelGeneratorView normalHellLevelGeneratorView) {
     	super();
@@ -36,16 +32,8 @@ public class NormalHellLevelGeneratorController extends LevelGeneratorPatternCon
 		this.luciferController = luciferController;
 	}
 	
-	public ParadiseShootingEnemyController getShootingEnemyController() {
-		return shootingEnemyController;
-	}
-
-	public void setShootingEnemyController(ParadiseShootingEnemyController shootingEnemyController) {
-		this.shootingEnemyController = shootingEnemyController;
-	}
-
 	//Methods:
-	public  void createGameLoop() {
+	public  void createGameLoop(CurrentLevelModel level) {
 		this.normalHellLevelGeneratorModel.setGameLoop(new AnimationTimer()  {
      	     
    	        @Override
@@ -78,6 +66,11 @@ public class NormalHellLevelGeneratorController extends LevelGeneratorPatternCon
 			 normalHellLevelGeneratorModel.getDebugInformations().calculateFPS();
 			 normalHellLevelGeneratorView.getDebugLabel().setText("FPS: " + normalHellLevelGeneratorModel.getDebugInformations().getFpsCurrent());//Number of sprites current on the screen and the overall fps of the game. 
                
+			 //unlock next level if Lucifer arrive at the top
+			 if(getLuciferController().getLuciferModel().getX()==normalHellLevelGeneratorView.getLUCIFER_LAYER().getLayoutY()-200) {
+				 level.setCurrentLevel(level.getCurrentLevel()+1);
+			 }
+			 
 			 if(!getLuciferController().getLuciferModel().isAlive()) {
 				 normalHellLevelGeneratorModel.setDeathAnimationCounter(normalHellLevelGeneratorModel.getDeathAnimationCounter() + 1);
 				 if( normalHellLevelGeneratorModel.getDeathAnimationCounter() == 120) {

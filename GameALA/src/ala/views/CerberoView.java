@@ -39,19 +39,19 @@ public class CerberoView implements Boss{
     	thirdHead = new CerberoBodyPartView(cerberoLayer, imgCerberoCalmPose, cerberoModel.getThirdHead());
     	
     	this.cerberoHealthBar = cerberoHealthBar;
-    	
+    
     	//alignThreeHeads(2450, 700);
     	//alignThreeHeads(1250, 300);
-    	
+    
     	this.cerberoModel = cerberoModel;
-    	
+    
     	this.fireBallView = fireBallView;
     	this.fireRainView = fireRainView;
-    	
+    
     	transition = new TranslateTransition();
-    	
+    
     	alignThreeHeads(cerberoModel.getFirstHead().getX(), cerberoModel.getFirstHead().getY());
-    	
+    
     	run();
     }
 

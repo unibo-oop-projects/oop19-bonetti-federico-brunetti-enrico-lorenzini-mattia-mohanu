@@ -5,19 +5,19 @@ import java.util.List;
 import ala.models.FireBallModel;
 import ala.models.LuciferBasicModel;
 import ala.views.FireBallView;
-import ala.views.LuciferBasicView;
+import ala.views.LuciferFlyView;
 
 public class LuciferFlyController extends LuciferBasicController {
 	
 	//attributes:
 	private LuciferBasicModel luciferBasicModel;
-	private LuciferBasicView luciferBasicView;
+	private LuciferFlyView luciferFlyView;
 	
 	//Constructor:
-	public LuciferFlyController(LuciferBasicModel luciferBasicModel, LuciferBasicView luciferBasicView, List<DynamicGameObjectController> dynamicObjectsInScene) {
-		super(luciferBasicModel, luciferBasicView, dynamicObjectsInScene);
+	public LuciferFlyController(LuciferBasicModel luciferBasicModel, LuciferFlyView luciferFlyView, List<DynamicGameObjectController> dynamicObjectsInScene) {
+		super(luciferBasicModel, luciferFlyView, dynamicObjectsInScene);
 		this.luciferBasicModel = luciferBasicModel;
-		this.luciferBasicView = luciferBasicView;
+		this.luciferFlyView = luciferFlyView;
 	}
 	
 	//Getters&Setters:
@@ -29,12 +29,12 @@ public class LuciferFlyController extends LuciferBasicController {
 		this.luciferBasicModel = luciferBasicModel;
 	}
 
-	public LuciferBasicView getLuciferBasicView() {
-		return luciferBasicView;
+	public LuciferFlyView getLuciferFlyView() {
+		return luciferFlyView;
 	}
 
-	public void setLuciferBasicView(LuciferBasicView luciferBasicView) {
-		this.luciferBasicView = luciferBasicView;
+	public void setLuciferFlyView(LuciferFlyView luciferFlyView) {
+		this.luciferFlyView = luciferFlyView;
 	}
 
 	//Getters&Setters:
@@ -48,7 +48,7 @@ public class LuciferFlyController extends LuciferBasicController {
 				this.luciferBasicModel.setDx(0);
 			}
 			if(this.luciferBasicModel.getAnimationCounter() >= LuciferBasicModel.getAnimationTime()) {
-				this.luciferBasicView.luciferFly();
+				this.luciferFlyView.setImgLuciferFly();
 			}
 		}else {
 			luciferBasicModel.setDx(0);
@@ -60,17 +60,17 @@ public class LuciferFlyController extends LuciferBasicController {
 
 	public void luciferAttackFly(List<DynamicGameObjectController> objectsInScene, boolean isMeleeAttackPressed, boolean isRangedAttackPressed, boolean isFinalAttackPressed) {
 		if(isMeleeAttackPressed) {
-			this.luciferBasicView.luciferFlyScratch();
+			this.luciferFlyView.setImgLuciferFlyScratch();
 		} else if(isRangedAttackPressed && this.luciferBasicModel.getRangedAttackChargeCounter() >= LuciferBasicModel.getRangedAttackChargeTime()) {
-			this.luciferBasicView.luciferFlyFireball();
+			this.luciferFlyView.setImgLuciferFlyFireball();
 			this.luciferBasicModel.setRangedAttackChargeCounter(0);
 			this.luciferBasicModel.setAnimationCounter(0);
-    		FireBallModel newFireBallModel = new FireBallModel(luciferBasicView.getImageView().getLayoutX() + luciferBasicView.getImageView().getImage().getWidth() / 2.0 - FireBallView.getImgFireBall().getWidth() / 2.0, luciferBasicView.getImageView().getLayoutY(), 90, this.getLuciferBasicModel().getType(), 0, -LuciferBasicModel.getRangedAttackSpeed(), LuciferBasicModel.getRangedAttackDamage());
-			FireBallView newFireBallView = new FireBallView(luciferBasicView.getLayer(), newFireBallModel);
+    		FireBallModel newFireBallModel = new FireBallModel(luciferFlyView.getImageView().getLayoutX() + luciferFlyView.getImageView().getImage().getWidth() / 2.0 - FireBallView.getImgFireBall().getWidth() / 2.0, luciferFlyView.getImageView().getLayoutY(), 90, this.luciferBasicModel.getType(), 0, -LuciferBasicModel.getRangedAttackSpeed(), LuciferBasicModel.getRangedAttackDamage());
+			FireBallView newFireBallView = new FireBallView(luciferFlyView.getLayer(), newFireBallModel);
 		    this.addNewObjectInScene(new FireBallController(newFireBallModel, newFireBallView));
 		    luciferBasicModel.setRangedAttackChargeCounter(0);
 		 	luciferBasicModel.setAnimationCounter(0);
-		    luciferBasicView.getLuciferStaminaView().getStatusBar().setWidth(0);
+		    luciferFlyView.getLuciferStaminaView().getStatusBar().setWidth(0);
 		} else if(isFinalAttackPressed) {
 			//To implement
 		}

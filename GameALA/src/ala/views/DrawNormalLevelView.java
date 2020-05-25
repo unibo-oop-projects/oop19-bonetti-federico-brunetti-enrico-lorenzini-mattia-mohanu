@@ -105,12 +105,13 @@ public class DrawNormalLevelView {
         
         //Lucifer:
         switch(this.drawLevelModel.getLvlType()) {
-            case 1: this.luciferBasicView = new LuciferBasicView( luciferLayer, (LuciferModel)this.drawLevelModel.getLuciferBasicModel());
+            case 1: this.luciferBasicView = new LuciferView( luciferLayer, (LuciferModel)this.drawLevelModel.getLuciferBasicModel());
         	break;
-            case 2: this.luciferBasicView = new LuciferBasicView( luciferLayer, (LuciferModel)this.drawLevelModel.getLuciferBasicModel());
+            case 2: this.luciferBasicView = new LuciferView( luciferLayer, (LuciferModel)this.drawLevelModel.getLuciferBasicModel());
         	break;
-            case 3: this.luciferBasicView = new LuciferBasicView( luciferLayer, (LuciferFlyModel)this.drawLevelModel.getLuciferBasicModel());
+            case 3: this.luciferBasicView = new LuciferFlyView( luciferLayer, (LuciferFlyModel)this.drawLevelModel.getLuciferBasicModel());
         	break;
+        	
         }
     /*
         player.translateXProperty().addListener((obs, old, newValue) -> {

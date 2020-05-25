@@ -29,9 +29,9 @@ public class DrawNormalLevelModel  {
 	
 	public void initContentModel() {
 		switch (this.lvlNumber) {
-		case 1: readMapAndGenerateLevel(LevelDataModel.getLevel1());
-			
-	        
+		    case 1: readMapAndGenerateLevel(LevelDataModel.getLevel1());
+		    case 2: readMapAndGenerateLevel(LevelDataModel.getLevel2());
+		    case 3: readMapAndGenerateLevel(LevelDataModel.getLevel3());
 		}
 	}
 
