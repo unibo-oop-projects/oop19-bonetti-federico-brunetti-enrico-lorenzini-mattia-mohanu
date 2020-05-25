@@ -23,7 +23,7 @@ public class NormalParadiseLevelGeneratorController extends LevelGeneratorPatter
   	private ParadiseShootingEnemyController shootingEnemyController;
 
     public NormalParadiseLevelGeneratorController(NormalParadiseLevelGeneratorModel normalParadiseLevelGeneratorModel, NormalParadiseLevelGeneratorView normalParadiseLevelGeneratorView) {
-    	super();
+    	super(normalParadiseLevelGeneratorModel, normalParadiseLevelGeneratorView);
     	this.normalParadiseLevelGeneratorModel = normalParadiseLevelGeneratorModel;
     	this.normalParadiseLevelGeneratorView = normalParadiseLevelGeneratorView;
     	

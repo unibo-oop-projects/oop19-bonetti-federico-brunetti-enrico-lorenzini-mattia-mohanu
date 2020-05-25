@@ -17,10 +17,11 @@ public class NormalHellLevelGeneratorController extends LevelGeneratorPatternCon
   	private LuciferController luciferController;
 
     public NormalHellLevelGeneratorController(NormalHellLevelGeneratorModel normalHellLevelGeneratorModel, NormalHellLevelGeneratorView normalHellLevelGeneratorView) {
-    	super();
+    	super(normalHellLevelGeneratorModel, normalHellLevelGeneratorView);
     	this.normalHellLevelGeneratorModel = normalHellLevelGeneratorModel;
     	this.normalHellLevelGeneratorView = normalHellLevelGeneratorView;
     	
+    	this.luciferController = new LuciferController(normalHellLevelGeneratorModel.getLuciferBasicModel(), normalHellLevelGeneratorView.);
     }
     
     //Getters&Setters:

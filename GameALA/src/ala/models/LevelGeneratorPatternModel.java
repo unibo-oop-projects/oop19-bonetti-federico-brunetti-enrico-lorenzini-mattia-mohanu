@@ -24,7 +24,6 @@ public abstract class LevelGeneratorPatternModel {
 	public LevelGeneratorPatternModel(int lvlNumber, int lvlType) {
 		this.standardEnemyModels = new ArrayList<StandardEnemyModel>();
 		this.staticObjectsInSceneModels = new ArrayList<GameObjectModel>();
-		this.luciferBasicModel = new LuciferBasicModel();
 		
 		this.drawLevelModel = new DrawNormalLevelModel(lvlNumber , lvlType, this.getStaticObjectsInSceneModels(), this.getStandardEnemyModels(), this.luciferBasicModel);
 		
