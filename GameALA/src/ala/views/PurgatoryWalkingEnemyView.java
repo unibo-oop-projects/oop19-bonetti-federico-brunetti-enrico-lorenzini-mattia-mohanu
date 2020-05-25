@@ -8,6 +8,7 @@ public class PurgatoryWalkingEnemyView extends StandardEnemyView {
 
 	//Sprite da aggiungere
 	private static final Image PURGATORY_ENEMY_WALKING = new Image(PurgatoryWalkingEnemyView.class.getResource( "/HellEnemy1.gif").toExternalForm());
+	private static final Image PURGATORY_ENEMY_ATTACK = new Image(PurgatoryWalkingEnemyView.class.getResource( "/HellEnemy1.gif").toExternalForm());
 
 	private Pane layer;
 	
@@ -30,5 +31,13 @@ public class PurgatoryWalkingEnemyView extends StandardEnemyView {
 
 	public void purgatoryEnemyWalking() {
     	this.getImageView().setImage(PURGATORY_ENEMY_WALKING);
+    }
+	
+	public static Image getPurgatoryEnemyAttack() {
+		return PURGATORY_ENEMY_ATTACK;
+	}
+
+	public void purgatoryEnemyAttack() {
+    	this.getImageView().setImage(PURGATORY_ENEMY_ATTACK);
     }
 }
