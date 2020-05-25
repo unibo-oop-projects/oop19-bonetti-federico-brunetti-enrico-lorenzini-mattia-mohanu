@@ -12,27 +12,25 @@ public class BossParadiseLevelGeneratorView extends NormalParadiseLevelGenerator
 	private Pane FIREBALL_LAYER = new Pane();
 	private Pane MICHELE_HEALTH_LAYER = new Pane();
 	
-	private final static double HEALTH_BAR_X = 140;
-	private final static double HEALTH_BAR_Y = 50;
-	
 	private MicheleView micheleView;
 	
-	private BossParadiseLevelGeneratorModel bossParadiseLevelGeneratorView;
+	private BossParadiseLevelGeneratorModel bossParadiseLevelGeneratorModel;
 	
 	//private BossBackgroundView bossBackgroundView; da mettere nel boss
     private ParadiseBossBackgroundView paradiseBossBackgroundView;
     
+    private DrawParadiseBossView drawParadiseBossView;
 	//Constructor:
 	public BossParadiseLevelGeneratorView(Group sceneRoot, Scene levelScene, Stage stage, Scene menuScene, BossParadiseLevelGeneratorModel bossParadiseLevelGeneratorModel) {
 		super(sceneRoot, levelScene, stage, menuScene, bossParadiseLevelGeneratorModel);
-		
-		this.micheleView = new MicheleView(BOSS_LAYER, bossParadiseLevelGeneratorModel.getMicheleModel(), new FireBallView(FIREBALL_LAYER, bossParadiseLevelGeneratorModel.getMicheleModel().getFireBallModel()), new BossHealthView(MICHELE_HEALTH_LAYER, HEALTH_BAR_X, HEALTH_BAR_Y));
 		
 		paradiseBossBackgroundView = new ParadiseBossBackgroundView(getBACKGROUND_LAYER(), bossParadiseLevelGeneratorModel.getBackgroundPatternModel());
     	
 		sceneRoot.getChildren().add( FIREBALL_LAYER);
 		sceneRoot.getChildren().add( MICHELE_HEALTH_LAYER);
 		sceneRoot.getChildren().add( BOSS_LAYER);
+		
+		this.drawParadiseBossView = new DrawParadiseBossView(this.bossParadiseLevelGeneratorModel.getDrawParadiseBossModel(), this.BOSS_LAYER, this.FIREBALL_LAYER, this.MICHELE_HEALTH_LAYER, 	this.micheleView);
 		
 	}
 
@@ -71,29 +69,22 @@ public class BossParadiseLevelGeneratorView extends NormalParadiseLevelGenerator
 		MICHELE_HEALTH_LAYER = mICHELE_HEALTH_LAYER;
 	}
 
-	public static double getHealthBarX() {
-		return HEALTH_BAR_X;
-	}
-
-
-	public static double getHealthBarY() {
-		return HEALTH_BAR_Y;
-	}
-
-
-	public BossParadiseLevelGeneratorModel getBossParadiseLevelGeneratorView() {
-		return bossParadiseLevelGeneratorView;
-	}
-
-
-	public void setBossParadiseLevelGeneratorView(BossParadiseLevelGeneratorModel bossParadiseLevelGeneratorView) {
-		this.bossParadiseLevelGeneratorView = bossParadiseLevelGeneratorView;
-	}
-
-
 	public MicheleView getMicheleView() {
 		return micheleView;
 	}
-    
-	
+
+
+	public Pane getFIREBALL_LAYER() {
+		return FIREBALL_LAYER;
+	}
+
+
+	public BossParadiseLevelGeneratorModel getBossParadiseLevelGeneratorModel() {
+		return bossParadiseLevelGeneratorModel;
+	}
+
+
+	public DrawParadiseBossView getDrawParadiseBossView() {
+		return drawParadiseBossView;
+	}
 }

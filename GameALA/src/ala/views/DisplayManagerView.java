@@ -156,7 +156,7 @@ public class DisplayManagerView {
 			this.buttonStyle(this.level1);
 			levelButtonList.add(level1);
 			this.level1.setOnAction(e->{
-				BossHellLevelGeneratorModel demoBossFightModel = new BossHellLevelGeneratorModel();
+				BossHellLevelGeneratorModel demoBossFightModel = new BossHellLevelGeneratorModel(1);
 				BossHellLevelGeneratorView demoBossFightView = new BossHellLevelGeneratorView(this.gameDemoLevelRoot,this.gameDemoLevelScene,currentDisplayed,this.chooseLevelMenuScene,demoBossFightModel);
 				BossHellLevelGeneratorController demoBossFightController = new BossHellLevelGeneratorController(demoBossFightModel, demoBossFightView);
 				currentDisplayed.setScene(gameDemoLevelScene);
@@ -172,7 +172,7 @@ public class DisplayManagerView {
 			this.levelButtonList.add(level2);
 			this.level2.setOnAction(e->unlock());
 			this.level2.setOnAction(e->{
-				BossParadiseLevelGeneratorModel demoBossFightModel = new BossParadiseLevelGeneratorModel();
+				BossParadiseLevelGeneratorModel demoBossFightModel = new BossParadiseLevelGeneratorModel(1);
 				BossParadiseLevelGeneratorView demoBossFightView = new BossParadiseLevelGeneratorView(this.gameDemoLevelRoot,this.gameDemoLevelScene,currentDisplayed,this.chooseLevelMenuScene,demoBossFightModel);
 				BossParadiseLevelGeneratorController demoBossFightController = new BossParadiseLevelGeneratorController(demoBossFightModel, demoBossFightView);
 				currentDisplayed.setScene(gameDemoLevelScene);

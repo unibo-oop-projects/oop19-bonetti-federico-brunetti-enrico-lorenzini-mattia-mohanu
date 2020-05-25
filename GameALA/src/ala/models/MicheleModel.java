@@ -1,7 +1,7 @@
 package ala.models;
 
 public class MicheleModel extends GameObjectAliveModel{
-	private static final String MICHELE_TYPE = "Michele";
+	private static final int MICHELE_TYPE = 8;//Bosses type
 	private static final double MICHELE_HEIGHT = 256;
 	private static final double MICHELE_WIDTH = 256;
 	private static final double START_D = 0;

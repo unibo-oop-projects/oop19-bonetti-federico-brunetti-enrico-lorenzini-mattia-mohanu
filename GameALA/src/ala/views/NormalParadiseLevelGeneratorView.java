@@ -2,7 +2,6 @@ package ala.views;
 
 import ala.models.NormalParadiseLevelGeneratorModel;
 import ala.models.PlatformModel;
-import ala.models.ParadiseShootingEnemyModel;
 import javafx.scene.Group;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
@@ -30,11 +29,6 @@ public class NormalParadiseLevelGeneratorView extends LevelGeneratorPatternView 
     	//Set up starting Platform View component:
     	getStaticObjectsInSceneViews().add(new HellPlatformView(getSCENARIO_LAYER(), (PlatformModel)normalParadiseLevelGeneratorModel.getStaticObjectsInSceneModels().get(0)));//This will be a method that generate every platforms on the level.
             	
-    	//Set up Lucifer View components:
-    	this.luciferBasicView = new LuciferBasicView(getLUCIFER_LAYER(), this.normalParadiseLevelGeneratorModel.getLuciferFlyModel());
-    	
-    	//Set up enemies components: this is just for testing, the final way should be dynamically generated.
-    	//getStandardEnemyViews().add(new ParadiseShootingEnemyView(getENEMIES_LAYER(), (ShootingEnemyModel)this.normalParadiseLevelGeneratorModel.getStandardEnemyModels().get(0)));
     }
 
 	

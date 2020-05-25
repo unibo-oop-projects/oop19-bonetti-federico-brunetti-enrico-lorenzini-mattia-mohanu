@@ -20,9 +20,6 @@ public class BossParadiseLevelGeneratorController extends NormalParadiseLevelGen
 
 		this.bossParadiseLevelGeneratorModel = bossParadiseLevelGeneratorModel;
 		this.bossParadiseLevelGeneratorView = bossParadiseLevelGeneratorView;
-
-		this.micheleController = new MicheleController(bossParadiseLevelGeneratorModel.getMicheleModel(), bossParadiseLevelGeneratorView.getMicheleView(), getDynamicObjectsInScene());
-		this.getDynamicObjectsInScene().add(micheleController.getFireBallController());
 	}
 	
     //Getters & Setters:
@@ -101,14 +98,11 @@ public class BossParadiseLevelGeneratorController extends NormalParadiseLevelGen
 				    DynamicGameObjectController dynamicObjectHitted = iterOnDynamicObjects.next();
 			    	if( micheleController.getGameObjectModel().getHitBox().checkCollision(dynamicObjectHitted.getGameObjectModel().getHitBox()) && micheleController.getGameObjectView().getLayer() != dynamicObjectHitted.getGameObjectView().getLayer()){
 					    	 System.out.println(dynamicObjectHitted.getGameObjectModel().getType() + "Is Hit by " + micheleController.getGameObjectModel().getType());
-					    	    if(dynamicObjectHitted.getGameObjectModel().getType() == "FireBall")//FireBall will be ATTACK for including also other attacks ex. arrow of angels ecc...
-						    	{
-					    		 	 //The alive object get damage
-					    	    	micheleController.gettingDamaged(dynamicObjectHitted.getGameObjectModel().getDamageOnContact());
-					    		     //The dynamic object is deleted
-						    		 iterOnDynamicObjects.remove();
-						    		 dynamicObjectHitted.getGameObjectView().removeFromLayer();
-						    	}
+			    		 	 //The alive object get damage
+			    	    	 micheleController.gettingDamaged(dynamicObjectHitted.getGameObjectModel().getDamageOnContact());
+			    		     //The dynamic object is deleted
+				    		 iterOnDynamicObjects.remove();
+				    		 dynamicObjectHitted.getGameObjectView().removeFromLayer();
 					    	
 					 }
 					    	 
@@ -116,7 +110,7 @@ public class BossParadiseLevelGeneratorController extends NormalParadiseLevelGen
 			    }
 	     }
 	
-	//Collisions between Lucifer and Other enemies , staticObjects or Dynamic objects and Bosses:
+	    //Collisions between Lucifer and Other enemies , staticObjects or Dynamic objects and Bosses:
 		public void checkLuciferCollisions() {
 				       //check the collisions between all the GameObjects in the list objectInscene and them whit Lucifer, these collisions will be always in all levels.
 				       Iterator<GameObjectAliveController> iterOnAliveHittedObjects = getAliveCharactersInScene().iterator();
@@ -138,7 +132,7 @@ public class BossParadiseLevelGeneratorController extends NormalParadiseLevelGen
 						    DynamicGameObjectController dynamicObjectHitted = iterOnDynamicObjects.next();
 					    	if( getLuciferFlyController().getGameObjectModel().getHitBox().checkCollision(dynamicObjectHitted.getGameObjectModel().getHitBox()) && getLuciferFlyController().getGameObjectView().getLayer() != dynamicObjectHitted.getGameObjectView().getLayer()){
 							    	 System.out.println(dynamicObjectHitted.getGameObjectModel().getType() + "Is Hit by " + getLuciferFlyController().getGameObjectModel().getType());
-							    	 if(dynamicObjectHitted.getGameObjectModel().getType() == "FireBall")//FireBall will be ATTACK for including also other attacks ex. arrow of angels ecc...
+							    	 if(dynamicObjectHitted.getGameObjectModel().getType() != 8)//FireBall will be ATTACK for including also other attacks ex. arrow of angels ecc...
 								    	{
 							    		 	 //The alive object get damage
 							    		 	getLuciferFlyController().gettingDamaged(dynamicObjectHitted.getGameObjectModel().getDamageOnContact());
@@ -146,18 +140,10 @@ public class BossParadiseLevelGeneratorController extends NormalParadiseLevelGen
 								    		 iterOnDynamicObjects.remove();
 								    		 dynamicObjectHitted.getGameObjectView().removeFromLayer();
 								    	}
-							    	 else if(dynamicObjectHitted.getGameObjectModel().getType() == "CerberoFireBall") {//This will be Boss Attack if we don't find a way to guve the power of creation at the bosses.
+							    	 else {//This will be Boss Attack if we don't find a way to guve the power of creation at the bosses.
 							    		//The alive object get damage
 							    		 getLuciferFlyController().gettingDamaged(dynamicObjectHitted.getGameObjectModel().getDamageOnContact());
 							    	 }
-							    	 else if(dynamicObjectHitted.getGameObjectModel().getType() == "Arrow") {
-							    		//The alive object get damage
-							    		 getLuciferFlyController().gettingDamaged(dynamicObjectHitted.getGameObjectModel().getDamageOnContact());
-						    		     //The dynamic object is deleted
-							    		 iterOnDynamicObjects.remove();
-							    		 dynamicObjectHitted.getGameObjectView().removeFromLayer();
-							    	 }
-							    	
 							 }
 							    	 
 							     
@@ -169,7 +155,7 @@ public class BossParadiseLevelGeneratorController extends NormalParadiseLevelGen
 					    	 GameObjectController staticObjectHitted = iterOnDynamicObjects.next();
 						     if( getLuciferFlyController().getGameObjectModel().getHitBox().checkCollision(staticObjectHitted.getGameObjectModel().getHitBox())) { 
 						    	 System.out.println(staticObjectHitted.getGameObjectModel().getType() + "Is Hit by " + getLuciferFlyController().getGameObjectModel().getType());
-						    	 if(staticObjectHitted.getGameObjectModel().getType() == "Platform")//FireBall will be ATTACK for including also other attacks ex. arrow of angels ecc...
+						    	 if(staticObjectHitted.getGameObjectModel().getType() == 1)//FireBall will be ATTACK for including also other attacks ex. arrow of angels ecc...
 							    	{
 						    		 	//block lucifer Y if he is on a new platform.
 										if(this.getLuciferFlyController().getGameObjectModel().getY() <= staticObjectHitted.getGameObjectModel().getY() - LuciferModel.getLuciferHeight()) {

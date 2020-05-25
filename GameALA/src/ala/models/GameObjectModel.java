@@ -10,7 +10,7 @@ public abstract class GameObjectModel{
     private double height;
     private double width;
  
-    private String type;
+    private int type;
 
     private HitBox hitBox;
     
@@ -19,7 +19,7 @@ public abstract class GameObjectModel{
     //Constructors:
     public GameObjectModel() {}
     
-    public GameObjectModel( double x, double y, double r, String type, double width, double height, double damageOnContact) {
+    public GameObjectModel( double x, double y, double r, int type, double width, double height, double damageOnContact) {
         this.x = x;
         this.y = y;
         this.r = r;  
@@ -35,20 +35,19 @@ public abstract class GameObjectModel{
     }
   
     //Getters&setters:
-    public String getType() {
-		return type;
-	}
-
-	public void setType(String type) {
-		this.type = type;
-	}
-
-    
     public double getX() {
 	    return x;
     }
     
-    public void setX(double x) {
+    public int getType() {
+		return type;
+	}
+
+	public void setType(int type) {
+		this.type = type;
+	}
+
+	public void setX(double x) {
 	    this.x = x;
     }
     

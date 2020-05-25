@@ -1,6 +1,6 @@
 package ala.views;
 
-import ala.models.LuciferBasicModel;
+import ala.models.LuciferFlyModel;
 import ala.models.LuciferModel;
 import javafx.scene.image.Image;
 import javafx.scene.layout.Pane;
@@ -27,7 +27,7 @@ public class LuciferBasicView extends GameObjectAliveView{
     private static final double Y_STAMINA_BAR_POSITION = 670;    
     
     private LuciferModel luciferModel;
-    private LuciferBasicModel luciferBasicModel;
+    private LuciferFlyModel luciferFlyModel;
     LuciferHealthView luciferHealthView;
     LuciferStaminaView luciferStaminaView;
     
@@ -38,9 +38,9 @@ public class LuciferBasicView extends GameObjectAliveView{
     	this.luciferStaminaView = new LuciferStaminaView(layer, X_BARS_POSITION, Y_STAMINA_BAR_POSITION);
     }
     
-    public LuciferBasicView(Pane layer, LuciferBasicModel luciferBasicModel) {
-    	super(layer, IMG_LUCIFER_CALM_POSE_RIGHT, luciferBasicModel);
-    	this.luciferBasicModel = luciferBasicModel;
+    public LuciferBasicView(Pane layer, LuciferFlyModel luciferFlyModel) {
+    	super(layer, IMG_LUCIFER_CALM_POSE_RIGHT, luciferFlyModel);
+    	this.luciferFlyModel = luciferFlyModel;
     	this.luciferHealthView = new LuciferHealthView(layer, X_BARS_POSITION, Y_HEALTH_BAR_POSITION); //change the zero
     	this.luciferStaminaView = new LuciferStaminaView(layer, X_BARS_POSITION, Y_STAMINA_BAR_POSITION);
     }
@@ -142,12 +142,13 @@ public class LuciferBasicView extends GameObjectAliveView{
 		this.luciferModel = luciferModel;
 	}
 
-	public LuciferBasicModel getLuciferFlyModel() {
-		return luciferBasicModel;
+
+	public LuciferFlyModel getLuciferFlyModel() {
+		return luciferFlyModel;
 	}
 
-	public void setLuciferFlyModel(LuciferBasicModel luciferFlyModel) {
-		this.luciferBasicModel = luciferFlyModel;
+	public void setLuciferFlyModel(LuciferFlyModel luciferFlyModel) {
+		this.luciferFlyModel = luciferFlyModel;
 	}
 
 	public LuciferHealthView getLuciferHealthView() {

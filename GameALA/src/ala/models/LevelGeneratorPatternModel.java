@@ -14,11 +14,18 @@ public abstract class LevelGeneratorPatternModel {
 	
 	private List<GameObjectModel> staticObjectsInSceneModels;
 	
+	private LuciferBasicModel luciferBasicModel;
+	
 	private BackgroundPatternModel backgroundPatternModel;
+	
+	private DrawNormalLevelModel drawLevelModel;
+	
 	//Constructor:
-	public LevelGeneratorPatternModel() {
+	public LevelGeneratorPatternModel(int lvlNumber, int lvlType) {
 		this.standardEnemyModels = new ArrayList<StandardEnemyModel>();
 		this.staticObjectsInSceneModels = new ArrayList<GameObjectModel>();
+		
+		this.drawLevelModel = new DrawNormalLevelModel(lvlNumber , lvlType, this.getStaticObjectsInSceneModels(), this.getStandardEnemyModels(), this.luciferBasicModel);
 		
 		this.backgroundPatternModel = new BackgroundPatternModel();
 	}
@@ -56,8 +63,12 @@ public abstract class LevelGeneratorPatternModel {
 		this.backgroundPatternModel = backgroundPatternModel;
 	}
 
-	
-	
-	
+	public DrawNormalLevelModel getDrawLevelModel() {
+		return drawLevelModel;
+	}
+
+	public LuciferBasicModel getLuciferBasicModel() {
+		return luciferBasicModel;
+	}
 	
 }

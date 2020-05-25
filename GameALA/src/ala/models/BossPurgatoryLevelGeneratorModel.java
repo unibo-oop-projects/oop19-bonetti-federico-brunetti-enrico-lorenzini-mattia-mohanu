@@ -1,6 +1,6 @@
 package ala.models;
 
-public class BossPurgatoryLevelGeneratorModel extends LevelGeneratorPatternModel{
+public class BossPurgatoryLevelGeneratorModel{
 	//Attributes:
 	
 	//Inferno Boss static variables:
@@ -9,7 +9,6 @@ public class BossPurgatoryLevelGeneratorModel extends LevelGeneratorPatternModel
 
 	//Constructor:
 	public BossPurgatoryLevelGeneratorModel() {
-		super();
 	}
 
 	//Getters&Setters:

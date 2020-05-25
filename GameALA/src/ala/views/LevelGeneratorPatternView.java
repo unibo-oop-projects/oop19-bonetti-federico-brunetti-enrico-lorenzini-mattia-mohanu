@@ -27,7 +27,7 @@ public class LevelGeneratorPatternView {
   	
     //Lucifer variables:
     private Pane LUCIFER_LAYER = new Pane(); //Layer that contains every Lucifer related entities: attacks, himself, helath and stamina bars.
-    
+    private LuciferBasicView luciferBasicView;
     //Group level;//Root node. per me si puo levare da qui.
 
     //Scenario variables:
@@ -47,6 +47,8 @@ public class LevelGeneratorPatternView {
     private DebugInformations debugInformations;
     
   	private LevelGeneratorPatternModel levelGeneratorPatternModel;//It isn't accessible from out of the class because if the controller wants to access it schould go to dirce access the model without pass from the view.
+  	
+  	private DrawNormalLevelView drawLevelView;
   	
   	public LevelGeneratorPatternView(Group sceneRoot, Scene gameLevelScene, Stage stage, Scene menuScene, LevelGeneratorPatternModel levelGeneratorPatternModel) {
   		
@@ -71,6 +73,9 @@ public class LevelGeneratorPatternView {
 		
 		//Add all layers to the Scene
 		addToScene();
+		
+		this.drawLevelView = new DrawNormalLevelView(SCENARIO_LAYER, ENEMIES_LAYER, LUCIFER_LAYER, this.levelGeneratorPatternModel.getDrawLevelModel(), this.getStaticObjectsInSceneViews(), this.getStandardEnemyViews(), this.luciferBasicView);
+    	
   	}
   	
   	//Getters&Setters:
@@ -162,6 +167,10 @@ public class LevelGeneratorPatternView {
 		this.levelGeneratorPatternModel = levelGeneratorPatternModel;
 	}
 	
+	public DrawNormalLevelView getDrawLevelView() {
+		return drawLevelView;
+	}
+
 	//Methods:
 	public void addToScene() {
 		//Set up background View components:

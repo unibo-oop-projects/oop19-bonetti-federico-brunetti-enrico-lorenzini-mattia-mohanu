@@ -6,7 +6,7 @@ import javafx.scene.Scene;
 import javafx.scene.layout.Pane;
 import javafx.stage.Stage;
 
-public class BossPurgatoryLevelGeneratorView extends LevelGeneratorPatternView{
+public class BossPurgatoryLevelGeneratorView extends NormalPurgatoryLevelGeneratorView{
 	
 	//Attributes:
 	private Pane BOSS_LAYER = new Pane();//Layer that contains all the things related to enemy boss: life bar, attacks and himself.
@@ -21,7 +21,6 @@ public class BossPurgatoryLevelGeneratorView extends LevelGeneratorPatternView{
 	
 	//Constructor:
 	public BossPurgatoryLevelGeneratorView(Group sceneRoot, Scene levelScene, Stage stage, Scene menuScene, BossPurgatoryLevelGeneratorModel purgatoryGameBossLevelModel) {
-		super(sceneRoot, levelScene, stage, menuScene, purgatoryGameBossLevelModel);
 		
 		//Set up Cerbero Model variables:
 		
