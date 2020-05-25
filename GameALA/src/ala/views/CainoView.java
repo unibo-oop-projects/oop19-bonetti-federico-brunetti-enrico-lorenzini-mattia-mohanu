@@ -24,6 +24,8 @@ public class CainoView implements Boss {
 	private final static Image imgCainoKnockBackRight = new Image(MicheleView.class.getResource("/knockbackCainoRight.gif").toExternalForm());
 	
 	private Thread thread;
+	private Thread asteroidsThread;
+	
 	private TranslateTransition transition;
 	private TranslateTransition moonTransition;
 	private Pane cainoLayer;
@@ -83,7 +85,7 @@ public class CainoView implements Boss {
 				}
 				pathTransition.stop();
 				
-				while(cainoModel.getHealth() > 400) {
+				while(cainoModel.getHealth() >= cainoModel.getMaxHealth()/2) {
 					cainoAttack();
 					try {
 						Thread.sleep(1000);
@@ -109,37 +111,14 @@ public class CainoView implements Boss {
 				}
 				pathTransitionToMoon.stop();
 				
-				moonAttack();
+				asteroidsAttack();
+				
 				try {
-					Thread.sleep(2000);
-				} catch (InterruptedException e) {
-					e.printStackTrace();
+					Thread.sleep(7000);
+				} catch (InterruptedException e1) {
+					// TODO Auto-generated catch block
+					e1.printStackTrace();
 				}
-				moonAttack();
-				try {
-					Thread.sleep(2000);
-				} catch (InterruptedException e) {
-					e.printStackTrace();
-				}
-				moonAttack();
-				try {
-					Thread.sleep(2000);
-				} catch (InterruptedException e) {
-					e.printStackTrace();
-				}
-				moonAttack();
-				try {
-					Thread.sleep(2000);
-				} catch (InterruptedException e) {
-					e.printStackTrace();
-				}
-				moonAttack();
-				try {
-					Thread.sleep(2000);
-				} catch (InterruptedException e) {
-					e.printStackTrace();
-				}
-				transition.stop();
 				
 				cainoGoToBattlefield();
 				try {
@@ -149,7 +128,7 @@ public class CainoView implements Boss {
 				}
 				pathTransition.stop();
 				
-				while(cainoModel.getHealth() > 0) {
+				while(cainoModel.isAlive()) {
 					cainoAttack();
 					try {
 						Thread.sleep(1000);
@@ -158,20 +137,37 @@ public class CainoView implements Boss {
 					}
 					pathTransitionAttack.stop();
 					
-					cainoAttackAnimation();
-					try {
-						Thread.sleep(3000);
-					} catch (InterruptedException e) {
-						e.printStackTrace();
+					if(cainoModel.isAlive()) {
+						cainoAttackAnimation();
+						try {
+							Thread.sleep(3000);
+						} catch (InterruptedException e) {
+							e.printStackTrace();
+						}
+						cainoCalmPose();
 					}
-					cainoCalmPose();
-					moonAttack();
 				}
 				transition.stop();
-				
 			}
 		};
 		thread.start();
+	}
+	
+	public void asteroidsAttack() {
+		asteroidsThread = new Thread() {
+			public void run(){
+				while(cainoModel.isAlive()) {
+					moonAttack();
+					try {
+						Thread.sleep(2000);
+					} catch (InterruptedException e) {
+						// TODO Auto-generated catch block
+						e.printStackTrace();
+					}
+				}
+			}
+		};
+		asteroidsThread.start();
 	}
 	
 	public void cainoEnterWithMoon() {
@@ -266,6 +262,7 @@ public class CainoView implements Boss {
 		pathTransitionAttack.stop();
 		pathTransitionToMoon.stop();
 		transition.stop();
+		fireBallView.getImageView().setVisible(false);
 	}
 	
 	public CainoVisualEntity getCainoVisualEntity() {

@@ -44,6 +44,7 @@ public class BossPurgatoryLevelGeneratorController extends NormalPurgatoryLevelG
    			    // get keyboard input for: horizontal and jump movements
    			    
    	        	getLuciferController().moveLucifer(bossPurgatoryLevelGeneratorView.getInputManager().isMovingLeft(), bossPurgatoryLevelGeneratorView.getInputManager().isMovingRight(), bossPurgatoryLevelGeneratorView.getInputManager().isJumping());
+   	        	getLuciferController().getLuciferModel().jumpManager();
    	        	getLuciferController().luciferAttack(getDynamicObjectsInScene(), bossPurgatoryLevelGeneratorView.getInputManager().isUsingMeleeAttack(), bossPurgatoryLevelGeneratorView.getInputManager().isUsingRangedAttack(), bossPurgatoryLevelGeneratorView.getInputManager().isUsingFinalAttack());
    	        	getLuciferController().updateLuciferData();
    	        	getLuciferController().getDynamicGameObjectModel().move();
