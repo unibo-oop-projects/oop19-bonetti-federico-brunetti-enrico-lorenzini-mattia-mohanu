@@ -2,7 +2,6 @@ package ala.views;
 
 import ala.models.NormalParadiseLevelGeneratorModel;
 import ala.models.PlatformModel;
-import ala.models.ParadiseShootingEnemyModel;
 import javafx.scene.Group;
 import javafx.scene.Scene;
 import javafx.stage.Stage;

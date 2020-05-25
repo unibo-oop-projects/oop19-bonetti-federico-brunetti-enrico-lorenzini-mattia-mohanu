@@ -1,7 +1,6 @@
 package ala.views;
 
 import ala.models.NormalPurgatoryLevelGeneratorModel;
-import ala.models.ParadiseWalkingEnemyModel;
 import ala.models.PlatformModel;
 import javafx.scene.Group;
 import javafx.scene.Scene;
@@ -16,7 +15,7 @@ public class NormalPurgatoryLevelGeneratorView extends LevelGeneratorPatternView
     
     
     //private BossBackgroundView bossBackgroundView; da mettere nel boss
-    private HellLevelBackgroundView hellLevelBackgroundView;//Da implementare. sarà identica al background del boss ma si 
+    private PurgatoryBossBackgroundView purgatoryLevelBackgroundView;//Da implementare. sarà identica al background del boss ma si 
                                                             //potrà muovere quindi sara dinamica in vosta dello scorrimento del livello.
 
     public NormalPurgatoryLevelGeneratorView(Group sceneRoot, Scene gameLevelScene, Stage stage, Scene menuScene, NormalPurgatoryLevelGeneratorModel normalPurgatoryLevelGeneratorModel) {
@@ -24,7 +23,7 @@ public class NormalPurgatoryLevelGeneratorView extends LevelGeneratorPatternView
     	
     	this.normalPurgatoryLevelgeneratorModel = normalPurgatoryLevelGeneratorModel;
     	//Set up Background components:
-    	hellLevelBackgroundView = new HellLevelBackgroundView(getBACKGROUND_LAYER(), normalPurgatoryLevelGeneratorModel.getBackgroundPatternModel());
+    	purgatoryLevelBackgroundView = new PurgatoryBossBackgroundView(getBACKGROUND_LAYER(), normalPurgatoryLevelGeneratorModel.getBackgroundPatternModel());
     	
     	//Set up starting Platform View component:
     	getStaticObjectsInSceneViews().add(new HellPlatformView(getSCENARIO_LAYER(), (PlatformModel)normalPurgatoryLevelGeneratorModel.getStaticObjectsInSceneModels().get(0)));//This will be a method that generate every platforms on the level.
@@ -56,13 +55,9 @@ public class NormalPurgatoryLevelGeneratorView extends LevelGeneratorPatternView
 		this.luciferView = luciferView;
 	}
 
-	public HellLevelBackgroundView getHellLevelBackgroundView() {
-		return hellLevelBackgroundView;
-	}
 
-	public void setHellLevelBackgroundView(HellLevelBackgroundView hellLevelBackgroundView) {
-		this.hellLevelBackgroundView = hellLevelBackgroundView;
+	public PurgatoryBossBackgroundView getPurgatoryLevelBackgroundView() {
+		return purgatoryLevelBackgroundView;
 	}
-
     
 }

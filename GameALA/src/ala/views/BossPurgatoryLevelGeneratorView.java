@@ -22,7 +22,7 @@ public class BossPurgatoryLevelGeneratorView extends NormalPurgatoryLevelGenerat
 	
 	private BossPurgatoryLevelGeneratorModel bossPurgatoryLevelGeneratorModel;
 	//Cerbero Model Variables:
-    private ParadiseBossBackgroundView paradiseBossBackgroundView;
+    private PurgatoryBossBackgroundView purgatoryBossBackgroundView;
     
 	//Constructor:
 	public BossPurgatoryLevelGeneratorView(Group sceneRoot, Scene levelScene, Stage stage, Scene menuScene, BossPurgatoryLevelGeneratorModel purgatoryGameBossLevelModel) {
@@ -30,7 +30,7 @@ public class BossPurgatoryLevelGeneratorView extends NormalPurgatoryLevelGenerat
 
 		this.cainoView = new CainoView(BOSS_LAYER, purgatoryGameBossLevelModel.getCainoModel(), purgatoryGameBossLevelModel.getLuciferModel(), new MoonView(MOON_LAYER, purgatoryGameBossLevelModel.getCainoModel().getMoonModel()),new FireBallView(FIREBALL_LAYER, purgatoryGameBossLevelModel.getCainoModel().getFireBallModel()), new BossHealthView(CAINO_HEALTH_LAYER, HEALTH_BAR_X, HEALTH_BAR_Y));
 
-		//paradiseBossBackgroundView = new ParadiseBossBackgroundView(getBACKGROUND_LAYER(), bossPurgatoryLevelGeneratorModel.getBackgroundPatternModel());
+		purgatoryBossBackgroundView = new PurgatoryBossBackgroundView(getBACKGROUND_LAYER(), purgatoryGameBossLevelModel.getBackgroundPatternModel());
 
 		sceneRoot.getChildren().add( MOON_LAYER);
 		sceneRoot.getChildren().add( BOSS_LAYER);
