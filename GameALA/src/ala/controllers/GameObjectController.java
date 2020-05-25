@@ -10,8 +10,6 @@ public abstract class GameObjectController{
     private GameObjectView gameObjectView;
 
     //Constructors:
-    public GameObjectController() {}
-    
     public GameObjectController(GameObjectModel gameObjectModel, GameObjectView gameObjectView) {
     	this.gameObjectModel = gameObjectModel;
     	this.gameObjectView = gameObjectView;

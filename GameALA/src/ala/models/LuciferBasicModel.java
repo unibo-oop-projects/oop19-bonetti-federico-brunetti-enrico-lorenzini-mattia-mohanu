@@ -32,9 +32,7 @@ public class LuciferBasicModel extends GameObjectAliveModel {
 	
 	private static final int LUCIFER_TYPE = 7;//Lucifer type.
 	//Constructor:
-	public LuciferBasicModel(){}//Default constructor used to have an object to at which refer in some situations.
-	
-	public LuciferBasicModel(double x, double y, double luciferSpeed) {
+	LuciferBasicModel(double x, double y, double luciferSpeed) {
 		super(x, y, LUCIFER_ROTATION, LUCIFER_TYPE, LUCIFER_WIDTH, LUCIFER_HEIGHT, START_D, START_D, START_D, LUCIFER_MAX_HEALTH, LUCIFER_DAMAGE_ON_CONTACT);
 		this.luciferSpeed = luciferSpeed;
 	}

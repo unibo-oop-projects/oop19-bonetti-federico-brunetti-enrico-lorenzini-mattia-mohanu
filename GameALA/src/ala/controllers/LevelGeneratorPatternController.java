@@ -27,10 +27,9 @@ public class LevelGeneratorPatternController {
     	this.staticObjectsInScene = new ArrayList<GameObjectController>();
         this.aliveCharactersInScene = new ArrayList<GameObjectAliveController>();
         this.dynamicObjectsInScene = new ArrayList<DynamicGameObjectController>();
-        this.luciferBasicController = new LuciferBasicController();
         
         this.drawLevelController = new DrawNormalLevelController(this.levelGeneratorPatternModel.getDrawLevelModel(), this.levelGeneratorPatternview.getDrawLevelView(), this.getStaticObjectsInScene(), this.getAliveCharactersInScene(), this.getDynamicObjectsInScene(), this.luciferBasicController);
-    	//Fare costruttori di dafault per tutti.
+    	
     }
 
     //getters&Setters:

@@ -22,7 +22,7 @@ import javafx.scene.layout.Pane;
 
 public class DrawNormalLevelView {
 	
-	private DrawNormalLevelModel drawNormalLevelModel;
+	private DrawNormalLevelModel drawLevelModel;
 	private List<GameObjectView> staticObjectsInSceneViews;
 
 	private List<StandardEnemyView> aliveCharactersInSceneViews;
@@ -35,12 +35,12 @@ public class DrawNormalLevelView {
 	//private Pane appRoot = new Pane();
     //private Pane gameRoot = new Pane();
 	
-	public DrawNormalLevelView(Pane enemiesLayer, Pane platformLayer, Pane luciferLayer, DrawNormalLevelModel drawNormalLevelModel,List<GameObjectView> staticObjectsInSceneView,List<StandardEnemyView> aliveCharactersInSceneView, LuciferBasicView luciferBasicView) {
+	public DrawNormalLevelView(Pane enemiesLayer, Pane platformLayer, Pane luciferLayer, DrawNormalLevelModel drawLevelModel,List<GameObjectView> staticObjectsInSceneView,List<StandardEnemyView> aliveCharactersInSceneView, LuciferBasicView luciferBasicView) {
 		this.enemiesLayer = enemiesLayer;
 		this.platformLayer = platformLayer;
 		this.luciferLayer = luciferLayer;
 		
-		this.drawNormalLevelModel = drawNormalLevelModel;
+		this.drawLevelModel = drawLevelModel;
 		
 		this.staticObjectsInSceneViews = staticObjectsInSceneView;
 		this.aliveCharactersInSceneViews = aliveCharactersInSceneView;
@@ -52,41 +52,41 @@ public class DrawNormalLevelView {
 
     private void initContentView() {
     	//Enemies
-        for(int i=0; i<this.drawNormalLevelModel.getAliveCharactersInSceneModels().size();i++) {
-    		switch(this.drawNormalLevelModel.getAliveCharactersInSceneModels().get(i).getType()) {
-    		    case 3: switch(this.drawNormalLevelModel.getLvlType()){ //spawn walking enemy chunk
-                              case 1: aliveCharactersInSceneViews.add(new HellWalkingEnemyView(this.enemiesLayer,(HellWalkingEnemyModel)(this.drawNormalLevelModel.getAliveCharactersInSceneModels().get(i))));
+        for(int i=0; i<this.drawLevelModel.getAliveCharactersInSceneModels().size();i++) {
+    		switch(this.drawLevelModel.getAliveCharactersInSceneModels().get(i).getType()) {
+    		    case 3: switch(this.drawLevelModel.getLvlType()){ //spawn walking enemy chunk
+                              case 1: aliveCharactersInSceneViews.add(new HellWalkingEnemyView(this.enemiesLayer,(HellWalkingEnemyModel)(this.drawLevelModel.getAliveCharactersInSceneModels().get(i))));
                               break;
-                              case 2: aliveCharactersInSceneViews.add(new PurgatoryWalkingEnemyView(this.enemiesLayer,(PurgatoryWalkingEnemyModel)(this.drawNormalLevelModel.getAliveCharactersInSceneModels().get(i))));
+                              case 2: aliveCharactersInSceneViews.add(new PurgatoryWalkingEnemyView(this.enemiesLayer,(PurgatoryWalkingEnemyModel)(this.drawLevelModel.getAliveCharactersInSceneModels().get(i))));
                               break;
-                              case 3: aliveCharactersInSceneViews.add(new ParadiseWalkingEnemyView(this.enemiesLayer,(ParadiseWalkingEnemyModel)(this.drawNormalLevelModel.getAliveCharactersInSceneModels().get(i))));
+                              case 3: aliveCharactersInSceneViews.add(new ParadiseWalkingEnemyView(this.enemiesLayer,(ParadiseWalkingEnemyModel)(this.drawLevelModel.getAliveCharactersInSceneModels().get(i))));
                               break;
                          }
 	                     break;
-                case 4: switch(this.drawNormalLevelModel.getLvlType()){ //spawn shooting enemy chunk
-                              case 1: aliveCharactersInSceneViews.add(new HellShootingEnemyView(this.enemiesLayer,(HellShootingEnemyModel)(this.drawNormalLevelModel.getAliveCharactersInSceneModels().get(i))));
+                case 4: switch(this.drawLevelModel.getLvlType()){ //spawn shooting enemy chunk
+                              case 1: aliveCharactersInSceneViews.add(new HellShootingEnemyView(this.enemiesLayer,(HellShootingEnemyModel)(this.drawLevelModel.getAliveCharactersInSceneModels().get(i))));
                               break;
-                              case 2: aliveCharactersInSceneViews.add(new PurgatoryShootingEnemyView(this.enemiesLayer,(PurgatoryShootingEnemyModel)(this.drawNormalLevelModel.getAliveCharactersInSceneModels().get(i))));
+                              case 2: aliveCharactersInSceneViews.add(new PurgatoryShootingEnemyView(this.enemiesLayer,(PurgatoryShootingEnemyModel)(this.drawLevelModel.getAliveCharactersInSceneModels().get(i))));
                               break;
-                              case 3: aliveCharactersInSceneViews.add(new ParadiseShootingEnemyView(this.enemiesLayer,(ParadiseShootingEnemyModel)(this.drawNormalLevelModel.getAliveCharactersInSceneModels().get(i))));
-                              break;
-                        }
-                        break;
-                case 5: switch(this.drawNormalLevelModel.getLvlType()){ //spawn shooting enemy chunk
-                              case 1: aliveCharactersInSceneViews.add(new HellWalkingMiniBossView(this.enemiesLayer,(HellWalkingMiniBossModel)(this.drawNormalLevelModel.getAliveCharactersInSceneModels().get(i))));
-                              break;
-                              case 2: aliveCharactersInSceneViews.add(new PurgatoryWalkingMiniBossView(this.enemiesLayer,(PurgatoryWalkingMiniBossModel)(this.drawNormalLevelModel.getAliveCharactersInSceneModels().get(i))));
-                              break;
-                              case 3: aliveCharactersInSceneViews.add(new ParadiseWalkingMiniBossView(this.enemiesLayer,(ParadiseWalkingMiniBossModel)(this.drawNormalLevelModel.getAliveCharactersInSceneModels().get(i))));
+                              case 3: aliveCharactersInSceneViews.add(new ParadiseShootingEnemyView(this.enemiesLayer,(ParadiseShootingEnemyModel)(this.drawLevelModel.getAliveCharactersInSceneModels().get(i))));
                               break;
                         }
                         break;
-                case 6: switch(this.drawNormalLevelModel.getLvlType()){ //spawn shooting enemy chunk
-                              case 1: aliveCharactersInSceneViews.add(new HellShootingMiniBossView(this.enemiesLayer,(HellShootingMiniBossModel)(this.drawNormalLevelModel.getAliveCharactersInSceneModels().get(i))));
+                case 5: switch(this.drawLevelModel.getLvlType()){ //spawn shooting enemy chunk
+                              case 1: aliveCharactersInSceneViews.add(new HellWalkingMiniBossView(this.enemiesLayer,(HellWalkingMiniBossModel)(this.drawLevelModel.getAliveCharactersInSceneModels().get(i))));
                               break;
-                              case 2: aliveCharactersInSceneViews.add(new PurgatoryShootingMiniBossView(this.enemiesLayer,(PurgatoryShootingMiniBossModel)(this.drawNormalLevelModel.getAliveCharactersInSceneModels().get(i))));
+                              case 2: aliveCharactersInSceneViews.add(new PurgatoryWalkingMiniBossView(this.enemiesLayer,(PurgatoryWalkingMiniBossModel)(this.drawLevelModel.getAliveCharactersInSceneModels().get(i))));
                               break;
-                              case 3: aliveCharactersInSceneViews.add(new ParadiseShootingMiniBossView(this.enemiesLayer,(ParadiseShootingMiniBossModel)(this.drawNormalLevelModel.getAliveCharactersInSceneModels().get(i))));
+                              case 3: aliveCharactersInSceneViews.add(new ParadiseWalkingMiniBossView(this.enemiesLayer,(ParadiseWalkingMiniBossModel)(this.drawLevelModel.getAliveCharactersInSceneModels().get(i))));
+                              break;
+                        }
+                        break;
+                case 6: switch(this.drawLevelModel.getLvlType()){ //spawn shooting enemy chunk
+                              case 1: aliveCharactersInSceneViews.add(new HellShootingMiniBossView(this.enemiesLayer,(HellShootingMiniBossModel)(this.drawLevelModel.getAliveCharactersInSceneModels().get(i))));
+                              break;
+                              case 2: aliveCharactersInSceneViews.add(new PurgatoryShootingMiniBossView(this.enemiesLayer,(PurgatoryShootingMiniBossModel)(this.drawLevelModel.getAliveCharactersInSceneModels().get(i))));
+                              break;
+                              case 3: aliveCharactersInSceneViews.add(new ParadiseShootingMiniBossView(this.enemiesLayer,(ParadiseShootingMiniBossModel)(this.drawLevelModel.getAliveCharactersInSceneModels().get(i))));
                               break;
                         }
                         break;
@@ -94,9 +94,9 @@ public class DrawNormalLevelView {
 		 }
     
     	//Platforms
-        for(int i=0; i<this.drawNormalLevelModel.getStaticObjectsInSceneModels().size();i++) {
-		    switch(this.drawNormalLevelModel.getStaticObjectsInSceneModels().get(i).getType()) {
-		        case 1: this.staticObjectsInSceneViews.add(new HellPlatformView(this.platformLayer,(PlatformModel)(this.drawNormalLevelModel.getStaticObjectsInSceneModels().get(i))));
+        for(int i=0; i<this.drawLevelModel.getStaticObjectsInSceneModels().size();i++) {
+		    switch(this.drawLevelModel.getStaticObjectsInSceneModels().get(i).getType()) {
+		        case 1: this.staticObjectsInSceneViews.add(new HellPlatformView(this.platformLayer,(PlatformModel)(this.drawLevelModel.getStaticObjectsInSceneModels().get(i))));
 			            break;
 		        case 2: //Bonus objectNot implemented yet.
 		                break;
@@ -104,12 +104,12 @@ public class DrawNormalLevelView {
 	    }
         
         //Lucifer:
-        switch(this.drawNormalLevelModel.getLvlType()) {
-            case 1: this.luciferBasicView = new LuciferView( luciferLayer, (LuciferModel)this.drawNormalLevelModel.getLuciferBasicModel());
+        switch(this.drawLevelModel.getLvlType()) {
+            case 1: this.luciferBasicView = new LuciferView( luciferLayer, (LuciferModel)this.drawLevelModel.getLuciferBasicModel());
         	break;
-            case 2: this.luciferBasicView = new LuciferView( luciferLayer, (LuciferModel)this.drawNormalLevelModel.getLuciferBasicModel());
+            case 2: this.luciferBasicView = new LuciferView( luciferLayer, (LuciferModel)this.drawLevelModel.getLuciferBasicModel());
         	break;
-            case 3: this.luciferBasicView = new LuciferFlyView( luciferLayer, (LuciferFlyModel)this.drawNormalLevelModel.getLuciferBasicModel());
+            case 3: this.luciferBasicView = new LuciferFlyView( luciferLayer, (LuciferFlyModel)this.drawLevelModel.getLuciferBasicModel());
         	break;
         	
         }
@@ -136,10 +136,6 @@ public class DrawNormalLevelView {
 
 	public LuciferBasicView getLuciferBasicView() {
 		return luciferBasicView;
-	}
-
-	public DrawNormalLevelModel getDrawNormalLevelModel() {
-		return drawNormalLevelModel;
 	}
 	
     

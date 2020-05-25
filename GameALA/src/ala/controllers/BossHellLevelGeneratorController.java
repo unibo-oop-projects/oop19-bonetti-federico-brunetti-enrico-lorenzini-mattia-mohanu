@@ -24,7 +24,6 @@ public class BossHellLevelGeneratorController extends NormalHellLevelGeneratorCo
 		this.bossHellLevelGeneratorModel = bossHellLevelGeneratorModel;
 		this.bossHellLevelGeneratorView = bossHellLevelGeneratorView;
 		
-		this.cerberoController = new CerberoController();
 		this.drawHellBossController = new DrawHellBossController(this.bossHellLevelGeneratorModel.getDrawBossHellModel(), this.bossHellLevelGeneratorView.getDrawHellBossView(), this.getDynamicObjectsInScene(), this.cerberoController);
 
 	}
@@ -35,7 +34,7 @@ public class BossHellLevelGeneratorController extends NormalHellLevelGeneratorCo
 	}
 
 	public void setCerberoController(CerberoController cerberoController) {
-		this.cerberoController = cerberoController;
+		this.cerberoController = cerberoController;//!PROBLEM! if we pass a general parent class instead of the specific boss we can't call specific boss methods.
 	
 	}
 

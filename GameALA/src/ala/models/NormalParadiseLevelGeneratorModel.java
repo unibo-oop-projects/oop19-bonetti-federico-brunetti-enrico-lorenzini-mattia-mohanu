@@ -13,7 +13,7 @@ public class NormalParadiseLevelGeneratorModel extends LevelGeneratorPatternMode
     private int deathAnimationCounter;
     private boolean animationTimerStopped;
     
-  	private static final int PARADISE_LVL_TYPE = 3;
+  	private static final int PARADISE_LVL_TYPE = 2;
   	
     //Constructor:
     public NormalParadiseLevelGeneratorModel(int lvlNumber) {//Load game Level resources:

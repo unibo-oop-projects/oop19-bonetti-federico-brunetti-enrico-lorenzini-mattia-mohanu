@@ -4,6 +4,9 @@ package ala.models;
 public class DrawParadiseBossModel {
 
 	//Attributes:
+	private static final int CHUNK_WIDTH = 60;//Da usare per generare il boss.
+	private static final int CHUNCK_HEIGHT = 120;
+		
 	//Michele static variables:
 	private final static double MICHELE_SPAWN_X = 400;//Non ne ho idea da chiedere a Mirko
 	private final static double MICHELE_SPAWN_Y = -450;

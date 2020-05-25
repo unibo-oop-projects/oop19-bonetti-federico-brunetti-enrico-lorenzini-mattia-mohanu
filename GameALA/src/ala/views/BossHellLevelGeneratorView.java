@@ -33,8 +33,6 @@ public class BossHellLevelGeneratorView extends NormalHellLevelGeneratorView{
 		sceneRoot.getChildren().add( FIRERAIN_CERBERO_LAYER);
 		sceneRoot.getChildren().add( FIREBALL_CERBERO_LAYER);
 		sceneRoot.getChildren().add( HEALTH_CERBERO_LAYER);
-		
-		this.cerberoView = new CerberoView();//Used to have an object proper reference instead of nullPiionterException.
 
 		this.drawHellBossView = new DrawHellBossView(this.bossHellLevelGeneratorModel.getDrawBossHellModel(), BOSS_LAYER, FIREBALL_CERBERO_LAYER, FIRERAIN_CERBERO_LAYER, HEALTH_CERBERO_LAYER, this.cerberoView);
 		

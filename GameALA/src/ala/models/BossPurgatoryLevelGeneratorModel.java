@@ -2,6 +2,7 @@ package ala.models;
 
 public class BossPurgatoryLevelGeneratorModel extends NormalPurgatoryLevelGeneratorModel {
 	//Attributes:
+	
 	//Inferno Boss static variables:
 	private final static double CAINO_SPAWN_X = 640;
 	private final static double CAINO_SPAWN_Y = -200;

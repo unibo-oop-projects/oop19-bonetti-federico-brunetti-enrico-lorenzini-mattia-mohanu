@@ -25,14 +25,13 @@ public class BossPurgatoryLevelGeneratorView extends NormalPurgatoryLevelGenerat
     private PurgatoryBossBackgroundView purgatoryBossBackgroundView;
     
 	//Constructor:
-	public BossPurgatoryLevelGeneratorView(Group sceneRoot, Scene levelScene, Stage stage, Scene menuScene, BossPurgatoryLevelGeneratorModel bossPurgatoryLevelGeneratorModel) {
+	public BossPurgatoryLevelGeneratorView(Group sceneRoot, Scene levelScene, Stage stage, Scene menuScene, BossPurgatoryLevelGeneratorModel purgatoryGameBossLevelModel) {
 		//Va in cerbero this.healthBarr = new BossHealthModel(HEALTH_CERBERO_LAYER ,100, 50);
-		super(sceneRoot, levelScene, stage, menuScene, bossPurgatoryLevelGeneratorModel);
+		super(sceneRoot, levelScene, stage, menuScene, purgatoryGameBossLevelModel);
 
-		this.bossPurgatoryLevelGeneratorModel = bossPurgatoryLevelGeneratorModel;
-		this.cainoView = new CainoView(BOSS_LAYER, bossPurgatoryLevelGeneratorModel.getCainoModel(), bossPurgatoryLevelGeneratorModel.getLuciferModel(), new MoonView(MOON_LAYER, bossPurgatoryLevelGeneratorModel.getCainoModel().getMoonModel()),new FireBallView(FIREBALL_LAYER, bossPurgatoryLevelGeneratorModel.getCainoModel().getFireBallModel()), new BossHealthView(CAINO_HEALTH_LAYER, HEALTH_BAR_X, HEALTH_BAR_Y));
+		this.cainoView = new CainoView(BOSS_LAYER, purgatoryGameBossLevelModel.getCainoModel(), purgatoryGameBossLevelModel.getLuciferModel(), new MoonView(MOON_LAYER, purgatoryGameBossLevelModel.getCainoModel().getMoonModel()),new FireBallView(FIREBALL_LAYER, purgatoryGameBossLevelModel.getCainoModel().getFireBallModel()), new BossHealthView(CAINO_HEALTH_LAYER, HEALTH_BAR_X, HEALTH_BAR_Y));
 
-		purgatoryBossBackgroundView = new PurgatoryBossBackgroundView(getBACKGROUND_LAYER(), this.bossPurgatoryLevelGeneratorModel.getBackgroundPatternModel());
+		purgatoryBossBackgroundView = new PurgatoryBossBackgroundView(getBACKGROUND_LAYER(), purgatoryGameBossLevelModel.getBackgroundPatternModel());
 
 		sceneRoot.getChildren().add( MOON_LAYER);
 		sceneRoot.getChildren().add( BOSS_LAYER);
@@ -85,11 +84,10 @@ public class BossPurgatoryLevelGeneratorView extends NormalPurgatoryLevelGenerat
 		return cainoView;
 	}
 
+
 	public BossPurgatoryLevelGeneratorModel getBossPurgatoryLevelGeneratorModel() {
 		return bossPurgatoryLevelGeneratorModel;
 	}
 
-	public PurgatoryBossBackgroundView getPurgatoryBossBackgroundView() {
-		return purgatoryBossBackgroundView;
-	}
+	
 }
