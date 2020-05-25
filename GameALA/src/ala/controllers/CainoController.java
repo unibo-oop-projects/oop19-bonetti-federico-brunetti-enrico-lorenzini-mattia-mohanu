@@ -62,10 +62,8 @@ public class CainoController extends GameObjectAliveController{
 
 
 	private void checkFireBall() {
-	    	this.cainoModel.getFireBallModel().setX(this.cainoView.getFireBallView().getLayer().translateXProperty().getValue());
+	    	this.cainoModel.getFireBallModel().setX(50 + this.cainoView.getFireBallView().getLayer().translateXProperty().getValue());
 		   	this.cainoModel.getFireBallModel().setY(-200 + this.cainoView.getFireBallView().getLayer().translateYProperty().getValue());
-		    this.cainoModel.getFireBallModel().manualHitBoxMovement(this.getCainoModel().getFireBallModel().getX() + 100, this.getCainoModel().getFireBallModel().getX() + 78, this.getCainoModel().getFireBallModel().getY(), this.getCainoModel().getFireBallModel().getY() + 128);
-		    System.out.println("FireBall X: " + this.cainoModel.getFireBallModel().getX());
-		    System.out.println("FireBall Y: " + this.cainoModel.getFireBallModel().getY());
+		    this.cainoModel.getFireBallModel().manualHitBoxMovement(this.getCainoModel().getFireBallModel().getX(), this.getCainoModel().getFireBallModel().getX() + 78, this.getCainoModel().getFireBallModel().getY(), this.getCainoModel().getFireBallModel().getY() + 128);
 	}
 }
