@@ -85,7 +85,7 @@ public class CainoView implements Boss {
 				}
 				pathTransition.stop();
 				
-				while(cainoModel.getHealth() >= cainoModel.getMaxHealth()/2) {
+				while(cainoModel.getHealth() >= 500 /*cainoModel.getMaxHealth()/2*/) {
 					cainoAttack();
 					try {
 						Thread.sleep(1000);
@@ -351,6 +351,14 @@ public class CainoView implements Boss {
 
 	public void setCainoHealthView(BossHealthView cainoHealthView) {
 		this.cainoHealthView = cainoHealthView;
+	}
+
+	public FireBallView getFireBallView() {
+		return fireBallView;
+	}
+
+	public void setFireBallView(FireBallView fireBallView) {
+		this.fireBallView = fireBallView;
 	}
 	
 }
