@@ -6,7 +6,7 @@ public class CerberoImportantHeadModel extends GameObjectAliveModel {
 	private static final double HEIGHT = 512;
 	private static final double WIDTH = 512;
 	private static final double D = 0;
-	private static final double MAX_HEALTH = 100;
+	private static final double MAX_HEALTH = 200;
 	private static final double DAMAGE = 2;
 	
 	CerberoImportantHeadModel(double x, double y) {
