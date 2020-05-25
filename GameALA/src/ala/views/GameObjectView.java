@@ -12,6 +12,8 @@ public abstract class GameObjectView {
     private GameObjectModel gameObjectModel;
 
     //Constructor:
+    public GameObjectView() {}
+    
 	public GameObjectView(Pane layer, Image image, GameObjectModel gameObjectModel) {
         this.imageView = new ImageView(image);
         this.imageView.setRotate(gameObjectModel.getR());

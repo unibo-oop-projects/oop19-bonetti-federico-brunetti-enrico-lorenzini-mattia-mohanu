@@ -230,7 +230,7 @@ public class NormalPurgatoryLevelGeneratorController extends LevelGeneratorPatte
 					    	 GameObjectController staticObjectHitted = iterOnDynamicObjects.next();
 						     if( luciferController.getGameObjectModel().getHitBox().checkCollision(staticObjectHitted.getGameObjectModel().getHitBox())) { 
 						    	 System.out.println(staticObjectHitted.getGameObjectModel().getType() + "Is Hit by " + luciferController.getGameObjectModel().getType());
-						    	 if(staticObjectHitted.getGameObjectModel().getType() == "Platform")//FireBall will be ATTACK for including also other attacks ex. arrow of angels ecc...
+						    	 if(staticObjectHitted.getGameObjectModel().getType() == 1)//FireBall will be ATTACK for including also other attacks ex. arrow of angels ecc...
 							    	{
 						    		 	//block lucifer Y if he is on a new platform.
 										if(this.luciferController.getGameObjectModel().getY() <= staticObjectHitted.getGameObjectModel().getY() - LuciferModel.getLuciferHeight()) {
@@ -269,14 +269,11 @@ public class NormalPurgatoryLevelGeneratorController extends LevelGeneratorPatte
 				    DynamicGameObjectController dynamicObjectHitted = iterOnDynamicObjects.next();
 			    	if( aliveCharacterInScene.getGameObjectModel().getHitBox().checkCollision(dynamicObjectHitted.getGameObjectModel().getHitBox()) && aliveCharacterInScene.getGameObjectView().getLayer() != dynamicObjectHitted.getGameObjectView().getLayer()){
 					    	 System.out.println(dynamicObjectHitted.getGameObjectModel().getType() + "Is Hit by " + aliveCharacterInScene.getGameObjectModel().getType());
-					    	 if(dynamicObjectHitted.getGameObjectModel().getType() == "FireBall")//FireBall will be ATTACK for including also other attacks ex. arrow of angels ecc...
-						    	{
-					    		 	 //The alive object get damage
-					    		     aliveCharacterInScene.gettingDamaged(dynamicObjectHitted.getGameObjectModel().getDamageOnContact());
-					    		     //The dynamic object is deleted
-						    		 iterOnDynamicObjects.remove();
-						    		 dynamicObjectHitted.getGameObjectView().removeFromLayer();
-						    	}
+					    	  //The alive object get damage
+					         aliveCharacterInScene.gettingDamaged(dynamicObjectHitted.getGameObjectModel().getDamageOnContact());
+					         //The dynamic object is deleted
+						     iterOnDynamicObjects.remove();
+						     dynamicObjectHitted.getGameObjectView().removeFromLayer();
 					    	
 					 }
 					    	 
@@ -289,7 +286,7 @@ public class NormalPurgatoryLevelGeneratorController extends LevelGeneratorPatte
 			    	 GameObjectController staticObjectHitted = iterOnDynamicObjects.next();
 				     if( aliveCharacterInScene.getGameObjectModel().getHitBox().checkCollision(staticObjectHitted.getGameObjectModel().getHitBox())) { 
 				    	 System.out.println(staticObjectHitted.getGameObjectModel().getType() + "Is Hit by " + aliveCharacterInScene.getGameObjectModel().getType());
-				    	 if(staticObjectHitted.getGameObjectModel().getType() == "Platform")//FireBall will be ATTACK for including also other attacks ex. arrow of angels ecc...
+				    	 if(staticObjectHitted.getGameObjectModel().getType() == 1)//FireBall will be ATTACK for including also other attacks ex. arrow of angels ecc...
 					    	{
 				    		 	//block lucifer Y if he is on a new platform.
 								if(aliveCharacterInScene.getGameObjectModel().getY() <= staticObjectHitted.getGameObjectModel().getY() - LuciferModel.getLuciferHeight()) {

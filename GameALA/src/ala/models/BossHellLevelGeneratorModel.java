@@ -9,7 +9,7 @@ public class BossHellLevelGeneratorModel extends NormalHellLevelGeneratorModel{
 	//Constructor:
 	public BossHellLevelGeneratorModel(int lvlNumber) {
 		super(lvlNumber);
-		
+		this.cerberoModel = new CerberoModel();//Used to have a proper object reference instead of nullPointerException.
 		this.drawBossHellModel = new DrawHellBossModel(lvlNumber, this.cerberoModel);
 	}
 

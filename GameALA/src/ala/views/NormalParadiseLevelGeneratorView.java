@@ -1,10 +1,6 @@
 package ala.views;
 
 import ala.models.NormalParadiseLevelGeneratorModel;
-<<<<<<< HEAD
-=======
-import ala.models.PlatformModel;
->>>>>>> eac7165c79a7045c15224432deb9b4949dee964c
 import javafx.scene.Group;
 import javafx.scene.Scene;
 import javafx.stage.Stage;

@@ -11,7 +11,9 @@ public class GameObjectAliveController extends DynamicGameObjectController{
 	
 	private static List<DynamicGameObjectController> dynamicObjectsInScene;
 	
-	//Constructor:
+	//Constructors:
+	public GameObjectAliveController() {}
+	
 	public GameObjectAliveController( GameObjectAliveModel gameObjectAliveModel, GameObjectAliveView gameObjectAliveView, List<DynamicGameObjectController> dynamicObjectsInScene) {
 		super(gameObjectAliveModel, gameObjectAliveView);
 		

@@ -15,7 +15,8 @@ public class CerberoController {
 	private FireBallController fireBallController;
 	private FireRainController fireRainController;
 	
-	//Constructor:
+	//Constructors:
+	public CerberoController() {}
 	/**
 	 * @param cerberoModel
 	 *        A refer to all the model components which are part of Cerbero

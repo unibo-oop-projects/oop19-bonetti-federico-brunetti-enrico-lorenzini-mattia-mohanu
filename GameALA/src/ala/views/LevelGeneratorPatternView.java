@@ -54,6 +54,7 @@ public class LevelGeneratorPatternView {
   		
   		this.standardEnemyViews = new ArrayList<StandardEnemyView>();
   		this.staticObjectsInSceneViews = new ArrayList<GameObjectView>();
+  		this.luciferBasicView = new LuciferBasicView();
 
   		this.setLevelGeneratorPatternModel(levelGeneratorPatternModel);
   		

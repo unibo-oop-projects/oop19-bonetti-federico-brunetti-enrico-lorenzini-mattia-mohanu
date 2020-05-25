@@ -8,7 +8,9 @@ public class DynamicGameObjectView extends GameObjectView{
 	//Attributes:
 	private DynamicGameObjectModel dynamicGameObjectModel;
 
-	//Constructor:
+	//Constructors:
+	public DynamicGameObjectView() {}
+	
 	public DynamicGameObjectView(Pane layer, Image image, DynamicGameObjectModel dynamicGameObjectModel) {
 		super(layer, image, dynamicGameObjectModel);
 		this.dynamicGameObjectModel = dynamicGameObjectModel;
