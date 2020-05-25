@@ -40,10 +40,10 @@ public class PurgatoryShootingMiniBossController extends PurgatoryShootingEnemyC
 			if(this.getFireRate() == 0) {
 				FireBallModel fireballModel;
 				if(x <= this.purgatoryShootingMiniBossModel.getX()) {
-					fireballModel = new FireBallModel(this.getStandardEnemyModel().getX(), this.getStandardEnemyModel().getY() + this.getStandardEnemyModel().getHeight() / 2, getR(), -getDx(), getDy(), getFireballDamageOnContact());
+					fireballModel = new FireBallModel(this.getStandardEnemyModel().getX(), this.getStandardEnemyModel().getY() + this.getStandardEnemyModel().getHeight() / 2, getR(), this.getPurgatoryShootingMiniBossModel().getType(), -getDx(), getDy(), getFireballDamageOnContact());
 					
 				} else {
-					fireballModel = new FireBallModel(this.getStandardEnemyModel().getX(), this.getStandardEnemyModel().getY() + this.getStandardEnemyModel().getHeight() / 2, getR(), getDx(), getDy(), getFireballDamageOnContact());
+					fireballModel = new FireBallModel(this.getStandardEnemyModel().getX(), this.getStandardEnemyModel().getY() + this.getStandardEnemyModel().getHeight() / 2, getR(), this.getPurgatoryShootingMiniBossModel().getType(), getDx(), getDy(), getFireballDamageOnContact());
 				}
 				FireBallView fireballView = new FireBallView(this.getStandardEnemyView().getLayer(), fireballModel);
 				getDynamicObjectsInScene().add(new FireBallController(fireballModel, fireballView));

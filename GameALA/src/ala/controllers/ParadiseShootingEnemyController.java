@@ -30,10 +30,6 @@ public class ParadiseShootingEnemyController extends StandardEnemyController {
 		this.fireRate = 0;
 	}
 	
-	public ParadiseShootingEnemyModel getShootingEnemyModel() {
-		return shootingEnemyModel;
-	}
-
 	public ParadiseShootingEnemyView getParadiseShootingEnemyView() {
 		return paradiseShootingEnemyView;
 	}
@@ -44,10 +40,6 @@ public class ParadiseShootingEnemyController extends StandardEnemyController {
 
 	public double getTempDx() {
 		return tempDx;
-	}
-
-	public void setShootingEnemyModel(ParadiseShootingEnemyModel shootingEnemyModel) {
-		this.shootingEnemyModel = shootingEnemyModel;
 	}
 
 	public void setParadiseShootingEnemyView(ParadiseShootingEnemyView paradiseShootingEnemyView) {

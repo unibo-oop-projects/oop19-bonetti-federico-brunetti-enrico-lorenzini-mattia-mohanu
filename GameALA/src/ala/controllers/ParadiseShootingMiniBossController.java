@@ -35,7 +35,7 @@ public class ParadiseShootingMiniBossController extends ParadiseShootingEnemyCon
 					this.setFireRate(0);
 					this.setTempDx(this.paradiseShootingMiniBossModel.getDx());
 					this.paradiseShootingMiniBossModel.setDx(0);
-					ArrowModel newArrowModel = new ArrowModel(this.getStandardEnemyModel().getX(), this.getStandardEnemyModel().getY() + this.getStandardEnemyModel().getHeight() / 2);
+					ArrowModel newArrowModel = new ArrowModel(this.getStandardEnemyModel().getX(), this.getStandardEnemyModel().getY() + this.getStandardEnemyModel().getHeight() / 2, this.paradiseShootingMiniBossModel.getType());
 					ArrowView newArrowView = new ArrowView(this.getStandardEnemyView().getLayer(), newArrowModel);
 					getDynamicObjectsInScene().add(new ArrowController(newArrowModel, newArrowView));
 			} 		
