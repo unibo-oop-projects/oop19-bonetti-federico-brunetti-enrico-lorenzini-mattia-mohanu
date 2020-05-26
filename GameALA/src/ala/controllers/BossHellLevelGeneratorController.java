@@ -80,12 +80,13 @@ public class BossHellLevelGeneratorController extends NormalHellLevelGeneratorCo
    				 bossHellLevelGeneratorView.getDebugLabel().setText("FPS: " + bossHellLevelGeneratorModel.getDebugInformations().getFpsCurrent());//Number of sprites current on the screen and the overall fps of the game. 
 	              
 				 if(!getCerberoController().getCerberoModel().getFirstHead().isAlive() || !getLuciferController().getLuciferModel().isAlive()) {
-					 if (getLuciferController().getLuciferBasicModel().isAlive()) {
-						level.setCurrentLevel(level.getCurrentLevel()+1);
-					 }
 					 bossHellLevelGeneratorModel.setDeathAnimationCounter(bossHellLevelGeneratorModel.getDeathAnimationCounter() + 1);
 					 if( bossHellLevelGeneratorModel.getDeathAnimationCounter() == 120) {
 						 bossHellLevelGeneratorModel.getGameLoop().stop();
+						 if (getLuciferController().getLuciferBasicModel().isAlive()) {
+								level.setCurrentLevel(2);
+								level.unlock();
+							 }
 						 bossHellLevelGeneratorView.backToMenuScene();
 					 }
 				 }

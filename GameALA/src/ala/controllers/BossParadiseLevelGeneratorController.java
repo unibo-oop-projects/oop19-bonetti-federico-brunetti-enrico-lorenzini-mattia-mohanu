@@ -71,12 +71,13 @@ public class BossParadiseLevelGeneratorController extends NormalParadiseLevelGen
    				 bossParadiseLevelGeneratorView.getDebugLabel().setText("FPS: " + bossParadiseLevelGeneratorModel.getDebugInformations().getFpsCurrent());//Number of sprites current on the screen and the overall fps of the game. 
 	               
 				 if(!getMicheleController().getMicheleModel().isAlive() || !getLuciferFlyController().getLuciferBasicModel().isAlive()) {
-					 if (getLuciferFlyController().getLuciferBasicModel().isAlive()) {
-							level.setCurrentLevel(level.getCurrentLevel()+1);
-						 }
 					 bossParadiseLevelGeneratorModel.setDeathAnimationCounter(bossParadiseLevelGeneratorModel.getDeathAnimationCounter() + 1);
 					 if( bossParadiseLevelGeneratorModel.getDeathAnimationCounter() == 120) {
 						 bossParadiseLevelGeneratorModel.getGameLoop().stop();
+						 if (getLuciferFlyController().getLuciferBasicModel().isAlive()) {
+								level.setCurrentLevel(6);
+								level.unlock();
+							 }
 						 bossParadiseLevelGeneratorView.backToMenuScene();
 					 }
 				 }

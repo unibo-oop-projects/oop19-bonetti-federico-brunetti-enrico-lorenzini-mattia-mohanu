@@ -103,8 +103,11 @@ public class NormalParadiseLevelGeneratorController extends LevelGeneratorPatter
 			 normalParadiseLevelGeneratorView.getDebugLabel().setText("FPS: " + normalParadiseLevelGeneratorModel.getDebugInformations().getFpsCurrent());//Number of sprites current on the screen and the overall fps of the game. 
              
 			//unlock next level if Lucifer arrive at the top
-			 if(getLuciferFlyController().getLuciferBasicModel().getX()==normalParadiseLevelGeneratorView.getLUCIFER_LAYER().getLayoutY()-200) {
-				 level.setCurrentLevel(level.getCurrentLevel()+1);
+			 if(getLuciferFlyController().getLuciferBasicModel().getY()==normalParadiseLevelGeneratorView.getLUCIFER_LAYER().getLayoutY()+200) {
+				 normalParadiseLevelGeneratorModel.getGameLoop().stop();
+				 normalParadiseLevelGeneratorView.backToMenuScene();
+				 level.setCurrentLevel(5);
+				 level.unlock();
 			 }
 			 
 			 if(!getLuciferFlyController().getLuciferBasicModel().isAlive()) {

@@ -89,8 +89,11 @@ public class NormalPurgatoryLevelGeneratorController extends LevelGeneratorPatte
 			 normalPurgatoryLevelGeneratorView.getDebugLabel().setText("FPS: " + normalPurgatoryLevelGeneratorModel.getDebugInformations().getFpsCurrent());//Number of sprites current on the screen and the overall fps of the game. 
              
 			//unlock next level if Lucifer arrive at the top
-			 if(getLuciferController().getLuciferModel().getX()==normalPurgatoryLevelGeneratorView.getLUCIFER_LAYER().getLayoutY()-200) {
-				 level.setCurrentLevel(level.getCurrentLevel()+1);
+			 if(getLuciferController().getLuciferModel().getY()==normalPurgatoryLevelGeneratorView.getLUCIFER_LAYER().getLayoutY()+200) {
+				 normalPurgatoryLevelGeneratorModel.getGameLoop().stop();
+				 normalPurgatoryLevelGeneratorView.backToMenuScene();
+				 level.setCurrentLevel(1);
+				 level.unlock();
 			 }
 			 
 			 if(!getLuciferController().getLuciferModel().isAlive()) {

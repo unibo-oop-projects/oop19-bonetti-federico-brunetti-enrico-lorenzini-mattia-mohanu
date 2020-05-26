@@ -77,6 +77,10 @@ public class BossPurgatoryLevelGeneratorController extends NormalPurgatoryLevelG
 					 bossPurgatoryLevelGeneratorModel.setDeathAnimationCounter(bossPurgatoryLevelGeneratorModel.getDeathAnimationCounter() + 1);
 					 if( bossPurgatoryLevelGeneratorModel.getDeathAnimationCounter() == 120) {
 						 bossPurgatoryLevelGeneratorModel.getGameLoop().stop();
+						 if (getLuciferController().getLuciferBasicModel().isAlive()) {
+								level.setCurrentLevel(4);
+								level.unlock();
+							 }
 						 bossPurgatoryLevelGeneratorView.backToMenuScene();
 					 }
 				 }
