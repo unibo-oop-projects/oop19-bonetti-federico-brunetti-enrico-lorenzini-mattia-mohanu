@@ -48,7 +48,7 @@ public class CainoController extends GameObjectAliveController{
 	private void checkCainoPosition() {
 	   	this.cainoModel.setX(640 + this.cainoView.getCainoLayer().translateXProperty().getValue());
 	    this.cainoModel.setY(-200 + this.cainoView.getCainoLayer().translateYProperty().getValue());
-	    this.cainoModel.manualHitBoxMovement(640 + 70 + cainoView.getCainoLayer().translateXProperty().getValue(), 640 - 100 + cainoView.getCainoLayer().translateXProperty().getValue() + this.cainoModel.getWidth(), -200 + cainoView.getCainoLayer().translateYProperty().getValue(), -200 + cainoView.getCainoLayer().translateYProperty().getValue() + this.cainoModel.getHeight());	
+	    this.cainoModel.manualHitBoxMovement(640 + cainoView.getCainoLayer().translateXProperty().getValue(), 640 + cainoView.getCainoLayer().translateXProperty().getValue() + this.cainoModel.getWidth(), -200 + cainoView.getCainoLayer().translateYProperty().getValue(), -200 + cainoView.getCainoLayer().translateYProperty().getValue() + this.cainoModel.getHeight());	
 	}
 	
 	public void gettingDamaged(double damage) {
@@ -59,10 +59,9 @@ public class CainoController extends GameObjectAliveController{
 		}
 	}
 
-
 	private void checkFireBall() {
 	    	this.cainoModel.getFireBallModel().setX(this.cainoView.getFireBallView().getLayer().translateXProperty().getValue());
 		   	this.cainoModel.getFireBallModel().setY(-200 + this.cainoView.getFireBallView().getLayer().translateYProperty().getValue());
-		    this.cainoModel.getFireBallModel().manualHitBoxMovement(this.getCainoModel().getFireBallModel().getX() + 100, this.getCainoModel().getFireBallModel().getX() + 78, this.getCainoModel().getFireBallModel().getY(), this.getCainoModel().getFireBallModel().getY() + 128);
+		    this.cainoModel.getFireBallModel().manualHitBoxMovement(this.getCainoModel().getFireBallModel().getX() + 70, this.getCainoModel().getFireBallModel().getX() + 78, this.getCainoModel().getFireBallModel().getY(), this.getCainoModel().getFireBallModel().getY() + 128);
 	}
 }

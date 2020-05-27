@@ -10,7 +10,7 @@ public class DynamicGameObjectModel extends GameObjectModel{
 	 public DynamicGameObjectModel() {}
 	 
 	 public DynamicGameObjectModel(double x, double y, double r, String type, double width, double height, double dx, double dy, double dr,  double damageOnContact) {
-		 super(x, y, r, type, height, width, damageOnContact);
+		 super(x, y, r, type, width, height, damageOnContact);
 		 this.dx = dx;
 		 this.dy = dy;
 		 this.dr = dr;
