@@ -71,9 +71,6 @@ public class BossPurgatoryLevelGeneratorController extends NormalPurgatoryLevelG
    				 bossPurgatoryLevelGeneratorView.getDebugLabel().setText("FPS: " + bossPurgatoryLevelGeneratorModel.getDebugInformations().getFpsCurrent());//Number of sprites current on the screen and the overall fps of the game. 
 	               
 				 if(!getCainoController().getCainoModel().isAlive() || !getLuciferController().getLuciferBasicModel().isAlive()) {
-				 if (getLuciferController().getLuciferBasicModel().isAlive()) {
-						level.setCurrentLevel(level.getCurrentLevel()+1);
-					 }
 					 bossPurgatoryLevelGeneratorModel.setDeathAnimationCounter(bossPurgatoryLevelGeneratorModel.getDeathAnimationCounter() + 1);
 					 if( bossPurgatoryLevelGeneratorModel.getDeathAnimationCounter() == 120) {
 						 bossPurgatoryLevelGeneratorModel.getGameLoop().stop();
