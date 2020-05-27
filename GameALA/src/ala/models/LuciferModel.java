@@ -9,7 +9,8 @@ public class LuciferModel extends LuciferBasicModel {
 	private static final double LUCIFER_SPEED = 4;
 
 	//Constructor:
-	LuciferModel(double x, double y) {
+	public LuciferModel() {}
+	public LuciferModel(double x, double y) {
 		super(x, y, LUCIFER_SPEED);
 	}
 

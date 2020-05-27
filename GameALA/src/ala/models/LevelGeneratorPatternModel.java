@@ -8,6 +8,12 @@ import javafx.animation.AnimationTimer;
 public abstract class LevelGeneratorPatternModel {
 	
 	//Attributes:
+	private static final int CHUNK_WIDTH = 60;
+	private static final int CHUNCK_HEIGHT = 120;
+	
+	private int lvlNumber;
+	private int lvlType;
+		
 	private AnimationTimer gameLoop;
 	
 	private List<StandardEnemyModel> standardEnemyModels;
@@ -18,16 +24,100 @@ public abstract class LevelGeneratorPatternModel {
 	
 	private BackgroundPatternModel backgroundPatternModel;
 	
-	private DrawNormalLevelModel drawLevelModel;
-	
 	//Constructor:
 	public LevelGeneratorPatternModel(int lvlNumber, int lvlType) {
+		
 		this.standardEnemyModels = new ArrayList<StandardEnemyModel>();
 		this.staticObjectsInSceneModels = new ArrayList<GameObjectModel>();
 		
-		this.drawLevelModel = new DrawNormalLevelModel(lvlNumber , lvlType, this.getStaticObjectsInSceneModels(), this.getStandardEnemyModels(), this.luciferBasicModel);
+		this.lvlType = lvlType;
+		this.lvlNumber = lvlNumber;
 		
 		this.backgroundPatternModel = new BackgroundPatternModel();
+		
+		this.initContentModel();
+	}
+	
+	//Methods:
+	private void initContentModel() {
+		switch (this.lvlNumber) {
+		    case 1: 
+		    this.luciferBasicModel = new LuciferModel(0, 0);
+		    readMapAndGenerateLevel(LevelDataModel.getLevel1());
+		    break;
+		    case 2: readMapAndGenerateLevel(LevelDataModel.getLevel2());
+		    this.luciferBasicModel = new LuciferModel(0, 0);
+		    break;
+		    case 3: readMapAndGenerateLevel(LevelDataModel.getLevel3());
+		    this.luciferBasicModel = new LuciferFlyModel(0, 0);
+		    break;
+		}
+	}
+
+	//this method generate the level from top to bottom
+	private void readMapAndGenerateLevel(String[] levelMap) {
+		for (int i = 1; i < levelMap.length; i++) {//Start from the second line because the first is always to let empty or for setting the boss spawn position.
+            String line = levelMap[i];
+            for (int j = 0; j < line.length(); j++) {
+                switch (line.charAt(j)) {
+                    case '0':	//let empty chunk
+                        break;
+                    case '1': //spawn platform chunk
+                    	staticObjectsInSceneModels.add(new PlatformModel(j*CHUNK_WIDTH,i*CHUNCK_HEIGHT));
+                        break;
+                    case '2': //spawn bonus objects, not implemented yet
+                    	 break;
+                    case '3': switch(this.lvlType){ //spawn walking enemy chunk
+            		              case 1: standardEnemyModels.add(new HellWalkingEnemyModel(j*CHUNK_WIDTH,i*CHUNCK_HEIGHT));
+    		                      break;
+    		                      case 2: standardEnemyModels.add(new PurgatoryWalkingEnemyModel(j*CHUNK_WIDTH,i*CHUNCK_HEIGHT));
+	                              break;
+    		                      case 3: standardEnemyModels.add(new ParadiseWalkingEnemyModel(j*CHUNK_WIDTH,i*CHUNCK_HEIGHT));
+	                              break;
+    	                      }
+                    	      break;
+                    case '4': switch(this.lvlType){ //spawn shooting enemy chunk
+		                          case 1: standardEnemyModels.add(new HellShootingEnemyModel(j*CHUNK_WIDTH,i*CHUNCK_HEIGHT));
+                                  break;
+                                  case 2: standardEnemyModels.add(new PurgatoryShootingEnemyModel(j*CHUNK_WIDTH,i*CHUNCK_HEIGHT));
+                                  break;
+                                  case 3: standardEnemyModels.add(new ParadiseShootingEnemyModel(j*CHUNK_WIDTH,i*CHUNCK_HEIGHT));
+                                  break;
+                              }
+      	                      break;
+                    case '5': switch(this.lvlType){ //spawn shooting enemy chunk
+                                  case 1: standardEnemyModels.add(new HellWalkingMiniBossModel(j*CHUNK_WIDTH,i*CHUNCK_HEIGHT));
+                                  break;
+                                  case 2: standardEnemyModels.add(new PurgatoryWalkingMiniBossModel(j*CHUNK_WIDTH,i*CHUNCK_HEIGHT));
+                                  break;
+                                  case 3: standardEnemyModels.add(new ParadiseWalkingMiniBossModel(j*CHUNK_WIDTH,i*CHUNCK_HEIGHT));
+                                  break;
+                              }
+                              break;
+                    case '6': switch(this.lvlType){ //spawn shooting enemy chunk
+                                  case 1: standardEnemyModels.add(new HellShootingMiniBossModel(j*CHUNK_WIDTH,i*CHUNCK_HEIGHT));
+                                  break;
+                                  case 2: standardEnemyModels.add(new PurgatoryShootingMiniBossModel(j*CHUNK_WIDTH,i*CHUNCK_HEIGHT));
+                                  break;
+                                  case 3: standardEnemyModels.add(new ParadiseShootingMiniBossModel(j*CHUNK_WIDTH,i*CHUNCK_HEIGHT));
+                                  break;
+                              }
+                              break;
+                    case '7': switch(this.lvlType) {
+                              case 1: 
+                              this.luciferBasicModel.setX(j*CHUNK_WIDTH);
+                              this.luciferBasicModel.setY(i*CHUNCK_HEIGHT);
+                              System.out.println("model creato");
+                              break;
+                              case 2: this.luciferBasicModel = new LuciferModel(j*CHUNK_WIDTH, i*CHUNCK_HEIGHT);
+                              break;
+                              case 3: this.luciferBasicModel = new LuciferFlyModel(j*CHUNK_WIDTH, i*CHUNCK_HEIGHT);
+                              break;
+                              }
+                    	      break;
+                }
+            }
+        }
 	}
 
 	//Getters&Setters:
@@ -39,16 +129,8 @@ public abstract class LevelGeneratorPatternModel {
 		return standardEnemyModels;
 	}
 
-	public void setStandardEnemyModels(List<StandardEnemyModel> standardEnemyModels) {
-		this.standardEnemyModels = standardEnemyModels;
-	}
-
 	public List<GameObjectModel> getStaticObjectsInSceneModels() {
 		return staticObjectsInSceneModels;
-	}
-
-	public void setStaticObjectsInSceneModels(List<GameObjectModel> staticObjectsInSceneModels) {
-		this.staticObjectsInSceneModels = staticObjectsInSceneModels;
 	}
 
 	public void setGameLoop(AnimationTimer gameLoop) {
@@ -59,16 +141,15 @@ public abstract class LevelGeneratorPatternModel {
 		return backgroundPatternModel;
 	}
 
-	public void setBackgroundPatternModel(BackgroundPatternModel backgroundPatternModel) {
-		this.backgroundPatternModel = backgroundPatternModel;
-	}
-
-	public DrawNormalLevelModel getDrawLevelModel() {
-		return drawLevelModel;
-	}
-
 	public LuciferBasicModel getLuciferBasicModel() {
 		return luciferBasicModel;
 	}
-	
+
+	public int getLvlNumber() {
+		return lvlNumber;
+	}
+
+	public int getLvlType() {
+		return lvlType;
+	}
 }
