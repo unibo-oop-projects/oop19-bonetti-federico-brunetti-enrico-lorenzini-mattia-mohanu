@@ -40,20 +40,5 @@ public class FireRainModel {//FireBall Aggregator.
 	public void setFireBallModelC(FireBallModel fireBallModelC) {
 		this.fireBallModelC = fireBallModelC;
 	}
-	
-    //Methods:
-    public void setInternalFireRainPosition(double x, double y)
-    {
-    	this.fireBallModelA.setX(x);
-    	this.fireBallModelB.setX(x + 300);
-    	this.fireBallModelC.setX(x + 600);
-    	this.fireBallModelA.setY(y);
-    	this.fireBallModelB.setY(y);
-    	this.fireBallModelC.setY(y);
-    }
-
-	
-  
-
 }
 

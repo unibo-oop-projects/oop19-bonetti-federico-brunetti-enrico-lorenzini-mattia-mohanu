@@ -10,17 +10,18 @@ import javafx.stage.Stage;
 public class BossPurgatoryLevelGeneratorView extends NormalPurgatoryLevelGeneratorView {
 	
 	//Attributes:
-	private Pane BOSS_LAYER = new Pane();//Layer that contains all the things related to enemy boss: life bar, attacks and himself.
+	private final static double HEALTH_BAR_X = 140;
+	private final static double HEALTH_BAR_Y = 50;
+	
+	private Pane BOSS_LAYER = new Pane();
 	private Pane CAINO_HEALTH_LAYER = new Pane();
 	private Pane MOON_LAYER = new Pane();
 	private Pane FIREBALL_LAYER = new Pane();
 	
-	private final static double HEALTH_BAR_X = 140;
-	private final static double HEALTH_BAR_Y = 50;
-	
 	private CainoView cainoView;
 	
 	private BossPurgatoryLevelGeneratorModel bossPurgatoryLevelGeneratorModel;
+	
 	//Cerbero Model Variables:
     private PurgatoryBossBackgroundView purgatoryBossBackgroundView;
     

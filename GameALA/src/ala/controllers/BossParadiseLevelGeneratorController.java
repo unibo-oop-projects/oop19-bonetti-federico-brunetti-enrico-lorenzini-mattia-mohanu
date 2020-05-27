@@ -21,10 +21,12 @@ public class BossParadiseLevelGeneratorController extends NormalParadiseLevelGen
 
 		this.bossParadiseLevelGeneratorModel = bossParadiseLevelGeneratorModel;
 		this.bossParadiseLevelGeneratorView = bossParadiseLevelGeneratorView;
+		
+		this.micheleController = new MicheleController(bossParadiseLevelGeneratorModel.getMicheleModel(), bossParadiseLevelGeneratorView.getMicheleView(), this.getDynamicObjectsInScene());
+		this.getDynamicObjectsInScene().add(micheleController.getFireBallController());
 	}
 	
     //Getters & Setters:
-
 	public MicheleController getMicheleController() {
 		return micheleController;
 	}

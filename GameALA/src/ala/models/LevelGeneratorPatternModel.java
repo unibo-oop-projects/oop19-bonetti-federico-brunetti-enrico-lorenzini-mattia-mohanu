@@ -42,7 +42,6 @@ public abstract class LevelGeneratorPatternModel {
 	private void initContentModel() {
 		switch (this.lvlNumber) {
 		    case 1: 
-		    this.luciferBasicModel = new LuciferModel(0, 0);
 		    readMapAndGenerateLevel(LevelDataModel.getLevel1());
 		    break;
 		    case 2: readMapAndGenerateLevel(LevelDataModel.getLevel2());
@@ -104,9 +103,7 @@ public abstract class LevelGeneratorPatternModel {
                               }
                               break;
                     case '7': switch(this.lvlType) {
-                              case 1: 
-                              this.luciferBasicModel.setX(j*CHUNK_WIDTH);
-                              this.luciferBasicModel.setY(i*CHUNCK_HEIGHT);
+                              case 1: this.luciferBasicModel = new LuciferModel(j*CHUNK_WIDTH, i*CHUNCK_HEIGHT);
                               System.out.println("model creato");
                               break;
                               case 2: this.luciferBasicModel = new LuciferModel(j*CHUNK_WIDTH, i*CHUNCK_HEIGHT);

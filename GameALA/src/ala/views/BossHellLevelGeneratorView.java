@@ -8,6 +8,9 @@ import javafx.stage.Stage;
 
 public class BossHellLevelGeneratorView extends NormalHellLevelGeneratorView{
 	//Attributes:
+	private final static double HEALTH_BAR_WIDTH = 140;//these are parameters of the life's rectangle
+	private final static double HEALTH_BAR_HEIGHT = 50;
+	
 	private BossHellLevelGeneratorModel bossHellLevelGeneratorModel;
 	
 	private Pane BOSS_LAYER = new Pane();//Layer that contains all the things related to enemy boss: life bar, attacks and himself.
@@ -19,8 +22,6 @@ public class BossHellLevelGeneratorView extends NormalHellLevelGeneratorView{
 	//Cerbero Model Variables:
 	
 	private CerberoView cerberoView;
-	
-	private DrawHellBossView drawHellBossView;
 	
 	//Constructor:
 	public BossHellLevelGeneratorView(Group sceneRoot, Scene levelScene, Stage stage, Scene menuScene, BossHellLevelGeneratorModel bossHellLevelGeneratorModel) {
@@ -34,9 +35,8 @@ public class BossHellLevelGeneratorView extends NormalHellLevelGeneratorView{
 		sceneRoot.getChildren().add( FIREBALL_CERBERO_LAYER);
 		sceneRoot.getChildren().add( HEALTH_CERBERO_LAYER);
 		
-		this.cerberoView = new CerberoView();//Used to have an object proper reference instead of nullPiionterException.
-
-		this.drawHellBossView = new DrawHellBossView(this.bossHellLevelGeneratorModel.getDrawBossHellModel(), BOSS_LAYER, FIREBALL_CERBERO_LAYER, FIRERAIN_CERBERO_LAYER, HEALTH_CERBERO_LAYER, this.cerberoView);
+		this.cerberoView = new CerberoView(BOSS_LAYER, this.bossHellLevelGeneratorModel.getCerberoModel(), new FireBallView(FIREBALL_CERBERO_LAYER, this.bossHellLevelGeneratorModel.getCerberoModel().getFireBallModel()), new FireRainView(FIRERAIN_CERBERO_LAYER, this.bossHellLevelGeneratorModel.getCerberoModel().getFireRainModel()), new BossHealthView(HEALTH_CERBERO_LAYER, HEALTH_BAR_WIDTH, HEALTH_BAR_HEIGHT));
+		
 		
 	}
 
@@ -88,9 +88,5 @@ public class BossHellLevelGeneratorView extends NormalHellLevelGeneratorView{
 
 	public void setBossHellLevelGeneratorModel(BossHellLevelGeneratorModel bossHellLevelGeneratorModel) {
 		this.bossHellLevelGeneratorModel = bossHellLevelGeneratorModel;
-	}
-
-	public DrawHellBossView getDrawHellBossView() {
-		return drawHellBossView;
 	}
 }

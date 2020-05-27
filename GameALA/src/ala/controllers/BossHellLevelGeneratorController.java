@@ -3,6 +3,7 @@ package ala.controllers;
 import java.util.Iterator;
 
 import ala.models.BossHellLevelGeneratorModel;
+import ala.models.CerberoModel;
 import ala.models.CurrentLevelModel;
 import ala.models.LuciferModel;
 import ala.views.BossHellLevelGeneratorView;
@@ -16,7 +17,6 @@ public class BossHellLevelGeneratorController extends NormalHellLevelGeneratorCo
 	
 	private CerberoController cerberoController;
 	
-	private DrawHellBossController drawHellBossController;
 	//Constructor:
 	public BossHellLevelGeneratorController(BossHellLevelGeneratorModel bossHellLevelGeneratorModel, BossHellLevelGeneratorView bossHellLevelGeneratorView) {
 		super(bossHellLevelGeneratorModel, bossHellLevelGeneratorView);
@@ -24,9 +24,12 @@ public class BossHellLevelGeneratorController extends NormalHellLevelGeneratorCo
 		this.bossHellLevelGeneratorModel = bossHellLevelGeneratorModel;
 		this.bossHellLevelGeneratorView = bossHellLevelGeneratorView;
 		
-		this.cerberoController = new CerberoController();
-		this.drawHellBossController = new DrawHellBossController(this.bossHellLevelGeneratorModel.getDrawBossHellModel(), this.bossHellLevelGeneratorView.getDrawHellBossView(), this.getDynamicObjectsInScene(), this.cerberoController);
-
+        this.cerberoController = new CerberoController(bossHellLevelGeneratorModel.getCerberoModel(), bossHellLevelGeneratorView.getCerberoView(), this.getDynamicObjectsInScene());
+		
+		this.getDynamicObjectsInScene().add(this.cerberoController.getFireBallController());
+		this.getDynamicObjectsInScene().add(this.cerberoController.getFireRainController().getFireBallControllerA());
+		this.getDynamicObjectsInScene().add(this.cerberoController.getFireRainController().getFireBallControllerB());
+		this.getDynamicObjectsInScene().add(this.cerberoController.getFireRainController().getFireBallControllerC());
 	}
 	
     //Getters & Setters:
@@ -36,10 +39,6 @@ public class BossHellLevelGeneratorController extends NormalHellLevelGeneratorCo
 
 	public void setCerberoController(CerberoController cerberoController) {
 		this.cerberoController = cerberoController;
-	}
-
-	public DrawHellBossController getDrawHellBossController() {
-		return drawHellBossController;
 	}
 
 	//Methods:
@@ -52,35 +51,34 @@ public class BossHellLevelGeneratorController extends NormalHellLevelGeneratorCo
    			    moveObjectsInScene();
    			    
    			    // get keyboard input for: horizontal and jump movements
-   			    /*
    			    ((LuciferController)getLuciferBasicController()).moveLucifer(bossHellLevelGeneratorView.getInputManager().isMovingLeft(), bossHellLevelGeneratorView.getInputManager().isMovingRight(), bossHellLevelGeneratorView.getInputManager().isJumping());
    			    ((LuciferController)getLuciferBasicController()).getLuciferModel().jumpManager();
    			    ((LuciferController)getLuciferBasicController()).luciferAttack(getDynamicObjectsInScene(), bossHellLevelGeneratorView.getInputManager().isUsingMeleeAttack(), bossHellLevelGeneratorView.getInputManager().isUsingRangedAttack(), bossHellLevelGeneratorView.getInputManager().isUsingFinalAttack());
    			    ((LuciferController)getLuciferBasicController()).updateLuciferData();
    			    ((LuciferController)getLuciferBasicController()).getDynamicGameObjectModel().move();
    			    ((LuciferController)getLuciferBasicController()).getDynamicGameObjectView().updateUI();
-		        */
+		        
 		        //Enemy fire test
 		        enemiesAttack();
 		        
    			    //Update the positions of all cerbero components.
-   			    //cerberoController.checkPosition();//Check the position of cerbero the fireball and the firerain
+   			    cerberoController.checkPosition();//Check the position of cerbero the fireball and the firerain
    				   
    				// check GameObjects visibility
    				// remove every GameObjects that's not visible anymore
    				removeGameObjectsIfNotVisible();
    				   
    				//Check collisions between all the objects into objectInScene list.
-   				/*checkAliveObjectInSceneCollisions();
+   				checkAliveObjectInSceneCollisions();
    				checkCerberoCollisions();
    				checkLuciferCollisions();
-   				*/
+   				
    			     //Update and show debug info:
    				 bossHellLevelGeneratorModel.getDebugInformations().calculateFPS();
    				 bossHellLevelGeneratorView.getDebugLabel().setText("FPS: " + bossHellLevelGeneratorModel.getDebugInformations().getFpsCurrent());//Number of sprites current on the screen and the overall fps of the game. 
 	              
    				 
-				 /*if(!getCerberoController().getCerberoModel().getFirstHead().isAlive() || !((LuciferController)getLuciferBasicController()).getLuciferModel().isAlive()) {
+				 if(!getCerberoController().getCerberoModel().getFirstHead().isAlive() || !((LuciferController)getLuciferBasicController()).getLuciferModel().isAlive()) {
 					 if (((LuciferController)getLuciferBasicController()).getLuciferBasicModel().isAlive()) {
 						level.setCurrentLevel(level.getCurrentLevel()+1);
 					 }
@@ -89,7 +87,7 @@ public class BossHellLevelGeneratorController extends NormalHellLevelGeneratorCo
 						 bossHellLevelGeneratorModel.getGameLoop().stop();
 						 bossHellLevelGeneratorView.backToMenuScene();
 					 }
-				 }*/
+				 }
    	         }
    	        
    	});
@@ -178,9 +176,9 @@ public class BossHellLevelGeneratorController extends NormalHellLevelGeneratorCo
 			   Iterator<DynamicGameObjectController> iterOnDynamicObjects = getDynamicObjectsInScene().iterator();
 			   while(iterOnDynamicObjects.hasNext()) {
 				    DynamicGameObjectController dynamicObjectHitted = iterOnDynamicObjects.next();
-			    	if( cerberoController.getImportantHeadController().getGameObjectModel().getHitBox().checkCollision(dynamicObjectHitted.getGameObjectModel().getHitBox()) && cerberoController.getImportantHeadController().getGameObjectView().getLayer() != dynamicObjectHitted.getGameObjectView().getLayer()){
-					    	 System.out.println(dynamicObjectHitted.getGameObjectModel().getType() + "Is Hit by " + cerberoController.getImportantHeadController().getGameObjectModel().getType());
-			    	   	 	 //The alive object get damage
+			    	if( cerberoController.getImportantHeadController().getGameObjectModel().getHitBox().checkCollision(dynamicObjectHitted.getGameObjectModel().getHitBox()) && CerberoModel.getCerberoType() != dynamicObjectHitted.getGameObjectModel().getType()){
+			    	   	 	 
+			    		//The alive object get damage
 			    		     cerberoController.gettingDamaged(dynamicObjectHitted.getGameObjectModel().getDamageOnContact());
 			    		     //The dynamic object is deleted
 				    		 iterOnDynamicObjects.remove();

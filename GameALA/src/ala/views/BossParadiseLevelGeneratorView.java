@@ -8,6 +8,9 @@ import javafx.stage.Stage;
 
 public class BossParadiseLevelGeneratorView extends NormalParadiseLevelGeneratorView{
 	//Attributes:
+	private final static double HEALTH_BAR_WIDTH = 140;//DEVONO STARENEL MODEL
+	private final static double HEALTH_BAR_HEIGHT = 50;
+	
 	private Pane BOSS_LAYER = new Pane();//Layer that contains all the things related to enemy boss: life bar, attacks and himself.
 	private Pane FIREBALL_LAYER = new Pane();
 	private Pane MICHELE_HEALTH_LAYER = new Pane();
@@ -19,7 +22,6 @@ public class BossParadiseLevelGeneratorView extends NormalParadiseLevelGenerator
 	//private BossBackgroundView bossBackgroundView; da mettere nel boss
     private ParadiseBossBackgroundView paradiseBossBackgroundView;
     
-    private DrawParadiseBossView drawParadiseBossView;
 	//Constructor:
 	public BossParadiseLevelGeneratorView(Group sceneRoot, Scene levelScene, Stage stage, Scene menuScene, BossParadiseLevelGeneratorModel bossParadiseLevelGeneratorModel) {
 		super(sceneRoot, levelScene, stage, menuScene, bossParadiseLevelGeneratorModel);
@@ -30,8 +32,7 @@ public class BossParadiseLevelGeneratorView extends NormalParadiseLevelGenerator
 		sceneRoot.getChildren().add( MICHELE_HEALTH_LAYER);
 		sceneRoot.getChildren().add( BOSS_LAYER);
 		
-		this.drawParadiseBossView = new DrawParadiseBossView(this.bossParadiseLevelGeneratorModel.getDrawParadiseBossModel(), this.BOSS_LAYER, this.FIREBALL_LAYER, this.MICHELE_HEALTH_LAYER, 	this.micheleView);
-		
+		this.micheleView = new MicheleView(BOSS_LAYER, this.bossParadiseLevelGeneratorModel.getMicheleModel(), new FireBallView(FIREBALL_LAYER, this.bossParadiseLevelGeneratorModel.getMicheleModel().getFireBallModel()), new BossHealthView(MICHELE_HEALTH_LAYER, HEALTH_BAR_WIDTH, HEALTH_BAR_HEIGHT));
 	}
 
 	
@@ -81,10 +82,5 @@ public class BossParadiseLevelGeneratorView extends NormalParadiseLevelGenerator
 
 	public BossParadiseLevelGeneratorModel getBossParadiseLevelGeneratorModel() {
 		return bossParadiseLevelGeneratorModel;
-	}
-
-
-	public DrawParadiseBossView getDrawParadiseBossView() {
-		return drawParadiseBossView;
 	}
 }
