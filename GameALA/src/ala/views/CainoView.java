@@ -1,9 +1,6 @@
 package ala.views;
 
-import ala.controllers.FireBallController;
 import ala.models.CainoModel;
-import ala.models.FireBallModel;
-import ala.models.LuciferBasicModel;
 import ala.models.LuciferModel;
 import javafx.animation.PathTransition;
 import javafx.animation.TranslateTransition;
@@ -25,6 +22,7 @@ public class CainoView implements Boss {
 	
 	private Thread thread;
 	private Thread asteroidsThread;
+	private Thread deathThread;
 	
 	private TranslateTransition transition;
 	private TranslateTransition moonTransition;
@@ -32,9 +30,11 @@ public class CainoView implements Boss {
 	private PathTransition pathTransition;
 	private PathTransition pathTransitionAttack;
 	private PathTransition pathTransitionToMoon;
+	private PathTransition pathTransitionDeath;
 	private Path path1;
 	private Path path2;
 	private CubicCurve cubicCurve;
+	private CubicCurve cubicCurveDeath;
 	
 	private CainoVisualEntity caino;
 	private MoonView moonView;
@@ -52,10 +52,12 @@ public class CainoView implements Boss {
 		this.luciferModel = luciferModel;
 		this.fireBallView = fireBallView;
 		this.cubicCurve = new CubicCurve();
+		this.cubicCurveDeath = new CubicCurve();
 
 		this.pathTransition = new PathTransition();
 		this.pathTransitionAttack = new PathTransition();
 		this.pathTransitionToMoon = new PathTransition();
+		this.pathTransitionDeath = new PathTransition();
 		this.path1 = new Path();
 		this.path2 = new Path();
 		this.transition = new TranslateTransition();
@@ -85,7 +87,7 @@ public class CainoView implements Boss {
 				}
 				pathTransition.stop();
 				
-				while(cainoModel.getHealth() >= 500 /*cainoModel.getMaxHealth()/2*/) {
+				while(cainoModel.getHealth() >= 30 /*cainoModel.getMaxHealth()/2*/) {
 					cainoAttack();
 					try {
 						Thread.sleep(1000);
@@ -116,7 +118,6 @@ public class CainoView implements Boss {
 				try {
 					Thread.sleep(7000);
 				} catch (InterruptedException e1) {
-					// TODO Auto-generated catch block
 					e1.printStackTrace();
 				}
 				
@@ -257,11 +258,48 @@ public class CainoView implements Boss {
 		transition.play();
 	}
 	
-	public void stop() {
+	public void cainoDeath() {
+		pathTransitionDeath.setNode(getCainoLayer());
+	   	pathTransitionDeath.setDuration(Duration.millis(1000));
+	   	pathTransitionDeath.setAutoReverse(false);
+	   	pathTransitionDeath.setCycleCount(1);
+	    
+	    this.cubicCurveDeath.setStartX(this.cainoModel.getX() - 300);
+	    this.cubicCurveDeath.setStartY(800);
+	    this.cubicCurveDeath.setControlX1(750);
+	    this.cubicCurveDeath.setControlY1(650);
+	    this.cubicCurveDeath.setControlX2(650);
+	    this.cubicCurveDeath.setControlY2(400);
+	    this.cubicCurveDeath.setEndX(1000);
+	    this.cubicCurveDeath.setEndY(1000);
+
+	   	pathTransitionDeath.setPath(cubicCurveDeath);	    	
+	   	pathTransitionDeath.play();
+		System.out.println("canino");
+
+	}
+	
+	public void explode() {
+		deathThread = new Thread() {
+			public void run() {
+				cainoDeath();
+				try {
+					Thread.sleep(1000);
+				} catch (InterruptedException e) {
+					e.printStackTrace();
+				}
+				stopCaino();
+			}
+		};
+		deathThread.start();
+	}
+	
+	public void stopCaino() {
 		pathTransition.stop();
 		pathTransitionAttack.stop();
 		pathTransitionToMoon.stop();
 		transition.stop();
+		pathTransitionDeath.stop();
 		fireBallView.getImageView().setVisible(false);
 	}
 	
