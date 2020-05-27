@@ -92,7 +92,7 @@ public class NormalPurgatoryLevelGeneratorController extends LevelGeneratorPatte
 			 if(getLuciferController().getLuciferModel().getY()==normalPurgatoryLevelGeneratorView.getLUCIFER_LAYER().getLayoutY()+200) {
 				 normalPurgatoryLevelGeneratorModel.getGameLoop().stop();
 				 normalPurgatoryLevelGeneratorView.backToMenuScene();
-				 level.setCurrentLevel(1);
+				 level.setCurrentLevel(3);
 				 level.unlock();
 			 }
 			 

@@ -74,10 +74,6 @@ public class BossParadiseLevelGeneratorController extends NormalParadiseLevelGen
 					 bossParadiseLevelGeneratorModel.setDeathAnimationCounter(bossParadiseLevelGeneratorModel.getDeathAnimationCounter() + 1);
 					 if( bossParadiseLevelGeneratorModel.getDeathAnimationCounter() == 120) {
 						 bossParadiseLevelGeneratorModel.getGameLoop().stop();
-						 if (getLuciferFlyController().getLuciferBasicModel().isAlive()) {
-								level.setCurrentLevel(6);
-								level.unlock();
-							 }
 						 bossParadiseLevelGeneratorView.backToMenuScene();
 					 }
 				 }
