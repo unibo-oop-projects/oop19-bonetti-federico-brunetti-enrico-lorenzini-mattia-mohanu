@@ -73,7 +73,8 @@ public class DisplayManagerView {
 		private SaveGameModel game=new SaveGameModel();
 	
 		//Current level
-		private CurrentLevelModel level=new CurrentLevelModel();
+		private List<Button> levelButtonList = new ArrayList<Button>();
+		private CurrentLevelModel level=new CurrentLevelModel(this.levelButtonList);
 		
 		//Main Menu Contents:
 		private Button newGameButton;
@@ -97,9 +98,6 @@ public class DisplayManagerView {
 		private HBox chooseLevelMainBox;
 		//choose level Menu scene:
 		private Scene chooseLevelMenuScene;
-		
-		//unlock levels:
-		private List<Button> levelButtonList = new ArrayList<Button>();
 		   
 		//Exit Game Menu contents:
 		private Label exitGameLabel;
@@ -122,7 +120,7 @@ public class DisplayManagerView {
 			this.newGameButton.setOnAction(e->{
 				currentDisplayed.setScene(this.chooseLevelMenuScene);
 				this.level.setCurrentLevel(levelButtonList.indexOf(level1));
-				this.unlock();
+				this.level.unlock();
 			});
 			
 			//Load game button: load the last save you did.
@@ -135,7 +133,7 @@ public class DisplayManagerView {
 				} catch (FileNotFoundException e1) {
 					e1.printStackTrace();
 				}
-				this.unlock();
+				this.level.unlock();
 				currentDisplayed.setScene(this.chooseLevelMenuScene);
 			});
 
@@ -162,7 +160,7 @@ public class DisplayManagerView {
 			this.saveGameButton = new Button("Save Game");
 			this.buttonStyle(this.saveGameButton);
 			this.saveGameButton.setBackground(this.menuButtonBackground);
-			this.saveGameButton.setOnAction(e->game.saveGame(level));
+			this.saveGameButton.setOnAction(e->game.saveGame(this.level));
 			
 			//Retrun to main menu Button
 			this.mainMenuButton = new Button("Main Menu");
@@ -189,7 +187,6 @@ public class DisplayManagerView {
 				currentDisplayed.setScene(gameDemoLevelScene);
 				demoBossFightController.createGameLoop(this.level);
 				
-				this.unlock();
 			});
 			
 			//level2
@@ -197,7 +194,6 @@ public class DisplayManagerView {
 			this.buttonStyle(this.level2);
 			this.level2.setBackground(this.hellButtonBackground);
 			this.levelButtonList.add(level2);
-			this.level2.setOnAction(e->unlock());
 			this.level2.setOnAction(e->{
 				BossParadiseLevelGeneratorModel demoBossFightModel = new BossParadiseLevelGeneratorModel();
 				BossParadiseLevelGeneratorView demoBossFightView = new BossParadiseLevelGeneratorView(this.gameDemoLevelRoot,this.gameDemoLevelScene,currentDisplayed,this.chooseLevelMenuScene,demoBossFightModel);
@@ -205,7 +201,6 @@ public class DisplayManagerView {
 				currentDisplayed.setScene(gameDemoLevelScene);
 				demoBossFightController.createGameLoop(this.level);
 				
-				this.unlock();
 			});
 			
 			//level3
@@ -220,7 +215,6 @@ public class DisplayManagerView {
 				currentDisplayed.setScene(gameDemoLevelScene);
 				demoBossFightController.createGameLoop(this.level);
 				
-				unlock();
 			});
 			
 			//level4
@@ -228,7 +222,7 @@ public class DisplayManagerView {
 			this.buttonStyle(this.level4);
 			this.level4.setBackground(this.earthlyButtonBackground);
 			this.levelButtonList.add(level4);
-			this.level4.setOnAction(e->unlock());
+			this.level4.setOnAction(e->this.level.unlock());
 		
 			
 			//level5
@@ -236,15 +230,14 @@ public class DisplayManagerView {
 			this.buttonStyle(this.level5);
 			this.level5.setBackground(this.heavenButtonBackground);
 			this.levelButtonList.add(level5);
-			this.level5.setOnAction(e->unlock());
+			this.level5.setOnAction(e->this.level.unlock());
 			
 			//level6
 			this.level6=new Button("Level 6");
 			this.buttonStyle(this.level6);
 			this.level6.setBackground(this.heavenButtonBackground);
 			this.levelButtonList.add(level6);
-			this.level6.setOnAction(e->unlock());
-			this.unlock();
+			this.level6.setOnAction(e-> this.level.unlock());
 			
 			//Level box (right)
 			this.chooseLevelLevelsBox=new VBox(BUTTON_HEIGHT);
@@ -303,17 +296,6 @@ public class DisplayManagerView {
 		//----------------------------------------------
 		
 		//Methods
-		//Unlock a button method
-		private void unlock() {
-			levelButtonList.forEach(e->{
-				if (level.getCurrentLevel()>=levelButtonList.indexOf(e)) {
-					e.setDisable(false);
-			} else {
-				e.setDisable(true);
-				}
-			});
-		}
-		
 		//Buttons styles
 		public void buttonStyle(Button b){
 			b.setMinSize( BUTTON_WIDTH, BUTTON_HEIGHT);
