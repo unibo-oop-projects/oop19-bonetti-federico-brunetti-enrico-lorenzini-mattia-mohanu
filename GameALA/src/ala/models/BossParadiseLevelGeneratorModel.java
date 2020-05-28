@@ -16,7 +16,7 @@ public class BossParadiseLevelGeneratorModel extends NormalParadiseLevelGenerato
 	public BossParadiseLevelGeneratorModel(int lvlNumber) {
 		super(lvlNumber);
 		
-		this.micheleModel = new MicheleModel(MICHELE_SPAWN_X, MICHELE_SPAWN_Y, new FireBallModel(FIREBALL_SPAWN_X, FIREBALL_SPAWN_Y, FIREBALL_ROTATION, this.micheleModel.getType()));
+		this.micheleModel = new MicheleModel(MICHELE_SPAWN_X, MICHELE_SPAWN_Y, new FireBallModel(FIREBALL_SPAWN_X, FIREBALL_SPAWN_Y, FIREBALL_ROTATION, 8));
 	}
 
 	//Getters&Setters:

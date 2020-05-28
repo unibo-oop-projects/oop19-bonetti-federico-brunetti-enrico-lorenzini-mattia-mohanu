@@ -19,7 +19,6 @@ public class NormalHellLevelGeneratorModel extends LevelGeneratorPatternModel{
     //Constructor:
     public NormalHellLevelGeneratorModel(int lvlNumber) {//Load game Level resources:
     	super(lvlNumber, INFERNO_LVL_TYPE);
-    	System.out.println("model creato");
     	
     	this.debugInformations = new DebugInformations();
     	

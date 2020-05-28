@@ -25,7 +25,7 @@ public class BossHellLevelGeneratorController extends NormalHellLevelGeneratorCo
 		this.bossHellLevelGeneratorModel = bossHellLevelGeneratorModel;
 		this.bossHellLevelGeneratorView = bossHellLevelGeneratorView;
 		
-        this.cerberoController = new CerberoController(bossHellLevelGeneratorModel.getCerberoModel(), bossHellLevelGeneratorView.getCerberoView(), this.getDynamicObjectsInScene());
+        this.cerberoController = new CerberoController(this.bossHellLevelGeneratorModel.getCerberoModel(), this.bossHellLevelGeneratorView.getCerberoView(), this.getDynamicObjectsInScene());
 		
 		this.getDynamicObjectsInScene().add(this.cerberoController.getFireBallController());
 		this.getDynamicObjectsInScene().add(this.cerberoController.getFireRainController().getFireBallControllerA());
@@ -78,17 +78,17 @@ public class BossHellLevelGeneratorController extends NormalHellLevelGeneratorCo
    				 bossHellLevelGeneratorModel.getDebugInformations().calculateFPS();
    				 bossHellLevelGeneratorView.getDebugLabel().setText("FPS: " + bossHellLevelGeneratorModel.getDebugInformations().getFpsCurrent());//Number of sprites current on the screen and the overall fps of the game. 
 	              
-				 if(!getCerberoController().getCerberoModel().getFirstHead().isAlive() || !((LuciferController)getLuciferBasicController()).getLuciferModel().isAlive()) {
+				 if(!getCerberoController().getCerberoModel().getFirstHead().isAlive() || !getLuciferBasicController().getLuciferBasicModel().isAlive()) {
 					 if (((LuciferController)getLuciferBasicController()).getLuciferBasicModel().isAlive()) {
 						level.setCurrentLevel(level.getCurrentLevel()+1);
 					 }
 				 }
 					 
-				 if(!getCerberoController().getCerberoModel().getFirstHead().isAlive() || !getLuciferController().getLuciferModel().isAlive()) {
+				 if(!getCerberoController().getCerberoModel().getFirstHead().isAlive() || !getLuciferBasicController().getLuciferBasicModel().isAlive()) {
 					 bossHellLevelGeneratorModel.setDeathAnimationCounter(bossHellLevelGeneratorModel.getDeathAnimationCounter() + 1);
 					 if( bossHellLevelGeneratorModel.getDeathAnimationCounter() == 120) {
 						 bossHellLevelGeneratorModel.getGameLoop().stop();
-						 if (getLuciferController().getLuciferBasicModel().isAlive()) {
+						  if(getLuciferBasicController().getLuciferBasicModel().isAlive()) {
 								level.setCurrentLevel(2);
 								level.unlock();
 							 }
@@ -106,7 +106,7 @@ public class BossHellLevelGeneratorController extends NormalHellLevelGeneratorCo
 	//Collisions between Lucifer and Other enemies , staticObjects or Dynamic objects and Bosses:
 	public void checkLuciferCollisions() {
 			       //check the collisions between all the GameObjects in the list objectInscene and them whit Lucifer, these collisions will be always in all levels.
-			       Iterator<GameObjectAliveController> iterOnAliveHittedObjects = getAliveCharactersInScene().iterator();
+	       Iterator<GameObjectAliveController> iterOnAliveHittedObjects = getAliveCharactersInScene().iterator();
 			       while( iterOnAliveHittedObjects.hasNext()) {
 				    //Search for collisions with static objects in scene.
 			    	     GameObjectAliveController aliveCharacterHitted = iterOnAliveHittedObjects.next();

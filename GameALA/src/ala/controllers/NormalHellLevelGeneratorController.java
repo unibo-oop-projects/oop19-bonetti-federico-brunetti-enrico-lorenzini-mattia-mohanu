@@ -13,11 +13,6 @@ public class NormalHellLevelGeneratorController extends LevelGeneratorPatternCon
 	NormalHellLevelGeneratorModel normalHellLevelGeneratorModel;
 	NormalHellLevelGeneratorView normalHellLevelGeneratorView;
 	
-    //Lucifer entity variable:
-  	private LuciferController luciferController;
-
-  	private ParadiseShootingEnemyController shootingEnemyController;
-
     public NormalHellLevelGeneratorController(NormalHellLevelGeneratorModel normalHellLevelGeneratorModel, NormalHellLevelGeneratorView normalHellLevelGeneratorView) {
     	super(normalHellLevelGeneratorModel, normalHellLevelGeneratorView);
     	
@@ -26,22 +21,15 @@ public class NormalHellLevelGeneratorController extends LevelGeneratorPatternCon
     }
     
     //Getters&Setters:
-	public LuciferController getLuciferController() {
-		return luciferController;
+	public NormalHellLevelGeneratorModel getNormalHellLevelGeneratorModel() {
+		return normalHellLevelGeneratorModel;
 	}
 
-	public void setLuciferController(LuciferController luciferController) {
-		this.luciferController = luciferController;
-	}
-	
-	public ParadiseShootingEnemyController getShootingEnemyController() {
-		return shootingEnemyController;
+	public NormalHellLevelGeneratorView getNormalHellLevelGeneratorView() {
+		return normalHellLevelGeneratorView;
 	}
 
-	public void setShootingEnemyController(ParadiseShootingEnemyController shootingEnemyController) {
-		this.shootingEnemyController = shootingEnemyController;
-	}
-
+    
 	//Methods:
 	public void createGameLoop(CurrentLevelModel level) {
 		this.normalHellLevelGeneratorModel.setGameLoop(new AnimationTimer()  {
@@ -77,10 +65,10 @@ public class NormalHellLevelGeneratorController extends LevelGeneratorPatternCon
 			 normalHellLevelGeneratorView.getDebugLabel().setText("FPS: " + normalHellLevelGeneratorModel.getDebugInformations().getFpsCurrent());//Number of sprites current on the screen and the overall fps of the game. 
                
 			 //unlock next level if Lucifer arrive at the top
-			 if(((LuciferController)getLuciferBasicController()).getLuciferModel().getX()==normalHellLevelGeneratorView.getLUCIFER_LAYER().getLayoutY()-200) {
+			 if(((LuciferController)getLuciferBasicController()).getLuciferModel().getX() == normalHellLevelGeneratorView.getLUCIFER_LAYER().getLayoutY()-200) {
 				 level.setCurrentLevel(level.getCurrentLevel()+1);
 
-				 if(getLuciferController().getLuciferModel().getY()==normalHellLevelGeneratorView.getLUCIFER_LAYER().getLayoutY()+200) {
+				 if(getLuciferBasicController().getLuciferBasicModel().getY() == normalHellLevelGeneratorView.getLUCIFER_LAYER().getLayoutY()+200) {
 				     normalHellLevelGeneratorModel.getGameLoop().stop();
 				     normalHellLevelGeneratorView.backToMenuScene();
 				     level.setCurrentLevel(1);

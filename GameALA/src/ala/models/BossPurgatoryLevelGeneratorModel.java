@@ -19,7 +19,7 @@ public class BossPurgatoryLevelGeneratorModel extends NormalPurgatoryLevelGenera
 	//Constructor:
 	public BossPurgatoryLevelGeneratorModel(int lvlNumber) {
 		super(lvlNumber);
-		cainoModel = new CainoModel(CAINO_SPAWN_X, CAINO_SPAWN_Y, new MoonModel(MOON_SPAWN_X, MOON_SPAWN_Y), new FireBallModel(FIREBALL_SPAWN_X, FIREBALL_SPAWN_Y, FIREBALL_ROTATION, this.cainoModel.getType()));
+		cainoModel = new CainoModel(CAINO_SPAWN_X, CAINO_SPAWN_Y, new MoonModel(MOON_SPAWN_X, MOON_SPAWN_Y), new FireBallModel(FIREBALL_SPAWN_X, FIREBALL_SPAWN_Y, FIREBALL_ROTATION, 8));
 	}
 
 	//Getters&Setters:

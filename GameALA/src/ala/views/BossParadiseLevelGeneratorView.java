@@ -26,13 +26,15 @@ public class BossParadiseLevelGeneratorView extends NormalParadiseLevelGenerator
 	public BossParadiseLevelGeneratorView(Group sceneRoot, Scene levelScene, Stage stage, Scene menuScene, BossParadiseLevelGeneratorModel bossParadiseLevelGeneratorModel) {
 		super(sceneRoot, levelScene, stage, menuScene, bossParadiseLevelGeneratorModel);
 		
+		this.bossParadiseLevelGeneratorModel = bossParadiseLevelGeneratorModel;
+		
 		paradiseBossBackgroundView = new ParadiseBossBackgroundView(getBACKGROUND_LAYER(), bossParadiseLevelGeneratorModel.getBackgroundPatternModel());
     	
 		sceneRoot.getChildren().add( FIREBALL_LAYER);
 		sceneRoot.getChildren().add( MICHELE_HEALTH_LAYER);
 		sceneRoot.getChildren().add( BOSS_LAYER);
 
-		this.micheleView = new MicheleView(BOSS_LAYER, this.bossParadiseLevelGeneratorModel.getMicheleModel(), new FireBallView(FIREBALL_LAYER, this.bossParadiseLevelGeneratorModel.getMicheleModel().getFireBallModel()), new BossHealthView(MICHELE_HEALTH_LAYER, HEALTH_BAR_WIDTH, HEALTH_BAR_HEIGHT));
+		this.micheleView = new MicheleView( this.BOSS_LAYER, this.bossParadiseLevelGeneratorModel.getMicheleModel(), new FireBallView(this.FIREBALL_LAYER, this.bossParadiseLevelGeneratorModel.getMicheleModel().getFireBallModel()), new BossHealthView(MICHELE_HEALTH_LAYER, HEALTH_BAR_WIDTH, HEALTH_BAR_HEIGHT));
 	}
 
 	

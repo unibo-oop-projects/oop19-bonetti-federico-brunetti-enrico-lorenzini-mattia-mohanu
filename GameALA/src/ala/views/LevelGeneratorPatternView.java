@@ -144,14 +144,14 @@ public class LevelGeneratorPatternView {
  	    }
          
          //Lucifer:
-      	System.out.println(levelGeneratorPatternModel.getLvlType());
          switch(this.levelGeneratorPatternModel.getLvlType()) {
              case 1: this.luciferBasicView = new LuciferView( this.LUCIFER_LAYER, (LuciferModel)this.levelGeneratorPatternModel.getLuciferBasicModel());
+             System.out.println("view creato");
              break;
              case 2: this.luciferBasicView = new LuciferView( this.LUCIFER_LAYER, (LuciferModel)this.levelGeneratorPatternModel.getLuciferBasicModel());
-         	break;
+         	 break;
              case 3: this.luciferBasicView = new LuciferFlyView( this.LUCIFER_LAYER, (LuciferFlyModel)this.levelGeneratorPatternModel.getLuciferBasicModel());
-         	break;
+         	 break;
          }
      /*
          player.translateXProperty().addListener((obs, old, newValue) -> {

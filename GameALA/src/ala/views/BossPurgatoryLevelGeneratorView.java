@@ -30,7 +30,9 @@ public class BossPurgatoryLevelGeneratorView extends NormalPurgatoryLevelGenerat
 	public BossPurgatoryLevelGeneratorView(Group sceneRoot, Scene levelScene, Stage stage, Scene menuScene, BossPurgatoryLevelGeneratorModel purgatoryGameBossLevelModel) {
 		super(sceneRoot, levelScene, stage, menuScene, purgatoryGameBossLevelModel);
 
-		purgatoryBossBackgroundView = new PurgatoryBossBackgroundView(getBACKGROUND_LAYER(), purgatoryGameBossLevelModel.getBackgroundPatternModel());
+		this.bossPurgatoryLevelGeneratorModel = purgatoryGameBossLevelModel;
+		
+		this.purgatoryBossBackgroundView = new PurgatoryBossBackgroundView(getBACKGROUND_LAYER(), purgatoryGameBossLevelModel.getBackgroundPatternModel());
 
 		sceneRoot.getChildren().add( MOON_LAYER);
 		sceneRoot.getChildren().add( BOSS_LAYER);

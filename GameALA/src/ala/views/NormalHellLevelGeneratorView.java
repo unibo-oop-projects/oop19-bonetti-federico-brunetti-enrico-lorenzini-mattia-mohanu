@@ -9,10 +9,6 @@ public class NormalHellLevelGeneratorView extends LevelGeneratorPatternView{
 
 	//Attributes:
   	private NormalHellLevelGeneratorModel normalHellLevelgeneratorModel;
-    //Lucifer variables:
-    private LuciferView luciferView;
-    
-  
     
     //private BossBackgroundView bossBackgroundView; da mettere nel boss
     private HellLevelBackgroundView hellLevelBackgroundView;//Da implementare. sarà identica al background del boss ma si 
@@ -34,14 +30,6 @@ public class NormalHellLevelGeneratorView extends LevelGeneratorPatternView{
 
 	public void setNormalHellLevelgeneratorModel(NormalHellLevelGeneratorModel normalHellLevelgeneratorModel) {
 		this.normalHellLevelgeneratorModel = normalHellLevelgeneratorModel;
-	}
-
-	public LuciferView getLuciferView() {
-		return luciferView;
-	}
-
-	public void setLuciferView(LuciferView luciferView) {
-		this.luciferView = luciferView;
 	}
 
 	public HellLevelBackgroundView getHellLevelBackgroundView() {
