@@ -43,7 +43,7 @@ public class CainoController extends GameObjectAliveController implements BossPo
 	@Override
 	public void checkPosition() {
     	this.checkCainoPosition();
-    	this.checkFireBall();
+    	this.checkAsteroid();
     }
 
 	private void checkCainoPosition() {
@@ -60,9 +60,9 @@ public class CainoController extends GameObjectAliveController implements BossPo
 		}
 	}
 
-	private void checkFireBall() {
+	private void checkAsteroid() {
 	    	this.cainoModel.getAsteroidModel().setX(this.cainoView.getAsteroidView().getLayer().translateXProperty().getValue());
 		   	this.cainoModel.getAsteroidModel().setY(-200 + this.cainoView.getAsteroidView().getLayer().translateYProperty().getValue());
-		    this.cainoModel.getAsteroidModel().manualHitBoxMovement(this.getCainoModel().getAsteroidModel().getX() + 70, this.getCainoModel().getAsteroidModel().getX() + 78, this.getCainoModel().getAsteroidModel().getY(), this.getCainoModel().getAsteroidModel().getY() + 128);
+		    this.cainoModel.getAsteroidModel().manualHitBoxMovement(this.getCainoModel().getAsteroidModel().getX(), this.getCainoModel().getAsteroidModel().getX() + 64, this.getCainoModel().getAsteroidModel().getY(), this.getCainoModel().getAsteroidModel().getY() + 64);
 	}
 }

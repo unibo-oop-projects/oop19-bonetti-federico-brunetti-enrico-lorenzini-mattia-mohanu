@@ -22,7 +22,7 @@ public class MicheleController extends GameObjectAliveController implements Boss
 	@Override
     public void checkPosition() {
     	this.checkMichelePosition();
-    	this.checkFireBall();
+    	this.checkLightBall();
     }
 
     private void checkMichelePosition() {
@@ -31,10 +31,10 @@ public class MicheleController extends GameObjectAliveController implements Boss
         this.micheleModel.manualHitBoxMovement(400 + micheleView.getMichele().translateXProperty().getValue(), 400 + micheleView.getMichele().translateXProperty().getValue() + micheleModel.getWidth(), -450 + micheleView.getMichele().translateYProperty().getValue(), -450 + micheleView.getMichele().translateYProperty().getValue() + this.micheleModel.getHeight());
 	}
 
-    private void checkFireBall() {
+    private void checkLightBall() {
     	this.micheleModel.getLightBallModel().setX(this.micheleView.getLightBallView().getLayer().translateXProperty().getValue());
        	this.micheleModel.getLightBallModel().setY(-200 + this.micheleView.getLightBallView().getLayer().translateYProperty().getValue());
-        this.micheleModel.getLightBallModel().manualHitBoxMovement(this.getMicheleModel().getLightBallModel().getX(), this.getMicheleModel().getLightBallModel().getX() + 78, -200 + this.getMicheleModel().getLightBallModel().getY(), -200 + this.getMicheleModel().getLightBallModel().getY() + 128);
+        this.micheleModel.getLightBallModel().manualHitBoxMovement(this.getMicheleModel().getLightBallModel().getX(), this.getMicheleModel().getLightBallModel().getX() + 64, -200 + this.getMicheleModel().getLightBallModel().getY(), -200 + this.getMicheleModel().getLightBallModel().getY() + 64);
     }
 
 	public MicheleModel getMicheleModel() {
