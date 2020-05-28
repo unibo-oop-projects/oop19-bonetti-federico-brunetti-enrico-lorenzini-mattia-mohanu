@@ -9,14 +9,14 @@ public class MicheleController extends GameObjectAliveController implements Boss
 	private MicheleModel micheleModel;
 	private MicheleView micheleView;
 	
-	private FireBallController fireBallController;
+	private LightBallController lightBallController;
 	
 	public MicheleController(MicheleModel micheleModel, MicheleView micheleView, List<DynamicGameObjectController> dynamicObjectsInScene){
 		super(micheleModel, micheleView.getMicheleVisualEntity(), dynamicObjectsInScene);
 		this.micheleModel = micheleModel;
 		this.micheleView = micheleView;
 		
-		this.fireBallController = new FireBallController(this.micheleModel.getFireBallModel(), this.micheleView.getFireBallView());
+		this.lightBallController = new LightBallController(this.micheleModel.getLightBallModel(), this.micheleView.getLightBallView());
 	}
 	
 	@Override
@@ -32,9 +32,9 @@ public class MicheleController extends GameObjectAliveController implements Boss
 	}
 
     private void checkFireBall() {
-    	this.micheleModel.getFireBallModel().setX(this.micheleView.getFireBallView().getLayer().translateXProperty().getValue());
-       	this.micheleModel.getFireBallModel().setY(-200 + this.micheleView.getFireBallView().getLayer().translateYProperty().getValue());
-        this.micheleModel.getFireBallModel().manualHitBoxMovement(this.getMicheleModel().getFireBallModel().getX(), this.getMicheleModel().getFireBallModel().getX() + 78, -200 + this.getMicheleModel().getFireBallModel().getY(), -200 + this.getMicheleModel().getFireBallModel().getY() + 128);
+    	this.micheleModel.getLightBallModel().setX(this.micheleView.getLightBallView().getLayer().translateXProperty().getValue());
+       	this.micheleModel.getLightBallModel().setY(-200 + this.micheleView.getLightBallView().getLayer().translateYProperty().getValue());
+        this.micheleModel.getLightBallModel().manualHitBoxMovement(this.getMicheleModel().getLightBallModel().getX(), this.getMicheleModel().getLightBallModel().getX() + 78, -200 + this.getMicheleModel().getLightBallModel().getY(), -200 + this.getMicheleModel().getLightBallModel().getY() + 128);
     }
 
 	public MicheleModel getMicheleModel() {
@@ -54,7 +54,7 @@ public class MicheleController extends GameObjectAliveController implements Boss
 		}
 	}
 
-	public FireBallController getFireBallController() {
-		return fireBallController;
+	public LightBallController getLightBallController() {
+		return lightBallController;
 	}
 }
