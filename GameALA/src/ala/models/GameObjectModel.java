@@ -43,10 +43,6 @@ public abstract class GameObjectModel{
 		return type;
 	}
 
-	public void setType(int type) {
-		this.type = type;
-	}
-
 	public void setX(double x) {
 	    this.x = x;
     }

@@ -15,7 +15,8 @@ public class BossHellLevelGeneratorController extends NormalHellLevelGeneratorCo
 	private BossHellLevelGeneratorModel bossHellLevelGeneratorModel;
 	private BossHellLevelGeneratorView bossHellLevelGeneratorView;
 	
-	private CerberoController cerberoController;
+	private CerberoController cerberoController;//private GameObjectBossController gameObjectBossController; SHOULD USE THIS!
+	
 	
 	//Constructor:
 	public BossHellLevelGeneratorController(BossHellLevelGeneratorModel bossHellLevelGeneratorModel, BossHellLevelGeneratorView bossHellLevelGeneratorView) {
@@ -40,8 +41,8 @@ public class BossHellLevelGeneratorController extends NormalHellLevelGeneratorCo
 	public void setCerberoController(CerberoController cerberoController) {
 		this.cerberoController = cerberoController;
 	}
-
-	//Methods:
+ 
+    //Methods:
 	public void createGameLoop(CurrentLevelModel level) {
 		this.bossHellLevelGeneratorModel.setGameLoop(new AnimationTimer()  {
       	     
@@ -77,14 +78,20 @@ public class BossHellLevelGeneratorController extends NormalHellLevelGeneratorCo
    				 bossHellLevelGeneratorModel.getDebugInformations().calculateFPS();
    				 bossHellLevelGeneratorView.getDebugLabel().setText("FPS: " + bossHellLevelGeneratorModel.getDebugInformations().getFpsCurrent());//Number of sprites current on the screen and the overall fps of the game. 
 	              
-   				 
 				 if(!getCerberoController().getCerberoModel().getFirstHead().isAlive() || !((LuciferController)getLuciferBasicController()).getLuciferModel().isAlive()) {
 					 if (((LuciferController)getLuciferBasicController()).getLuciferBasicModel().isAlive()) {
 						level.setCurrentLevel(level.getCurrentLevel()+1);
 					 }
+				 }
+					 
+				 if(!getCerberoController().getCerberoModel().getFirstHead().isAlive() || !getLuciferController().getLuciferModel().isAlive()) {
 					 bossHellLevelGeneratorModel.setDeathAnimationCounter(bossHellLevelGeneratorModel.getDeathAnimationCounter() + 1);
 					 if( bossHellLevelGeneratorModel.getDeathAnimationCounter() == 120) {
 						 bossHellLevelGeneratorModel.getGameLoop().stop();
+						 if (getLuciferController().getLuciferBasicModel().isAlive()) {
+								level.setCurrentLevel(2);
+								level.unlock();
+							 }
 						 bossHellLevelGeneratorView.backToMenuScene();
 					 }
 				 }
@@ -104,8 +111,6 @@ public class BossHellLevelGeneratorController extends NormalHellLevelGeneratorCo
 				    //Search for collisions with static objects in scene.
 			    	     GameObjectAliveController aliveCharacterHitted = iterOnAliveHittedObjects.next();
 					     if( ((LuciferController)getLuciferBasicController()).getGameObjectModel().getHitBox().checkCollision(aliveCharacterHitted.getGameObjectModel().getHitBox()) && aliveCharacterHitted.getGameObjectAliveModel().isAlive()) { 
-					    	 System.out.println(aliveCharacterHitted.getGameObjectModel().getType() + "Is Hit by " + ((LuciferController)getLuciferBasicController()).getGameObjectModel().getType());
-						    
 					    	 ((LuciferController)getLuciferBasicController()).gettingDamaged(aliveCharacterHitted.getGameObjectModel().getDamageOnContact());
 					     }
 					    	 
@@ -160,7 +165,7 @@ public class BossHellLevelGeneratorController extends NormalHellLevelGeneratorCo
 				    	 ((LuciferController)getLuciferBasicController()).gettingDamaged(cerberoController.getImportantHeadController().getGameObjectModel().getDamageOnContact());
 				     }
 	}
-		     
+				   	     
 	//Collisions between Cerbero and Other In Scene entities:
 	public void checkCerberoCollisions() {
 		       //check the collisions with Lucifer:
@@ -171,7 +176,6 @@ public class BossHellLevelGeneratorController extends NormalHellLevelGeneratorCo
 			    	 cerberoController.gettingDamaged(((LuciferController)getLuciferBasicController()).getGameObjectModel().getDamageOnContact());
 			     }
 				    	 
-			   //menage the collsionos between 2 attacks.
 			   //Search for collisions with dynamic objects in scene.
 			   Iterator<DynamicGameObjectController> iterOnDynamicObjects = getDynamicObjectsInScene().iterator();
 			   while(iterOnDynamicObjects.hasNext()) {
@@ -183,8 +187,6 @@ public class BossHellLevelGeneratorController extends NormalHellLevelGeneratorCo
 			    		     //The dynamic object is deleted
 				    		 iterOnDynamicObjects.remove();
 				    		 dynamicObjectHitted.getGameObjectView().removeFromLayer();
-						    	
-					    	
 					 }
 					    	 
 					     

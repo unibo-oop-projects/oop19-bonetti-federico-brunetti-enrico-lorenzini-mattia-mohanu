@@ -20,9 +20,9 @@ public abstract class LevelGeneratorPatternModel {
 	
 	private List<GameObjectModel> staticObjectsInSceneModels;
 	
-	private LuciferBasicModel luciferBasicModel;
-	
 	private BackgroundPatternModel backgroundPatternModel;
+	
+	private LuciferBasicModel luciferBasicModel;
 	
 	//Constructor:
 	public LevelGeneratorPatternModel(int lvlNumber, int lvlType) {
@@ -41,14 +41,11 @@ public abstract class LevelGeneratorPatternModel {
 	//Methods:
 	private void initContentModel() {
 		switch (this.lvlNumber) {
-		    case 1: 
-		    readMapAndGenerateLevel(LevelDataModel.getLevel1());
+		    case 1: readMapAndGenerateLevel(LevelDataModel.getLevel1());
 		    break;
 		    case 2: readMapAndGenerateLevel(LevelDataModel.getLevel2());
-		    this.luciferBasicModel = new LuciferModel(0, 0);
 		    break;
 		    case 3: readMapAndGenerateLevel(LevelDataModel.getLevel3());
-		    this.luciferBasicModel = new LuciferFlyModel(0, 0);
 		    break;
 		}
 	}

@@ -23,6 +23,7 @@ public class BossParadiseLevelGeneratorController extends NormalParadiseLevelGen
 		this.bossParadiseLevelGeneratorView = bossParadiseLevelGeneratorView;
 		
 		this.micheleController = new MicheleController(bossParadiseLevelGeneratorModel.getMicheleModel(), bossParadiseLevelGeneratorView.getMicheleView(), this.getDynamicObjectsInScene());
+
 		this.getDynamicObjectsInScene().add(micheleController.getFireBallController());
 	}
 	
@@ -70,9 +71,6 @@ public class BossParadiseLevelGeneratorController extends NormalParadiseLevelGen
    				 bossParadiseLevelGeneratorView.getDebugLabel().setText("FPS: " + bossParadiseLevelGeneratorModel.getDebugInformations().getFpsCurrent());//Number of sprites current on the screen and the overall fps of the game. 
 	               
 				 if(!getMicheleController().getMicheleModel().isAlive() || !getLuciferFlyController().getLuciferBasicModel().isAlive()) {
-					 if (getLuciferFlyController().getLuciferBasicModel().isAlive()) {
-							level.setCurrentLevel(level.getCurrentLevel()+1);
-						 }
 					 bossParadiseLevelGeneratorModel.setDeathAnimationCounter(bossParadiseLevelGeneratorModel.getDeathAnimationCounter() + 1);
 					 if( bossParadiseLevelGeneratorModel.getDeathAnimationCounter() == 120) {
 						 bossParadiseLevelGeneratorModel.getGameLoop().stop();
@@ -104,12 +102,11 @@ public class BossParadiseLevelGeneratorController extends NormalParadiseLevelGen
 				    DynamicGameObjectController dynamicObjectHitted = iterOnDynamicObjects.next();
 			    	if( micheleController.getGameObjectModel().getHitBox().checkCollision(dynamicObjectHitted.getGameObjectModel().getHitBox()) && micheleController.getGameObjectView().getLayer() != dynamicObjectHitted.getGameObjectView().getLayer()){
 					    	 System.out.println(dynamicObjectHitted.getGameObjectModel().getType() + "Is Hit by " + micheleController.getGameObjectModel().getType());
-			    		 	 //The alive object get damage
-			    	    	 micheleController.gettingDamaged(dynamicObjectHitted.getGameObjectModel().getDamageOnContact());
-			    		     //The dynamic object is deleted
-				    		 iterOnDynamicObjects.remove();
-				    		 dynamicObjectHitted.getGameObjectView().removeFromLayer();
-					    	
+					    	 //alive object get damage
+					    	 micheleController.gettingDamaged(dynamicObjectHitted.getGameObjectModel().getDamageOnContact());
+					    	 //The dynamic object is deleted
+						     iterOnDynamicObjects.remove();
+						     dynamicObjectHitted.getGameObjectView().removeFromLayer();
 					 }
 					    	 
 					     
@@ -147,7 +144,7 @@ public class BossParadiseLevelGeneratorController extends NormalParadiseLevelGen
 								    		 dynamicObjectHitted.getGameObjectView().removeFromLayer();
 								    	}
 							    	 else {//This will be Boss Attack if we don't find a way to guve the power of creation at the bosses.
-							    		//The alive object get damage
+							    		 //The alive object get damage
 							    		 getLuciferFlyController().gettingDamaged(dynamicObjectHitted.getGameObjectModel().getDamageOnContact());
 							    	 }
 							 }

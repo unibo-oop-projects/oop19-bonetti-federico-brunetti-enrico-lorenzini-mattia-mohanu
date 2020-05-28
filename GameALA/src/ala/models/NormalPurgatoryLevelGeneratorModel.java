@@ -3,8 +3,6 @@ package ala.models;
 public class NormalPurgatoryLevelGeneratorModel extends LevelGeneratorPatternModel{
 
 	//Attributes:
-	private LuciferModel luciferModel;
-	
 	//Debug variable:
     private DebugInformations debugInformations;
     
@@ -15,7 +13,7 @@ public class NormalPurgatoryLevelGeneratorModel extends LevelGeneratorPatternMod
     private int deathAnimationCounter;
     private boolean animationTimerStopped;
     
-    private static final int PURGATORY_LVL_TYPE = 2;
+  	private static final int PURGATORY_LVL_TYPE = 2;
     
     //Constructor:
     public NormalPurgatoryLevelGeneratorModel(int lvlNumber) {//Load game Level resources:
@@ -24,7 +22,6 @@ public class NormalPurgatoryLevelGeneratorModel extends LevelGeneratorPatternMod
     	
     	this.deathAnimationCounter = STANDARD_DEATH_ANIMATION_COUNTER_VALUE;
     	this.animationTimerStopped = STANDARD_ANIMATION_TIMER_STOPPED_VALUE;
-    	
     }
     
     //Getters&Setterss:
@@ -50,9 +47,5 @@ public class NormalPurgatoryLevelGeneratorModel extends LevelGeneratorPatternMod
 
 	public void setAnimationTimerStopped(boolean animationTimerStopped) {
 		this.animationTimerStopped = animationTimerStopped;
-	}
-
-	public LuciferModel getLuciferModel() {
-		return luciferModel;
 	}
 }

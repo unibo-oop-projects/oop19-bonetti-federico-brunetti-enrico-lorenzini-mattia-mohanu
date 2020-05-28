@@ -48,24 +48,20 @@ public class CainoController extends GameObjectAliveController{
 	private void checkCainoPosition() {
 	   	this.cainoModel.setX(640 + this.cainoView.getCainoLayer().translateXProperty().getValue());
 	    this.cainoModel.setY(-200 + this.cainoView.getCainoLayer().translateYProperty().getValue());
-	    this.cainoModel.manualHitBoxMovement(640 + 70 + cainoView.getCainoLayer().translateXProperty().getValue(), 640 - 100 + cainoView.getCainoLayer().translateXProperty().getValue() + this.cainoModel.getWidth(), -200 + cainoView.getCainoLayer().translateYProperty().getValue(), -200 + cainoView.getCainoLayer().translateYProperty().getValue() + this.cainoModel.getHeight());	
+	    this.cainoModel.manualHitBoxMovement(640 + cainoView.getCainoLayer().translateXProperty().getValue(), 640 + cainoView.getCainoLayer().translateXProperty().getValue() + this.cainoModel.getWidth(), -200 + cainoView.getCainoLayer().translateYProperty().getValue(), -200 + cainoView.getCainoLayer().translateYProperty().getValue() + this.cainoModel.getHeight());	
 	}
 	
 	public void gettingDamaged(double damage) {
 		super.gettingDamaged(damage);
 		cainoView.getCainoHealthView().getStatusBar().setWidth(cainoView.getCainoHealthView().getStatusBar().getWidth() - (damage*1000)/cainoModel.getMaxHealth());
 		if(!this.cainoModel.isAlive()) {
-			this.cainoView.getCainoVisualEntity().explode();
-			this.cainoView.stop();
+			this.cainoView.explode();
 		}
 	}
-
 
 	private void checkFireBall() {
 	    	this.cainoModel.getFireBallModel().setX(this.cainoView.getFireBallView().getLayer().translateXProperty().getValue());
 		   	this.cainoModel.getFireBallModel().setY(-200 + this.cainoView.getFireBallView().getLayer().translateYProperty().getValue());
-		    this.cainoModel.getFireBallModel().manualHitBoxMovement(this.getCainoModel().getFireBallModel().getX() + 100, this.getCainoModel().getFireBallModel().getX() + 78, this.getCainoModel().getFireBallModel().getY(), this.getCainoModel().getFireBallModel().getY() + 128);
-		    System.out.println("FireBall X: " + this.cainoModel.getFireBallModel().getX());
-		    System.out.println("FireBall Y: " + this.cainoModel.getFireBallModel().getY());
+		    this.cainoModel.getFireBallModel().manualHitBoxMovement(this.getCainoModel().getFireBallModel().getX() + 70, this.getCainoModel().getFireBallModel().getX() + 78, this.getCainoModel().getFireBallModel().getY(), this.getCainoModel().getFireBallModel().getY() + 128);
 	}
 }

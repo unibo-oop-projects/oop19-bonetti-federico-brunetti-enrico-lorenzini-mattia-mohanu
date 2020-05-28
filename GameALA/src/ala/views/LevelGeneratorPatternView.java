@@ -43,7 +43,6 @@ public class LevelGeneratorPatternView {
     //Lucifer variables:
     private Pane LUCIFER_LAYER = new Pane(); //Layer that contains every Lucifer related entities: attacks, himself, helath and stamina bars.
     private LuciferBasicView luciferBasicView;
-    //Group level;//Root node. per me si puo levare da qui.
 
     //Scenario variables:
     private Pane SCENARIO_LAYER = new Pane();//Layer that contains every static object on the screen: platforms, bonus objects.
@@ -88,7 +87,6 @@ public class LevelGeneratorPatternView {
 		addToScene();
 		
 		this.initContentView();
-		
   	}
   	
   	//Methods:
@@ -228,6 +226,10 @@ public class LevelGeneratorPatternView {
 		return luciferBasicView;
 	}
 
+	public void setLevelGeneratorPatternModel(LevelGeneratorPatternModel levelGeneratorPatternModel) {
+		this.levelGeneratorPatternModel = levelGeneratorPatternModel;
+	}
+	
 	//Methods:
 	public void addToScene() {
 		//Set up background View components:

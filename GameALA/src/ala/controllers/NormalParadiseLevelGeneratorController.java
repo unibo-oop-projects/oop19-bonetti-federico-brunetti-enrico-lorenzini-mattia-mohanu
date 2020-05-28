@@ -26,7 +26,6 @@ public class NormalParadiseLevelGeneratorController extends LevelGeneratorPatter
     	super(normalParadiseLevelGeneratorModel, normalParadiseLevelGeneratorView);
     	this.normalParadiseLevelGeneratorModel = normalParadiseLevelGeneratorModel;
     	this.normalParadiseLevelGeneratorView = normalParadiseLevelGeneratorView;
-    	
     }
     
     //Getters&Setters:
@@ -98,8 +97,11 @@ public class NormalParadiseLevelGeneratorController extends LevelGeneratorPatter
 			 normalParadiseLevelGeneratorView.getDebugLabel().setText("FPS: " + normalParadiseLevelGeneratorModel.getDebugInformations().getFpsCurrent());//Number of sprites current on the screen and the overall fps of the game. 
              
 			//unlock next level if Lucifer arrive at the top
-			 if(getLuciferFlyController().getLuciferBasicModel().getX()==normalParadiseLevelGeneratorView.getLUCIFER_LAYER().getLayoutY()-200) {
-				 level.setCurrentLevel(level.getCurrentLevel()+1);
+			 if(getLuciferFlyController().getLuciferBasicModel().getY()==normalParadiseLevelGeneratorView.getLUCIFER_LAYER().getLayoutY()+200) {
+				 normalParadiseLevelGeneratorModel.getGameLoop().stop();
+				 normalParadiseLevelGeneratorView.backToMenuScene();
+				 level.setCurrentLevel(5);
+				 level.unlock();
 			 }
 			 
 			 if(!getLuciferFlyController().getLuciferBasicModel().isAlive()) {
@@ -293,12 +295,11 @@ public class NormalParadiseLevelGeneratorController extends LevelGeneratorPatter
 					    DynamicGameObjectController dynamicObjectHitted = iterOnDynamicObjects.next();
 				    	if( aliveCharacterInScene.getGameObjectModel().getHitBox().checkCollision(dynamicObjectHitted.getGameObjectModel().getHitBox()) && aliveCharacterInScene.getGameObjectView().getLayer() != dynamicObjectHitted.getGameObjectView().getLayer()){
 						    	 System.out.println(dynamicObjectHitted.getGameObjectModel().getType() + "Is Hit by " + aliveCharacterInScene.getGameObjectModel().getType());
-						    		 	 //The alive object get damage
-						    		     aliveCharacterInScene.gettingDamaged(dynamicObjectHitted.getGameObjectModel().getDamageOnContact());
-						    		     //The dynamic object is deleted
-							    		 iterOnDynamicObjects.remove();
-							    		 dynamicObjectHitted.getGameObjectView().removeFromLayer();
-						    	
+						    	 //The alive object get damage
+						    	 aliveCharacterInScene.gettingDamaged(dynamicObjectHitted.getGameObjectModel().getDamageOnContact());
+						    	 //The dynamic object is deleted
+							     iterOnDynamicObjects.remove();
+							     dynamicObjectHitted.getGameObjectView().removeFromLayer();
 						 }
 						    	 
 						     

@@ -13,17 +13,19 @@ public class NormalHellLevelGeneratorModel extends LevelGeneratorPatternModel{
     
     private int deathAnimationCounter;
     private boolean animationTimerStopped;
-   
+    
   	private static final int INFERNO_LVL_TYPE = 1;
   	
     //Constructor:
     public NormalHellLevelGeneratorModel(int lvlNumber) {//Load game Level resources:
     	super(lvlNumber, INFERNO_LVL_TYPE);
     	System.out.println("model creato");
+    	
     	this.debugInformations = new DebugInformations();
     	
     	this.deathAnimationCounter = STANDARD_DEATH_ANIMATION_COUNTER_VALUE;
     	this.animationTimerStopped = STANDARD_ANIMATION_TIMER_STOPPED_VALUE;
+    	
     }
     
     //Getters&Setterss:

@@ -18,9 +18,7 @@ public class BossHellLevelGeneratorView extends NormalHellLevelGeneratorView{
 	private Pane FIRERAIN_CERBERO_LAYER = new Pane();
 	private Pane HEALTH_CERBERO_LAYER = new Pane();
 	
-	//private GameObjectModel gameObjectModel;SHOULD USE THIS!
 	//Cerbero Model Variables:
-	
 	private CerberoView cerberoView;
 	
 	//Constructor:
@@ -36,8 +34,6 @@ public class BossHellLevelGeneratorView extends NormalHellLevelGeneratorView{
 		sceneRoot.getChildren().add( HEALTH_CERBERO_LAYER);
 		
 		this.cerberoView = new CerberoView(BOSS_LAYER, this.bossHellLevelGeneratorModel.getCerberoModel(), new FireBallView(FIREBALL_CERBERO_LAYER, this.bossHellLevelGeneratorModel.getCerberoModel().getFireBallModel()), new FireRainView(FIRERAIN_CERBERO_LAYER, this.bossHellLevelGeneratorModel.getCerberoModel().getFireRainModel()), new BossHealthView(HEALTH_CERBERO_LAYER, HEALTH_BAR_WIDTH, HEALTH_BAR_HEIGHT));
-		
-		
 	}
 
 	
@@ -80,7 +76,6 @@ public class BossHellLevelGeneratorView extends NormalHellLevelGeneratorView{
 	public void setCerberoView(CerberoView cerberoView) {
 		this.cerberoView = cerberoView;
 	}
-
 
 	public BossHellLevelGeneratorModel getBossHellLevelGeneratorModel() {
 		return bossHellLevelGeneratorModel;

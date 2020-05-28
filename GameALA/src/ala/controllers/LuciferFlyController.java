@@ -22,9 +22,16 @@ public class LuciferFlyController extends LuciferBasicController {
 	}
 	
 	//Getters&Setters:
-
 	public LuciferFlyView getLuciferFlyView() {
 		return luciferFlyView;
+	}
+
+	public LuciferFlyModel getLuciferFlyModel() {
+		return luciferFlyModel;
+	}
+
+	public void setLuciferFlyModel(LuciferFlyModel luciferFlyModel) {
+		this.luciferFlyModel = luciferFlyModel;
 	}
 
 	public void setLuciferFlyView(LuciferFlyView luciferFlyView) {

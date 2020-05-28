@@ -18,10 +18,8 @@ public class NormalPurgatoryLevelGeneratorView extends LevelGeneratorPatternView
     	super(sceneRoot, gameLevelScene, stage, menuScene, normalPurgatoryLevelGeneratorModel);
     	
     	this.normalPurgatoryLevelgeneratorModel = normalPurgatoryLevelGeneratorModel;
-    	
     	//Set up Background components:
     	purgatoryLevelBackgroundView = new PurgatoryBossBackgroundView(getBACKGROUND_LAYER(), normalPurgatoryLevelGeneratorModel.getBackgroundPatternModel());
-    	
     }
 
 	
@@ -34,9 +32,7 @@ public class NormalPurgatoryLevelGeneratorView extends LevelGeneratorPatternView
 		this.normalPurgatoryLevelgeneratorModel = normalPurgatoryLevelGeneratorModel;
 	}
 
-
 	public PurgatoryBossBackgroundView getPurgatoryLevelBackgroundView() {
 		return purgatoryLevelBackgroundView;
 	}
-    
 }

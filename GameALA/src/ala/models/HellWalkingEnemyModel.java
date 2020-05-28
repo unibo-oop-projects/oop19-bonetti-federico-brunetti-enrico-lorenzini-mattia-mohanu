@@ -2,8 +2,6 @@ package ala.models;
 
 public class HellWalkingEnemyModel extends StandardEnemyModel {
 
-	//There are 3 different classes for the enemies becausse in this way we can give them particular settings or future new features separately.
-	
 	private static final int TYPE = 3;
 	private static final double HEALTH = 10;
 	private static final double DAMAGE_ON_CONTACT = 0;

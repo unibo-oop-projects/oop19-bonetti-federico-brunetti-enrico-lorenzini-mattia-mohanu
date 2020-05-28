@@ -1,9 +1,7 @@
 package ala.models;
 
-public class HellShootingMiniBossModel extends HellWalkingEnemyModel {
+public class HellShootingMiniBossModel extends HellShootingEnemyModel {
 
-	//There are 3 different classes for the enemies becausse in this way we can give them particular settings or future new features separately.
-	
 	private static final int TYPE = 6;
 	private static final double HEALTH = 20;
 	private static final double DAMAGE_ON_CONTACT = 0;

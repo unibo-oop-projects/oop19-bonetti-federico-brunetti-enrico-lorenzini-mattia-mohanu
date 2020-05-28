@@ -8,11 +8,12 @@ public class LuciferBasicModel extends GameObjectAliveModel {
 	private static final double START_D = 0;
 	private static final double LUCIFER_WIDTH = 86;
 	private static final double LUCIFER_HEIGHT = 172;
-	private static final double LUCIFER_ROTATION = 0;
 	
 	private static final double DELTA_JUMP_MIN_VELOCITY = 5;
     private double luciferSpeed;
     private int lastDirection = 0;
+    private static final double LUCIFER_R = 0;
+    private static final int LUCIFER_TYPE = 7;
 	private static final double LUCIFER_MAX_X = 1280 - LUCIFER_WIDTH;
 	private static final double LUCIFER_MIN_X = 0;
 	//Ranges Attack damage:
@@ -30,12 +31,9 @@ public class LuciferBasicModel extends GameObjectAliveModel {
 	private static final double RANGED_ATTACKS = 9; // number of bullets which the cannon can fire in 1 shot (center, left, right)
 	private static final double RANGED_ATTACKS_SPREAD = 0.6; // dx of left and right bullets
 	
-	private static final int LUCIFER_TYPE = 7;//Lucifer type.
 	//Constructor:
-	public LuciferBasicModel(){}//Default constructor used to have an object to at which refer in some situations.
-	
-	public LuciferBasicModel(double x, double y, double luciferSpeed) {
-		super(x, y, LUCIFER_ROTATION, LUCIFER_TYPE, LUCIFER_WIDTH, LUCIFER_HEIGHT, START_D, START_D, START_D, LUCIFER_MAX_HEALTH, LUCIFER_DAMAGE_ON_CONTACT);
+	LuciferBasicModel(double x, double y, double luciferSpeed) {
+		super(x, y, LUCIFER_R, LUCIFER_TYPE, LUCIFER_WIDTH, LUCIFER_HEIGHT, START_D, START_D, START_D, LUCIFER_MAX_HEALTH, LUCIFER_DAMAGE_ON_CONTACT);
 		this.luciferSpeed = luciferSpeed;
 	}
 

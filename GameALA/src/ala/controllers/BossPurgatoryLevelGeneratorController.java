@@ -21,7 +21,7 @@ public class BossPurgatoryLevelGeneratorController extends NormalPurgatoryLevelG
 		this.bossPurgatoryLevelGeneratorView = bossPurgatoryLevelGeneratorView;
 
 		this.cainoController = new CainoController(bossPurgatoryLevelGeneratorModel.getCainoModel(), bossPurgatoryLevelGeneratorView.getCainoView(), new FireBallController(bossPurgatoryLevelGeneratorModel.getCainoModel().getFireBallModel(), bossPurgatoryLevelGeneratorView.getCainoView().getFireBallView()), getDynamicObjectsInScene());
-		getDynamicObjectsInScene().add(cainoController.getMoonController());
+		//getDynamicObjectsInScene().add(cainoController.getMoonController());
 		getDynamicObjectsInScene().add(cainoController.getFireBallController());
 	}
 
@@ -71,12 +71,13 @@ public class BossPurgatoryLevelGeneratorController extends NormalPurgatoryLevelG
    				 bossPurgatoryLevelGeneratorView.getDebugLabel().setText("FPS: " + bossPurgatoryLevelGeneratorModel.getDebugInformations().getFpsCurrent());//Number of sprites current on the screen and the overall fps of the game. 
 	               
 				 if(!getCainoController().getCainoModel().isAlive() || !getLuciferController().getLuciferBasicModel().isAlive()) {
-				 if (getLuciferController().getLuciferBasicModel().isAlive()) {
-						level.setCurrentLevel(level.getCurrentLevel()+1);
-					 }
 					 bossPurgatoryLevelGeneratorModel.setDeathAnimationCounter(bossPurgatoryLevelGeneratorModel.getDeathAnimationCounter() + 1);
 					 if( bossPurgatoryLevelGeneratorModel.getDeathAnimationCounter() == 120) {
 						 bossPurgatoryLevelGeneratorModel.getGameLoop().stop();
+						 if (getLuciferController().getLuciferBasicModel().isAlive()) {
+								level.setCurrentLevel(4);
+								level.unlock();
+							 }
 						 bossPurgatoryLevelGeneratorView.backToMenuScene();
 					 }
 				 }
@@ -121,8 +122,6 @@ public class BossPurgatoryLevelGeneratorController extends NormalPurgatoryLevelG
 				    		 getLuciferController().gettingDamaged(dynamicObjectHitted.getGameObjectModel().getDamageOnContact());
 				    	 }
 				 }
-				    	 
-				     
 		    }
 		    
 		    //Search for collisions with static objects in scene.
@@ -155,8 +154,6 @@ public class BossPurgatoryLevelGeneratorController extends NormalPurgatoryLevelG
 	    //check the collisions with Lucifer:
 		    //Search for collisions with static objects in scene.
 		     if( cainoController.getGameObjectModel().getHitBox().checkCollision(getLuciferController().getGameObjectModel().getHitBox()) && getLuciferController().getGameObjectAliveModel().isAlive()) { 
-		    	 System.out.println(getLuciferController().getGameObjectModel().getType() + "Is Hit by " + cainoController.getGameObjectModel().getType());
-			    
 		    	 cainoController.gettingDamaged(getLuciferController().getGameObjectModel().getDamageOnContact());
 		     }
 			    	 
@@ -166,19 +163,16 @@ public class BossPurgatoryLevelGeneratorController extends NormalPurgatoryLevelG
 		   while(iterOnDynamicObjects.hasNext()) {
 			    DynamicGameObjectController dynamicObjectHitted = iterOnDynamicObjects.next();
 		    	if( cainoController.getGameObjectModel().getHitBox().checkCollision(dynamicObjectHitted.getGameObjectModel().getHitBox()) && cainoController.getGameObjectView().getLayer() != dynamicObjectHitted.getGameObjectView().getLayer()){
-				    	 System.out.println(dynamicObjectHitted.getGameObjectModel().getType() + "Is Hit by " + cainoController.getGameObjectModel().getType());
 				    	 //The alive object get damage
 				    	 cainoController.gettingDamaged(dynamicObjectHitted.getGameObjectModel().getDamageOnContact());
-				         //The dynamic object is deleted
+				    	 //The dynamic object is deleted
 					     iterOnDynamicObjects.remove();
 					     dynamicObjectHitted.getGameObjectView().removeFromLayer();
-				    	
-				 }
-				    	 
-				     
-		    }
+      			}
+		   }
 	}
 
+	//Getters:
 	public CainoController getCainoController() {
 		return cainoController;
 	}

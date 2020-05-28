@@ -13,8 +13,6 @@ public class CerberoModel {
 	private FireRainModel fireRainModel;
 	
 	//Constructor:
-	public CerberoModel() {}
-	
 	public CerberoModel(double x, double y, FireBallModel fireBallModel, FireRainModel fireRainModel) {
 		firstHead = new CerberoImportantHeadModel(x, y);
 		secondHead = new CerberoOtherHeadModel(x+100, y);

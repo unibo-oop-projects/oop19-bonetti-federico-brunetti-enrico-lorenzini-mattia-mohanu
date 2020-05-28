@@ -31,7 +31,7 @@ public class BossParadiseLevelGeneratorView extends NormalParadiseLevelGenerator
 		sceneRoot.getChildren().add( FIREBALL_LAYER);
 		sceneRoot.getChildren().add( MICHELE_HEALTH_LAYER);
 		sceneRoot.getChildren().add( BOSS_LAYER);
-		
+
 		this.micheleView = new MicheleView(BOSS_LAYER, this.bossParadiseLevelGeneratorModel.getMicheleModel(), new FireBallView(FIREBALL_LAYER, this.bossParadiseLevelGeneratorModel.getMicheleModel().getFireBallModel()), new BossHealthView(MICHELE_HEALTH_LAYER, HEALTH_BAR_WIDTH, HEALTH_BAR_HEIGHT));
 	}
 
@@ -72,15 +72,5 @@ public class BossParadiseLevelGeneratorView extends NormalParadiseLevelGenerator
 
 	public MicheleView getMicheleView() {
 		return micheleView;
-	}
-
-
-	public Pane getFIREBALL_LAYER() {
-		return FIREBALL_LAYER;
-	}
-
-
-	public BossParadiseLevelGeneratorModel getBossParadiseLevelGeneratorModel() {
-		return bossParadiseLevelGeneratorModel;
 	}
 }

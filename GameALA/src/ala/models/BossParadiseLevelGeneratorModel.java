@@ -1,15 +1,15 @@
 package ala.models;
 
-public class BossParadiseLevelGeneratorModel extends NormalParadiseLevelGeneratorModel { 
+public class BossParadiseLevelGeneratorModel extends NormalParadiseLevelGeneratorModel { //fare view e controllers dei vari gamebosslevel
 	//Attributes:
-	//Michele static variables:
-	private final static double MICHELE_SPAWN_X = 400;//Non ne ho idea da chiedere a Mirko
+	//Inferno Boss static variables:
+	private final static double MICHELE_SPAWN_X = 400;
 	private final static double MICHELE_SPAWN_Y = -450;
-			
+	
 	private final static double FIREBALL_SPAWN_X = 0;
 	private final static double FIREBALL_SPAWN_Y = -200;
 	private final static double FIREBALL_ROTATION = 270;
-		
+	
 	private MicheleModel micheleModel;
 	
 	//Constructor:
@@ -20,6 +20,14 @@ public class BossParadiseLevelGeneratorModel extends NormalParadiseLevelGenerato
 	}
 
 	//Getters&Setters:
+	public static double getMicheleSpawnX() {
+		return MICHELE_SPAWN_X;
+	}
+
+	public static double getMicheleSpawnY() {
+		return MICHELE_SPAWN_Y;
+	}
+
 	public MicheleModel getMicheleModel() {
 		return micheleModel;
 	}

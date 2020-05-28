@@ -9,6 +9,4 @@ public class CainoVisualEntity extends GameObjectAliveView {
 	public CainoVisualEntity(Pane layer, Image image, DynamicGameObjectModel dynamicGameObjectModel) {
 		super(layer, image, dynamicGameObjectModel);
 	}
-
-	
 }

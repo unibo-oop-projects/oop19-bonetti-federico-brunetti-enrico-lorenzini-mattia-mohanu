@@ -10,12 +10,14 @@ import ala.views.ParadiseShootingMiniBossView;
 
 public class ParadiseShootingEnemyController extends StandardEnemyController {
 	
+	//Attributes:
 	private ParadiseShootingEnemyModel paradiseShootingEnemyModel;
 	private ParadiseShootingEnemyView paradiseShootingEnemyView;
 	
 	private int fireRate;
 	private double tempDx;
 
+	//Constructors:
 	public ParadiseShootingEnemyController(ParadiseShootingEnemyModel paradiseShootingEnemyModel, ParadiseShootingEnemyView paradiseShootingEnemyView, List<DynamicGameObjectController> dynamicObjectsInScene) {
 		super(paradiseShootingEnemyModel, paradiseShootingEnemyView, dynamicObjectsInScene);
 		this.paradiseShootingEnemyModel = paradiseShootingEnemyModel;
@@ -30,6 +32,7 @@ public class ParadiseShootingEnemyController extends StandardEnemyController {
 		this.fireRate = 0;
 	}
 	
+	//Getters:
 	public ParadiseShootingEnemyView getParadiseShootingEnemyView() {
 		return paradiseShootingEnemyView;
 	}
@@ -40,6 +43,10 @@ public class ParadiseShootingEnemyController extends StandardEnemyController {
 
 	public double getTempDx() {
 		return tempDx;
+	}
+
+	public ParadiseShootingEnemyModel getParadiseShootingEnemyModel() {
+		return paradiseShootingEnemyModel;
 	}
 
 	public void setParadiseShootingEnemyView(ParadiseShootingEnemyView paradiseShootingEnemyView) {

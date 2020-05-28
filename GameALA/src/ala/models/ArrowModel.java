@@ -10,7 +10,7 @@ public class ArrowModel extends DynamicGameObjectModel {
 	private static final double DR = 0;
 	private static final double DAMAGE_ON_CONTACT = 5;
 
-	public ArrowModel(double x, double y, int type) {//the type will be the same who shoot it.
+	public ArrowModel(double x, double y, int type) {
 		super(x, y, R, type, WIDTH, HEIGHT, DX, DY, DR, DAMAGE_ON_CONTACT);	
 	}
 }

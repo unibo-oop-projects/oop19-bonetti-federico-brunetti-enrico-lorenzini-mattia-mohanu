@@ -20,7 +20,6 @@ public class NormalParadiseLevelGeneratorView extends LevelGeneratorPatternView 
     	this.normalParadiseLevelGeneratorModel = normalParadiseLevelGeneratorModel;
     	//Set up Background components:
     	paradiseBossBackgroundView = new ParadiseBossBackgroundView(getBACKGROUND_LAYER(), normalParadiseLevelGeneratorModel.getBackgroundPatternModel());
-    	
     }
 
 	
