@@ -12,7 +12,7 @@ public class BossParadiseLevelGeneratorView extends NormalParadiseLevelGenerator
 	private final static double HEALTH_BAR_HEIGHT = 50;
 	
 	private Pane BOSS_LAYER = new Pane();//Layer that contains all the things related to enemy boss: life bar, attacks and himself.
-	private Pane FIREBALL_LAYER = new Pane();
+	private Pane LIGHTBALL_LAYER = new Pane();
 	private Pane MICHELE_HEALTH_LAYER = new Pane();
 	
 	private MicheleView micheleView;
@@ -30,11 +30,11 @@ public class BossParadiseLevelGeneratorView extends NormalParadiseLevelGenerator
 		
 		paradiseBossBackgroundView = new ParadiseBossBackgroundView(getBACKGROUND_LAYER(), bossParadiseLevelGeneratorModel.getBackgroundPatternModel());
     	
-		sceneRoot.getChildren().add( FIREBALL_LAYER);
+		sceneRoot.getChildren().add( LIGHTBALL_LAYER);
 		sceneRoot.getChildren().add( MICHELE_HEALTH_LAYER);
 		sceneRoot.getChildren().add( BOSS_LAYER);
 
-		this.micheleView = new MicheleView( this.BOSS_LAYER, this.bossParadiseLevelGeneratorModel.getMicheleModel(), new FireBallView(this.FIREBALL_LAYER, this.bossParadiseLevelGeneratorModel.getMicheleModel().getFireBallModel()), new BossHealthView(MICHELE_HEALTH_LAYER, HEALTH_BAR_WIDTH, HEALTH_BAR_HEIGHT));
+		this.micheleView = new MicheleView( this.BOSS_LAYER, this.bossParadiseLevelGeneratorModel.getMicheleModel(), new LightBallView(this.LIGHTBALL_LAYER, this.bossParadiseLevelGeneratorModel.getMicheleModel().getLightBallModel()), new BossHealthView(MICHELE_HEALTH_LAYER, HEALTH_BAR_WIDTH, HEALTH_BAR_HEIGHT));
 	}
 
 	
