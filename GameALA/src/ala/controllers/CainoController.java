@@ -5,7 +5,7 @@ import java.util.List;
 import ala.models.CainoModel;
 import ala.views.CainoView;
 
-public class CainoController extends GameObjectAliveController{
+public class CainoController extends GameObjectAliveController implements BossPositionController{
 	private CainoModel cainoModel;
 	private CainoView cainoView;
 	private MoonController moonController;
@@ -40,6 +40,7 @@ public class CainoController extends GameObjectAliveController{
 		this.fireBallController = fireBallController;
 	}
 
+	@Override
 	public void checkPosition() {
     	this.checkCainoPosition();
     	this.checkFireBall();

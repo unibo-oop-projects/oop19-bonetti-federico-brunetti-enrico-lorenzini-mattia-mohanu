@@ -60,11 +60,11 @@ public class MicheleView implements Boss{
 		michele.getImageView().setImage(imgMicheleFireAttack);
 		fireBall();
 	}
-	
+
 	public void micheleCalmPose() {
 		michele.getImageView().setImage(imgMicheleCalmPose);
 	}
-	
+
 	@Override
 	public void run() {
        	thread = new Thread() {
