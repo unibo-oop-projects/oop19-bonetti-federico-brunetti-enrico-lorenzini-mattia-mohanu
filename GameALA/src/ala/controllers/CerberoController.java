@@ -4,7 +4,7 @@ import java.util.List;
 import ala.models.*;
 import ala.views.CerberoView;
 
-public class CerberoController {
+public class CerberoController implements BossPositionController {
 	
 	//Attributes:
 	private CerberoModel cerberoModel;
@@ -88,6 +88,7 @@ public class CerberoController {
 
 	//Methods:
 	//Update the positions 
+	@Override
 	public void checkPosition() {
     	this.checkCerberoPosition();
     	this.checkFireBall();
