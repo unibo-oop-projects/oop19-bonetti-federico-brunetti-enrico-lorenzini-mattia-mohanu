@@ -5,7 +5,7 @@ import java.util.List;
 import ala.models.MicheleModel;
 import ala.views.MicheleView;
 
-public class MicheleController extends GameObjectAliveController{
+public class MicheleController extends GameObjectAliveController implements BossPositionController{
 	private MicheleModel micheleModel;
 	private MicheleView micheleView;
 	
@@ -19,6 +19,7 @@ public class MicheleController extends GameObjectAliveController{
 		this.fireBallController = new FireBallController(this.micheleModel.getFireBallModel(), this.micheleView.getFireBallView());
 	}
 	
+	@Override
     public void checkPosition() {
     	this.checkMichelePosition();
     	this.checkFireBall();
