@@ -99,7 +99,7 @@ public class BossParadiseLevelGeneratorController extends NormalParadiseLevelGen
 			   Iterator<DynamicGameObjectController> iterOnDynamicObjects = getDynamicObjectsInScene().iterator();
 			   while(iterOnDynamicObjects.hasNext()) {
 				    DynamicGameObjectController dynamicObjectHitted = iterOnDynamicObjects.next();
-			    	if( micheleController.getGameObjectModel().getHitBox().checkCollision(dynamicObjectHitted.getGameObjectModel().getHitBox()) && micheleController.getGameObjectView().getLayer() != dynamicObjectHitted.getGameObjectView().getLayer()){
+			    	if( micheleController.getGameObjectModel().getHitBox().checkCollision(dynamicObjectHitted.getGameObjectModel().getHitBox()) && micheleController.getGameObjectView().getLayer() != dynamicObjectHitted.getGameObjectView().getLayer() && dynamicObjectHitted.getGameObjectModel().getType() != 8){
 					    	 System.out.println(dynamicObjectHitted.getGameObjectModel().getType() + "Is Hit by " + micheleController.getGameObjectModel().getType());
 					    	 //alive object get damage
 					    	 micheleController.gettingDamaged(dynamicObjectHitted.getGameObjectModel().getDamageOnContact());
