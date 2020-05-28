@@ -196,7 +196,7 @@ public class CainoView implements Boss {
 	    this.cubicCurve.setControlX2(800);
 	    this.cubicCurve.setControlY2(600);
 	    this.cubicCurve.setEndX(600);
-	    this.cubicCurve.setEndY(800);
+	    this.cubicCurve.setEndY(770);
 
 	   	pathTransition.setPath(cubicCurve);	    	
 	   	pathTransition.play();
@@ -208,8 +208,8 @@ public class CainoView implements Boss {
 	   	pathTransitionAttack.setAutoReverse(false);
 	   	pathTransitionAttack.setCycleCount(1);
 	   	
-   		path1.getElements().add(new MoveTo(cainoModel.getX() - 300, 800));
-	   	path1.getElements().add(new LineTo(luciferModel.getX() - 200, 800));
+   		path1.getElements().add(new MoveTo(cainoModel.getX() - 300, 770));
+	   	path1.getElements().add(new LineTo(luciferModel.getX() - 200, 770));
 	   	
 	   	pathTransitionAttack.setPath(path1);	    	
 	   	pathTransitionAttack.play();
@@ -222,8 +222,8 @@ public class CainoView implements Boss {
 	   	pathTransitionToMoon.setAutoReverse(false);
 	   	pathTransitionToMoon.setCycleCount(1);
 	   	
-   		path2.getElements().add(new MoveTo(cainoModel.getX() - 300, 800));
-	   	path2.getElements().add(new LineTo(370, 800));
+   		path2.getElements().add(new MoveTo(cainoModel.getX() - 300, 770));
+	   	path2.getElements().add(new LineTo(370, 770));
 	   	path2.getElements().add(new LineTo(370, 200));
 	   	
 	   	pathTransitionAttack.setPath(path2);	    	
@@ -252,7 +252,7 @@ public class CainoView implements Boss {
 	   	transition.setDuration(Duration.millis(1000));
 		transition.setFromY(200);
 		transition.setFromX(luciferModel.getX());
-		transition.setToY(800);
+		transition.setToY(770);
 		transition.setToX(luciferModel.getX());
 		transition.play();
 	}
@@ -264,7 +264,7 @@ public class CainoView implements Boss {
 	   	pathTransitionDeath.setCycleCount(1);
 	    
 	    this.cubicCurveDeath.setStartX(this.cainoModel.getX() - 300);
-	    this.cubicCurveDeath.setStartY(800);
+	    this.cubicCurveDeath.setStartY(770);
 	    this.cubicCurveDeath.setControlX1(750);
 	    this.cubicCurveDeath.setControlY1(650);
 	    this.cubicCurveDeath.setControlX2(650);

@@ -162,7 +162,7 @@ public class BossPurgatoryLevelGeneratorController extends NormalPurgatoryLevelG
 		   Iterator<DynamicGameObjectController> iterOnDynamicObjects = getDynamicObjectsInScene().iterator();
 		   while(iterOnDynamicObjects.hasNext()) {
 			    DynamicGameObjectController dynamicObjectHitted = iterOnDynamicObjects.next();
-		    	if( cainoController.getGameObjectModel().getHitBox().checkCollision(dynamicObjectHitted.getGameObjectModel().getHitBox()) && cainoController.getGameObjectView().getLayer() != dynamicObjectHitted.getGameObjectView().getLayer()){
+		    	if( cainoController.getGameObjectModel().getHitBox().checkCollision(dynamicObjectHitted.getGameObjectModel().getHitBox()) && cainoController.getGameObjectView().getLayer() != dynamicObjectHitted.getGameObjectView().getLayer() && dynamicObjectHitted.getGameObjectModel().getType() != 8) {
 				    	 //The alive object get damage
 				    	 cainoController.gettingDamaged(dynamicObjectHitted.getGameObjectModel().getDamageOnContact());
 				    	 //The dynamic object is deleted
