@@ -20,19 +20,20 @@ import ala.models.PurgatoryShootingEnemyModel;
 import ala.models.PurgatoryShootingMiniBossModel;
 import ala.models.PurgatoryWalkingEnemyModel;
 import ala.models.PurgatoryWalkingMiniBossModel;
-import javafx.scene.Group;
 import javafx.scene.Scene;
 import javafx.scene.control.Label;
 import javafx.scene.layout.Pane;
 import javafx.scene.paint.Color;
+import javafx.scene.shape.Rectangle;
 import javafx.stage.Stage;
 
 public class LevelGeneratorPatternView {
 
 	//Attributes:
 	//Game scene assigned to this level.
-	private Group sceneRoot;
+	private Pane appRoot;//appRoot
     private Scene gameLevelScene;
+    private Rectangle luciferCamera;
 
     private Stage stage;
     private Scene menuScene;
@@ -41,7 +42,7 @@ public class LevelGeneratorPatternView {
   	private InputManagerView inputManager;
   	
     //Lucifer variables:
-    private Pane LUCIFER_LAYER = new Pane(); //Layer that contains every Lucifer related entities: attacks, himself, helath and stamina bars.
+    private Pane LUCIFER_LAYER = new Pane(); //game root Layer that contains every Lucifer related entities: attacks, himself, helath and stamina bars.
     private LuciferBasicView luciferBasicView;
 
     //Scenario variables:
@@ -62,14 +63,15 @@ public class LevelGeneratorPatternView {
     
   	private LevelGeneratorPatternModel levelGeneratorPatternModel;//It isn't accessible from out of the class because if the controller wants to access it schould go to dirce access the model without pass from the view.
   	
-  	public LevelGeneratorPatternView(Group sceneRoot, Scene gameLevelScene, Stage stage, Scene menuScene, LevelGeneratorPatternModel levelGeneratorPatternModel) {
-  		
+  	public LevelGeneratorPatternView(Pane appRoot, Scene gameLevelScene, Stage stage, Scene menuScene, LevelGeneratorPatternModel levelGeneratorPatternModel) {
+  		this.luciferCamera = new Rectangle(1280, 720);
+  		 
   		this.standardEnemyViews = new ArrayList<StandardEnemyView>();
   		this.staticObjectsInSceneViews = new ArrayList<GameObjectView>();
 
   		this.levelGeneratorPatternModel = levelGeneratorPatternModel;
   		
-  		this.sceneRoot = sceneRoot;
+  		this.appRoot = appRoot;
   		this.gameLevelScene = gameLevelScene;
     	this.stage = stage;
     	this.menuScene = menuScene;
@@ -83,10 +85,11 @@ public class LevelGeneratorPatternView {
 		debugLabel.setTextFill(Color.RED);
 		DEBUG_LAYER.getChildren().add(debugLabel);
 		
+		this.initContentView();
+		
 		//Add all layers to the Scene
 		addToScene();
 		
-		this.initContentView();
   	}
   	
   	//Methods:
@@ -146,23 +149,12 @@ public class LevelGeneratorPatternView {
          //Lucifer:
          switch(this.levelGeneratorPatternModel.getLvlType()) {
              case 1: this.luciferBasicView = new LuciferView( this.LUCIFER_LAYER, (LuciferModel)this.levelGeneratorPatternModel.getLuciferBasicModel());
-             System.out.println("view creato");
              break;
              case 2: this.luciferBasicView = new LuciferView( this.LUCIFER_LAYER, (LuciferModel)this.levelGeneratorPatternModel.getLuciferBasicModel());
          	 break;
              case 3: this.luciferBasicView = new LuciferFlyView( this.LUCIFER_LAYER, (LuciferFlyModel)this.levelGeneratorPatternModel.getLuciferBasicModel());
          	 break;
          }
-     /*
-         player.translateXProperty().addListener((obs, old, newValue) -> {
-             int offset = newValue.intValue();
-
-             if (offset > 640 && offset < levelWidth - 640) {
-                 gameRoot.setLayoutX(-(offset - 640));
-             }
-         });
-
-         appRoot.getChildren().addAll(bg, gameRoot);*/
      }
   	 
   	//Getters&Setters:
@@ -232,20 +224,23 @@ public class LevelGeneratorPatternView {
 	
 	//Methods:
 	public void addToScene() {
+		this.appRoot.getChildren().addAll( this.luciferCamera, BACKGROUND_LAYER, SCENARIO_LAYER, LUCIFER_LAYER, DEBUG_LAYER, ENEMIES_LAYER);
+		/*
 		//Set up background View components:
-		this.sceneRoot.getChildren().add( BACKGROUND_LAYER);
+		this.appRoot.getChildren().add( BACKGROUND_LAYER);
 		
 		//Set up the view scenario elements:
-		this.sceneRoot.getChildren().add( SCENARIO_LAYER);
+		this.appRoot.getChildren().add( SCENARIO_LAYER);
 		
     	//Set up Lucifer View components:
-		this.sceneRoot.getChildren().add( LUCIFER_LAYER);
+		this.appRoot.getChildren().add( LUCIFER_LAYER);
     	
     	//Set up Debug View components:
-		this.sceneRoot.getChildren().add( DEBUG_LAYER);
+		this.appRoot.getChildren().add( DEBUG_LAYER);
 		
 		//Set up enemies components:
-		this.sceneRoot.getChildren().add( ENEMIES_LAYER);
+		this.appRoot.getChildren().add( ENEMIES_LAYER);
+		*/
 	}
 	
 	public void backToMenuScene() {

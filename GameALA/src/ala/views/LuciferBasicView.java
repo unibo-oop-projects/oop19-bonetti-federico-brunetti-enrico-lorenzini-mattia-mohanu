@@ -17,6 +17,7 @@ public class LuciferBasicView extends GameObjectAliveView{
     public LuciferBasicView(Pane layer, Image image, LuciferBasicModel luciferBasicModel) {
     	super(layer, image, luciferBasicModel);
     	this.luciferBasicModel = luciferBasicModel;
+
     	this.luciferHealthView = new LuciferHealthView(layer, X_BARS_POSITION, Y_HEALTH_BAR_POSITION); //change the zero
     	this.luciferStaminaView = new LuciferStaminaView(layer, X_BARS_POSITION, Y_STAMINA_BAR_POSITION);
     }

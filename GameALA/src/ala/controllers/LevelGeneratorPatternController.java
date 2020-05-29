@@ -143,7 +143,6 @@ public class LevelGeneratorPatternController {
 	        //Lucifer:
 	    	switch(this.levelGeneratorPatternModel.getLvlType()) {
 	    	    case 1: this.luciferBasicController = new LuciferController((LuciferModel)this.levelGeneratorPatternModel.getLuciferBasicModel(), (LuciferView)this.levelGeneratorPatternView.getLuciferBasicView(), this.dynamicObjectsInScene);
-	    	    System.out.println("controller creato");
 	    	    break;
                 case 2: this.luciferBasicController = new LuciferController((LuciferModel)this.levelGeneratorPatternModel.getLuciferBasicModel(), (LuciferView)this.levelGeneratorPatternView.getLuciferBasicView(), this.dynamicObjectsInScene);
         	    break;

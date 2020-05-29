@@ -1,8 +1,8 @@
 package ala.views;
 
 import ala.models.NormalPurgatoryLevelGeneratorModel;
-import javafx.scene.Group;
 import javafx.scene.Scene;
+import javafx.scene.layout.Pane;
 import javafx.stage.Stage;
 
 public class NormalPurgatoryLevelGeneratorView extends LevelGeneratorPatternView {
@@ -14,8 +14,8 @@ public class NormalPurgatoryLevelGeneratorView extends LevelGeneratorPatternView
     private PurgatoryBossBackgroundView purgatoryLevelBackgroundView;//Da implementare. sarà identica al background del boss ma si 
                                                             //potrà muovere quindi sara dinamica in vosta dello scorrimento del livello.
 
-    public NormalPurgatoryLevelGeneratorView(Group sceneRoot, Scene gameLevelScene, Stage stage, Scene menuScene, NormalPurgatoryLevelGeneratorModel normalPurgatoryLevelGeneratorModel) {
-    	super(sceneRoot, gameLevelScene, stage, menuScene, normalPurgatoryLevelGeneratorModel);
+    public NormalPurgatoryLevelGeneratorView(Pane appRoot, Scene gameLevelScene, Stage stage, Scene menuScene, NormalPurgatoryLevelGeneratorModel normalPurgatoryLevelGeneratorModel) {
+    	super( appRoot, gameLevelScene, stage, menuScene, normalPurgatoryLevelGeneratorModel);
     	
     	this.normalPurgatoryLevelgeneratorModel = normalPurgatoryLevelGeneratorModel;
     	//Set up Background components:

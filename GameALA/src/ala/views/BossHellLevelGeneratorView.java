@@ -1,7 +1,6 @@
 package ala.views;
 
 import ala.models.BossHellLevelGeneratorModel;
-import javafx.scene.Group;
 import javafx.scene.Scene;
 import javafx.scene.layout.Pane;
 import javafx.stage.Stage;
@@ -22,16 +21,16 @@ public class BossHellLevelGeneratorView extends NormalHellLevelGeneratorView{
 	private CerberoView cerberoView;
 	
 	//Constructor:
-	public BossHellLevelGeneratorView(Group sceneRoot, Scene levelScene, Stage stage, Scene menuScene, BossHellLevelGeneratorModel bossHellLevelGeneratorModel) {
-		super(sceneRoot, levelScene, stage, menuScene, bossHellLevelGeneratorModel);
+	public BossHellLevelGeneratorView(Pane appRoot, Scene levelScene, Stage stage, Scene menuScene, BossHellLevelGeneratorModel bossHellLevelGeneratorModel) {
+		super(appRoot, levelScene, stage, menuScene, bossHellLevelGeneratorModel);
 		
 		//Set up Cerbero Model variables:
 		this.bossHellLevelGeneratorModel = bossHellLevelGeneratorModel;
 		//Va in cerbero this.healthBarr = new BossHealthModel(HEALTH_CERBERO_LAYER ,100, 50);
-		sceneRoot.getChildren().add( BOSS_LAYER);
-		sceneRoot.getChildren().add( FIRERAIN_CERBERO_LAYER);
-		sceneRoot.getChildren().add( FIREBALL_CERBERO_LAYER);
-		sceneRoot.getChildren().add( HEALTH_CERBERO_LAYER);
+		appRoot.getChildren().add( BOSS_LAYER);
+		appRoot.getChildren().add( FIRERAIN_CERBERO_LAYER);
+		appRoot.getChildren().add( FIREBALL_CERBERO_LAYER);
+		appRoot.getChildren().add( HEALTH_CERBERO_LAYER);
 		
 		this.cerberoView = new CerberoView(BOSS_LAYER, this.bossHellLevelGeneratorModel.getCerberoModel(), new FireBallView(FIREBALL_CERBERO_LAYER, this.bossHellLevelGeneratorModel.getCerberoModel().getFireBallModel()), new FireRainView(FIRERAIN_CERBERO_LAYER, this.bossHellLevelGeneratorModel.getCerberoModel().getFireRainModel()), new BossHealthView(HEALTH_CERBERO_LAYER, HEALTH_BAR_WIDTH, HEALTH_BAR_HEIGHT));
 	}
