@@ -109,16 +109,16 @@ public class NormalHellLevelGeneratorController extends LevelGeneratorPatternCon
 		// move GameObjects internally
 		for(GameObjectAliveController gameObjectAliveController: getAliveCharactersInScene()) {
 		    if(gameObjectAliveController.getDynamicGameObjectModel().getType() == 4) {
-		    	((HellShootingEnemyController)gameObjectAliveController).getStandardEnemyModel().moveEnemy();
+		    	((HellShootingEnemyController)gameObjectAliveController).moveEnemy();
 		    }
 		    if(gameObjectAliveController.getDynamicGameObjectModel().getType() == 3) {
-		    	((HellWalkingEnemyController)gameObjectAliveController).getStandardEnemyModel().moveEnemy();
+		    	((HellWalkingEnemyController)gameObjectAliveController).moveEnemy();
 		    }
 		    if(gameObjectAliveController.getDynamicGameObjectModel().getType() == 6) {
-		    	((HellShootingMiniBossController)gameObjectAliveController).getStandardEnemyModel().moveEnemy();
+		    	((HellShootingMiniBossController)gameObjectAliveController).moveEnemy();
 		    }
 		    if(gameObjectAliveController.getDynamicGameObjectModel().getType() == 5) {
-		    	((HellWalkingMiniBossController)gameObjectAliveController).getStandardEnemyModel().moveEnemy();
+		    	((HellWalkingMiniBossController)gameObjectAliveController).moveEnemy();
 		    }
 		    gameObjectAliveController.getDynamicGameObjectModel().move();
 		}
@@ -218,7 +218,7 @@ public class NormalHellLevelGeneratorController extends LevelGeneratorPatternCon
 				    	     GameObjectAliveController aliveCharacterHitted = iterOnAliveHittedObjects.next();
 						     if( ((LuciferController)getLuciferBasicController()).getGameObjectModel().getHitBox().checkCollision(aliveCharacterHitted.getGameObjectModel().getHitBox()) && aliveCharacterHitted.getGameObjectAliveModel().isAlive()) { 
 							     if(aliveCharacterHitted.getGameObjectAliveModel().getType() == 3) {
-							    	 ((ParadiseWalkingEnemyController)aliveCharacterHitted).setAttack(true);
+							    	 ((HellWalkingEnemyController)aliveCharacterHitted).setAttack(true);
 							     }
 							     ((LuciferController)getLuciferBasicController()).gettingDamaged(aliveCharacterHitted.getGameObjectModel().getDamageOnContact());
 						     }

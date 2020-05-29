@@ -106,10 +106,10 @@ public class NormalPurgatoryLevelGeneratorController extends LevelGeneratorPatte
 		// move GameObjects internally
 		for(GameObjectAliveController gameObjectAliveController: getAliveCharactersInScene()) {
 		    if(gameObjectAliveController.getDynamicGameObjectModel().getType() == 4) {
-		    	((ParadiseShootingEnemyController)gameObjectAliveController).getStandardEnemyModel().moveEnemy();
+		    	((ParadiseShootingEnemyController)gameObjectAliveController).moveEnemy();
 		    }
 		    if(gameObjectAliveController.getDynamicGameObjectModel().getType() == 3) {
-		    	((ParadiseWalkingEnemyController)gameObjectAliveController).getStandardEnemyModel().moveEnemy();
+		    	((ParadiseWalkingEnemyController)gameObjectAliveController).moveEnemy();
 		    }
 		    gameObjectAliveController.getDynamicGameObjectModel().move();
 		}
