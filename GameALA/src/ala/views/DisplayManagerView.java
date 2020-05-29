@@ -38,11 +38,15 @@ import ala.models.BossHellLevelGeneratorModel;
 import ala.models.BossParadiseLevelGeneratorModel;
 import ala.models.BossPurgatoryLevelGeneratorModel;
 import ala.models.SaveGameModel;
+import ala.models.SoundModel;
 
 public class DisplayManagerView {	
 	//GameLevel root node and scene:
-		Group gameDemoLevelRoot = new Group();
-		Scene gameDemoLevelScene = new Scene(this.gameDemoLevelRoot, SCENE_WIDTH, SCENE_HEIGHT);
+	Group gameDemoLevelRoot = new Group();
+	Scene gameDemoLevelScene = new Scene(this.gameDemoLevelRoot, SCENE_WIDTH, SCENE_HEIGHT);
+		
+	//Music
+	private SoundModel music = new SoundModel();
 	
 	//Scene background 
 	private static final Image MAIN_MENU_BACKGROUND = new Image( DisplayManagerView.class.getResource( "/Menu_Background.jpg").toExternalForm());
@@ -76,7 +80,7 @@ public class DisplayManagerView {
 	private static final int BUTTON_HEIGHT =40;
 	
 		//Save and load game
-		private SaveGameModel game=new SaveGameModel();
+		private SaveGameModel game = new SaveGameModel();
 	
 		//Current level
 		private List<Button> levelButtonList = new ArrayList<Button>();
@@ -85,14 +89,22 @@ public class DisplayManagerView {
 		//Main Menu Contents:
 		private Button newGameButton;
 		private Button loadGameButton;
+		private Button settingsButton;
 		private Button exitGameButton;
 		private VBox mainMenuBox;
 		//Create GameMenu scene:
 		private Scene mainMenuScene;
 		
+		//Settings Contents:
+		private Button soundOffButton;
+		private Button soundOnButton;
+		private Button mainMenuButton0;
+		private VBox mainSettingBox;
+		private Scene settingsScene;
+		
 		//Choose Level Menu contents:
 		private Button saveGameButton;
-		private Button mainMenuButton;
+		private Button mainMenuButton1;
 		private Button level1;
 		private Button level2;
 		private Button level3;
@@ -121,38 +133,43 @@ public class DisplayManagerView {
 			//Create Main Menu:
 	    	//New game button: start a new game.
 	    	this.newGameButton = new Button("New Game");
-	    	this.buttonStyle(this.newGameButton);
+	    	DisplayManagerView.buttonStyle(this.newGameButton);
 	    	this.newGameButton.setBackground(this.menuButtonBackground);
 			this.newGameButton.setOnAction(e->{
 				currentDisplayed.setScene(this.chooseLevelMenuScene);
-				this.level.setCurrentLevel(levelButtonList.indexOf(level1));
-				this.level.unlock();
+				CurrentLevelModel.setCurrentLevel(levelButtonList.indexOf(level1));
+				CurrentLevelModel.unlock();
 			});
 			
 			//Load game button: load the last save you did.
 			this.loadGameButton = new Button("Load Game");
-			this.buttonStyle(this.loadGameButton);
+			DisplayManagerView.buttonStyle(this.loadGameButton);
 			this.loadGameButton.setBackground(this.menuButtonBackground);
 			this.loadGameButton.setOnAction(e->{
 				try {
-					level.setCurrentLevel(game.loadGame());
+					SaveGameModel.loadGame();
 				} catch (FileNotFoundException e1) {
 					e1.printStackTrace();
 				}
-				this.level.unlock();
+				CurrentLevelModel.unlock();
 				currentDisplayed.setScene(this.chooseLevelMenuScene);
 			});
-
+			
+			//Option button: enter game settings
+			this.settingsButton = new Button("Options");
+			DisplayManagerView.buttonStyle(this.settingsButton);
+			this.settingsButton.setBackground(this.menuButtonBackground);
+			this.settingsButton.setOnAction(e->currentDisplayed.setScene(this.settingsScene));
 			
 			//Exit game button: to click if u want to go out to the application without clicking the red X.
 			this.exitGameButton =new Button("Exit Game");
-			this.buttonStyle(this.exitGameButton);
+			DisplayManagerView.buttonStyle(this.exitGameButton);
 			this.exitGameButton.setBackground(this.menuButtonBackground);
 			this.exitGameButton.setOnAction(e->currentDisplayed.setScene(this.exitGameMenuScene));
 			
 			//The box which contains all the preview buttons.
 			this.mainMenuBox = new VBox(BUTTON_HEIGHT);
-			this.mainMenuBox.getChildren().addAll(this.newGameButton, this.loadGameButton, this.exitGameButton);
+			this.mainMenuBox.getChildren().addAll(this.newGameButton, this.loadGameButton, this.settingsButton, this.exitGameButton);
 			this.mainMenuBox.setAlignment(Pos.CENTER);
 			this.mainMenuBox.setBackground(mainMenuBackground);
 			
@@ -161,29 +178,72 @@ public class DisplayManagerView {
 			
 			//----------------------------------------------
 			
+			//Create Settings Menu:
+			
+			//Sound On button: disable music & sounds
+			this.soundOnButton = new Button("Sound On");
+			DisplayManagerView.buttonStyle(this.soundOnButton);
+			this.soundOnButton.setBackground(this.menuButtonBackground);
+			this.soundOnButton.setDisable(true);
+			this.soundOnButton.setOnAction(e->{
+				SoundModel.setOn();
+				this.soundOnButton.setDisable(true);
+				this.soundOffButton.setDisable(false);
+				
+			});
+			
+			//Sound Off button: enable music & sounds
+			this.soundOffButton = new Button("Sound Off");
+			DisplayManagerView.buttonStyle(this.soundOffButton);
+			this.soundOffButton.setBackground(this.menuButtonBackground);
+			this.soundOffButton.setOnAction(e->{
+				SoundModel.setOff();
+				this.soundOffButton.setDisable(true);
+				this.soundOnButton.setDisable(false);
+				
+			});
+			
+			//Return to main menu Button
+			this.mainMenuButton0 = new Button("Main Menu");
+			DisplayManagerView.buttonStyle(this.mainMenuButton0);
+			this.mainMenuButton0.setBackground(this.menuButtonBackground);
+			this.mainMenuButton0.setOnAction(e->currentDisplayed.setScene(this.mainMenuScene));
+			
+			//The box which contains all the preview buttons.
+			this.mainSettingBox = new VBox(BUTTON_HEIGHT);
+			this.mainSettingBox.getChildren().addAll(this.soundOnButton, this.soundOffButton, this.mainMenuButton0);
+			this.mainSettingBox.setPadding(new Insets(BUTTON_WIDTH));
+			this.mainSettingBox.setAlignment(Pos.CENTER);
+			this.mainSettingBox.setBackground(mainMenuBackground);
+			
+			//Settings Scene
+			this.settingsScene = new Scene(this.mainSettingBox, SCENE_WIDTH, SCENE_HEIGHT);
+			
+			//----------------------------------------------
+			
 			//Create choose level menu:
 			//Save game button
 			this.saveGameButton = new Button("Save Game");
-			this.buttonStyle(this.saveGameButton);
+			DisplayManagerView.buttonStyle(this.saveGameButton);
 			this.saveGameButton.setBackground(this.menuButtonBackground);
-			this.saveGameButton.setOnAction(e->game.saveGame(this.level));
+			this.saveGameButton.setOnAction(e->SaveGameModel.saveGame());
 			
-			//Retrun to main menu Button
-			this.mainMenuButton = new Button("Main Menu");
-			this.buttonStyle(this.mainMenuButton);
-			this.mainMenuButton.setBackground(this.menuButtonBackground);
-			this.mainMenuButton.setOnAction(e->currentDisplayed.setScene(this.mainMenuScene));
+			//Return to main menu Button
+			this.mainMenuButton1 = new Button("Main Menu");
+			DisplayManagerView.buttonStyle(this.mainMenuButton1);
+			this.mainMenuButton1.setBackground(this.menuButtonBackground);
+			this.mainMenuButton1.setOnAction(e->currentDisplayed.setScene(this.mainMenuScene));
 			
 			//Menu box (left)
 			this.chooseLevelMenuBox = new VBox(BUTTON_HEIGHT);
-			this.chooseLevelMenuBox.getChildren().addAll(this.saveGameButton, this.mainMenuButton);
+			this.chooseLevelMenuBox.getChildren().addAll(this.saveGameButton, this.mainMenuButton1);
 			this.chooseLevelMenuBox.setPadding(new Insets(BUTTON_WIDTH));
 			this.chooseLevelMenuBox.setAlignment(Pos.BASELINE_LEFT);
 			
 			//List of levels
 			//level1
 			this.level1=new Button("Level 1");
-			this.buttonStyle(this.level1);
+			DisplayManagerView.buttonStyle(this.level1);
 			this.level1.setBackground(this.hellButtonBackground);
 			levelButtonList.add(level1);
 			this.level1.setOnAction(e->{
@@ -191,13 +251,14 @@ public class DisplayManagerView {
 				NormalHellLevelGeneratorView level1View = new NormalHellLevelGeneratorView(this.gameDemoLevelRoot,this.gameDemoLevelScene,currentDisplayed,this.chooseLevelMenuScene,level1Model);
 				NormalHellLevelGeneratorController level1Controller = new NormalHellLevelGeneratorController(level1Model, level1View);
 				currentDisplayed.setScene(gameDemoLevelScene);
-				level1Controller.createGameLoop(this.level);
+				level1Controller.createGameLoop();
+				SoundModel.hellMusic();
 				
 			});
 			
 			//level2
 			this.level2=new Button("Level 2");
-			this.buttonStyle(this.level2);
+			DisplayManagerView.buttonStyle(this.level2);
 			this.level2.setBackground(this.hellButtonBackground);
 			this.levelButtonList.add(level2);
 			this.level2.setOnAction(e->{
@@ -205,13 +266,14 @@ public class DisplayManagerView {
 				BossHellLevelGeneratorView level2View = new BossHellLevelGeneratorView(this.gameDemoLevelRoot,this.gameDemoLevelScene,currentDisplayed,this.chooseLevelMenuScene, level2Model);
 				BossHellLevelGeneratorController level2Controller = new BossHellLevelGeneratorController( level2Model, level2View);
 				currentDisplayed.setScene(gameDemoLevelScene);
-				level2Controller.createGameLoop(this.level);
-				
+				level2Controller.createGameLoop();
+				SoundModel.bossHellMusic();
+
 			});
 			
 			//level3
 			this.level3=new Button("Level 3");
-			this.buttonStyle(this.level3);
+			DisplayManagerView.buttonStyle(this.level3);
 			this.level3.setBackground(this.earthlyButtonBackground);
 			this.levelButtonList.add(level3);
 			this.level3.setOnAction(e->{
@@ -219,13 +281,15 @@ public class DisplayManagerView {
 				NormalPurgatoryLevelGeneratorView level3View = new NormalPurgatoryLevelGeneratorView(this.gameDemoLevelRoot,this.gameDemoLevelScene,currentDisplayed,this.chooseLevelMenuScene, level3Model);
 				NormalPurgatoryLevelGeneratorController level3Controller = new NormalPurgatoryLevelGeneratorController(level3Model, level3View);
 				currentDisplayed.setScene(gameDemoLevelScene);
-				level3Controller.createGameLoop(this.level);
+				level3Controller.createGameLoop();
+				SoundModel.purgatoryMusic();
+
 				
 			});
 			
 			//level4
 			this.level4=new Button("Level 4");
-			this.buttonStyle(this.level4);
+			DisplayManagerView.buttonStyle(this.level4);
 			this.level4.setBackground(this.earthlyButtonBackground);
 			this.levelButtonList.add(level4);
 			this.level4.setOnAction(e->{
@@ -233,13 +297,14 @@ public class DisplayManagerView {
 				BossPurgatoryLevelGeneratorView level4View = new BossPurgatoryLevelGeneratorView(this.gameDemoLevelRoot,this.gameDemoLevelScene,currentDisplayed,this.chooseLevelMenuScene, level4Model);
 				BossPurgatoryLevelGeneratorController level4Controller = new BossPurgatoryLevelGeneratorController(level4Model, level4View);
 				currentDisplayed.setScene(gameDemoLevelScene);
-				level4Controller.createGameLoop(this.level);
+				level4Controller.createGameLoop();
+				SoundModel.bossPurgatoryMusic();
 			});
 		
 			
 			//level5
 			this.level5=new Button("Level 5");
-			this.buttonStyle(this.level5);
+			DisplayManagerView.buttonStyle(this.level5);
 			this.level5.setBackground(this.heavenButtonBackground);
 			this.levelButtonList.add(level5);
 			this.level5.setOnAction(e->{
@@ -247,23 +312,25 @@ public class DisplayManagerView {
 			    NormalParadiseLevelGeneratorView level5View = new NormalParadiseLevelGeneratorView(this.gameDemoLevelRoot,this.gameDemoLevelScene,currentDisplayed,this.chooseLevelMenuScene, level5Model);
 			    NormalParadiseLevelGeneratorController level5Controller = new NormalParadiseLevelGeneratorController(level5Model, level5View);
 			    currentDisplayed.setScene(gameDemoLevelScene);
-			    level5Controller.createGameLoop(this.level);
+			    level5Controller.createGameLoop();
+			    SoundModel.paradiseMusic();
 		    });
 			
 			//level6
 			this.level6=new Button("Level 6");
-			this.buttonStyle(this.level6);
+			DisplayManagerView.buttonStyle(this.level6);
 			this.level6.setBackground(this.heavenButtonBackground);
 			this.levelButtonList.add(level6);
+
 			this.level6.setOnAction(e-> {
 			    BossParadiseLevelGeneratorModel level6Model = new BossParadiseLevelGeneratorModel(6);
 		        BossParadiseLevelGeneratorView level6View = new BossParadiseLevelGeneratorView(this.gameDemoLevelRoot,this.gameDemoLevelScene,currentDisplayed,this.chooseLevelMenuScene, level6Model);
 		        BossParadiseLevelGeneratorController level6Controller = new BossParadiseLevelGeneratorController(level6Model, level6View);
 		        currentDisplayed.setScene(gameDemoLevelScene);
-		        level6Controller.createGameLoop(this.level);
+		        level6Controller.createGameLoop();
+		        SoundModel.bossParadiseMusic();
 	        });
 		
-			
 			//Level box (right)
 			this.chooseLevelLevelsBox=new VBox(BUTTON_HEIGHT);
 			this.chooseLevelLevelsBox.getChildren().addAll(this.level6,this.level5,this.level4,this.level3,this.level2,this.level1);
@@ -293,13 +360,13 @@ public class DisplayManagerView {
 			
 			//Exit game button
 			this.exitGameYes = new Button("Yes");
-			this.buttonStyle(this.exitGameYes);
+			DisplayManagerView.buttonStyle(this.exitGameYes);
 			this.exitGameYes.setBackground(this.menuButtonBackground);
 			this.exitGameYes.setOnAction(e->currentDisplayed.close());
 			
 			//Return to menu button
 			this.exitGameNo = new Button("No");
-			this.buttonStyle(this.exitGameNo);
+			DisplayManagerView.buttonStyle(this.exitGameNo);
 			this.exitGameNo.setBackground(this.menuButtonBackground);
 			this.exitGameNo.setOnAction(e->currentDisplayed.setScene(this.mainMenuScene));
 			
@@ -322,7 +389,7 @@ public class DisplayManagerView {
 		
 		//Methods
 		//Buttons styles
-		public void buttonStyle(Button b){
+		static void buttonStyle(Button b){
 			b.setMinSize( BUTTON_WIDTH, BUTTON_HEIGHT);
 			b.setTextFill(Color.BLACK);
 			b.setFont(Font.font("Helvetica", FontWeight.BOLD,20));
@@ -348,5 +415,17 @@ public class DisplayManagerView {
 		//Getter & Setter
 		public Scene getMainMenuScene() {
 			return mainMenuScene;
+		}
+
+		public SoundModel getMusic() {
+			return music;
+		}
+
+		public CurrentLevelModel getLevel() {
+			return level;
+		}
+
+		public SaveGameModel getGame() {
+			return game;
 		}
 }
