@@ -5,6 +5,7 @@ import java.util.Iterator;
 import ala.models.CurrentLevelModel;
 import ala.models.LuciferModel;
 import ala.models.NormalHellLevelGeneratorModel;
+import ala.models.SoundModel;
 import ala.views.NormalHellLevelGeneratorView;
 import javafx.animation.AnimationTimer;
 
@@ -31,7 +32,8 @@ public class NormalHellLevelGeneratorController extends LevelGeneratorPatternCon
 
     
 	//Methods:
-	public void createGameLoop(CurrentLevelModel level) {
+	public  void createGameLoop() {
+
 		this.normalHellLevelGeneratorModel.setGameLoop(new AnimationTimer()  {
      	     
    	        @Override
@@ -65,21 +67,21 @@ public class NormalHellLevelGeneratorController extends LevelGeneratorPatternCon
 			 normalHellLevelGeneratorView.getDebugLabel().setText("FPS: " + normalHellLevelGeneratorModel.getDebugInformations().getFpsCurrent());//Number of sprites current on the screen and the overall fps of the game. 
                
 			 //unlock next level if Lucifer arrive at the top
-			 if(((LuciferController)getLuciferBasicController()).getLuciferModel().getX() == normalHellLevelGeneratorView.getLUCIFER_LAYER().getLayoutY()-200) {
-				 level.setCurrentLevel(level.getCurrentLevel()+1);
 
-				 if(getLuciferBasicController().getLuciferBasicModel().getY() == normalHellLevelGeneratorView.getLUCIFER_LAYER().getLayoutY()+200) {
-				     normalHellLevelGeneratorModel.getGameLoop().stop();
-				     normalHellLevelGeneratorView.backToMenuScene();
-				     level.setCurrentLevel(1);
-				     level.unlock();
-				 }
+			 if(getLuciferBasicController().getLuciferBasicModel().getY()==normalHellLevelGeneratorView.getLUCIFER_LAYER().getLayoutY()+200) {
+				 normalHellLevelGeneratorModel.getGameLoop().stop();
+				 SoundModel.menuMusic();
+				 normalHellLevelGeneratorView.backToMenuScene();
+				 CurrentLevelModel.setCurrentLevel(1);
+				 CurrentLevelModel.unlock();
+
 			 }
 			 
 			 if(!((LuciferController)getLuciferBasicController()).getLuciferModel().isAlive()) {
 				 normalHellLevelGeneratorModel.setDeathAnimationCounter(normalHellLevelGeneratorModel.getDeathAnimationCounter() + 1);
 				 if( normalHellLevelGeneratorModel.getDeathAnimationCounter() == 120) {
 					 normalHellLevelGeneratorModel.getGameLoop().stop();
+					 SoundModel.menuMusic();
 					 normalHellLevelGeneratorView.backToMenuScene();
 				 }
 			 }

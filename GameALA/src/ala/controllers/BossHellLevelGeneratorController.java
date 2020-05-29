@@ -6,6 +6,7 @@ import ala.models.BossHellLevelGeneratorModel;
 import ala.models.CerberoModel;
 import ala.models.CurrentLevelModel;
 import ala.models.LuciferModel;
+import ala.models.SoundModel;
 import ala.views.BossHellLevelGeneratorView;
 import javafx.animation.AnimationTimer;
 
@@ -41,9 +42,9 @@ public class BossHellLevelGeneratorController extends NormalHellLevelGeneratorCo
 	public void setCerberoController(CerberoController cerberoController) {
 		this.cerberoController = cerberoController;
 	}
- 
-    //Methods:
-	public void createGameLoop(CurrentLevelModel level) {
+
+	//Methods:
+	public void createGameLoop() {
 		this.bossHellLevelGeneratorModel.setGameLoop(new AnimationTimer()  {
       	     
    	        @Override
@@ -79,19 +80,16 @@ public class BossHellLevelGeneratorController extends NormalHellLevelGeneratorCo
    				 bossHellLevelGeneratorView.getDebugLabel().setText("FPS: " + bossHellLevelGeneratorModel.getDebugInformations().getFpsCurrent());//Number of sprites current on the screen and the overall fps of the game. 
 	              
 				 if(!getCerberoController().getCerberoModel().getFirstHead().isAlive() || !getLuciferBasicController().getLuciferBasicModel().isAlive()) {
-					 if (((LuciferController)getLuciferBasicController()).getLuciferBasicModel().isAlive()) {
-						level.setCurrentLevel(level.getCurrentLevel()+1);
-					 }
-				 }
-					 
-				 if(!getCerberoController().getCerberoModel().getFirstHead().isAlive() || !getLuciferBasicController().getLuciferBasicModel().isAlive()) {
 					 bossHellLevelGeneratorModel.setDeathAnimationCounter(bossHellLevelGeneratorModel.getDeathAnimationCounter() + 1);
 					 if( bossHellLevelGeneratorModel.getDeathAnimationCounter() == 120) {
 						 bossHellLevelGeneratorModel.getGameLoop().stop();
-						  if(getLuciferBasicController().getLuciferBasicModel().isAlive()) {
-								level.setCurrentLevel(2);
-								level.unlock();
+
+						 if (getLuciferBasicController().getLuciferBasicModel().isAlive()) {
+							 CurrentLevelModel.setCurrentLevel(2);
+							 CurrentLevelModel.unlock();
+
 							 }
+						 SoundModel.menuMusic();
 						 bossHellLevelGeneratorView.backToMenuScene();
 					 }
 				 }

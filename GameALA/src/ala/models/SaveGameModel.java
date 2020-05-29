@@ -20,10 +20,10 @@ public class SaveGameModel {
 		//----------------------------------------------
 		
 			//Save game method
-			public void saveGame(CurrentLevelModel level) {
+			public static  void saveGame() {
 				try {
 					BufferedWriter bw = new BufferedWriter(new FileWriter(file));
-					bw.write(level.getCurrentLevel());
+					bw.write(CurrentLevelModel.getCurrentLevel());
 					bw.close();
 				} catch (IOException e) {
 					e.printStackTrace();
@@ -31,7 +31,7 @@ public class SaveGameModel {
 			}
 			
 			//Load game method
-			public int loadGame() throws FileNotFoundException{
+			public static void loadGame() throws FileNotFoundException{
 				int i=0;
 				BufferedReader br;
 				try {
@@ -40,7 +40,7 @@ public class SaveGameModel {
 				} catch (IOException e) {
 					e.printStackTrace();
 				}
-				return i;
+				CurrentLevelModel.setCurrentLevel(i);
 			}
 		//----------------------------------------------
 }
