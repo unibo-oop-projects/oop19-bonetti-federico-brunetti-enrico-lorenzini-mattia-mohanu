@@ -30,8 +30,10 @@ public class CerberoView implements Boss{
 
     private FireBallView fireBallView;
     private FireRainView fireRainView;
+    
+    private Thread father;
 
-    public CerberoView(Pane cerberoLayer, CerberoModel cerberoModel, FireBallView fireBallView, FireRainView fireRainView, BossHealthView cerberoHealthBar) {
+    public CerberoView(Pane cerberoLayer, CerberoModel cerberoModel, FireBallView fireBallView, FireRainView fireRainView, BossHealthView cerberoHealthBar, Thread father) {
     	this.cerberoLayer = cerberoLayer;
       	body = new CerberoBodyPartView(cerberoLayer, imgCerberoBody, cerberoModel.getCerberoBody());
     	firstHead = new CerberoBodyPartView(cerberoLayer, imgCerberoCalmPose, cerberoModel.getFirstHead());
@@ -52,6 +54,7 @@ public class CerberoView implements Boss{
     
     	alignThreeHeads(cerberoModel.getFirstHead().getX(), cerberoModel.getFirstHead().getY());
     
+    	this.father = father;
     	run();
     }
 
@@ -164,113 +167,116 @@ public class CerberoView implements Boss{
     	thirdHead.getImageView().setImage(imgExplosion);
     }
     
-    
+    public Thread getFather() {
+    	return this.father;
+    }
 
 	@Override
 	public void run() {
 		this.thread = new Thread() {
     		public void run() {
-    			int rand;
-    			
-    	    	enterStageCerberoPath();
-    	    	
-    	    	try {
-					Thread.sleep(4000);
-				} catch (InterruptedException e) {
-					// TODO Auto-generated catch block
-					e.printStackTrace();
-				}
-    	    	
-    	    	transition.stop();
-    	    	
-    	    	while(cerberoModel.getFirstHead().isAlive()) {
-    	    		
-    	    		for(int i = 0; i < 3; i++) {
-
-						rand = random.nextInt(3);
-    	    			
-    	    			if(!cerberoModel.getFirstHead().isAlive()) {
-    	    				rand = -1;
-    	    			}
-    	    			
-    	    			if(rand == 0) {
-    	    				cerberoByte();
-    	    			
-    	    				try {
-								Thread.sleep(1000);
-							} catch (InterruptedException e) {
-								// TODO Auto-generated catch block
-								e.printStackTrace();
-							}
-    	    		
-    	    				transition.stop();
-    	    		
-    	    				ceberoByteBack();
-    	    				try {
-								Thread.sleep(1000);
-							} catch (InterruptedException e) {
-								// TODO Auto-generated catch block
-								e.printStackTrace();
-							}
-    	    			
-    	    				transition.stop();
-    	    			}
-    	    			
-    	    			if(rand == 1) {
-    	    				cerberoFireBall();
-    	    				try {
-								Thread.sleep(1000);
-							} catch (InterruptedException e) {
-								// TODO Auto-generated catch block
-								e.printStackTrace();
-							}
-    	    				
-    	    				transition.stop();
-    	    				fireBallEnd();
-    	    				try {
-								Thread.sleep(100);
-							} catch (InterruptedException e) {
-								// TODO Auto-generated catch block
-								e.printStackTrace();
-							}
-    	    				transition.stop();
-    	    			}
-    	    			
-    	    			if(rand == 2) {
-    	    				cerberoFireRain();
-    	    				try {
-								Thread.sleep(1000);
-							} catch (InterruptedException e) {
-								// TODO Auto-generated catch block
-								e.printStackTrace();
-							}
-    	    				transition.stop();
-    	    				fireRainEnd();
-    	    				try {
-								Thread.sleep(100);
-							} catch (InterruptedException e) {
-								// TODO Auto-generated catch block
-								e.printStackTrace();
-							}
-    	    				transition.stop();
-    	    			}	
-    	    		}
-
-    	    		//Cerbero Recover Time
-
-    	    		if(cerberoModel.getFirstHead().isAlive()) {
-    	    		
-    	    			calmPose();
-	    				try {
-							Thread.sleep(5000);
+    				int rand;
+		    			
+		    	    	enterStageCerberoPath();
+		    	    	
+		    	    	try {
+							Thread.sleep(4000);
 						} catch (InterruptedException e) {
 							// TODO Auto-generated catch block
 							e.printStackTrace();
 						}
-    	    		}
-    	    	}
-    	    	explode();
-    		}
+		    	    	
+		    	    	transition.stop();
+	    	    	
+	    	    	while(cerberoModel.getFirstHead().isAlive() && getFather().getState().toString() != "TERMINATED") {
+	    	    		
+	    	    		
+	    	    		for(int i = 0; i < 3; i++) {
+		
+								rand = random.nextInt(3);
+		    	    			
+		    	    			if(!cerberoModel.getFirstHead().isAlive()) {
+		    	    				rand = -1;
+		    	    			}
+		    	    			
+		    	    			if(rand == 0) {
+		    	    				cerberoByte();
+		    	    			
+		    	    				try {
+										Thread.sleep(1000);
+									} catch (InterruptedException e) {
+										// TODO Auto-generated catch block
+										e.printStackTrace();
+									}
+		    	    		
+		    	    				transition.stop();
+		    	    		
+		    	    				ceberoByteBack();
+		    	    				try {
+										Thread.sleep(1000);
+									} catch (InterruptedException e) {
+										// TODO Auto-generated catch block
+										e.printStackTrace();
+									}
+		    	    			
+		    	    				transition.stop();
+		    	    			}
+		    	    			
+		    	    			if(rand == 1) {
+		    	    				cerberoFireBall();
+		    	    				try {
+										Thread.sleep(1000);
+									} catch (InterruptedException e) {
+										// TODO Auto-generated catch block
+										e.printStackTrace();
+									}
+		    	    				
+		    	    				transition.stop();
+		    	    				fireBallEnd();
+		    	    				try {
+										Thread.sleep(100);
+									} catch (InterruptedException e) {
+										// TODO Auto-generated catch block
+										e.printStackTrace();
+									}
+		    	    				transition.stop();
+		    	    			}
+		    	    			
+		    	    			if(rand == 2) {
+		    	    				cerberoFireRain();
+		    	    				try {
+										Thread.sleep(1000);
+									} catch (InterruptedException e) {
+										// TODO Auto-generated catch block
+										e.printStackTrace();
+									}
+		    	    				transition.stop();
+		    	    				fireRainEnd();
+		    	    				try {
+										Thread.sleep(100);
+									} catch (InterruptedException e) {
+										// TODO Auto-generated catch block
+										e.printStackTrace();
+									}
+		    	    				transition.stop();
+		    	    			}	
+		    	    		}
+	    	    		}
+	
+	    	    		//Cerbero Recover Time
+	
+	    	    		if(cerberoModel.getFirstHead().isAlive()) {
+	    	    		
+	    	    			calmPose();
+		    				try {
+								Thread.sleep(5000);
+							} catch (InterruptedException e) {
+								// TODO Auto-generated catch block
+								e.printStackTrace();
+							}
+	    	    		}
+	    	    	explode();
+	    		}
     	};
         thread.start();
 	}

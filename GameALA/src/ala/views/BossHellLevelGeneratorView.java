@@ -33,7 +33,8 @@ public class BossHellLevelGeneratorView extends NormalHellLevelGeneratorView{
 		sceneRoot.getChildren().add( FIREBALL_CERBERO_LAYER);
 		sceneRoot.getChildren().add( HEALTH_CERBERO_LAYER);
 		
-		this.cerberoView = new CerberoView(BOSS_LAYER, this.bossHellLevelGeneratorModel.getCerberoModel(), new FireBallView(FIREBALL_CERBERO_LAYER, this.bossHellLevelGeneratorModel.getCerberoModel().getFireBallModel()), new FireRainView(FIRERAIN_CERBERO_LAYER, this.bossHellLevelGeneratorModel.getCerberoModel().getFireRainModel()), new BossHealthView(HEALTH_CERBERO_LAYER, HEALTH_BAR_WIDTH, HEALTH_BAR_HEIGHT));
+		Thread father = Thread.currentThread();
+		this.cerberoView = new CerberoView(BOSS_LAYER, this.bossHellLevelGeneratorModel.getCerberoModel(), new FireBallView(FIREBALL_CERBERO_LAYER, this.bossHellLevelGeneratorModel.getCerberoModel().getFireBallModel()), new FireRainView(FIRERAIN_CERBERO_LAYER, this.bossHellLevelGeneratorModel.getCerberoModel().getFireRainModel()), new BossHealthView(HEALTH_CERBERO_LAYER, HEALTH_BAR_WIDTH, HEALTH_BAR_HEIGHT), father);
 	}
 
 	

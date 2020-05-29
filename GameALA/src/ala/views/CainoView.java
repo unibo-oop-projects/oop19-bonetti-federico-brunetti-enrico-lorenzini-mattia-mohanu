@@ -44,7 +44,9 @@ public class CainoView implements Boss {
 	private BossHealthView cainoHealthView;
 	private AsteroidView asteroidView;
 	
-	public CainoView(Pane cainoLayer, CainoModel cainoModel, LuciferModel luciferModel, MoonView moonView, AsteroidView asteroidView, BossHealthView cainoHealthBar) {
+	private Thread father;
+	
+	public CainoView(Pane cainoLayer, CainoModel cainoModel, LuciferModel luciferModel, MoonView moonView, AsteroidView asteroidView, BossHealthView cainoHealthBar, Thread father) {
 		this.caino = new CainoVisualEntity(cainoLayer, imgCainoCalmPoseLeft, cainoModel);
 		this.cainoLayer = cainoLayer;
 		this.cainoModel = cainoModel;
@@ -65,6 +67,7 @@ public class CainoView implements Boss {
 
 		this.moonView = moonView;
 
+		this.father = father;
 		run();
 	}
 
@@ -87,7 +90,7 @@ public class CainoView implements Boss {
 				}
 				pathTransition.stop();
 				
-				while(cainoModel.getHealth() >= 30 /*cainoModel.getMaxHealth()/2*/) {
+				while(cainoModel.getHealth() >= 30 /*cainoModel.getMaxHealth()/2*/ && getFather().getState().toString() != "TERMINATED") {
 					cainoAttack();
 					try {
 						Thread.sleep(1000);
@@ -129,7 +132,7 @@ public class CainoView implements Boss {
 				}
 				pathTransition.stop();
 				
-				while(cainoModel.isAlive()) {
+				while(cainoModel.isAlive() && getFather().getState().toString() != "TERMINATED") {
 					cainoAttack();
 					try {
 						Thread.sleep(1000);
@@ -157,7 +160,7 @@ public class CainoView implements Boss {
 	public void asteroidsAttack() {
 		asteroidsThread = new Thread() {
 			public void run(){
-				while(cainoModel.isAlive()) {
+				while(cainoModel.isAlive() && getFather().getState().toString() != "TERMINATED") {
 					moonAttack();
 					try {
 						Thread.sleep(2000);
@@ -395,6 +398,10 @@ public class CainoView implements Boss {
 
 	public void setAsteroidView(AsteroidView asteroidView) {
 		this.asteroidView = asteroidView;
+	}
+
+	public Thread getFather() {
+		return father;
 	}
 	
 }

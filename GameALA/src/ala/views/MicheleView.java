@@ -33,8 +33,10 @@ public class MicheleView implements Boss{
     private Path path2;
     private Path pathSword;
     private boolean fireAttacksRunning;
+    
+    private Thread father;
 
-	public MicheleView(Pane micheleLayer, MicheleModel micheleModel, LightBallView lightBallView, BossHealthView micheleHealthBar) {
+	public MicheleView(Pane micheleLayer, MicheleModel micheleModel, LightBallView lightBallView, BossHealthView micheleHealthBar, Thread father) {
 		this.micheleModel = micheleModel;
 		this.michele = new MicheleVisualEntity(micheleLayer, imgMicheleCalmPose, micheleModel);
 		
@@ -53,6 +55,7 @@ public class MicheleView implements Boss{
 
 		this.fireAttacksRunning = false;
 
+		this.father = father;
 		run();
 	}
 
@@ -79,7 +82,7 @@ public class MicheleView implements Boss{
 				}
 
     			transition.stop();
-    			while(micheleModel.isAlive()) {
+    			while(micheleModel.isAlive() && getFather().getState().toString() != "TERMINATED") {
     				rand = random.nextInt(2);
     				
     				switch(rand) {
@@ -148,7 +151,7 @@ public class MicheleView implements Boss{
 		thread2 = new Thread() {
 			public void run() {
 				int rand;
-				while(isFireAttacksRunning()) {
+				while(isFireAttacksRunning() && getFather().getState().toString() != "TERMINATED") {
 
 					rand = random.nextInt(3);
 					try {
@@ -360,5 +363,9 @@ public class MicheleView implements Boss{
 
 	public LightBallView getLightBallView() {
 		return this.lightBallView;
+	}
+
+	public Thread getFather() {
+		return father;
 	}
 }
