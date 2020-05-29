@@ -2,7 +2,6 @@ package ala.views;
 
 import java.util.ArrayList;
 import java.util.List;
-
 import ala.models.DebugInformations;
 import ala.models.HellShootingEnemyModel;
 import ala.models.HellShootingMiniBossModel;
@@ -146,7 +145,6 @@ public class LevelGeneratorPatternView {
          //Lucifer:
          switch(this.levelGeneratorPatternModel.getLvlType()) {
              case 1: this.luciferBasicView = new LuciferView( this.LUCIFER_LAYER, (LuciferModel)this.levelGeneratorPatternModel.getLuciferBasicModel());
-             System.out.println("view creato");
              break;
              case 2: this.luciferBasicView = new LuciferView( this.LUCIFER_LAYER, (LuciferModel)this.levelGeneratorPatternModel.getLuciferBasicModel());
          	 break;

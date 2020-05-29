@@ -9,7 +9,7 @@ public abstract class LevelGeneratorPatternModel {
 	
 	//Attributes:
 	private static final int CHUNK_WIDTH = 60;
-	private static final int CHUNCK_HEIGHT = 120;
+	private static final int CHUNCK_HEIGHT = 110;
 	
 	private int lvlNumber;
 	private int lvlType;
