@@ -81,14 +81,6 @@ public class LuciferController extends LuciferBasicController {
 			luciferModel.setDx(0);
 			luciferModel.setDy(0);
 		}
-		//Move lucifer Camera:
-        /*double offset = luciferModel.getY() + luciferModel.getDy();
-
-        if (offset > 360 && offset < 2160 - 360) {
-            luciferView.getLayer().setLayoutY(-(offset + 640));
-            System.out.println("layer spostato");
-        }*/
-            
 	}
 
 	public void luciferAttack(List<DynamicGameObjectController> objectsInScene, boolean isMeleeAttackPressed, boolean isRangedAttackPressed, boolean isFinalAttackPressed) {//To implements the final attack

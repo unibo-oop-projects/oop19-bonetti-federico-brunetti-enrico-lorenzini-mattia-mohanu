@@ -1,6 +1,7 @@
 package ala.views;
 
 import ala.models.BossParadiseLevelGeneratorModel;
+import javafx.scene.Group;
 import javafx.scene.Scene;
 import javafx.scene.layout.Pane;
 import javafx.stage.Stage;
@@ -22,16 +23,16 @@ public class BossParadiseLevelGeneratorView extends NormalParadiseLevelGenerator
     private ParadiseBossBackgroundView paradiseBossBackgroundView;
     
 	//Constructor:
-	public BossParadiseLevelGeneratorView(Pane appRoot, Scene levelScene, Stage stage, Scene menuScene, BossParadiseLevelGeneratorModel bossParadiseLevelGeneratorModel) {
-		super(appRoot, levelScene, stage, menuScene, bossParadiseLevelGeneratorModel);
+	public BossParadiseLevelGeneratorView(Group sceneRoot, Scene levelScene, Stage stage, Scene menuScene, BossParadiseLevelGeneratorModel bossParadiseLevelGeneratorModel) {
+		super(sceneRoot, levelScene, stage, menuScene, bossParadiseLevelGeneratorModel);
 		
 		this.bossParadiseLevelGeneratorModel = bossParadiseLevelGeneratorModel;
 		
 		paradiseBossBackgroundView = new ParadiseBossBackgroundView(getBACKGROUND_LAYER(), bossParadiseLevelGeneratorModel.getBackgroundPatternModel());
     	
-		appRoot.getChildren().add( LIGHTBALL_LAYER);
-		appRoot.getChildren().add( MICHELE_HEALTH_LAYER);
-		appRoot.getChildren().add( BOSS_LAYER);
+		sceneRoot.getChildren().add( LIGHTBALL_LAYER);
+		sceneRoot.getChildren().add( MICHELE_HEALTH_LAYER);
+		sceneRoot.getChildren().add( BOSS_LAYER);
 
 		Thread father = Thread.currentThread();
 		this.micheleView = new MicheleView( this.BOSS_LAYER, this.bossParadiseLevelGeneratorModel.getMicheleModel(), new LightBallView(this.LIGHTBALL_LAYER, this.bossParadiseLevelGeneratorModel.getMicheleModel().getLightBallModel()), new BossHealthView(MICHELE_HEALTH_LAYER, HEALTH_BAR_WIDTH, HEALTH_BAR_HEIGHT), father);

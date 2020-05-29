@@ -4,11 +4,13 @@ import ala.views.DisplayManagerView;
 import javafx.application.Application;
 import javafx.stage.Stage;
 
+
+
 public class Game extends Application {
-	
 	 @Override
 	 public void start(Stage primaryStage) {
 	  try {
+	
 		   DisplayManagerView menuManagerView = new DisplayManagerView(primaryStage);
 
 		   // show stage
@@ -17,6 +19,10 @@ public class Game extends Application {
 		   primaryStage.setResizable(false);
 		   primaryStage.centerOnScreen();
 		   primaryStage.show();
+		
+		  
+		   
+		   
 		   
 		  } catch(Exception e) {
 		   e.printStackTrace();

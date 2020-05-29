@@ -1,8 +1,8 @@
 package ala.views;
 
 import ala.models.NormalHellLevelGeneratorModel;
+import javafx.scene.Group;
 import javafx.scene.Scene;
-import javafx.scene.layout.Pane;
 import javafx.stage.Stage;
 
 public class NormalHellLevelGeneratorView extends LevelGeneratorPatternView{
@@ -14,8 +14,8 @@ public class NormalHellLevelGeneratorView extends LevelGeneratorPatternView{
     private HellLevelBackgroundView hellLevelBackgroundView;//Da implementare. sarà identica al background del boss ma si 
                                                             //potrà muovere quindi sara dinamica in vosta dello scorrimento del livello.
 
-    public NormalHellLevelGeneratorView(Pane appRoot, Scene gameLevelScene, Stage stage, Scene menuScene, NormalHellLevelGeneratorModel normalHellLevelGeneratorModel) {
-    	super(appRoot, gameLevelScene, stage, menuScene, normalHellLevelGeneratorModel);
+    public NormalHellLevelGeneratorView(Group sceneRoot, Scene gameLevelScene, Stage stage, Scene menuScene, NormalHellLevelGeneratorModel normalHellLevelGeneratorModel) {
+    	super(sceneRoot, gameLevelScene, stage, menuScene, normalHellLevelGeneratorModel);
    
     	this.normalHellLevelgeneratorModel = normalHellLevelGeneratorModel;
     	//Set up Background components:

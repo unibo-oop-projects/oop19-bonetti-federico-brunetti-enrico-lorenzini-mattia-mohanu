@@ -1,8 +1,8 @@
 package ala.views;
 
 import ala.models.NormalParadiseLevelGeneratorModel;
+import javafx.scene.Group;
 import javafx.scene.Scene;
-import javafx.scene.layout.Pane;
 import javafx.stage.Stage;
 
 public class NormalParadiseLevelGeneratorView extends LevelGeneratorPatternView {
@@ -14,8 +14,8 @@ public class NormalParadiseLevelGeneratorView extends LevelGeneratorPatternView 
     private ParadiseBossBackgroundView paradiseBossBackgroundView;//Da implementare. sarà identica al background del boss ma si 
                                                             //potrà muovere quindi sara dinamica in vosta dello scorrimento del livello.
 
-    public NormalParadiseLevelGeneratorView(Pane appRoot, Scene gameLevelScene, Stage stage, Scene menuScene, NormalParadiseLevelGeneratorModel normalParadiseLevelGeneratorModel) {
-    	super(appRoot, gameLevelScene, stage, menuScene, normalParadiseLevelGeneratorModel);
+    public NormalParadiseLevelGeneratorView(Group sceneRoot, Scene gameLevelScene, Stage stage, Scene menuScene, NormalParadiseLevelGeneratorModel normalParadiseLevelGeneratorModel) {
+    	super(sceneRoot, gameLevelScene, stage, menuScene, normalParadiseLevelGeneratorModel);
     	
     	this.normalParadiseLevelGeneratorModel = normalParadiseLevelGeneratorModel;
     	//Set up Background components:

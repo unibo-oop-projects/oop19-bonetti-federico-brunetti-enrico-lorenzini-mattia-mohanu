@@ -3,6 +3,7 @@ package ala.views;
 
 import ala.models.BossPurgatoryLevelGeneratorModel;
 import ala.models.LuciferModel;
+import javafx.scene.Group;
 import javafx.scene.Scene;
 import javafx.scene.layout.Pane;
 import javafx.stage.Stage;
@@ -26,8 +27,8 @@ public class BossPurgatoryLevelGeneratorView extends NormalPurgatoryLevelGenerat
     private PurgatoryBossBackgroundView purgatoryBossBackgroundView;
     
 	//Constructor:
-	public BossPurgatoryLevelGeneratorView(Pane appRoot, Scene levelScene, Stage stage, Scene menuScene, BossPurgatoryLevelGeneratorModel purgatoryGameBossLevelModel) {
-		super(appRoot, levelScene, stage, menuScene, purgatoryGameBossLevelModel);
+	public BossPurgatoryLevelGeneratorView(Group sceneRoot, Scene levelScene, Stage stage, Scene menuScene, BossPurgatoryLevelGeneratorModel purgatoryGameBossLevelModel) {
+		super(sceneRoot, levelScene, stage, menuScene, purgatoryGameBossLevelModel);
 
 		this.bossPurgatoryLevelGeneratorModel = purgatoryGameBossLevelModel;
 		
@@ -35,10 +36,10 @@ public class BossPurgatoryLevelGeneratorView extends NormalPurgatoryLevelGenerat
 
 		purgatoryBossBackgroundView = new PurgatoryBossBackgroundView(getBACKGROUND_LAYER(), purgatoryGameBossLevelModel.getBackgroundPatternModel());
 
-		appRoot.getChildren().add( MOON_LAYER);
-		appRoot.getChildren().add( BOSS_LAYER);
-		appRoot.getChildren().add( CAINO_HEALTH_LAYER);
-		appRoot.getChildren().add( ASTEROID_LAYER);
+		sceneRoot.getChildren().add( MOON_LAYER);
+		sceneRoot.getChildren().add( BOSS_LAYER);
+		sceneRoot.getChildren().add( CAINO_HEALTH_LAYER);
+		sceneRoot.getChildren().add( ASTEROID_LAYER);
 		
 		Thread father = Thread.currentThread();
 		this.cainoView = new CainoView(BOSS_LAYER, purgatoryGameBossLevelModel.getCainoModel(), (LuciferModel)purgatoryGameBossLevelModel.getLuciferBasicModel(), new MoonView(MOON_LAYER, purgatoryGameBossLevelModel.getCainoModel().getMoonModel()),new AsteroidView(ASTEROID_LAYER, purgatoryGameBossLevelModel.getCainoModel().getAsteroidModel()), new BossHealthView(CAINO_HEALTH_LAYER, HEALTH_BAR_WIDTH, HEALTH_BAR_HEIGHT), father);
