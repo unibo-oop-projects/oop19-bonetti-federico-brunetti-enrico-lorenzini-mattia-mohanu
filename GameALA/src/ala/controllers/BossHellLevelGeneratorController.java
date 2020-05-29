@@ -5,6 +5,7 @@ import java.util.Iterator;
 import ala.models.BossHellLevelGeneratorModel;
 import ala.models.CurrentLevelModel;
 import ala.models.LuciferModel;
+import ala.models.SoundModel;
 import ala.views.BossHellLevelGeneratorView;
 import javafx.animation.AnimationTimer;
 
@@ -43,7 +44,7 @@ public class BossHellLevelGeneratorController extends NormalHellLevelGeneratorCo
 	
 
 	//Methods:
-	public void createGameLoop(CurrentLevelModel level) {
+	public void createGameLoop() {
 		this.bossHellLevelGeneratorModel.setGameLoop(new AnimationTimer()  {
       	     
    	        @Override
@@ -84,9 +85,10 @@ public class BossHellLevelGeneratorController extends NormalHellLevelGeneratorCo
 					 if( bossHellLevelGeneratorModel.getDeathAnimationCounter() == 120) {
 						 bossHellLevelGeneratorModel.getGameLoop().stop();
 						 if (getLuciferController().getLuciferBasicModel().isAlive()) {
-								level.setCurrentLevel(2);
-								level.unlock();
+							 CurrentLevelModel.setCurrentLevel(2);
+							 CurrentLevelModel.unlock();
 							 }
+						 SoundModel.menuMusic();
 						 bossHellLevelGeneratorView.backToMenuScene();
 					 }
 				 }

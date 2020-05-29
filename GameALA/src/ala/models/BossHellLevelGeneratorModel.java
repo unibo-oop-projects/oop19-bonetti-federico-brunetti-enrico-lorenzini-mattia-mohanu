@@ -20,8 +20,7 @@ public class BossHellLevelGeneratorModel extends NormalHellLevelGeneratorModel{
 	public BossHellLevelGeneratorModel() {
 		super();
 	    this.cerberoModel = new CerberoModel(CERBERO_SPAWN_X, CERBERO_SPAWN_Y, new FireBallModel(FIREBALL_X, FIREBALL_Y, FIREBALL_R), new FireRainModel(FIRERAIN_X, FIRERAIN_Y));
-		
-		
+	    
 	}
 
 	//Getters&Setters:

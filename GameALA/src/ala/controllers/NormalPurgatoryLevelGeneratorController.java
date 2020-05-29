@@ -5,6 +5,7 @@ import java.util.Iterator;
 import ala.models.CurrentLevelModel;
 import ala.models.LuciferModel;
 import ala.models.NormalPurgatoryLevelGeneratorModel;
+import ala.models.SoundModel;
 import ala.views.NormalPurgatoryLevelGeneratorView;
 import javafx.animation.AnimationTimer;
 
@@ -55,7 +56,7 @@ public class NormalPurgatoryLevelGeneratorController extends LevelGeneratorPatte
 	
 
 	//Methods:
-	public  void createGameLoop(CurrentLevelModel level) {
+	public  void createGameLoop() {
 		this.normalPurgatoryLevelGeneratorModel.setGameLoop(new AnimationTimer()  {
      	     
    	        @Override
@@ -92,14 +93,16 @@ public class NormalPurgatoryLevelGeneratorController extends LevelGeneratorPatte
 			 if(getLuciferController().getLuciferModel().getY()==normalPurgatoryLevelGeneratorView.getLUCIFER_LAYER().getLayoutY()+200) {
 				 normalPurgatoryLevelGeneratorModel.getGameLoop().stop();
 				 normalPurgatoryLevelGeneratorView.backToMenuScene();
-				 level.setCurrentLevel(3);
-				 level.unlock();
+				 SoundModel.menuMusic();
+				 CurrentLevelModel.setCurrentLevel(3);
+				 CurrentLevelModel.unlock();
 			 }
 			 
 			 if(!getLuciferController().getLuciferModel().isAlive()) {
 				 normalPurgatoryLevelGeneratorModel.setDeathAnimationCounter(normalPurgatoryLevelGeneratorModel.getDeathAnimationCounter() + 1);
 				 if( normalPurgatoryLevelGeneratorModel.getDeathAnimationCounter() == 120) {
 					 normalPurgatoryLevelGeneratorModel.getGameLoop().stop();
+					 SoundModel.menuMusic();
 					 normalPurgatoryLevelGeneratorView.backToMenuScene();
 				 }
 			 }

@@ -5,6 +5,7 @@ import java.util.Iterator;
 import ala.models.BossPurgatoryLevelGeneratorModel;
 import ala.models.CurrentLevelModel;
 import ala.models.LuciferModel;
+import ala.models.SoundModel;
 import ala.views.BossPurgatoryLevelGeneratorView;
 import javafx.animation.AnimationTimer;
 
@@ -33,7 +34,7 @@ public class BossPurgatoryLevelGeneratorController extends NormalPurgatoryLevelG
 		return bossPurgatoryLevelGeneratorModel;
 	}
 	
-	public void createGameLoop(CurrentLevelModel level) {
+	public void createGameLoop() {
 		this.bossPurgatoryLevelGeneratorModel.setGameLoop(new AnimationTimer()  {
       	     
    	        @Override
@@ -75,9 +76,10 @@ public class BossPurgatoryLevelGeneratorController extends NormalPurgatoryLevelG
 					 if( bossPurgatoryLevelGeneratorModel.getDeathAnimationCounter() == 120) {
 						 bossPurgatoryLevelGeneratorModel.getGameLoop().stop();
 						 if (getLuciferController().getLuciferBasicModel().isAlive()) {
-								level.setCurrentLevel(4);
-								level.unlock();
+							 CurrentLevelModel.setCurrentLevel(4);
+							 CurrentLevelModel.unlock();
 							 }
+						 SoundModel.menuMusic();
 						 bossPurgatoryLevelGeneratorView.backToMenuScene();
 					 }
 				 }

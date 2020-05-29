@@ -6,6 +6,7 @@ import ala.models.CurrentLevelModel;
 import ala.models.LuciferModel;
 import ala.models.NormalHellLevelGeneratorModel;
 import ala.models.ParadiseWalkingEnemyModel;
+import ala.models.SoundModel;
 import ala.views.NormalHellLevelGeneratorView;
 import ala.views.ParadiseWalkingEnemyView;
 import javafx.animation.AnimationTimer;
@@ -57,7 +58,7 @@ public class NormalHellLevelGeneratorController extends LevelGeneratorPatternCon
 	
 
 	//Methods:
-	public  void createGameLoop(CurrentLevelModel level) {
+	public  void createGameLoop() {
 		this.normalHellLevelGeneratorModel.setGameLoop(new AnimationTimer()  {
      	     
    	        @Override
@@ -93,15 +94,17 @@ public class NormalHellLevelGeneratorController extends LevelGeneratorPatternCon
 			 //unlock next level if Lucifer arrive at the top
 			 if(getLuciferController().getLuciferModel().getY()==normalHellLevelGeneratorView.getLUCIFER_LAYER().getLayoutY()+200) {
 				 normalHellLevelGeneratorModel.getGameLoop().stop();
+				 SoundModel.menuMusic();
 				 normalHellLevelGeneratorView.backToMenuScene();
-				 level.setCurrentLevel(1);
-				 level.unlock();
+				 CurrentLevelModel.setCurrentLevel(1);
+				 CurrentLevelModel.unlock();
 			 }
 			 
 			 if(!getLuciferController().getLuciferModel().isAlive()) {
 				 normalHellLevelGeneratorModel.setDeathAnimationCounter(normalHellLevelGeneratorModel.getDeathAnimationCounter() + 1);
 				 if( normalHellLevelGeneratorModel.getDeathAnimationCounter() == 120) {
 					 normalHellLevelGeneratorModel.getGameLoop().stop();
+					 SoundModel.menuMusic();
 					 normalHellLevelGeneratorView.backToMenuScene();
 				 }
 			 }
