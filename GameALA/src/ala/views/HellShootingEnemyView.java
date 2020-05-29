@@ -6,7 +6,7 @@ import javafx.scene.layout.Pane;
 
 public class HellShootingEnemyView extends StandardEnemyView {
 
-	private static final Image HELL_ENEMY_SHOOTING = new Image(HellShootingEnemyView.class.getResource( "/HellEnemy2.gif").toExternalForm());
+	private static final Image HELL_ENEMY_SHOOTING = new Image(HellShootingEnemyView.class.getResource( "/HellEnemy1.gif").toExternalForm());
 
 	private Pane layer;
 	
