@@ -121,7 +121,7 @@ public class NormalParadiseLevelGeneratorController extends LevelGeneratorPatter
 		// move GameObjects internally
 		for(GameObjectAliveController gameObjectAliveController: getAliveCharactersInScene()) {
 		    if(gameObjectAliveController.getDynamicGameObjectModel().getType() == 4) {
-		    	((ParadiseShootingEnemyController)gameObjectAliveController).getStandardEnemyModel().moveEnemy();
+		    	((ParadiseShootingEnemyController)gameObjectAliveController).moveEnemy();
 		    }
 		    gameObjectAliveController.getDynamicGameObjectModel().move();
 		}

@@ -6,13 +6,13 @@ import javafx.scene.layout.Pane;
 
 public class HellWalkingEnemyView extends StandardEnemyView {
 
-	private static final Image HELL_ENEMY_WALKING = new Image(HellWalkingEnemyView.class.getResource( "/HellEnemy2.gif").toExternalForm());
-	private static final Image HELL_ENEMY_ATTACK = new Image(HellWalkingEnemyView.class.getResource( "/HellEnemy2.gif").toExternalForm());
+	private static final Image HELL_ENEMY_WALKING_LEFT = new Image(HellWalkingEnemyView.class.getResource( "/HellWalkingEnemyLeft.gif").toExternalForm());
+	private static final Image HELL_ENEMY_WALKING_RIGHT = new Image(HellWalkingEnemyView.class.getResource( "/HellWalkingEnemyRight.gif").toExternalForm());
 
 	private Pane layer;
 	
 	public HellWalkingEnemyView(Pane layer, StandardEnemyModel standardEnemyModel) {
-		super(layer, HELL_ENEMY_WALKING, standardEnemyModel);
+		super(layer, HELL_ENEMY_WALKING_LEFT, standardEnemyModel);
 		this.layer = layer;
 	}
 
@@ -24,19 +24,21 @@ public class HellWalkingEnemyView extends StandardEnemyView {
 		this.layer = layer;
 	}
 
-	public static Image getHellEnemyWalking() {
-		return HELL_ENEMY_WALKING;
+	public static Image getHellEnemyWalkingLeft() {
+		return HELL_ENEMY_WALKING_LEFT;
 	}
 
-	public void hellEnemyWalking() {
-    	this.getImageView().setImage(HELL_ENEMY_WALKING);
+	public void hellEnemyWalkingLeft() {
+    	this.getImageView().setImage(HELL_ENEMY_WALKING_LEFT);
     }
 	
-	public static Image getHellEnemyAttack() {
-		return HELL_ENEMY_ATTACK;
+	public static Image getHellEnemyWalkingRight() {
+		return HELL_ENEMY_WALKING_RIGHT;
 	}
 
-	public void hellEnemyAttack() {
-    	this.getImageView().setImage(HELL_ENEMY_ATTACK);
+	public void hellEnemyWalkingRight() {
+    	this.getImageView().setImage(HELL_ENEMY_WALKING_RIGHT);
     }
+	
+	
 }
