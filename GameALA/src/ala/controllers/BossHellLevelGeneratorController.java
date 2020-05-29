@@ -1,7 +1,6 @@
 package ala.controllers;
 
 import java.util.Iterator;
-
 import ala.models.BossHellLevelGeneratorModel;
 import ala.models.CerberoModel;
 import ala.models.CurrentLevelModel;
@@ -83,7 +82,7 @@ public class BossHellLevelGeneratorController extends NormalHellLevelGeneratorCo
 					 bossHellLevelGeneratorModel.setDeathAnimationCounter(bossHellLevelGeneratorModel.getDeathAnimationCounter() + 1);
 					 if( bossHellLevelGeneratorModel.getDeathAnimationCounter() == 120) {
 						 bossHellLevelGeneratorModel.getGameLoop().stop();
-
+						 bossHellLevelGeneratorModel.getCerberoModel().getFirstHead().setHealth(0);
 						 if (getLuciferBasicController().getLuciferBasicModel().isAlive()) {
 							 CurrentLevelModel.setCurrentLevel(2);
 							 CurrentLevelModel.unlock();
@@ -94,7 +93,6 @@ public class BossHellLevelGeneratorController extends NormalHellLevelGeneratorCo
 					 }
 				 }
    	         }
-   	        
    	});
 	        
 		bossHellLevelGeneratorModel.getGameLoop().start();

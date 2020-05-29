@@ -73,6 +73,7 @@ public class BossPurgatoryLevelGeneratorController extends NormalPurgatoryLevelG
 	               
 				 if(!getCainoController().getCainoModel().isAlive() || !getLuciferBasicController().getLuciferBasicModel().isAlive()) {
 					 bossPurgatoryLevelGeneratorModel.setDeathAnimationCounter(bossPurgatoryLevelGeneratorModel.getDeathAnimationCounter() + 1);
+					 bossPurgatoryLevelGeneratorModel.getCainoModel().setHealth(0);
 					 if( bossPurgatoryLevelGeneratorModel.getDeathAnimationCounter() == 120) {
 						 bossPurgatoryLevelGeneratorModel.getGameLoop().stop();
 
