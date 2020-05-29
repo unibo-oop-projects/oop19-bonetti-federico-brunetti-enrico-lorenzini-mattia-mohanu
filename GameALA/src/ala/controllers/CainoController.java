@@ -5,19 +5,19 @@ import java.util.List;
 import ala.models.CainoModel;
 import ala.views.CainoView;
 
-public class CainoController extends GameObjectAliveController{
+public class CainoController extends GameObjectAliveController implements BossPositionController{
 	private CainoModel cainoModel;
 	private CainoView cainoView;
 	private MoonController moonController;
-	private FireBallController fireBallController;
+	private AsteroidController asteroidController;
 	
-	public CainoController(CainoModel cainoModel, CainoView cainoView, FireBallController fireBallController, List<DynamicGameObjectController> dynamicObjectsInScene) {
+	public CainoController(CainoModel cainoModel, CainoView cainoView, AsteroidController asteroidController, List<DynamicGameObjectController> dynamicObjectsInScene) {
 		super(cainoModel, cainoView.getCainoVisualEntity(), dynamicObjectsInScene);
 		this.cainoModel = cainoModel;
 		this.cainoView = cainoView;
 		
 		this.moonController = new MoonController(cainoModel.getMoonModel(), cainoView.getMoonView());
-		this.fireBallController = fireBallController;
+		this.asteroidController = asteroidController;
 	}
 
 	public MoonController getMoonController() {
@@ -32,17 +32,18 @@ public class CainoController extends GameObjectAliveController{
 		return cainoModel;
 	}
 	
-	public FireBallController getFireBallController() {
-		return fireBallController;
+	public AsteroidController getAsteroidController() {
+		return asteroidController;
 	}
 
-	public void setFireBallController(FireBallController fireBallController) {
-		this.fireBallController = fireBallController;
+	public void setFireBallController(AsteroidController asteroidController) {
+		this.asteroidController = asteroidController;
 	}
 
+	@Override
 	public void checkPosition() {
     	this.checkCainoPosition();
-    	this.checkFireBall();
+    	this.checkAsteroid();
     }
 
 	private void checkCainoPosition() {
@@ -59,9 +60,9 @@ public class CainoController extends GameObjectAliveController{
 		}
 	}
 
-	private void checkFireBall() {
-	    	this.cainoModel.getFireBallModel().setX(this.cainoView.getFireBallView().getLayer().translateXProperty().getValue());
-		   	this.cainoModel.getFireBallModel().setY(-200 + this.cainoView.getFireBallView().getLayer().translateYProperty().getValue());
-		    this.cainoModel.getFireBallModel().manualHitBoxMovement(this.getCainoModel().getFireBallModel().getX() + 70, this.getCainoModel().getFireBallModel().getX() + 78, this.getCainoModel().getFireBallModel().getY(), this.getCainoModel().getFireBallModel().getY() + 128);
+	private void checkAsteroid() {
+	    	this.cainoModel.getAsteroidModel().setX(this.cainoView.getAsteroidView().getLayer().translateXProperty().getValue());
+		   	this.cainoModel.getAsteroidModel().setY(-200 + this.cainoView.getAsteroidView().getLayer().translateYProperty().getValue());
+		    this.cainoModel.getAsteroidModel().manualHitBoxMovement(this.getCainoModel().getAsteroidModel().getX(), this.getCainoModel().getAsteroidModel().getX() + 64, this.getCainoModel().getAsteroidModel().getY(), this.getCainoModel().getAsteroidModel().getY() + 64);
 	}
 }

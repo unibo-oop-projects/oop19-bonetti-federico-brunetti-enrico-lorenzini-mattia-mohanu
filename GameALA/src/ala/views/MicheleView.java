@@ -20,7 +20,7 @@ public class MicheleView implements Boss{
 
 	private MicheleVisualEntity michele;
 	private BossHealthView micheleHealthBar;
-	private FireBallView fireBallView;
+	private LightBallView lightBallView;
 
 	private Pane micheleLayer;
 	private Thread thread;
@@ -34,11 +34,11 @@ public class MicheleView implements Boss{
     private Path pathSword;
     private boolean fireAttacksRunning;
 
-	public MicheleView(Pane micheleLayer, MicheleModel micheleModel, FireBallView fireBallView, BossHealthView micheleHealthBar) {
+	public MicheleView(Pane micheleLayer, MicheleModel micheleModel, LightBallView lightBallView, BossHealthView micheleHealthBar) {
 		this.micheleModel = micheleModel;
 		this.michele = new MicheleVisualEntity(micheleLayer, imgMicheleCalmPose, micheleModel);
 		
-		this.fireBallView = fireBallView;
+		this.lightBallView = lightBallView;
 		
 		this.micheleLayer = micheleLayer;
 		
@@ -58,13 +58,13 @@ public class MicheleView implements Boss{
 
 	public void micheleFire() {
 		michele.getImageView().setImage(imgMicheleFireAttack);
-		fireBall();
+		LightBall();
 	}
-	
+
 	public void micheleCalmPose() {
 		michele.getImageView().setImage(imgMicheleCalmPose);
 	}
-	
+
 	@Override
 	public void run() {
        	thread = new Thread() {
@@ -235,8 +235,8 @@ public class MicheleView implements Boss{
 	   	path2.getElements().clear();
 	}
 	
-	public void fireBall() {
-		transition.setNode(fireBallView.getLayer());
+	public void LightBall() {
+		transition.setNode(lightBallView.getLayer());
 	   	transition.setDuration(Duration.millis(1000));
 		
 		transition.setFromY(300);
@@ -358,7 +358,7 @@ public class MicheleView implements Boss{
 		this.fireAttacksRunning = fireAttackRunning;
 	}
 
-	public FireBallView getFireBallView() {
-		return this.fireBallView;
+	public LightBallView getLightBallView() {
+		return this.lightBallView;
 	}
 }

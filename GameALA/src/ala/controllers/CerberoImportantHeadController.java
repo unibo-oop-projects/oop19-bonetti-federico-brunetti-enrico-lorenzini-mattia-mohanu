@@ -26,5 +26,4 @@ public class CerberoImportantHeadController extends GameObjectAliveController{
 	public CerberoBodyPartView getImportantHeadView() {
 		return importantHeadView;
 	}
-	
 }

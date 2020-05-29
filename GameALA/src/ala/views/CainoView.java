@@ -13,12 +13,12 @@ import javafx.scene.shape.Path;
 import javafx.util.Duration;
 
 public class CainoView implements Boss {
-	private final static Image imgCainoCalmPoseLeft = new Image(MicheleView.class.getResource("/CainoLeft.gif").toExternalForm()); 
-	private final static Image imgCainoAttackLeft = new Image(MicheleView.class.getResource("/cainoAttackLeft.gif").toExternalForm());
-	private final static Image imgCainoKnockBackLeft = new Image(MicheleView.class.getResource("/knockbackCainoLeft.gif").toExternalForm());
-	private final static Image imgCainoCalmPoseRight = new Image(MicheleView.class.getResource("/CainoRight.gif").toExternalForm());
-	private final static Image imgCainoAttackRight = new Image(MicheleView.class.getResource("/cainoAttackRight.gif").toExternalForm());
-	private final static Image imgCainoKnockBackRight = new Image(MicheleView.class.getResource("/knockbackCainoRight.gif").toExternalForm());
+	private final static Image imgCainoCalmPoseLeft = new Image(CainoView.class.getResource("/CainoLeft.gif").toExternalForm()); 
+	private final static Image imgCainoAttackLeft = new Image(CainoView.class.getResource("/cainoAttackLeft.gif").toExternalForm());
+	private final static Image imgCainoKnockBackLeft = new Image(CainoView.class.getResource("/knockbackCainoLeft.gif").toExternalForm());
+	private final static Image imgCainoCalmPoseRight = new Image(CainoView.class.getResource("/CainoRight.gif").toExternalForm());
+	private final static Image imgCainoAttackRight = new Image(CainoView.class.getResource("/cainoAttackRight.gif").toExternalForm());
+	private final static Image imgCainoKnockBackRight = new Image(CainoView.class.getResource("/knockbackCainoRight.gif").toExternalForm());
 	
 	private Thread thread;
 	private Thread asteroidsThread;
@@ -42,15 +42,15 @@ public class CainoView implements Boss {
 	private CainoModel cainoModel;
 	private LuciferModel luciferModel;
 	private BossHealthView cainoHealthView;
-	private FireBallView fireBallView;
+	private AsteroidView asteroidView;
 	
-	public CainoView(Pane cainoLayer, CainoModel cainoModel, LuciferModel luciferModel, MoonView moonView, FireBallView fireBallView, BossHealthView cainoHealthBar) {
+	public CainoView(Pane cainoLayer, CainoModel cainoModel, LuciferModel luciferModel, MoonView moonView, AsteroidView asteroidView, BossHealthView cainoHealthBar) {
 		this.caino = new CainoVisualEntity(cainoLayer, imgCainoCalmPoseLeft, cainoModel);
 		this.cainoLayer = cainoLayer;
 		this.cainoModel = cainoModel;
 		this.cainoHealthView = cainoHealthBar;
 		this.luciferModel = luciferModel;
-		this.fireBallView = fireBallView;
+		this.asteroidView = asteroidView;
 		this.cubicCurve = new CubicCurve();
 		this.cubicCurveDeath = new CubicCurve();
 
@@ -196,7 +196,7 @@ public class CainoView implements Boss {
 	    this.cubicCurve.setControlX2(800);
 	    this.cubicCurve.setControlY2(600);
 	    this.cubicCurve.setEndX(600);
-	    this.cubicCurve.setEndY(800);
+	    this.cubicCurve.setEndY(770);
 
 	   	pathTransition.setPath(cubicCurve);	    	
 	   	pathTransition.play();
@@ -208,8 +208,8 @@ public class CainoView implements Boss {
 	   	pathTransitionAttack.setAutoReverse(false);
 	   	pathTransitionAttack.setCycleCount(1);
 	   	
-   		path1.getElements().add(new MoveTo(cainoModel.getX() - 300, 800));
-	   	path1.getElements().add(new LineTo(luciferModel.getX() - 200, 800));
+   		path1.getElements().add(new MoveTo(cainoModel.getX() - 300, 770));
+	   	path1.getElements().add(new LineTo(luciferModel.getX() - 200, 770));
 	   	
 	   	pathTransitionAttack.setPath(path1);	    	
 	   	pathTransitionAttack.play();
@@ -222,8 +222,8 @@ public class CainoView implements Boss {
 	   	pathTransitionToMoon.setAutoReverse(false);
 	   	pathTransitionToMoon.setCycleCount(1);
 	   	
-   		path2.getElements().add(new MoveTo(cainoModel.getX() - 300, 800));
-	   	path2.getElements().add(new LineTo(370, 800));
+   		path2.getElements().add(new MoveTo(cainoModel.getX() - 300, 770));
+	   	path2.getElements().add(new LineTo(370, 770));
 	   	path2.getElements().add(new LineTo(370, 200));
 	   	
 	   	pathTransitionAttack.setPath(path2);	    	
@@ -248,12 +248,11 @@ public class CainoView implements Boss {
 	}
 	
 	public void moonAttack() {
-		transition.setNode(fireBallView.getLayer());
+		transition.setNode(asteroidView.getLayer());
 	   	transition.setDuration(Duration.millis(1000));
-		
 		transition.setFromY(200);
 		transition.setFromX(luciferModel.getX());
-		transition.setToY(800);
+		transition.setToY(770);
 		transition.setToX(luciferModel.getX());
 		transition.play();
 	}
@@ -265,7 +264,7 @@ public class CainoView implements Boss {
 	   	pathTransitionDeath.setCycleCount(1);
 	    
 	    this.cubicCurveDeath.setStartX(this.cainoModel.getX() - 300);
-	    this.cubicCurveDeath.setStartY(800);
+	    this.cubicCurveDeath.setStartY(770);
 	    this.cubicCurveDeath.setControlX1(750);
 	    this.cubicCurveDeath.setControlY1(650);
 	    this.cubicCurveDeath.setControlX2(650);
@@ -275,7 +274,6 @@ public class CainoView implements Boss {
 
 	   	pathTransitionDeath.setPath(cubicCurveDeath);	    	
 	   	pathTransitionDeath.play();
-		System.out.println("canino");
 
 	}
 	
@@ -300,7 +298,7 @@ public class CainoView implements Boss {
 		pathTransitionToMoon.stop();
 		transition.stop();
 		pathTransitionDeath.stop();
-		fireBallView.getImageView().setVisible(false);
+		asteroidView.getImageView().setVisible(false);		
 	}
 	
 	public CainoVisualEntity getCainoVisualEntity() {
@@ -391,12 +389,12 @@ public class CainoView implements Boss {
 		this.cainoHealthView = cainoHealthView;
 	}
 
-	public FireBallView getFireBallView() {
-		return fireBallView;
+	public AsteroidView getAsteroidView() {
+		return asteroidView;
 	}
 
-	public void setFireBallView(FireBallView fireBallView) {
-		this.fireBallView = fireBallView;
+	public void setAsteroidView(AsteroidView asteroidView) {
+		this.asteroidView = asteroidView;
 	}
 	
 }

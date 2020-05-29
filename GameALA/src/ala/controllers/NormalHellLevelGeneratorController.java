@@ -5,10 +5,8 @@ import java.util.Iterator;
 import ala.models.CurrentLevelModel;
 import ala.models.LuciferModel;
 import ala.models.NormalHellLevelGeneratorModel;
-import ala.models.ParadiseWalkingEnemyModel;
 import ala.models.SoundModel;
 import ala.views.NormalHellLevelGeneratorView;
-import ala.views.ParadiseWalkingEnemyView;
 import javafx.animation.AnimationTimer;
 
 public class NormalHellLevelGeneratorController extends LevelGeneratorPatternController{
@@ -16,49 +14,26 @@ public class NormalHellLevelGeneratorController extends LevelGeneratorPatternCon
 	NormalHellLevelGeneratorModel normalHellLevelGeneratorModel;
 	NormalHellLevelGeneratorView normalHellLevelGeneratorView;
 	
-    //Lucifer entity variable:
-  	private LuciferController luciferController;
-
-    /*Enemies, static objects and platforms variables:
-    To implements by Andrei for the spawn.
-   */
-  	private ParadiseShootingEnemyController shootingEnemyController;
-
     public NormalHellLevelGeneratorController(NormalHellLevelGeneratorModel normalHellLevelGeneratorModel, NormalHellLevelGeneratorView normalHellLevelGeneratorView) {
-    	super();
+    	super(normalHellLevelGeneratorModel, normalHellLevelGeneratorView);
+    	
     	this.normalHellLevelGeneratorModel = normalHellLevelGeneratorModel;
     	this.normalHellLevelGeneratorView = normalHellLevelGeneratorView;
-    	
-    	//Set Up lucifer controller variables:
-    	this.luciferController = new LuciferController(normalHellLevelGeneratorModel.getLuciferModel(), normalHellLevelGeneratorView.getLuciferView(), getDynamicObjectsInScene());
-    	
-    	//Set Up enemy controller variables: this is just for testing the final way should be automatized.
-        //getAliveCharactersInScene().add(new ShootingEnemyController((ShootingEnemyModel)normalHellLevelGeneratorModel.getStandardEnemyModels().get(0), (ParadiseShootingEnemyView)normalHellLevelGeneratorView.getStandardEnemyViews().get(0), getDynamicObjectsInScene()));
-        getAliveCharactersInScene().add(new ParadiseWalkingEnemyController((ParadiseWalkingEnemyModel)normalHellLevelGeneratorModel.getStandardEnemyModels().get(0), (ParadiseWalkingEnemyView)normalHellLevelGeneratorView.getStandardEnemyViews().get(0), getDynamicObjectsInScene()));
-
     }
     
     //Getters&Setters:
-	public LuciferController getLuciferController() {
-		return luciferController;
+	public NormalHellLevelGeneratorModel getNormalHellLevelGeneratorModel() {
+		return normalHellLevelGeneratorModel;
 	}
 
-	public void setLuciferController(LuciferController luciferController) {
-		this.luciferController = luciferController;
-	}
-	
-	public ParadiseShootingEnemyController getShootingEnemyController() {
-		return shootingEnemyController;
+	public NormalHellLevelGeneratorView getNormalHellLevelGeneratorView() {
+		return normalHellLevelGeneratorView;
 	}
 
-	public void setShootingEnemyController(ParadiseShootingEnemyController shootingEnemyController) {
-		this.shootingEnemyController = shootingEnemyController;
-	}
-
-	
-
+    
 	//Methods:
 	public  void createGameLoop() {
+
 		this.normalHellLevelGeneratorModel.setGameLoop(new AnimationTimer()  {
      	     
    	        @Override
@@ -69,12 +44,12 @@ public class NormalHellLevelGeneratorController extends LevelGeneratorPatternCon
 		    //Updates lucifer and Cerbero internal and on screen position and variables:
 		    // get keyboard input for: horizontal and jump movements
 		    
-        	getLuciferController().moveLucifer( normalHellLevelGeneratorView.getInputManager().isMovingLeft(), normalHellLevelGeneratorView.getInputManager().isMovingRight(), normalHellLevelGeneratorView.getInputManager().isJumping());
-        	getLuciferController().getLuciferModel().jumpManager();
-        	getLuciferController().luciferAttack(getDynamicObjectsInScene(), normalHellLevelGeneratorView.getInputManager().isUsingMeleeAttack(), normalHellLevelGeneratorView.getInputManager().isUsingRangedAttack(), normalHellLevelGeneratorView.getInputManager().isUsingFinalAttack());
-        	getLuciferController().updateLuciferData();
-        	getLuciferController().getDynamicGameObjectModel().move();
-	        getLuciferController().getDynamicGameObjectView().updateUI();
+        	((LuciferController)getLuciferBasicController()).moveLucifer( normalHellLevelGeneratorView.getInputManager().isMovingLeft(), normalHellLevelGeneratorView.getInputManager().isMovingRight(), normalHellLevelGeneratorView.getInputManager().isJumping());
+        	((LuciferController)getLuciferBasicController()).getLuciferModel().jumpManager();
+        	((LuciferController)getLuciferBasicController()).luciferAttack(getDynamicObjectsInScene(), normalHellLevelGeneratorView.getInputManager().isUsingMeleeAttack(), normalHellLevelGeneratorView.getInputManager().isUsingRangedAttack(), normalHellLevelGeneratorView.getInputManager().isUsingFinalAttack());
+        	((LuciferController)getLuciferBasicController()).updateLuciferData();
+        	((LuciferController)getLuciferBasicController()).getDynamicGameObjectModel().move();
+        	((LuciferController)getLuciferBasicController()).getDynamicGameObjectView().updateUI();
 	        
 	        //Enemy fire test
 	        enemiesAttack();
@@ -92,15 +67,17 @@ public class NormalHellLevelGeneratorController extends LevelGeneratorPatternCon
 			 normalHellLevelGeneratorView.getDebugLabel().setText("FPS: " + normalHellLevelGeneratorModel.getDebugInformations().getFpsCurrent());//Number of sprites current on the screen and the overall fps of the game. 
                
 			 //unlock next level if Lucifer arrive at the top
-			 if(getLuciferController().getLuciferModel().getY()==normalHellLevelGeneratorView.getLUCIFER_LAYER().getLayoutY()+200) {
+
+			 if(getLuciferBasicController().getLuciferBasicModel().getY()==normalHellLevelGeneratorView.getLUCIFER_LAYER().getLayoutY()+200) {
 				 normalHellLevelGeneratorModel.getGameLoop().stop();
 				 SoundModel.menuMusic();
 				 normalHellLevelGeneratorView.backToMenuScene();
 				 CurrentLevelModel.setCurrentLevel(1);
 				 CurrentLevelModel.unlock();
+
 			 }
 			 
-			 if(!getLuciferController().getLuciferModel().isAlive()) {
+			 if(!((LuciferController)getLuciferBasicController()).getLuciferModel().isAlive()) {
 				 normalHellLevelGeneratorModel.setDeathAnimationCounter(normalHellLevelGeneratorModel.getDeathAnimationCounter() + 1);
 				 if( normalHellLevelGeneratorModel.getDeathAnimationCounter() == 120) {
 					 normalHellLevelGeneratorModel.getGameLoop().stop();
@@ -117,25 +94,31 @@ public class NormalHellLevelGeneratorController extends LevelGeneratorPatternCon
 	
 	//The following methods are used in the CreateGameLoop method.
 	public void moveObjectsInScene() {
-        // move GameObjects internally
+        // move attacks GameObjects internally
 		for(DynamicGameObjectController dynamicGameObjectController: getDynamicObjectsInScene()) {
 		    dynamicGameObjectController.getDynamicGameObjectModel().move();
 		}
 
 		// move GameObjects on screen
 		for(DynamicGameObjectController dynamicGameObjectController: getDynamicObjectsInScene() ) {
-			if(dynamicGameObjectController.getDynamicGameObjectModel().getType() != "CerberoFireBall") {
+			if(dynamicGameObjectController.getDynamicGameObjectModel().getType() != 8) {
 				dynamicGameObjectController.getDynamicGameObjectView().getImageView().relocate( dynamicGameObjectController.getGameObjectModel().getX(), dynamicGameObjectController.getGameObjectModel().getY());
 			}
 		}
         
 		// move GameObjects internally
 		for(GameObjectAliveController gameObjectAliveController: getAliveCharactersInScene()) {
-		    if(gameObjectAliveController.getDynamicGameObjectModel().getType() == "Shooting Angel") {
-		    	((ParadiseShootingEnemyController)gameObjectAliveController).getStandardEnemyModel().moveEnemy();
+		    if(gameObjectAliveController.getDynamicGameObjectModel().getType() == 4) {
+		    	((HellShootingEnemyController)gameObjectAliveController).getStandardEnemyModel().moveEnemy();
 		    }
-		    if(gameObjectAliveController.getDynamicGameObjectModel().getType() == "Walking Angel") {
-		    	((ParadiseWalkingEnemyController)gameObjectAliveController).getStandardEnemyModel().moveEnemy();
+		    if(gameObjectAliveController.getDynamicGameObjectModel().getType() == 3) {
+		    	((HellWalkingEnemyController)gameObjectAliveController).getStandardEnemyModel().moveEnemy();
+		    }
+		    if(gameObjectAliveController.getDynamicGameObjectModel().getType() == 6) {
+		    	((HellShootingMiniBossController)gameObjectAliveController).getStandardEnemyModel().moveEnemy();
+		    }
+		    if(gameObjectAliveController.getDynamicGameObjectModel().getType() == 5) {
+		    	((HellWalkingMiniBossController)gameObjectAliveController).getStandardEnemyModel().moveEnemy();
 		    }
 		    gameObjectAliveController.getDynamicGameObjectModel().move();
 		}
@@ -148,11 +131,17 @@ public class NormalHellLevelGeneratorController extends LevelGeneratorPatternCon
 	
 	public void enemiesAttack() {
 		for(GameObjectAliveController gameObjectAliveController: getAliveCharactersInScene()) {
-		    if(gameObjectAliveController.getDynamicGameObjectModel().getType() == "Shooting Angel") {
-		    	((ParadiseShootingEnemyController)gameObjectAliveController).fire();
+		    if(gameObjectAliveController.getDynamicGameObjectModel().getType() == 4) {
+		    	((HellShootingEnemyController)gameObjectAliveController).fire(getLuciferBasicController().getLuciferBasicModel().getX(), getLuciferBasicController().getLuciferBasicModel().getY() );
 		    }
-		    if(gameObjectAliveController.getDynamicGameObjectModel().getType() == "Walking Angel") {
-		    	((ParadiseWalkingEnemyController)gameObjectAliveController).walkingEnemyAttack();
+		    if(gameObjectAliveController.getDynamicGameObjectModel().getType() == 3) {
+		    	((HellWalkingEnemyController)gameObjectAliveController).walkingEnemyAttack();
+		    }
+		    if(gameObjectAliveController.getDynamicGameObjectModel().getType() == 6) {
+		    	((HellShootingMiniBossController)gameObjectAliveController).fire(getLuciferBasicController().getLuciferBasicModel().getX(), getLuciferBasicController().getLuciferBasicModel().getY() );
+		    }
+		    if(gameObjectAliveController.getDynamicGameObjectModel().getType() == 5) {
+		    	((HellWalkingMiniBossController)gameObjectAliveController).walkingEnemyAttack();
 		    }
 		}
 	}
@@ -164,25 +153,25 @@ public class NormalHellLevelGeneratorController extends LevelGeneratorPatternCon
 			 DynamicGameObjectController dynamicGameObjectController = iterOnDynamicObjects.next();
 
 			 // check lower screen bounds
-			 if( dynamicGameObjectController.getGameObjectModel().getY() > this.normalHellLevelGeneratorView.getGameLevelScene().getHeight() && dynamicGameObjectController.getDynamicGameObjectModel().getType() != "CerberoFireBall") {
+			 if( dynamicGameObjectController.getGameObjectModel().getY() > this.normalHellLevelGeneratorView.getGameLevelScene().getHeight() && dynamicGameObjectController.getDynamicGameObjectModel().getType() != 8) {
 				 dynamicGameObjectController.getGameObjectView().removeFromLayer();
 				 iterOnDynamicObjects.remove();
 			 }
 			 
 			 // check upper screen bounds
-			 if( (dynamicGameObjectController.getGameObjectModel().getY() + dynamicGameObjectController.getGameObjectView().getImageView().getImage().getHeight()) < 0  && dynamicGameObjectController.getDynamicGameObjectModel().getType() != "CerberoFireBall") {
+			 if( (dynamicGameObjectController.getGameObjectModel().getY() + dynamicGameObjectController.getGameObjectView().getImageView().getImage().getHeight()) < 0  && dynamicGameObjectController.getDynamicGameObjectModel().getType() != 8) {
 				 dynamicGameObjectController.getGameObjectView().removeFromLayer();
 				 iterOnDynamicObjects.remove();
 			 }
 			 
 			 // check right screen bounds
-			 if( dynamicGameObjectController.getGameObjectModel().getX() > this.normalHellLevelGeneratorView.getGameLevelScene().getWidth() && dynamicGameObjectController.getDynamicGameObjectModel().getType() != "CerberoFireBall") {
+			 if( dynamicGameObjectController.getGameObjectModel().getX() > this.normalHellLevelGeneratorView.getGameLevelScene().getWidth() && dynamicGameObjectController.getDynamicGameObjectModel().getType() != 8) {
 				 dynamicGameObjectController.getGameObjectView().removeFromLayer();
 				 iterOnDynamicObjects.remove();
 			 }
 
 			 // check left screen bounds
-			 if( (dynamicGameObjectController.getGameObjectModel().getX() + dynamicGameObjectController.getGameObjectView().getImageView().getImage().getWidth()) < 0 && dynamicGameObjectController.getDynamicGameObjectModel().getType() != "CerberoFireBall") {
+			 if( (dynamicGameObjectController.getGameObjectModel().getX() + dynamicGameObjectController.getGameObjectView().getImageView().getImage().getWidth()) < 0 && dynamicGameObjectController.getDynamicGameObjectModel().getType() != 8) {
 				 dynamicGameObjectController.getGameObjectView().removeFromLayer();
 				 iterOnDynamicObjects.remove();
 			 }
@@ -227,12 +216,11 @@ public class NormalHellLevelGeneratorController extends LevelGeneratorPatternCon
 				       while( iterOnAliveHittedObjects.hasNext()) {
 					    //Search for collisions with static objects in scene.
 				    	     GameObjectAliveController aliveCharacterHitted = iterOnAliveHittedObjects.next();
-						     if( luciferController.getGameObjectModel().getHitBox().checkCollision(aliveCharacterHitted.getGameObjectModel().getHitBox()) && aliveCharacterHitted.getGameObjectAliveModel().isAlive()) { 
-						    	 System.out.println(aliveCharacterHitted.getGameObjectModel().getType() + "Is Hit by " + luciferController.getGameObjectModel().getType());
-							     if(aliveCharacterHitted.getGameObjectAliveModel().getType() == "Walking Angel") {
+						     if( ((LuciferController)getLuciferBasicController()).getGameObjectModel().getHitBox().checkCollision(aliveCharacterHitted.getGameObjectModel().getHitBox()) && aliveCharacterHitted.getGameObjectAliveModel().isAlive()) { 
+							     if(aliveCharacterHitted.getGameObjectAliveModel().getType() == 3) {
 							    	 ((ParadiseWalkingEnemyController)aliveCharacterHitted).setAttack(true);
 							     }
-						    	 luciferController.gettingDamaged(aliveCharacterHitted.getGameObjectModel().getDamageOnContact());
+							     ((LuciferController)getLuciferBasicController()).gettingDamaged(aliveCharacterHitted.getGameObjectModel().getDamageOnContact());
 						     }
 						    	 
 					   }
@@ -242,10 +230,10 @@ public class NormalHellLevelGeneratorController extends LevelGeneratorPatternCon
 					   Iterator<DynamicGameObjectController> iterOnDynamicObjects = getDynamicObjectsInScene().iterator();
 					   while(iterOnDynamicObjects.hasNext()) {
 						    DynamicGameObjectController dynamicObjectHitted = iterOnDynamicObjects.next();
-					    	if( luciferController.getGameObjectModel().getHitBox().checkCollision(dynamicObjectHitted.getGameObjectModel().getHitBox()) && luciferController.getGameObjectView().getLayer() != dynamicObjectHitted.getGameObjectView().getLayer()){
-							    	 System.out.println(dynamicObjectHitted.getGameObjectModel().getType() + "Is Hit by " + luciferController.getGameObjectModel().getType());
+					    	if( ((LuciferController)getLuciferBasicController()).getGameObjectModel().getHitBox().checkCollision(dynamicObjectHitted.getGameObjectModel().getHitBox()) && ((LuciferController)getLuciferBasicController()).getGameObjectView().getLayer() != dynamicObjectHitted.getGameObjectView().getLayer()){
+							    	 System.out.println(dynamicObjectHitted.getGameObjectModel().getType() + "Is Hit by " + ((LuciferController)getLuciferBasicController()).getGameObjectModel().getType());
 							    	 //The alive object get damage
-							    	 luciferController.gettingDamaged(dynamicObjectHitted.getGameObjectModel().getDamageOnContact());
+							    	 ((LuciferController)getLuciferBasicController()).gettingDamaged(dynamicObjectHitted.getGameObjectModel().getDamageOnContact());
 							    	 //The dynamic object is deleted
 								     iterOnDynamicObjects.remove();
 								     dynamicObjectHitted.getGameObjectView().removeFromLayer();
@@ -259,13 +247,13 @@ public class NormalHellLevelGeneratorController extends LevelGeneratorPatternCon
 					    Iterator<GameObjectController> iterOnStaticObjects = getStaticObjectsInScene().iterator();
 					    while(iterOnStaticObjects.hasNext()) {
 					    	 GameObjectController staticObjectHitted = iterOnDynamicObjects.next();
-						     if( luciferController.getGameObjectModel().getHitBox().checkCollision(staticObjectHitted.getGameObjectModel().getHitBox())) { 
-						    	 System.out.println(staticObjectHitted.getGameObjectModel().getType() + "Is Hit by " + luciferController.getGameObjectModel().getType());
-						    	 if(staticObjectHitted.getGameObjectModel().getType() == "Platform")//FireBall will be ATTACK for including also other attacks ex. arrow of angels ecc...
+						     if( ((LuciferController)getLuciferBasicController()).getGameObjectModel().getHitBox().checkCollision(staticObjectHitted.getGameObjectModel().getHitBox())) { 
+						    	 System.out.println(staticObjectHitted.getGameObjectModel().getType() + "Is Hit by " + ((LuciferController)getLuciferBasicController()).getGameObjectModel().getType());
+						    	 if(staticObjectHitted.getGameObjectModel().getType() == 1)//FireBall will be ATTACK for including also other attacks ex. arrow of angels ecc...
 							    	{
 						    		 	//block lucifer Y if he is on a new platform.
-										if(this.luciferController.getGameObjectModel().getY() <= staticObjectHitted.getGameObjectModel().getY() - LuciferModel.getLuciferHeight()) {
-							    			 this.luciferController.getLuciferModel().setY(staticObjectHitted.getGameObjectModel().getY() - LuciferModel.getLuciferHeight());
+										if(((LuciferController)getLuciferBasicController()).getGameObjectModel().getY() <= staticObjectHitted.getGameObjectModel().getY() - LuciferModel.getLuciferHeight()) {
+							    			 ((LuciferController)getLuciferBasicController()).getLuciferModel().setY(staticObjectHitted.getGameObjectModel().getY() - LuciferModel.getLuciferHeight());
 							    		 }
 							    	}
 						     }
@@ -286,8 +274,6 @@ public class NormalHellLevelGeneratorController extends LevelGeneratorPatternCon
 			    //Search for collisions with static objects in scene.
 		    	     GameObjectAliveController aliveCharacterHitted = iterOnAliveHittedObjects.next();
 				     if( aliveCharacterInScene.getGameObjectModel().getHitBox().checkCollision(aliveCharacterHitted.getGameObjectModel().getHitBox()) && aliveCharacterHitted != aliveCharacterInScene && aliveCharacterInScene.getGameObjectView().getLayer() != aliveCharacterHitted.getGameObjectView().getLayer() && aliveCharacterHitted.getGameObjectAliveModel().isAlive()) { 
-				    	 System.out.println(aliveCharacterHitted.getGameObjectModel().getType() + "Is Hit by " + aliveCharacterInScene.getGameObjectModel().getType());
-					    
 				    	 aliveCharacterInScene.gettingDamaged(aliveCharacterHitted.getGameObjectModel().getDamageOnContact());
 				     }
 				    	 
@@ -299,19 +285,12 @@ public class NormalHellLevelGeneratorController extends LevelGeneratorPatternCon
 			   while(iterOnDynamicObjects.hasNext()) {
 				    DynamicGameObjectController dynamicObjectHitted = iterOnDynamicObjects.next();
 			    	if( aliveCharacterInScene.getGameObjectModel().getHitBox().checkCollision(dynamicObjectHitted.getGameObjectModel().getHitBox()) && aliveCharacterInScene.getGameObjectView().getLayer() != dynamicObjectHitted.getGameObjectView().getLayer()){
-					    	 System.out.println(dynamicObjectHitted.getGameObjectModel().getType() + "Is Hit by " + aliveCharacterInScene.getGameObjectModel().getType());
-					    	 if(dynamicObjectHitted.getGameObjectModel().getType() == "FireBall")//FireBall will be ATTACK for including also other attacks ex. arrow of angels ecc...
-						    	{
-					    		 	 //The alive object get damage
-					    		     aliveCharacterInScene.gettingDamaged(dynamicObjectHitted.getGameObjectModel().getDamageOnContact());
-					    		     //The dynamic object is deleted
-						    		 iterOnDynamicObjects.remove();
-						    		 dynamicObjectHitted.getGameObjectView().removeFromLayer();
-						    	}
-					    	
+					    	 //the alive object get damage
+					    	 aliveCharacterInScene.gettingDamaged(dynamicObjectHitted.getGameObjectModel().getDamageOnContact());
+					    	 //The dynamic object is deleted
+						     iterOnDynamicObjects.remove();
+						     dynamicObjectHitted.getGameObjectView().removeFromLayer();
 					 }
-					    	 
-					     
 			    }
 			    
 			    //Search for collisions with static objects in scene.
@@ -319,8 +298,7 @@ public class NormalHellLevelGeneratorController extends LevelGeneratorPatternCon
 			    while(iterOnStaticObjects.hasNext()) {
 			    	 GameObjectController staticObjectHitted = iterOnDynamicObjects.next();
 				     if( aliveCharacterInScene.getGameObjectModel().getHitBox().checkCollision(staticObjectHitted.getGameObjectModel().getHitBox())) { 
-				    	 System.out.println(staticObjectHitted.getGameObjectModel().getType() + "Is Hit by " + aliveCharacterInScene.getGameObjectModel().getType());
-				    	 if(staticObjectHitted.getGameObjectModel().getType() == "Platform")//FireBall will be ATTACK for including also other attacks ex. arrow of angels ecc...
+				    	 if(staticObjectHitted.getGameObjectModel().getType() == 8)//FireBall will be ATTACK for including also other attacks ex. arrow of angels ecc...
 					    	{
 				    		 	//block lucifer Y if he is on a new platform.
 								if(aliveCharacterInScene.getGameObjectModel().getY() <= staticObjectHitted.getGameObjectModel().getY() - LuciferModel.getLuciferHeight()) {

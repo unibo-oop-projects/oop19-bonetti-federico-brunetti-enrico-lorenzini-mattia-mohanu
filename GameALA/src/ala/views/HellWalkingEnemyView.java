@@ -6,8 +6,8 @@ import javafx.scene.layout.Pane;
 
 public class HellWalkingEnemyView extends StandardEnemyView {
 
-	private static final Image HELL_ENEMY_WALKING = new Image(HellWalkingEnemyView.class.getResource( "/HellEnemy1.gif").toExternalForm());
-	private static final Image HELL_ENEMY_ATTACK = new Image(HellWalkingEnemyView.class.getResource( "/HellEnemy1.gif").toExternalForm());
+	private static final Image HELL_ENEMY_WALKING = new Image(HellWalkingEnemyView.class.getResource( "/HellEnemy2.gif").toExternalForm());
+	private static final Image HELL_ENEMY_ATTACK = new Image(HellWalkingEnemyView.class.getResource( "/HellEnemy2.gif").toExternalForm());
 
 	private Pane layer;
 	

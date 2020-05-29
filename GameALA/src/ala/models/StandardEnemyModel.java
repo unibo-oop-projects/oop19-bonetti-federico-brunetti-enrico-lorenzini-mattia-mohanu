@@ -13,7 +13,7 @@ public class StandardEnemyModel extends GameObjectAliveModel{
 	private boolean hitting;
 	private double dx;
 	
-	public StandardEnemyModel(double x, double y, double r, double dx, double dy, double dr, String type, double health, double damageOnContact) {
+	public StandardEnemyModel(double x, double y, double r, double dx, double dy, double dr, int type, double health, double damageOnContact) {
 		super(x, y, r, type, WIDTH, HEIGHT, dx, dy, dr, health, damageOnContact);
 		this.deathAnimationCounter = STANDARD_DEATH_ANIMATION_COUNTER_VALUE;
 		this.currentPosition = 0;

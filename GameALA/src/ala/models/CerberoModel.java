@@ -2,6 +2,8 @@ package ala.models;
 
 public class CerberoModel {
 	//Attributes:
+	private final static int CERBERO_TYPE = 8;
+	
 	private CerberoImportantHeadModel firstHead;
 	private CerberoOtherHeadModel secondHead;
 	private CerberoOtherHeadModel thirdHead;
@@ -53,4 +55,11 @@ public class CerberoModel {
 	public void setFireRainModel(FireRainModel fireRainModel) {
 		this.fireRainModel = fireRainModel;
 	}
+
+	public static int getCerberoType() {
+		return CERBERO_TYPE;
+	}
+	
+	
+	
 }

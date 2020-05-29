@@ -27,7 +27,13 @@ import javafx.stage.Stage;
 import ala.controllers.BossHellLevelGeneratorController;
 import ala.controllers.BossParadiseLevelGeneratorController;
 import ala.controllers.BossPurgatoryLevelGeneratorController;
+import ala.controllers.NormalHellLevelGeneratorController;
+import ala.controllers.NormalParadiseLevelGeneratorController;
+import ala.controllers.NormalPurgatoryLevelGeneratorController;
 import ala.models.CurrentLevelModel;
+import ala.models.NormalHellLevelGeneratorModel;
+import ala.models.NormalParadiseLevelGeneratorModel;
+import ala.models.NormalPurgatoryLevelGeneratorModel;
 import ala.models.BossHellLevelGeneratorModel;
 import ala.models.BossParadiseLevelGeneratorModel;
 import ala.models.BossPurgatoryLevelGeneratorModel;
@@ -241,9 +247,9 @@ public class DisplayManagerView {
 			this.level1.setBackground(this.hellButtonBackground);
 			levelButtonList.add(level1);
 			this.level1.setOnAction(e->{
-				BossHellLevelGeneratorModel demoBossFightModel = new BossHellLevelGeneratorModel();
-				BossHellLevelGeneratorView demoBossFightView = new BossHellLevelGeneratorView(this.gameDemoLevelRoot,this.gameDemoLevelScene,currentDisplayed,this.chooseLevelMenuScene,demoBossFightModel);
-				BossHellLevelGeneratorController demoBossFightController = new BossHellLevelGeneratorController(demoBossFightModel, demoBossFightView);
+				NormalHellLevelGeneratorModel level1Model = new NormalHellLevelGeneratorModel(1);
+				NormalHellLevelGeneratorView level1View = new NormalHellLevelGeneratorView(this.gameDemoLevelRoot,this.gameDemoLevelScene,currentDisplayed,this.chooseLevelMenuScene,level1Model);
+				NormalHellLevelGeneratorController level1Controller = new NormalHellLevelGeneratorController(level1Model, level1View);
 				currentDisplayed.setScene(gameDemoLevelScene);
 				demoBossFightController.createGameLoop();
 				SoundModel.hellMusic();
@@ -256,13 +262,13 @@ public class DisplayManagerView {
 			this.level2.setBackground(this.hellButtonBackground);
 			this.levelButtonList.add(level2);
 			this.level2.setOnAction(e->{
-				BossParadiseLevelGeneratorModel demoBossFightModel = new BossParadiseLevelGeneratorModel();
-				BossParadiseLevelGeneratorView demoBossFightView = new BossParadiseLevelGeneratorView(this.gameDemoLevelRoot,this.gameDemoLevelScene,currentDisplayed,this.chooseLevelMenuScene,demoBossFightModel);
-				BossParadiseLevelGeneratorController demoBossFightController = new BossParadiseLevelGeneratorController(demoBossFightModel, demoBossFightView);
+				BossHellLevelGeneratorModel level2Model = new BossHellLevelGeneratorModel(2);
+				BossHellLevelGeneratorView level2View = new BossHellLevelGeneratorView(this.gameDemoLevelRoot,this.gameDemoLevelScene,currentDisplayed,this.chooseLevelMenuScene, level2Model);
+				BossHellLevelGeneratorController level2Controller = new BossHellLevelGeneratorController( level2Model, level2View);
 				currentDisplayed.setScene(gameDemoLevelScene);
 				demoBossFightController.createGameLoop();
 				SoundModel.bossHellMusic();
-				
+
 			});
 			
 			//level3
@@ -271,12 +277,13 @@ public class DisplayManagerView {
 			this.level3.setBackground(this.earthlyButtonBackground);
 			this.levelButtonList.add(level3);
 			this.level3.setOnAction(e->{
-				BossPurgatoryLevelGeneratorModel demoBossFightModel = new BossPurgatoryLevelGeneratorModel();
-				BossPurgatoryLevelGeneratorView demoBossFightView = new BossPurgatoryLevelGeneratorView(this.gameDemoLevelRoot,this.gameDemoLevelScene,currentDisplayed,this.chooseLevelMenuScene,demoBossFightModel);
-				BossPurgatoryLevelGeneratorController demoBossFightController = new BossPurgatoryLevelGeneratorController(demoBossFightModel, demoBossFightView);
+				NormalPurgatoryLevelGeneratorModel level3Model = new NormalPurgatoryLevelGeneratorModel(3);
+				NormalPurgatoryLevelGeneratorView level3View = new NormalPurgatoryLevelGeneratorView(this.gameDemoLevelRoot,this.gameDemoLevelScene,currentDisplayed,this.chooseLevelMenuScene, level3Model);
+				NormalPurgatoryLevelGeneratorController level3Controller = new NormalPurgatoryLevelGeneratorController(level3Model, level3View);
 				currentDisplayed.setScene(gameDemoLevelScene);
 				demoBossFightController.createGameLoop();
 				SoundModel.purgatoryMusic();
+
 				
 			});
 			
@@ -286,6 +293,11 @@ public class DisplayManagerView {
 			this.level4.setBackground(this.earthlyButtonBackground);
 			this.levelButtonList.add(level4);
 			this.level4.setOnAction(e->{
+				BossPurgatoryLevelGeneratorModel level4Model = new BossPurgatoryLevelGeneratorModel(4);
+				BossPurgatoryLevelGeneratorView level4View = new BossPurgatoryLevelGeneratorView(this.gameDemoLevelRoot,this.gameDemoLevelScene,currentDisplayed,this.chooseLevelMenuScene, level4Model);
+				BossPurgatoryLevelGeneratorController level4Controller = new BossPurgatoryLevelGeneratorController(level4Model, level4View);
+				currentDisplayed.setScene(gameDemoLevelScene);
+				level4Controller.createGameLoop();
 				SoundModel.bossPurgatoryMusic();
 			});
 		
@@ -296,18 +308,29 @@ public class DisplayManagerView {
 			this.level5.setBackground(this.heavenButtonBackground);
 			this.levelButtonList.add(level5);
 			this.level5.setOnAction(e->{
-				SoundModel.paradiseMusic();
-			});
+				NormalParadiseLevelGeneratorModel level5Model = new NormalParadiseLevelGeneratorModel(5);
+			    NormalParadiseLevelGeneratorView level5View = new NormalParadiseLevelGeneratorView(this.gameDemoLevelRoot,this.gameDemoLevelScene,currentDisplayed,this.chooseLevelMenuScene, level5Model);
+			    NormalParadiseLevelGeneratorController level5Controller = new NormalParadiseLevelGeneratorController(level5Model, level5View);
+			    currentDisplayed.setScene(gameDemoLevelScene);
+			    level5Controller.createGameLoop();
+			    SoundModel.paradiseMusic();
+		    });
 			
 			//level6
 			this.level6=new Button("Level 6");
 			DisplayManagerView.buttonStyle(this.level6);
 			this.level6.setBackground(this.heavenButtonBackground);
 			this.levelButtonList.add(level6);
-			this.level6.setOnAction(e->{
-				SoundModel.bossParadiseMusic();
-			});
-			
+
+			this.level6.setOnAction(e-> {
+			    BossParadiseLevelGeneratorModel level6Model = new BossParadiseLevelGeneratorModel(6);
+		        BossParadiseLevelGeneratorView level6View = new BossParadiseLevelGeneratorView(this.gameDemoLevelRoot,this.gameDemoLevelScene,currentDisplayed,this.chooseLevelMenuScene, level6Model);
+		        BossParadiseLevelGeneratorController level6Controller = new BossParadiseLevelGeneratorController(level6Model, level6View);
+		        currentDisplayed.setScene(gameDemoLevelScene);
+		        level6Controller.createGameLoop(this.level);
+		        SoundModel.bossParadiseMusic();
+	        });
+		
 			//Level box (right)
 			this.chooseLevelLevelsBox=new VBox(BUTTON_HEIGHT);
 			this.chooseLevelLevelsBox.getChildren().addAll(this.level6,this.level5,this.level4,this.level3,this.level2,this.level1);

@@ -4,7 +4,7 @@ import java.util.List;
 import ala.models.*;
 import ala.views.CerberoView;
 
-public class CerberoController {
+public class CerberoController implements BossPositionController {
 	
 	//Attributes:
 	private CerberoModel cerberoModel;
@@ -88,6 +88,7 @@ public class CerberoController {
 
 	//Methods:
 	//Update the positions 
+	@Override
 	public void checkPosition() {
     	this.checkCerberoPosition();
     	this.checkFireBall();
@@ -109,9 +110,9 @@ public class CerberoController {
 	private void checkFireRain() {
      	this.cerberoModel.getFireRainModel().getFireBallModelA().setX(this.cerberoView.getFireRainView().getFireBallViewA().getLayer().translateXProperty().getValue());
      	this.cerberoModel.getFireRainModel().getFireBallModelA().setY(this.cerberoView.getFireRainView().getFireBallViewA().getLayer().translateXProperty().getValue());
-     	this.cerberoModel.getFireRainModel().getFireBallModelB().setX(this.cerberoView.getFireRainView().getFireBallViewA().getLayer().translateXProperty().getValue());
+     	this.cerberoModel.getFireRainModel().getFireBallModelB().setX(this.cerberoView.getFireRainView().getFireBallViewA().getLayer().translateXProperty().getValue() + 200);
      	this.cerberoModel.getFireRainModel().getFireBallModelB().setY(this.cerberoView.getFireRainView().getFireBallViewA().getLayer().translateXProperty().getValue());
-     	this.cerberoModel.getFireRainModel().getFireBallModelC().setX(this.cerberoView.getFireRainView().getFireBallViewA().getLayer().translateXProperty().getValue());
+     	this.cerberoModel.getFireRainModel().getFireBallModelC().setX(this.cerberoView.getFireRainView().getFireBallViewA().getLayer().translateXProperty().getValue() + 400);
      	this.cerberoModel.getFireRainModel().getFireBallModelC().setY(this.cerberoView.getFireRainView().getFireBallViewA().getLayer().translateXProperty().getValue());
      	this.cerberoModel.getFireRainModel().getFireBallModelA().getHitBox().manualHitBoxMovement(cerberoView.getFireRainView().getFireBallViewA().getLayer().translateXProperty().getValue(), cerberoView.getFireRainView().getFireBallViewA().getLayer().translateXProperty().getValue() + 128, -400 + cerberoView.getFireRainView().getFireBallViewA().getLayer().translateYProperty().getValue(), -400 + cerberoView.getFireRainView().getFireBallViewA().getLayer().translateYProperty().getValue() + 78);
      	this.cerberoModel.getFireRainModel().getFireBallModelB().getHitBox().manualHitBoxMovement(300 + cerberoView.getFireRainView().getFireBallViewA().getLayer().translateXProperty().getValue(), 300 + cerberoView.getFireRainView().getFireBallViewA().getLayer().translateXProperty().getValue() + 128, -400 + cerberoView.getFireRainView().getFireBallViewA().getLayer().translateYProperty().getValue(), -400 + cerberoView.getFireRainView().getFireBallViewA().getLayer().translateYProperty().getValue() + 78);

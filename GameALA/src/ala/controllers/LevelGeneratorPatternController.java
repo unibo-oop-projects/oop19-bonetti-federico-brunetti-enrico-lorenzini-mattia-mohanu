@@ -3,45 +3,178 @@ package ala.controllers;
 import java.util.ArrayList;
 import java.util.List;
 
+import ala.models.HellShootingEnemyModel;
+import ala.models.HellShootingMiniBossModel;
+import ala.models.HellWalkingEnemyModel;
+import ala.models.HellWalkingMiniBossModel;
+import ala.models.LevelGeneratorPatternModel;
+import ala.models.LuciferFlyModel;
+import ala.models.LuciferModel;
+import ala.models.ParadiseShootingEnemyModel;
+import ala.models.ParadiseShootingMiniBossModel;
+import ala.models.ParadiseWalkingEnemyModel;
+import ala.models.ParadiseWalkingMiniBossModel;
+import ala.models.PurgatoryShootingEnemyModel;
+import ala.models.PurgatoryShootingMiniBossModel;
+import ala.models.PurgatoryWalkingEnemyModel;
+import ala.models.PurgatoryWalkingMiniBossModel;
+import ala.views.HellShootingEnemyView;
+import ala.views.HellShootingMiniBossView;
+import ala.views.HellWalkingEnemyView;
+import ala.views.HellWalkingMiniBossView;
+import ala.views.LevelGeneratorPatternView;
+import ala.views.LuciferFlyView;
+import ala.views.LuciferView;
+import ala.views.ParadiseShootingEnemyView;
+import ala.views.ParadiseShootingMiniBossView;
+import ala.views.ParadiseWalkingEnemyView;
+import ala.views.ParadiseWalkingMiniBossView;
+import ala.views.PurgatoryShootingEnemyView;
+import ala.views.PurgatoryShootingMiniBossView;
+import ala.views.PurgatoryWalkingEnemyView;
+import ala.views.PurgatoryWalkingMiniBossView;
+
 public class LevelGeneratorPatternController {
 	
+	//Attributes:
     //Sprites(GameObjects) container except for Boss related objects:
     private List<GameObjectController> staticObjectsInScene; //to pass at every controller for permit their to generate gameobjects.
     private List<DynamicGameObjectController> dynamicObjectsInScene; //to pass at every controller for permit their to generate gameobjects.
     private List<GameObjectAliveController> aliveCharactersInScene; 
     
+    private LevelGeneratorPatternModel levelGeneratorPatternModel;
+    private LevelGeneratorPatternView levelGeneratorPatternView;
+    
+    //Lucifer:
+    private LuciferBasicController luciferBasicController;
+    
     //Constructor:
-    public LevelGeneratorPatternController() {
+    public LevelGeneratorPatternController(LevelGeneratorPatternModel levelGeneratorPatternModel, LevelGeneratorPatternView levelGeneratorPatternView) {
     	this.staticObjectsInScene = new ArrayList<GameObjectController>();
         this.aliveCharactersInScene = new ArrayList<GameObjectAliveController>();
         this.dynamicObjectsInScene = new ArrayList<DynamicGameObjectController>();
+        
+        this.levelGeneratorPatternModel = levelGeneratorPatternModel;
+        this.levelGeneratorPatternView = levelGeneratorPatternView;
+        
+        initContentController();
     }
 
-    //getters&Setters:
-	public List<GameObjectController> getStaticObjectsInScene() {
-		return staticObjectsInScene;
+    //Methos:
+    private void initContentController() {
+		//Enemies
+	    for(int i=0; i<this.levelGeneratorPatternView.getStandardEnemyViews().size();i++) {
+	    	switch(this.levelGeneratorPatternModel.getStandardEnemyModels().get(i).getType()) {
+		    case 3: switch(this.levelGeneratorPatternModel.getLvlType()){ //spawn walking enemy chunk
+                          case 1: this.aliveCharactersInScene.add(new HellWalkingEnemyController(
+      	    					  (HellWalkingEnemyModel)(this.levelGeneratorPatternModel.getStandardEnemyModels().get(i)),
+      	  	    				  (HellWalkingEnemyView)(this.levelGeneratorPatternView.getStandardEnemyViews().get(i)),
+      	  	    				  this.dynamicObjectsInScene));
+                                  break;
+                          case 2: this.aliveCharactersInScene.add(new PurgatoryWalkingEnemyController(
+      	    					  (PurgatoryWalkingEnemyModel)(this.levelGeneratorPatternModel.getStandardEnemyModels().get(i)),
+      	  	    				  (PurgatoryWalkingEnemyView)(this.levelGeneratorPatternView.getStandardEnemyViews().get(i)),
+      	  	    				  this.dynamicObjectsInScene));
+                                  break;
+                          case 3: this.aliveCharactersInScene.add(new ParadiseWalkingEnemyController(
+      	    					  (ParadiseWalkingEnemyModel)(this.levelGeneratorPatternModel.getStandardEnemyModels().get(i)),
+      	  	    				  (ParadiseWalkingEnemyView)(this.levelGeneratorPatternView.getStandardEnemyViews().get(i)),
+      	  	    				  this.dynamicObjectsInScene));
+                                  break;
+                     }
+                     break;
+            case 4: switch(this.levelGeneratorPatternModel.getLvlType()){ //spawn shooting enemy chunk
+                          case 1: this.aliveCharactersInScene.add(new HellShootingEnemyController(
+      	    					  (HellShootingEnemyModel)(this.levelGeneratorPatternModel.getStandardEnemyModels().get(i)),
+      	  	    				  (HellShootingEnemyView)(this.levelGeneratorPatternView.getStandardEnemyViews().get(i)),
+      	  	    				  this.dynamicObjectsInScene));
+                                  break;
+                          case 2: this.aliveCharactersInScene.add(new PurgatoryShootingEnemyController(
+      	    					  (PurgatoryShootingEnemyModel)(this.levelGeneratorPatternModel.getStandardEnemyModels().get(i)),
+      	  	    				  (PurgatoryShootingEnemyView)(this.levelGeneratorPatternView.getStandardEnemyViews().get(i)),
+      	  	    				  this.dynamicObjectsInScene));
+                                  break;
+                          case 3: this.aliveCharactersInScene.add(new ParadiseShootingEnemyController(
+      	    					  (ParadiseShootingEnemyModel)(this.levelGeneratorPatternModel.getStandardEnemyModels().get(i)),
+      	  	    				  (ParadiseShootingEnemyView)(this.levelGeneratorPatternView.getStandardEnemyViews().get(i)),
+      	  	    				  this.dynamicObjectsInScene));
+                                  break;
+                    }
+                    break;
+            case 5: switch(this.levelGeneratorPatternModel.getLvlType()){ //spawn shooting enemy chunk
+                          case 1: this.aliveCharactersInScene.add(new HellWalkingMiniBossController(
+      	    					  (HellWalkingMiniBossModel)(this.levelGeneratorPatternModel.getStandardEnemyModels().get(i)),
+      	  	    				  (HellWalkingMiniBossView)(this.levelGeneratorPatternView.getStandardEnemyViews().get(i)),
+      	  	    				  this.dynamicObjectsInScene));
+                                  break;
+                          case 2: this.aliveCharactersInScene.add(new PurgatoryWalkingMiniBossController(
+      	    					  (PurgatoryWalkingMiniBossModel)(this.levelGeneratorPatternModel.getStandardEnemyModels().get(i)),
+      	  	    				  (PurgatoryWalkingMiniBossView)(this.levelGeneratorPatternView.getStandardEnemyViews().get(i)),
+      	  	    				  this.dynamicObjectsInScene));
+                                  break;
+                          case 3: this.aliveCharactersInScene.add(new ParadiseWalkingMiniBossController(
+      	    					  (ParadiseWalkingMiniBossModel)(this.levelGeneratorPatternModel.getStandardEnemyModels().get(i)),
+      	  	    				  (ParadiseWalkingMiniBossView)(this.levelGeneratorPatternView.getStandardEnemyViews().get(i)),
+      	  	    				  this.dynamicObjectsInScene));
+                                  break;
+                    }
+                    break;
+            case 6: switch(this.levelGeneratorPatternModel.getLvlType()){ //spawn shooting enemy chunk
+                          case 1: this.aliveCharactersInScene.add(new HellShootingMiniBossController(
+      	    					  (HellShootingMiniBossModel)(this.levelGeneratorPatternModel.getStandardEnemyModels().get(i)),
+      	  	    				  (HellShootingMiniBossView)(this.levelGeneratorPatternView.getStandardEnemyViews().get(i)),
+      	  	    				  this.dynamicObjectsInScene));
+                                  break;
+                          case 2: this.aliveCharactersInScene.add(new PurgatoryShootingMiniBossController(
+      	    					  (PurgatoryShootingMiniBossModel)(this.levelGeneratorPatternModel.getStandardEnemyModels().get(i)),
+      	  	    				  (PurgatoryShootingMiniBossView)(this.levelGeneratorPatternView.getStandardEnemyViews().get(i)),
+      	  	    				  this.dynamicObjectsInScene));
+                                  break;
+                          case 3: this.aliveCharactersInScene.add(new ParadiseShootingMiniBossController(
+      	    					  (ParadiseShootingMiniBossModel)(this.levelGeneratorPatternModel.getStandardEnemyModels().get(i)),
+      	  	    				  (ParadiseShootingMiniBossView)(this.levelGeneratorPatternView.getStandardEnemyViews().get(i)),
+      	  	    				  this.dynamicObjectsInScene));
+                                  break;
+                     }
+                     break;
+	    	}
+		}
+	    
+	        //Lucifer:
+	    	switch(this.levelGeneratorPatternModel.getLvlType()) {
+	    	    case 1: this.luciferBasicController = new LuciferController((LuciferModel)this.levelGeneratorPatternModel.getLuciferBasicModel(), (LuciferView)this.levelGeneratorPatternView.getLuciferBasicView(), this.dynamicObjectsInScene);
+	    	    System.out.println("controller creato");
+	    	    break;
+                case 2: this.luciferBasicController = new LuciferController((LuciferModel)this.levelGeneratorPatternModel.getLuciferBasicModel(), (LuciferView)this.levelGeneratorPatternView.getLuciferBasicView(), this.dynamicObjectsInScene);
+        	    break;
+                case 3: this.luciferBasicController = new LuciferFlyController((LuciferFlyModel)this.levelGeneratorPatternModel.getLuciferBasicModel(), (LuciferFlyView)this.levelGeneratorPatternView.getLuciferBasicView(), this.dynamicObjectsInScene);
+        	    break;
+	    	}
+	    
 	}
 
-	public void setStaticObjectsInScene(List<GameObjectController> staticObjectsInScene) {
-		this.staticObjectsInScene = staticObjectsInScene;
+    //getters&Setters:
+    public List<GameObjectController> getStaticObjectsInScene() {
+		return staticObjectsInScene;
 	}
 
 	public List<DynamicGameObjectController> getDynamicObjectsInScene() {
 		return dynamicObjectsInScene;
 	}
 
-	public void setDynamicObjectsInScene(List<DynamicGameObjectController> dynamicObjectsInScene) {
-		this.dynamicObjectsInScene = dynamicObjectsInScene;
-	}
-
 	public List<GameObjectAliveController> getAliveCharactersInScene() {
 		return aliveCharactersInScene;
 	}
 
-	public void setAliveCharactersInScene(List<GameObjectAliveController> aliveCharactersInScene) {
-		this.aliveCharactersInScene = aliveCharactersInScene;
+	public LevelGeneratorPatternModel getLevelGeneratorPatternModel() {
+		return levelGeneratorPatternModel;
 	}
-    
-    
-    
+
+	public LevelGeneratorPatternView getLevelGeneratorPatternView() {
+		return levelGeneratorPatternView;
+	}
+
+	public LuciferBasicController getLuciferBasicController() {
+		return luciferBasicController;
+	}
 }

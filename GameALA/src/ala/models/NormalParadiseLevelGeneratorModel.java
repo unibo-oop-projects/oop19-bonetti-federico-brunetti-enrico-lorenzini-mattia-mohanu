@@ -3,8 +3,6 @@ package ala.models;
 public class NormalParadiseLevelGeneratorModel extends LevelGeneratorPatternModel{
 
 	//Attributes:
-	private LuciferFlyModel luciferFlyModel;
-	
 	//Debug variable:
     private DebugInformations debugInformations;
     
@@ -15,34 +13,15 @@ public class NormalParadiseLevelGeneratorModel extends LevelGeneratorPatternMode
     private int deathAnimationCounter;
     private boolean animationTimerStopped;
     
-    //Le seguenti non vanno quì ma vanno prese dalla mappa di andrei:
-    private PlatformModel hellPlatformModel;
-    private static final double PLATFORM_X = 0;
-    private static final double PLATFORM_Y = 630;
-    //Lucifer spawn Variables: 
-  	private static final double LUCIFER_MODEL_X = 81;
-  	private static final double LUCIFER_MODEL_Y = 500;
-  	private static final double LUCIFER_MODEL_R = 0;
-    
+    private static final int PARADISE_LVL_TYPE = 3;
     //Constructor:
-    public NormalParadiseLevelGeneratorModel() {//Load game Level resources:
+    public NormalParadiseLevelGeneratorModel(int lvlNumber) {//Load game Level resources:
+    	super(lvlNumber, PARADISE_LVL_TYPE);
     	this.debugInformations = new DebugInformations();
     	
     	this.deathAnimationCounter = STANDARD_DEATH_ANIMATION_COUNTER_VALUE;
     	this.animationTimerStopped = STANDARD_ANIMATION_TIMER_STOPPED_VALUE;
     	
-    	//Inizialize Lucifer Model:
-    	this.luciferFlyModel = new LuciferFlyModel(LUCIFER_MODEL_X, LUCIFER_MODEL_Y, LUCIFER_MODEL_R);
-    	
-    	//Inizialize all the enemies models:
-    	//Dipende come sono fatte le mappe del livello di andrei, comunque bisogna aggiungere le coordinate di spawn al
-    	//nemico e aggiungere il suo modello alla lista dei modelli.
-    	
-    	//getStandardEnemyModels().add(new ShootingEnemyModel(300, 20, 0));//per ora ne abbiamo uno solo quindi lo aggiungo a mano.
-    	
-    	//Inizialize all the static items of the level, also this dipends from how the level map is implemented. 
-    	//At the start inizialize only the platforms in which lucifer has to start:
-    	getStaticObjectsInSceneModels().add(new PlatformModel(PLATFORM_X, PLATFORM_Y));//per ora ne abbiamo uno solo quindi lo aggiungo a mano.
     }
     
     //Getters&Setterss:
@@ -68,17 +47,5 @@ public class NormalParadiseLevelGeneratorModel extends LevelGeneratorPatternMode
 
 	public void setAnimationTimerStopped(boolean animationTimerStopped) {
 		this.animationTimerStopped = animationTimerStopped;
-	}
-
-	public PlatformModel getHellPlatformModel() {
-		return hellPlatformModel;
-	}
-
-	public void setHellPlatformModel(PlatformModel hellPlatformModel) {
-		this.hellPlatformModel = hellPlatformModel;
-	}
-
-	public LuciferFlyModel getLuciferFlyModel() {
-		return luciferFlyModel;
 	}
 }

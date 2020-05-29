@@ -25,6 +25,7 @@ public class HellWalkingEnemyController extends StandardEnemyController {
 	public void walkingEnemyAttack() {
 		if(this.attack) {
 			if(this.counter == 0) {
+				this.attack = true;
 				this.hellWalkingEnemyView.hellEnemyAttack();
 			}
 			this.counter++;

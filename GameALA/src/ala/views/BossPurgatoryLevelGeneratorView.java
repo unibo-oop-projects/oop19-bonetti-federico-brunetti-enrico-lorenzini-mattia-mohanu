@@ -2,6 +2,7 @@ package ala.views;
 
 
 import ala.models.BossPurgatoryLevelGeneratorModel;
+import ala.models.LuciferModel;
 import javafx.scene.Group;
 import javafx.scene.Scene;
 import javafx.scene.layout.Pane;
@@ -10,17 +11,18 @@ import javafx.stage.Stage;
 public class BossPurgatoryLevelGeneratorView extends NormalPurgatoryLevelGeneratorView {
 	
 	//Attributes:
-	private Pane BOSS_LAYER = new Pane();//Layer that contains all the things related to enemy boss: life bar, attacks and himself.
+	private final static double HEALTH_BAR_WIDTH = 140;
+	private final static double HEALTH_BAR_HEIGHT = 50;
+	
+	private Pane BOSS_LAYER = new Pane();
 	private Pane CAINO_HEALTH_LAYER = new Pane();
 	private Pane MOON_LAYER = new Pane();
-	private Pane FIREBALL_LAYER = new Pane();
-	
-	private final static double HEALTH_BAR_X = 140;
-	private final static double HEALTH_BAR_Y = 50;
+	private Pane ASTEROID_LAYER = new Pane();
 	
 	private CainoView cainoView;
 	
 	private BossPurgatoryLevelGeneratorModel bossPurgatoryLevelGeneratorModel;
+	
 	//Cerbero Model Variables:
     private PurgatoryBossBackgroundView purgatoryBossBackgroundView;
     
@@ -28,14 +30,17 @@ public class BossPurgatoryLevelGeneratorView extends NormalPurgatoryLevelGenerat
 	public BossPurgatoryLevelGeneratorView(Group sceneRoot, Scene levelScene, Stage stage, Scene menuScene, BossPurgatoryLevelGeneratorModel purgatoryGameBossLevelModel) {
 		super(sceneRoot, levelScene, stage, menuScene, purgatoryGameBossLevelModel);
 
-		this.cainoView = new CainoView(BOSS_LAYER, purgatoryGameBossLevelModel.getCainoModel(), purgatoryGameBossLevelModel.getLuciferModel(), new MoonView(MOON_LAYER, purgatoryGameBossLevelModel.getCainoModel().getMoonModel()),new FireBallView(FIREBALL_LAYER, purgatoryGameBossLevelModel.getCainoModel().getFireBallModel()), new BossHealthView(CAINO_HEALTH_LAYER, HEALTH_BAR_X, HEALTH_BAR_Y));
+		this.bossPurgatoryLevelGeneratorModel = purgatoryGameBossLevelModel;
+		
+		this.purgatoryBossBackgroundView = new PurgatoryBossBackgroundView(getBACKGROUND_LAYER(), purgatoryGameBossLevelModel.getBackgroundPatternModel());
 
 		purgatoryBossBackgroundView = new PurgatoryBossBackgroundView(getBACKGROUND_LAYER(), purgatoryGameBossLevelModel.getBackgroundPatternModel());
 
 		sceneRoot.getChildren().add( MOON_LAYER);
 		sceneRoot.getChildren().add( BOSS_LAYER);
 		sceneRoot.getChildren().add( CAINO_HEALTH_LAYER);
-		sceneRoot.getChildren().add( FIREBALL_LAYER);
+		sceneRoot.getChildren().add( ASTEROID_LAYER);
+		this.cainoView = new CainoView(BOSS_LAYER, purgatoryGameBossLevelModel.getCainoModel(), (LuciferModel)purgatoryGameBossLevelModel.getLuciferBasicModel(), new MoonView(MOON_LAYER, purgatoryGameBossLevelModel.getCainoModel().getMoonModel()),new AsteroidView(ASTEROID_LAYER, purgatoryGameBossLevelModel.getCainoModel().getAsteroidModel()), new BossHealthView(CAINO_HEALTH_LAYER, HEALTH_BAR_WIDTH, HEALTH_BAR_HEIGHT));
 
 	}
 
@@ -60,23 +65,13 @@ public class BossPurgatoryLevelGeneratorView extends NormalPurgatoryLevelGenerat
 	}
 
 
-	public Pane getFIREBALL_LAYER() {
-		return FIREBALL_LAYER;
+	public Pane getASTEROID_LAYER() {
+		return ASTEROID_LAYER;
 	}
 
 
-	public void setFIREBALL_LAYER(Pane fIREBALL_LAYER) {
-		FIREBALL_LAYER = fIREBALL_LAYER;
-	}
-
-
-	public static double getHealthBarX() {
-		return HEALTH_BAR_X;
-	}
-
-
-	public static double getHealthBarY() {
-		return HEALTH_BAR_Y;
+	public void setASTEROID_LAYER(Pane fASTEROID_LAYER) {
+		ASTEROID_LAYER = fASTEROID_LAYER;
 	}
 
 	public CainoView getCainoView() {
@@ -88,5 +83,7 @@ public class BossPurgatoryLevelGeneratorView extends NormalPurgatoryLevelGenerat
 		return bossPurgatoryLevelGeneratorModel;
 	}
 
-	
+	public PurgatoryBossBackgroundView getPurgatoryBossBackgroundView() {
+		return purgatoryBossBackgroundView;
+	}
 }

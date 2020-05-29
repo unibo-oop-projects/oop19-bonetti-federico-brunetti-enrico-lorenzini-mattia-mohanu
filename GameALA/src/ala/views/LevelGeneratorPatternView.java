@@ -2,9 +2,23 @@ package ala.views;
 
 import java.util.ArrayList;
 import java.util.List;
-
 import ala.models.DebugInformations;
+import ala.models.HellShootingEnemyModel;
+import ala.models.HellShootingMiniBossModel;
+import ala.models.HellWalkingEnemyModel;
+import ala.models.HellWalkingMiniBossModel;
 import ala.models.LevelGeneratorPatternModel;
+import ala.models.LuciferFlyModel;
+import ala.models.LuciferModel;
+import ala.models.ParadiseShootingEnemyModel;
+import ala.models.ParadiseShootingMiniBossModel;
+import ala.models.ParadiseWalkingEnemyModel;
+import ala.models.ParadiseWalkingMiniBossModel;
+import ala.models.PlatformModel;
+import ala.models.PurgatoryShootingEnemyModel;
+import ala.models.PurgatoryShootingMiniBossModel;
+import ala.models.PurgatoryWalkingEnemyModel;
+import ala.models.PurgatoryWalkingMiniBossModel;
 import javafx.scene.Group;
 import javafx.scene.Scene;
 import javafx.scene.control.Label;
@@ -27,8 +41,7 @@ public class LevelGeneratorPatternView {
   	
     //Lucifer variables:
     private Pane LUCIFER_LAYER = new Pane(); //Layer that contains every Lucifer related entities: attacks, himself, helath and stamina bars.
-    
-    //Group level;//Root node. per me si puo levare da qui.
+    private LuciferBasicView luciferBasicView;
 
     //Scenario variables:
     private Pane SCENARIO_LAYER = new Pane();//Layer that contains every static object on the screen: platforms, bonus objects.
@@ -53,7 +66,7 @@ public class LevelGeneratorPatternView {
   		this.standardEnemyViews = new ArrayList<StandardEnemyView>();
   		this.staticObjectsInSceneViews = new ArrayList<GameObjectView>();
 
-  		this.setLevelGeneratorPatternModel(levelGeneratorPatternModel);
+  		this.levelGeneratorPatternModel = levelGeneratorPatternModel;
   		
   		this.sceneRoot = sceneRoot;
   		this.gameLevelScene = gameLevelScene;
@@ -71,55 +84,108 @@ public class LevelGeneratorPatternView {
 		
 		//Add all layers to the Scene
 		addToScene();
+		
+		this.initContentView();
   	}
   	
+  	//Methods:
+  	 private void initContentView() {
+     	//Enemies
+         for(int i=0; i<this.levelGeneratorPatternModel.getStandardEnemyModels().size();i++) {
+     		switch(this.levelGeneratorPatternModel.getStandardEnemyModels().get(i).getType()) {
+     		    case 3: switch(this.levelGeneratorPatternModel.getLvlType()){ //spawn walking enemy chunk
+                               case 1: standardEnemyViews.add(new HellWalkingEnemyView(this.ENEMIES_LAYER,(HellWalkingEnemyModel)(this.levelGeneratorPatternModel.getStandardEnemyModels().get(i))));
+                               break;
+                               case 2: standardEnemyViews.add(new PurgatoryWalkingEnemyView(this.ENEMIES_LAYER,(PurgatoryWalkingEnemyModel)(this.levelGeneratorPatternModel.getStandardEnemyModels().get(i))));
+                               break;
+                               case 3: standardEnemyViews.add(new ParadiseWalkingEnemyView(this.ENEMIES_LAYER,(ParadiseWalkingEnemyModel)(this.levelGeneratorPatternModel.getStandardEnemyModels().get(i))));
+                               break;
+                          }
+ 	                     break;
+                 case 4: switch(this.levelGeneratorPatternModel.getLvlType()){ //spawn shooting enemy chunk
+                               case 1: standardEnemyViews.add(new HellShootingEnemyView(this.ENEMIES_LAYER,(HellShootingEnemyModel)(this.levelGeneratorPatternModel.getStandardEnemyModels().get(i))));
+                               break;
+                               case 2: standardEnemyViews.add(new PurgatoryShootingEnemyView(this.ENEMIES_LAYER,(PurgatoryShootingEnemyModel)(this.levelGeneratorPatternModel.getStandardEnemyModels().get(i))));
+                               break;
+                               case 3: standardEnemyViews.add(new ParadiseShootingEnemyView(this.ENEMIES_LAYER,(ParadiseShootingEnemyModel)(this.levelGeneratorPatternModel.getStandardEnemyModels().get(i))));
+                               break;
+                         }
+                         break;
+                 case 5: switch(this.levelGeneratorPatternModel.getLvlType()){ //spawn shooting enemy chunk
+                               case 1: standardEnemyViews.add(new HellWalkingMiniBossView(this.ENEMIES_LAYER,(HellWalkingMiniBossModel)(this.levelGeneratorPatternModel.getStandardEnemyModels().get(i))));
+                               break;
+                               case 2: standardEnemyViews.add(new PurgatoryWalkingMiniBossView(this.ENEMIES_LAYER,(PurgatoryWalkingMiniBossModel)(this.levelGeneratorPatternModel.getStandardEnemyModels().get(i))));
+                               break;
+                               case 3: standardEnemyViews.add(new ParadiseWalkingMiniBossView(this.ENEMIES_LAYER,(ParadiseWalkingMiniBossModel)(this.levelGeneratorPatternModel.getStandardEnemyModels().get(i))));
+                               break;
+                         }
+                         break;
+                 case 6: switch(this.levelGeneratorPatternModel.getLvlType()){ //spawn shooting enemy chunk
+                               case 1: standardEnemyViews.add(new HellShootingMiniBossView(this.ENEMIES_LAYER,(HellShootingMiniBossModel)(this.levelGeneratorPatternModel.getStandardEnemyModels().get(i))));
+                               break;
+                               case 2: standardEnemyViews.add(new PurgatoryShootingMiniBossView(this.ENEMIES_LAYER,(PurgatoryShootingMiniBossModel)(this.levelGeneratorPatternModel.getStandardEnemyModels().get(i))));
+                               break;
+                               case 3: standardEnemyViews.add(new ParadiseShootingMiniBossView(this.ENEMIES_LAYER,(ParadiseShootingMiniBossModel)(this.levelGeneratorPatternModel.getStandardEnemyModels().get(i))));
+                               break;
+                         }
+                         break;
+     		}
+ 		 }
+     
+     	//Platforms
+         for(int i=0; i<this.levelGeneratorPatternModel.getStaticObjectsInSceneModels().size();i++) {
+ 		    switch(this.levelGeneratorPatternModel.getStaticObjectsInSceneModels().get(i).getType()) {
+ 		        case 1: this.staticObjectsInSceneViews.add(new HellPlatformView(this.SCENARIO_LAYER,(PlatformModel)(this.levelGeneratorPatternModel.getStaticObjectsInSceneModels().get(i))));
+ 			            break;
+ 		        case 2: //Bonus objectNot implemented yet.
+ 		                break;
+ 		    }
+ 	    }
+         
+         //Lucifer:
+         switch(this.levelGeneratorPatternModel.getLvlType()) {
+             case 1: this.luciferBasicView = new LuciferView( this.LUCIFER_LAYER, (LuciferModel)this.levelGeneratorPatternModel.getLuciferBasicModel());
+             break;
+             case 2: this.luciferBasicView = new LuciferView( this.LUCIFER_LAYER, (LuciferModel)this.levelGeneratorPatternModel.getLuciferBasicModel());
+         	 break;
+             case 3: this.luciferBasicView = new LuciferFlyView( this.LUCIFER_LAYER, (LuciferFlyModel)this.levelGeneratorPatternModel.getLuciferBasicModel());
+         	 break;
+         }
+     /*
+         player.translateXProperty().addListener((obs, old, newValue) -> {
+             int offset = newValue.intValue();
+
+             if (offset > 640 && offset < levelWidth - 640) {
+                 gameRoot.setLayoutX(-(offset - 640));
+             }
+         });
+
+         appRoot.getChildren().addAll(bg, gameRoot);*/
+     }
+  	 
   	//Getters&Setters:
   	public InputManagerView getInputManager() {
 		return inputManager;
 	}
 
-	public void setInputManager(InputManagerView inputManager) {
-		this.inputManager = inputManager;
-	}
-	
 	public Scene getGameLevelScene() {
 		return gameLevelScene;
-	}
-
-	public void setGameLevelScene(Scene gameLevelScene) {
-		this.gameLevelScene = gameLevelScene;
 	}
 
 	public Stage getStage() {
 		return stage;
 	}
 
-	public void setStage(Stage stage) {
-		this.stage = stage;
-	}
-
 	public Scene getMenuScene() {
 		return menuScene;
-	}
-
-	public void setMenuScene(Scene menuScene) {
-		this.menuScene = menuScene;
 	}
 
 	public Label getDebugLabel() {
 		return debugLabel;
 	}
 
-	public void setDebugLabel(Label debugLabel) {
-		this.debugLabel = debugLabel;
-	}
-
 	public DebugInformations getDebugInformations() {
 		return debugInformations;
-	}
-
-	public void setDebugInformations(DebugInformations debugInformations) {
-		this.debugInformations = debugInformations;
 	}
 
 	public Pane getLUCIFER_LAYER() {
@@ -150,12 +216,12 @@ public class LevelGeneratorPatternView {
 		return DEBUG_LAYER;
 	}
 
-	public void setDEBUG_LAYER(Pane dEBUG_LAYER) {
-		DEBUG_LAYER = dEBUG_LAYER;
-	}
-
 	public LevelGeneratorPatternModel getLevelGeneratorPatternModel() {
 		return levelGeneratorPatternModel;
+	}
+
+	public LuciferBasicView getLuciferBasicView() {
+		return luciferBasicView;
 	}
 
 	public void setLevelGeneratorPatternModel(LevelGeneratorPatternModel levelGeneratorPatternModel) {

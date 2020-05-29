@@ -10,9 +10,9 @@ public class FireRainModel {//FireBall Aggregator.
 	
 	//Constructor:
     public FireRainModel( double x, double y) {
-    	this.fireBallModelA = new FireBallModel( x, y, ROTATION);
-    	this.fireBallModelB = new FireBallModel( x+300, y, ROTATION);
-    	this.fireBallModelC = new FireBallModel( x+600, y, ROTATION);
+    	this.fireBallModelA = new FireBallModel( x, y, ROTATION, 8);
+    	this.fireBallModelB = new FireBallModel( x+300, y, ROTATION, 8);
+    	this.fireBallModelC = new FireBallModel( x+600, y, ROTATION, 8);
     }
     
 	//Getters&Setters:
@@ -39,20 +39,5 @@ public class FireRainModel {//FireBall Aggregator.
 	public void setFireBallModelC(FireBallModel fireBallModelC) {
 		this.fireBallModelC = fireBallModelC;
 	}
-	
-    //Methods:
-    public void setInternalFireRainPosition(double x, double y)
-    {
-    	this.fireBallModelA.setX(x);
-    	this.fireBallModelB.setX(x + 300);
-    	this.fireBallModelC.setX(x + 600);
-    	this.fireBallModelA.setY(y);
-    	this.fireBallModelB.setY(y);
-    	this.fireBallModelC.setY(y);
-    }
-
-	
-  
-
 }
 

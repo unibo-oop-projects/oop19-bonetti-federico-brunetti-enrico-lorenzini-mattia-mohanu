@@ -1,7 +1,7 @@
 package ala.models;
 
 public class MoonModel extends DynamicGameObjectModel {
-	private static final String MOON_TYPE = "Moon";
+	private static final int MOON_TYPE = 8;
 	private static final double MOON_HEIGHT = 100;
 	private static final double MOON_WIDTH = 1280;
 	private static final double MOON_D = 0;

@@ -5,23 +5,24 @@ import java.util.List;
 import ala.models.MicheleModel;
 import ala.views.MicheleView;
 
-public class MicheleController extends GameObjectAliveController{
+public class MicheleController extends GameObjectAliveController implements BossPositionController{
 	private MicheleModel micheleModel;
 	private MicheleView micheleView;
 	
-	private FireBallController fireBallController;
+	private LightBallController lightBallController;
 	
 	public MicheleController(MicheleModel micheleModel, MicheleView micheleView, List<DynamicGameObjectController> dynamicObjectsInScene){
 		super(micheleModel, micheleView.getMicheleVisualEntity(), dynamicObjectsInScene);
 		this.micheleModel = micheleModel;
 		this.micheleView = micheleView;
 		
-		this.fireBallController = new FireBallController(this.micheleModel.getFireBallModel(), this.micheleView.getFireBallView());
+		this.lightBallController = new LightBallController(this.micheleModel.getLightBallModel(), this.micheleView.getLightBallView());
 	}
 	
+	@Override
     public void checkPosition() {
     	this.checkMichelePosition();
-    	this.checkFireBall();
+    	this.checkLightBall();
     }
 
     private void checkMichelePosition() {
@@ -30,10 +31,10 @@ public class MicheleController extends GameObjectAliveController{
         this.micheleModel.manualHitBoxMovement(400 + micheleView.getMichele().translateXProperty().getValue(), 400 + micheleView.getMichele().translateXProperty().getValue() + micheleModel.getWidth(), -450 + micheleView.getMichele().translateYProperty().getValue(), -450 + micheleView.getMichele().translateYProperty().getValue() + this.micheleModel.getHeight());
 	}
 
-    private void checkFireBall() {
-    	this.micheleModel.getFireBallModel().setX(this.micheleView.getFireBallView().getLayer().translateXProperty().getValue());
-       	this.micheleModel.getFireBallModel().setY(-200 + this.micheleView.getFireBallView().getLayer().translateYProperty().getValue());
-        this.micheleModel.getFireBallModel().manualHitBoxMovement(this.getMicheleModel().getFireBallModel().getX(), this.getMicheleModel().getFireBallModel().getX() + 78, -200 + this.getMicheleModel().getFireBallModel().getY(), -200 + this.getMicheleModel().getFireBallModel().getY() + 128);
+    private void checkLightBall() {
+    	this.micheleModel.getLightBallModel().setX(this.micheleView.getLightBallView().getLayer().translateXProperty().getValue());
+       	this.micheleModel.getLightBallModel().setY(-200 + this.micheleView.getLightBallView().getLayer().translateYProperty().getValue());
+        this.micheleModel.getLightBallModel().manualHitBoxMovement(this.getMicheleModel().getLightBallModel().getX(), this.getMicheleModel().getLightBallModel().getX() + 64, -200 + this.getMicheleModel().getLightBallModel().getY(), -200 + this.getMicheleModel().getLightBallModel().getY() + 64);
     }
 
 	public MicheleModel getMicheleModel() {
@@ -53,7 +54,7 @@ public class MicheleController extends GameObjectAliveController{
 		}
 	}
 
-	public FireBallController getFireBallController() {
-		return fireBallController;
+	public LightBallController getLightBallController() {
+		return lightBallController;
 	}
 }

@@ -20,17 +20,8 @@ public class FireRainView {
 		this.fireBallViewA = new FireBallView(fireRainLayer, this.fireRainModel.getFireBallModelA());
 		this.fireBallViewB = new FireBallView(fireRainLayer, this.fireRainModel.getFireBallModelB());
 		this.fireBallViewC = new FireBallView(fireRainLayer, this.fireRainModel.getFireBallModelC());
-		
-		this.alignFireBalls();
 	}
 	
-	//Methods:
-	public void alignFireBalls() {
-    	this.fireBallViewA.setTo(fireRainModel.getFireBallModelA().getX(), fireRainModel.getFireBallModelA().getY());
-    	this.fireBallViewB.setTo(fireRainModel.getFireBallModelB().getX(), fireRainModel.getFireBallModelB().getY());
-    	this.fireBallViewC.setTo(fireRainModel.getFireBallModelC().getX(), fireRainModel.getFireBallModelC().getY());
-    }
-
 	//Getters&Setters:
 	public Pane getFireRainLayer() {
 		return fireRainLayer;
