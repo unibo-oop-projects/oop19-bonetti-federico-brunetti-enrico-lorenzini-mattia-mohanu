@@ -17,7 +17,7 @@ public class PurgatoryWalkingEnemyController extends StandardEnemyController {
 		super(purgatoryWalkingEnemyModel, purgatoryWalkingEnemyView, dynamicObjectsInScene);
 		this.purgatoryWalkingEnemyModel = purgatoryWalkingEnemyModel;
 		this.purgatoryWalkingEnemyView = purgatoryWalkingEnemyView;
-		this.purgatoryWalkingEnemyView.purgatoryEnemyWalking();
+		this.purgatoryWalkingEnemyView.purgatoryEnemyWalkingRight();
 	}
 	
 	public void moveEnemy() {
@@ -25,14 +25,14 @@ public class PurgatoryWalkingEnemyController extends StandardEnemyController {
 			this.purgatoryWalkingEnemyModel.setCurrentPosition(this.purgatoryWalkingEnemyModel.getCurrentPosition() - 1);
 			if(this.purgatoryWalkingEnemyModel.getCurrentPosition() < -StandardEnemyModel.getMaxDistance()) {
 				this.purgatoryWalkingEnemyModel.setDx(-this.purgatoryWalkingEnemyModel.getDx());
-				this.purgatoryWalkingEnemyView.purgatoryEnemyWalking();
+				this.purgatoryWalkingEnemyView.purgatoryEnemyWalkingRight();
 			}
 		} 
 		else if(this.purgatoryWalkingEnemyModel.getDx() > 0) {
 			this.purgatoryWalkingEnemyModel.setCurrentPosition(this.purgatoryWalkingEnemyModel.getCurrentPosition() + 1);
 			if(this.purgatoryWalkingEnemyModel.getCurrentPosition() > StandardEnemyModel.getMaxDistance()) {
 				this.purgatoryWalkingEnemyModel.setDx(-this.purgatoryWalkingEnemyModel.getDx());
-				this.purgatoryWalkingEnemyView.purgatoryEnemyWalking();
+				this.purgatoryWalkingEnemyView.purgatoryEnemyWalkingLeft();
 			}
 		}
 	}

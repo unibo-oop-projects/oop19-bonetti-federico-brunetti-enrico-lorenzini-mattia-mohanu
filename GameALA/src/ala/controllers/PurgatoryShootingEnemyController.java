@@ -11,8 +11,9 @@ import ala.views.PurgatoryShootingMiniBossView;
 
 public class PurgatoryShootingEnemyController extends StandardEnemyController {
 
-	private static final double R = 0;
-	private static final double DX = 2.5;
+	private static final double R_LEFT = 0;
+	private static final double R_RIGHT = 180;
+	private static final double DX = 7;
 	private static final double DY = 0;
 	private static final double FIREBALL_DAMAGE_ON_CONTACT = 10;
 
@@ -26,7 +27,7 @@ public class PurgatoryShootingEnemyController extends StandardEnemyController {
 		this.purgatoryShootingEnemyModel = purgatoryShootingEnemyModel;
 		this.purgatoryShootingEnemyView = purgatoryShootingEnemyView;
 		this.fireRate = 0;
-		this.purgatoryShootingEnemyView.purgatoryEnemyShooting();
+		this.purgatoryShootingEnemyView.purgatoryEnemyShootingLeft();
 	}
 	
 	public PurgatoryShootingEnemyController(PurgatoryShootingMiniBossModel purgatoryShootingMiniBossModel, PurgatoryShootingMiniBossView purgatoryShootingMiniBossView, List<DynamicGameObjectController> dynamicObjectsInScene) {
@@ -34,10 +35,14 @@ public class PurgatoryShootingEnemyController extends StandardEnemyController {
 		this.fireRate = 0;
 	}
 	
-	public static double getR() {
-		return R;
+	public static double getRLeft() {
+		return R_LEFT;
 	}
 
+	public static double getRRight() {
+		return R_RIGHT;
+	}
+	
 	public static double getDx() {
 		return DX;
 	}
@@ -75,14 +80,16 @@ public class PurgatoryShootingEnemyController extends StandardEnemyController {
 	}
 
 	public void fire(double x, double y) {
-		if(this.purgatoryShootingEnemyModel.isAlive()) {
+		if(this.purgatoryShootingEnemyModel.isAlive() && y <= this.purgatoryShootingEnemyModel.getY() + 50) {
 			if(this.fireRate == 0) {
 				FireBallModel fireballModel ;
 				if(x <= this.purgatoryShootingEnemyModel.getX()) {
-					fireballModel = new FireBallModel(this.getStandardEnemyModel().getX(), this.getStandardEnemyModel().getY() + this.getStandardEnemyModel().getHeight() / 2, R, this.purgatoryShootingEnemyModel.getType(), -DX, DY, FIREBALL_DAMAGE_ON_CONTACT);
+					this.purgatoryShootingEnemyView.purgatoryEnemyShootingLeft();
+					fireballModel = new FireBallModel(this.getStandardEnemyModel().getX(), this.getStandardEnemyModel().getY() + this.getStandardEnemyModel().getHeight() / 2, R_LEFT, this.purgatoryShootingEnemyModel.getType(), -DX, DY, FIREBALL_DAMAGE_ON_CONTACT);
 					
 				} else {
-					fireballModel = new FireBallModel(this.getStandardEnemyModel().getX(), this.getStandardEnemyModel().getY() + this.getStandardEnemyModel().getHeight() / 2, R, this.purgatoryShootingEnemyModel.getType(), DX, DY, FIREBALL_DAMAGE_ON_CONTACT);
+					this.purgatoryShootingEnemyView.purgatoryEnemyShootingRight();
+					fireballModel = new FireBallModel(this.getStandardEnemyModel().getX(), this.getStandardEnemyModel().getY() + this.getStandardEnemyModel().getHeight() / 2, R_RIGHT, this.purgatoryShootingEnemyModel.getType(), DX, DY, FIREBALL_DAMAGE_ON_CONTACT);
 				}
 				FireBallView fireballView = new FireBallView(this.getStandardEnemyView().getLayer(), fireballModel);
 				getDynamicObjectsInScene().add(new FireBallController(fireballModel, fireballView));

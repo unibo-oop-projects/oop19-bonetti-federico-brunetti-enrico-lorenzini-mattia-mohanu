@@ -7,12 +7,13 @@ import javafx.scene.layout.Pane;
 public class PurgatoryShootingEnemyView extends StandardEnemyView {
 
 	//Sprite da aggiungere
-	private static final Image PURGATORY_ENEMY_SHOOTING = new Image(PurgatoryShootingEnemyView.class.getResource( "/HellEnemy2.gif").toExternalForm());
+	private static final Image PURGATORY_ENEMY_SHOOTING_LEFT = new Image(PurgatoryShootingEnemyView.class.getResource( "/PurgatoryShootingEnemyLeft.gif").toExternalForm());
+	private static final Image PURGATORY_ENEMY_SHOOTING_RIGHT = new Image(PurgatoryShootingEnemyView.class.getResource( "/PurgatoryShootingEnemyRight.gif").toExternalForm());
 
 	private Pane layer;
 	
 	public PurgatoryShootingEnemyView(Pane layer, StandardEnemyModel standardEnemyModel) {
-		super(layer, PURGATORY_ENEMY_SHOOTING, standardEnemyModel);
+		super(layer, PURGATORY_ENEMY_SHOOTING_LEFT, standardEnemyModel);
 		this.layer = layer;
 	}
 
@@ -24,11 +25,19 @@ public class PurgatoryShootingEnemyView extends StandardEnemyView {
 		this.layer = layer;
 	}
 	
-	public static Image getPurgatoryEnemyShooting() {
-		return PURGATORY_ENEMY_SHOOTING;
+	public static Image getPurgatoryEnemyShootingLeft() {
+		return PURGATORY_ENEMY_SHOOTING_LEFT;
 	}
 
-	public void purgatoryEnemyShooting() {
-    	this.getImageView().setImage(PURGATORY_ENEMY_SHOOTING);
+	public void purgatoryEnemyShootingLeft() {
+    	this.getImageView().setImage(PURGATORY_ENEMY_SHOOTING_LEFT);
+    }
+	
+	public static Image getPurgatoryEnemyShootingRight() {
+		return PURGATORY_ENEMY_SHOOTING_RIGHT;
+	}
+
+	public void purgatoryEnemyShootingRight() {
+    	this.getImageView().setImage(PURGATORY_ENEMY_SHOOTING_RIGHT);
     }
 }

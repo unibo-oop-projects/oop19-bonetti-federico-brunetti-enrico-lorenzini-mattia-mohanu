@@ -123,7 +123,7 @@ public class NormalPurgatoryLevelGeneratorController extends LevelGeneratorPatte
 	public void enemiesAttack() {
 		for(GameObjectAliveController gameObjectAliveController: getAliveCharactersInScene()) {
 		    if(gameObjectAliveController.getDynamicGameObjectModel().getType() == 4) {
-		    	((ParadiseShootingEnemyController)gameObjectAliveController).fire();
+		    	((PurgatoryShootingEnemyController)gameObjectAliveController).fire(this.getLuciferBasicController().getLuciferBasicModel().getX(), this.getLuciferBasicController().getLuciferBasicModel().getY());
 		    }
 		}
 	}
@@ -199,9 +199,6 @@ public class NormalPurgatoryLevelGeneratorController extends LevelGeneratorPatte
 					    //Search for collisions with static objects in scene.
 				    	     GameObjectAliveController aliveCharacterHitted = iterOnAliveHittedObjects.next();
 						     if( getLuciferBasicController().getGameObjectModel().getHitBox().checkCollision(aliveCharacterHitted.getGameObjectModel().getHitBox()) && aliveCharacterHitted.getGameObjectAliveModel().isAlive()) { 
-							     if(aliveCharacterHitted.getGameObjectAliveModel().getType() == 3) {
-							    	 ((ParadiseWalkingEnemyController)aliveCharacterHitted).setAttack(true);
-							     }
 							     getLuciferBasicController().gettingDamaged(aliveCharacterHitted.getGameObjectModel().getDamageOnContact());
 						     }
 						    	 

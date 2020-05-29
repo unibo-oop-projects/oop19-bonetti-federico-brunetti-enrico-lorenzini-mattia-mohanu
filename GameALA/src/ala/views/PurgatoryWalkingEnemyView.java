@@ -7,13 +7,13 @@ import javafx.scene.layout.Pane;
 public class PurgatoryWalkingEnemyView extends StandardEnemyView {
 
 	//Sprite da aggiungere
-	private static final Image PURGATORY_ENEMY_WALKING = new Image(PurgatoryWalkingEnemyView.class.getResource( "/HellEnemy1.gif").toExternalForm());
-	private static final Image PURGATORY_ENEMY_ATTACK = new Image(PurgatoryWalkingEnemyView.class.getResource( "/HellEnemy1.gif").toExternalForm());
+	private static final Image PURGATORY_ENEMY_WALKING_LEFT = new Image(PurgatoryWalkingEnemyView.class.getResource( "/PurgatoryWalkingEnemyLeft.gif").toExternalForm());
+	private static final Image PURGATORY_ENEMY_WALKING_RIGHT = new Image(PurgatoryWalkingEnemyView.class.getResource( "/PurgatoryWalkingEnemyRight.gif").toExternalForm());
 
 	private Pane layer;
 	
 	public PurgatoryWalkingEnemyView(Pane layer, StandardEnemyModel standardEnemyModel) {
-		super(layer, PURGATORY_ENEMY_WALKING, standardEnemyModel);
+		super(layer, PURGATORY_ENEMY_WALKING_LEFT, standardEnemyModel);
 		this.layer = layer;
 	}
 
@@ -25,19 +25,19 @@ public class PurgatoryWalkingEnemyView extends StandardEnemyView {
 		this.layer = layer;
 	}
 
-	public static Image getPurgatoryEnemyWalking() {
-		return PURGATORY_ENEMY_WALKING;
+	public static Image getPurgatoryEnemyWalkingLeft() {
+		return PURGATORY_ENEMY_WALKING_LEFT;
 	}
 
-	public void purgatoryEnemyWalking() {
-    	this.getImageView().setImage(PURGATORY_ENEMY_WALKING);
+	public void purgatoryEnemyWalkingLeft() {
+    	this.getImageView().setImage(PURGATORY_ENEMY_WALKING_LEFT);
+    }
+	public static Image getPurgatoryEnemyWalkingRight() {
+		return PURGATORY_ENEMY_WALKING_RIGHT;
+	}
+
+	public void purgatoryEnemyWalkingRight() {
+    	this.getImageView().setImage(PURGATORY_ENEMY_WALKING_RIGHT);
     }
 	
-	public static Image getPurgatoryEnemyAttack() {
-		return PURGATORY_ENEMY_ATTACK;
-	}
-
-	public void purgatoryEnemyAttack() {
-    	this.getImageView().setImage(PURGATORY_ENEMY_ATTACK);
-    }
 }

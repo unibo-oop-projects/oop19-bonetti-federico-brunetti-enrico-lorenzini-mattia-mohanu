@@ -137,7 +137,7 @@ public class DisplayManagerView {
 	    	this.newGameButton.setBackground(this.menuButtonBackground);
 			this.newGameButton.setOnAction(e->{
 				currentDisplayed.setScene(this.chooseLevelMenuScene);
-				CurrentLevelModel.setCurrentLevel(levelButtonList.indexOf(level1));
+				CurrentLevelModel.setCurrentLevel(5);
 				CurrentLevelModel.unlock();
 			});
 			
