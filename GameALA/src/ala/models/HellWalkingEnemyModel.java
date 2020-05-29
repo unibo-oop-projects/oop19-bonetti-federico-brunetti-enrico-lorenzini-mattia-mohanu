@@ -4,7 +4,7 @@ public class HellWalkingEnemyModel extends StandardEnemyModel {
 
 	private static final int TYPE = 3;
 	private static final double HEALTH = 10;
-	private static final double DAMAGE_ON_CONTACT = 0;
+	private static final double DAMAGE_ON_CONTACT = 1;
 	private static final double R = 0;
 	private static final double DX = 2; 
 	private static final double DY = 0;

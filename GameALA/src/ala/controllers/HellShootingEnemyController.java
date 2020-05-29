@@ -11,8 +11,9 @@ import ala.views.HellShootingMiniBossView;
 
 public class HellShootingEnemyController extends StandardEnemyController {
 	
-	private static final double R = 0;
-	private static final double DX = 2;
+	private static final double R_LEFT = 0;
+	private static final double R_RIGHT = 180;
+	private static final double DX = 5;
 	private static final double DY = 0;
 	private static final double FIREBALL_DAMAGE_ON_CONTACT = 5;
 
@@ -26,7 +27,7 @@ public class HellShootingEnemyController extends StandardEnemyController {
 		this.hellShootingEnemyModel = hellShootingEnemyModel;
 		this.hellShootingEnemyView = hellShootingEnemyView;
 		this.fireRate = 0;
-		this.hellShootingEnemyView.hellEnemyShooting();
+		this.hellShootingEnemyView.hellEnemyShootingLeft();
 	}
 	
 	public HellShootingEnemyController(HellShootingMiniBossModel hellShootingMiniBossModel, HellShootingMiniBossView hellShootingMiniBossView, List<DynamicGameObjectController> dynamicObjectsInScene) {
@@ -38,8 +39,12 @@ public class HellShootingEnemyController extends StandardEnemyController {
 		this.fireRate = fireRate;
 	}
 
-	public static double getR() {
-		return R;
+	public static double getRLeft() {
+		return R_LEFT;
+	}
+	
+	public static double getRRight() {
+		return R_RIGHT;
 	}
 
 	public static double getDx() {
@@ -75,14 +80,16 @@ public class HellShootingEnemyController extends StandardEnemyController {
 	}
 
 	public void fire(double x, double y) {
-		if(this.hellShootingEnemyModel.isAlive() && y <= this.hellShootingEnemyModel.getY()) {
+		if(this.hellShootingEnemyModel.isAlive() && y <= this.hellShootingEnemyModel.getY() + 50) {
 			if(this.fireRate == 0) {
 				FireBallModel fireballModel;
 				if(x <= this.hellShootingEnemyModel.getX()) {
-					fireballModel = new FireBallModel(this.getStandardEnemyModel().getX(), this.getStandardEnemyModel().getY() + this.getStandardEnemyModel().getHeight() / 2, R, this.hellShootingEnemyModel.getType(), -DX, DY, FIREBALL_DAMAGE_ON_CONTACT);
+					this.hellShootingEnemyView.hellEnemyShootingLeft();
+					fireballModel = new FireBallModel(this.getStandardEnemyModel().getX(), this.getStandardEnemyModel().getY() + this.getStandardEnemyModel().getHeight() / 2, R_LEFT, this.hellShootingEnemyModel.getType(), -DX, DY, FIREBALL_DAMAGE_ON_CONTACT);
 					
 				} else {
-					fireballModel = new FireBallModel(this.getStandardEnemyModel().getX(), this.getStandardEnemyModel().getY() + this.getStandardEnemyModel().getHeight() / 2, R, this.hellShootingEnemyModel.getType(), DX, DY, FIREBALL_DAMAGE_ON_CONTACT);
+					this.hellShootingEnemyView.hellEnemyShootingRight();
+					fireballModel = new FireBallModel(this.getStandardEnemyModel().getX(), this.getStandardEnemyModel().getY() + this.getStandardEnemyModel().getHeight() / 2, -R_RIGHT, this.hellShootingEnemyModel.getType(), DX, DY, FIREBALL_DAMAGE_ON_CONTACT);
 				}
 				FireBallView fireballView = new FireBallView(this.getStandardEnemyView().getLayer(), fireballModel);
 				getDynamicObjectsInScene().add(new FireBallController(fireballModel, fireballView));
