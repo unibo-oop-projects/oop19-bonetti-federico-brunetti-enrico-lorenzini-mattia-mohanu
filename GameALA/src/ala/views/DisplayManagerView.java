@@ -251,7 +251,7 @@ public class DisplayManagerView {
 				NormalHellLevelGeneratorView level1View = new NormalHellLevelGeneratorView(this.gameDemoLevelRoot,this.gameDemoLevelScene,currentDisplayed,this.chooseLevelMenuScene,level1Model);
 				NormalHellLevelGeneratorController level1Controller = new NormalHellLevelGeneratorController(level1Model, level1View);
 				currentDisplayed.setScene(gameDemoLevelScene);
-				demoBossFightController.createGameLoop();
+				level1Controller.createGameLoop();
 				SoundModel.hellMusic();
 				
 			});
@@ -266,7 +266,7 @@ public class DisplayManagerView {
 				BossHellLevelGeneratorView level2View = new BossHellLevelGeneratorView(this.gameDemoLevelRoot,this.gameDemoLevelScene,currentDisplayed,this.chooseLevelMenuScene, level2Model);
 				BossHellLevelGeneratorController level2Controller = new BossHellLevelGeneratorController( level2Model, level2View);
 				currentDisplayed.setScene(gameDemoLevelScene);
-				demoBossFightController.createGameLoop();
+				level2Controller.createGameLoop();
 				SoundModel.bossHellMusic();
 
 			});
@@ -281,7 +281,7 @@ public class DisplayManagerView {
 				NormalPurgatoryLevelGeneratorView level3View = new NormalPurgatoryLevelGeneratorView(this.gameDemoLevelRoot,this.gameDemoLevelScene,currentDisplayed,this.chooseLevelMenuScene, level3Model);
 				NormalPurgatoryLevelGeneratorController level3Controller = new NormalPurgatoryLevelGeneratorController(level3Model, level3View);
 				currentDisplayed.setScene(gameDemoLevelScene);
-				demoBossFightController.createGameLoop();
+				level3Controller.createGameLoop();
 				SoundModel.purgatoryMusic();
 
 				
@@ -327,7 +327,7 @@ public class DisplayManagerView {
 		        BossParadiseLevelGeneratorView level6View = new BossParadiseLevelGeneratorView(this.gameDemoLevelRoot,this.gameDemoLevelScene,currentDisplayed,this.chooseLevelMenuScene, level6Model);
 		        BossParadiseLevelGeneratorController level6Controller = new BossParadiseLevelGeneratorController(level6Model, level6View);
 		        currentDisplayed.setScene(gameDemoLevelScene);
-		        level6Controller.createGameLoop(this.level);
+		        level6Controller.createGameLoop();
 		        SoundModel.bossParadiseMusic();
 	        });
 		
