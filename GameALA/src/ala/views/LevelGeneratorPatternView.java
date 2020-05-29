@@ -151,16 +151,6 @@ public class LevelGeneratorPatternView {
              case 3: this.luciferBasicView = new LuciferFlyView( this.LUCIFER_LAYER, (LuciferFlyModel)this.levelGeneratorPatternModel.getLuciferBasicModel());
          	 break;
          }
-     /*
-         player.translateXProperty().addListener((obs, old, newValue) -> {
-             int offset = newValue.intValue();
-
-             if (offset > 640 && offset < levelWidth - 640) {
-                 gameRoot.setLayoutX(-(offset - 640));
-             }
-         });
-
-         appRoot.getChildren().addAll(bg, gameRoot);*/
      }
   	 
   	//Getters&Setters:
