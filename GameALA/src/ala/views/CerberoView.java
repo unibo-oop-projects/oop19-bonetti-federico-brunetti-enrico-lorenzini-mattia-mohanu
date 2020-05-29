@@ -261,11 +261,10 @@ public class CerberoView implements Boss{
 		    	    				transition.stop();
 		    	    			}	
 		    	    		}
-	    	    		}
 	
 	    	    		//Cerbero Recover Time
 	
-	    	    		if(cerberoModel.getFirstHead().isAlive()) {
+	    	    		if(cerberoModel.getFirstHead().isAlive() && getFather().getState().toString() != "TERMINATED") {
 	    	    		
 	    	    			calmPose();
 		    				try {
@@ -275,6 +274,7 @@ public class CerberoView implements Boss{
 								e.printStackTrace();
 							}
 	    	    		}
+	    	    	}
 	    	    	explode();
 	    		}
     	};

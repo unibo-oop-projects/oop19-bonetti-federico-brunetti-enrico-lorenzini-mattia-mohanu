@@ -134,14 +134,8 @@ public class NormalHellLevelGeneratorController extends LevelGeneratorPatternCon
 		    if(gameObjectAliveController.getDynamicGameObjectModel().getType() == 4) {
 		    	((HellShootingEnemyController)gameObjectAliveController).fire(getLuciferBasicController().getLuciferBasicModel().getX(), getLuciferBasicController().getLuciferBasicModel().getY() );
 		    }
-		    if(gameObjectAliveController.getDynamicGameObjectModel().getType() == 3) {
-		    	((HellWalkingEnemyController)gameObjectAliveController).walkingEnemyAttack();
-		    }
 		    if(gameObjectAliveController.getDynamicGameObjectModel().getType() == 6) {
 		    	((HellShootingMiniBossController)gameObjectAliveController).fire(getLuciferBasicController().getLuciferBasicModel().getX(), getLuciferBasicController().getLuciferBasicModel().getY() );
-		    }
-		    if(gameObjectAliveController.getDynamicGameObjectModel().getType() == 5) {
-		    	((HellWalkingMiniBossController)gameObjectAliveController).walkingEnemyAttack();
 		    }
 		}
 	}
@@ -217,9 +211,6 @@ public class NormalHellLevelGeneratorController extends LevelGeneratorPatternCon
 					    //Search for collisions with static objects in scene.
 				    	     GameObjectAliveController aliveCharacterHitted = iterOnAliveHittedObjects.next();
 						     if( ((LuciferController)getLuciferBasicController()).getGameObjectModel().getHitBox().checkCollision(aliveCharacterHitted.getGameObjectModel().getHitBox()) && aliveCharacterHitted.getGameObjectAliveModel().isAlive()) { 
-							     if(aliveCharacterHitted.getGameObjectAliveModel().getType() == 3) {
-							    	 ((HellWalkingEnemyController)aliveCharacterHitted).setAttack(true);
-							     }
 							     ((LuciferController)getLuciferBasicController()).gettingDamaged(aliveCharacterHitted.getGameObjectModel().getDamageOnContact());
 						     }
 						    	 

@@ -4,52 +4,37 @@ import java.util.List;
 
 import ala.models.PurgatoryWalkingEnemyModel;
 import ala.models.PurgatoryWalkingMiniBossModel;
+import ala.models.StandardEnemyModel;
 import ala.views.PurgatoryWalkingEnemyView;
 import ala.views.PurgatoryWalkingMiniBossView;
 
 public class PurgatoryWalkingEnemyController extends StandardEnemyController {
 
+	private PurgatoryWalkingEnemyModel purgatoryWalkingEnemyModel;
 	private PurgatoryWalkingEnemyView purgatoryWalkingEnemyView;
-	
-	private boolean attack;
-	private int counter;
 		
 	public PurgatoryWalkingEnemyController(PurgatoryWalkingEnemyModel purgatoryWalkingEnemyModel, PurgatoryWalkingEnemyView purgatoryWalkingEnemyView, List<DynamicGameObjectController> dynamicObjectsInScene) {
 		super(purgatoryWalkingEnemyModel, purgatoryWalkingEnemyView, dynamicObjectsInScene);
+		this.purgatoryWalkingEnemyModel = purgatoryWalkingEnemyModel;
 		this.purgatoryWalkingEnemyView = purgatoryWalkingEnemyView;
 		this.purgatoryWalkingEnemyView.purgatoryEnemyWalking();
-		this.attack = false;
-		this.counter = 0;
 	}
 	
-	public void walkingEnemyAttack() {
-		if(this.attack) {
-			if(this.counter == 0) {
-				this.purgatoryWalkingEnemyView.purgatoryEnemyAttack();
+	public void moveEnemy() {
+		if(this.purgatoryWalkingEnemyModel.getDx() < 0) {
+			this.purgatoryWalkingEnemyModel.setCurrentPosition(this.purgatoryWalkingEnemyModel.getCurrentPosition() - 1);
+			if(this.purgatoryWalkingEnemyModel.getCurrentPosition() < -StandardEnemyModel.getMaxDistance()) {
+				this.purgatoryWalkingEnemyModel.setDx(-this.purgatoryWalkingEnemyModel.getDx());
+				this.purgatoryWalkingEnemyView.purgatoryEnemyWalking();
 			}
-			this.counter++;
-			if(this.counter == 60) {
-				this.attack = false;
-				this.counter = 0;
+		} 
+		else if(this.purgatoryWalkingEnemyModel.getDx() > 0) {
+			this.purgatoryWalkingEnemyModel.setCurrentPosition(this.purgatoryWalkingEnemyModel.getCurrentPosition() + 1);
+			if(this.purgatoryWalkingEnemyModel.getCurrentPosition() > StandardEnemyModel.getMaxDistance()) {
+				this.purgatoryWalkingEnemyModel.setDx(-this.purgatoryWalkingEnemyModel.getDx());
 				this.purgatoryWalkingEnemyView.purgatoryEnemyWalking();
 			}
 		}
-	}
-
-	public boolean isAttack() {
-		return attack;
-	}
-
-	public int getCounter() {
-		return counter;
-	}
-
-	public void setAttack(boolean attack) {
-		this.attack = attack;
-	}
-
-	public void setCounter(int counter) {
-		this.counter = counter;
 	}
 	
 	public PurgatoryWalkingEnemyController(PurgatoryWalkingMiniBossModel purgatoryWalkingMiniBossModel, PurgatoryWalkingMiniBossView purgatoryWalkingMiniBossView, List<DynamicGameObjectController> dynamicObjectsInScene) {

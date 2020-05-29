@@ -106,10 +106,10 @@ public class NormalPurgatoryLevelGeneratorController extends LevelGeneratorPatte
 		// move GameObjects internally
 		for(GameObjectAliveController gameObjectAliveController: getAliveCharactersInScene()) {
 		    if(gameObjectAliveController.getDynamicGameObjectModel().getType() == 4) {
-		    	((ParadiseShootingEnemyController)gameObjectAliveController).moveEnemy();
+		    	((PurgatoryShootingEnemyController)gameObjectAliveController).moveEnemy();
 		    }
 		    if(gameObjectAliveController.getDynamicGameObjectModel().getType() == 3) {
-		    	((ParadiseWalkingEnemyController)gameObjectAliveController).moveEnemy();
+		    	((PurgatoryWalkingEnemyController)gameObjectAliveController).moveEnemy();
 		    }
 		    gameObjectAliveController.getDynamicGameObjectModel().move();
 		}
@@ -124,9 +124,6 @@ public class NormalPurgatoryLevelGeneratorController extends LevelGeneratorPatte
 		for(GameObjectAliveController gameObjectAliveController: getAliveCharactersInScene()) {
 		    if(gameObjectAliveController.getDynamicGameObjectModel().getType() == 4) {
 		    	((ParadiseShootingEnemyController)gameObjectAliveController).fire();
-		    }
-		    if(gameObjectAliveController.getDynamicGameObjectModel().getType() == 3) {
-		    	((ParadiseWalkingEnemyController)gameObjectAliveController).walkingEnemyAttack();
 		    }
 		}
 	}
