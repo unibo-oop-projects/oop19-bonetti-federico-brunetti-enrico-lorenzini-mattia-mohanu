@@ -3,8 +3,8 @@ package ala.controllers;
 import java.util.Iterator;
 
 import ala.models.BossParadiseLevelGeneratorModel;
-import ala.models.CurrentLevelModel;
 import ala.models.LuciferModel;
+import ala.models.SoundModel;
 import ala.views.BossParadiseLevelGeneratorView;
 import javafx.animation.AnimationTimer;
 
@@ -34,7 +34,7 @@ public class BossParadiseLevelGeneratorController extends NormalParadiseLevelGen
 	
 
 	//Methods:
-	public void createGameLoop(CurrentLevelModel level) {
+	public void createGameLoop() {
 		this.bossParadiseLevelGeneratorModel.setGameLoop(new AnimationTimer()  {
       	     
    	        @Override
@@ -71,8 +71,10 @@ public class BossParadiseLevelGeneratorController extends NormalParadiseLevelGen
 	               
 				 if(!getMicheleController().getMicheleModel().isAlive() || !getLuciferBasicController().getLuciferBasicModel().isAlive()) {
 					 bossParadiseLevelGeneratorModel.setDeathAnimationCounter(bossParadiseLevelGeneratorModel.getDeathAnimationCounter() + 1);
+					 bossParadiseLevelGeneratorModel.getMicheleModel().setHealth(0);
 					 if( bossParadiseLevelGeneratorModel.getDeathAnimationCounter() == 120) {
 						 bossParadiseLevelGeneratorModel.getGameLoop().stop();
+						 SoundModel.menuMusic();
 						 bossParadiseLevelGeneratorView.backToMenuScene();
 					 }
 				 }

@@ -77,12 +77,8 @@ public class DisplayManagerView {
 	private static final int BUTTON_WIDTH = 150;
 	private static final int BUTTON_HEIGHT =40;
 	
-		//Save and load game
-		private SaveGameModel game=new SaveGameModel();
-	
 		//Current level
 		private List<Button> levelButtonList = new ArrayList<Button>();
-		private CurrentLevelModel level=new CurrentLevelModel(this.levelButtonList);
 		
 		//Main Menu Contents:
 		private Button newGameButton;
@@ -127,8 +123,8 @@ public class DisplayManagerView {
 	    	this.newGameButton.setBackground(this.menuButtonBackground);
 			this.newGameButton.setOnAction(e->{
 				currentDisplayed.setScene(this.chooseLevelMenuScene);
-				this.level.setCurrentLevel(5);
-				this.level.unlock();
+				CurrentLevelModel.setCurrentLevel(5);
+				CurrentLevelModel.unlock();
 			});
 			
 			//Load game button: load the last save you did.
@@ -137,11 +133,11 @@ public class DisplayManagerView {
 			this.loadGameButton.setBackground(this.menuButtonBackground);
 			this.loadGameButton.setOnAction(e->{
 				try {
-					level.setCurrentLevel(game.loadGame());
+					SaveGameModel.loadGame();
 				} catch (FileNotFoundException e1) {
 					e1.printStackTrace();
 				}
-				this.level.unlock();
+				CurrentLevelModel.unlock();
 				currentDisplayed.setScene(this.chooseLevelMenuScene);
 			});
 
@@ -168,7 +164,7 @@ public class DisplayManagerView {
 			this.saveGameButton = new Button("Save Game");
 			this.buttonStyle(this.saveGameButton);
 			this.saveGameButton.setBackground(this.menuButtonBackground);
-			this.saveGameButton.setOnAction(e->game.saveGame(this.level));
+			this.saveGameButton.setOnAction(e->SaveGameModel.saveGame());
 			
 			//Retrun to main menu Button
 			this.mainMenuButton = new Button("Main Menu");
@@ -193,7 +189,7 @@ public class DisplayManagerView {
 				NormalHellLevelGeneratorView level1View = new NormalHellLevelGeneratorView(this.appRoot,this.gameDemoLevelScene,currentDisplayed,this.chooseLevelMenuScene,level1Model);
 				NormalHellLevelGeneratorController level1Controller = new NormalHellLevelGeneratorController(level1Model, level1View);
 				currentDisplayed.setScene(gameDemoLevelScene);
-				level1Controller.createGameLoop(this.level);
+				level1Controller.createGameLoop();
 				
 			});
 			
@@ -207,7 +203,7 @@ public class DisplayManagerView {
 				BossHellLevelGeneratorView level2View = new BossHellLevelGeneratorView(this.appRoot,this.gameDemoLevelScene,currentDisplayed,this.chooseLevelMenuScene, level2Model);
 				BossHellLevelGeneratorController level2Controller = new BossHellLevelGeneratorController( level2Model, level2View);
 				currentDisplayed.setScene(gameDemoLevelScene);
-				level2Controller.createGameLoop(this.level);
+				level2Controller.createGameLoop();
 				
 			});
 			
@@ -221,7 +217,7 @@ public class DisplayManagerView {
 				NormalPurgatoryLevelGeneratorView level3View = new NormalPurgatoryLevelGeneratorView(this.appRoot,this.gameDemoLevelScene,currentDisplayed,this.chooseLevelMenuScene, level3Model);
 				NormalPurgatoryLevelGeneratorController level3Controller = new NormalPurgatoryLevelGeneratorController(level3Model, level3View);
 				currentDisplayed.setScene(gameDemoLevelScene);
-				level3Controller.createGameLoop(this.level);
+				level3Controller.createGameLoop();
 				
 			});
 			
@@ -235,7 +231,7 @@ public class DisplayManagerView {
 				BossPurgatoryLevelGeneratorView level4View = new BossPurgatoryLevelGeneratorView(this.appRoot,this.gameDemoLevelScene,currentDisplayed,this.chooseLevelMenuScene, level4Model);
 				BossPurgatoryLevelGeneratorController level4Controller = new BossPurgatoryLevelGeneratorController(level4Model, level4View);
 				currentDisplayed.setScene(gameDemoLevelScene);
-				level4Controller.createGameLoop(this.level);
+				level4Controller.createGameLoop();
 			});
 		
 			
@@ -249,7 +245,7 @@ public class DisplayManagerView {
 			    NormalParadiseLevelGeneratorView level5View = new NormalParadiseLevelGeneratorView(this.appRoot,this.gameDemoLevelScene,currentDisplayed,this.chooseLevelMenuScene, level5Model);
 			    NormalParadiseLevelGeneratorController level5Controller = new NormalParadiseLevelGeneratorController(level5Model, level5View);
 			    currentDisplayed.setScene(gameDemoLevelScene);
-			    level5Controller.createGameLoop(this.level);
+			    level5Controller.createGameLoop();
 		    });
 			
 			//level6
@@ -262,7 +258,7 @@ public class DisplayManagerView {
 		        BossParadiseLevelGeneratorView level6View = new BossParadiseLevelGeneratorView(this.appRoot,this.gameDemoLevelScene,currentDisplayed,this.chooseLevelMenuScene, level6Model);
 		        BossParadiseLevelGeneratorController level6Controller = new BossParadiseLevelGeneratorController(level6Model, level6View);
 		        currentDisplayed.setScene(gameDemoLevelScene);
-		        level6Controller.createGameLoop(this.level);
+		        level6Controller.createGameLoop();
 	        });
 		
 			

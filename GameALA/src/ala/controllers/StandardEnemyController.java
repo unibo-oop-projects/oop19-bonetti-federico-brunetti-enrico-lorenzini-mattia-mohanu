@@ -32,6 +32,25 @@ public class StandardEnemyController extends GameObjectAliveController {
 		this.standardEnemyView = standardEnemyView;
 	}
 	
+
+	public void moveEnemy() {
+		/*if(!this.standardEnemyModel.isFiring() && !this.standardEnemyModel.isHitting()) {
+			if(this.standardEnemyModel.getDx() < 0) {
+				this.standardEnemyModel.setCurrentPosition(this.standardEnemyModel.getCurrentPosition() - 1);
+				if(this.standardEnemyModel.getCurrentPosition() < -StandardEnemyModel.getMaxDistance()) {
+					this.standardEnemyModel.setDx(this.standardEnemyModel.getDx());
+				}
+			} 
+			else if(this.standardEnemyModel.getDx() > 0) {
+				this.standardEnemyModel.setCurrentPosition(this.standardEnemyModel.getCurrentPosition() + 1);
+				if(this.standardEnemyModel.getCurrentPosition() > StandardEnemyModel.getMaxDistance()) {
+					this.standardEnemyModel.setDx(-this.standardEnemyModel.getDx());
+				}
+			}
+		}*/
+		
+	}
+	
 	public void gettingDamaged(double damage) {
 		super.gettingDamaged(damage);
     	if(!this.standardEnemyModel.isAlive()) {

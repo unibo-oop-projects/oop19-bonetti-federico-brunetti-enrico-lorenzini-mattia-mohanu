@@ -11,7 +11,7 @@ public class StandardEnemyModel extends GameObjectAliveModel{
 	private int currentPosition;
 	private boolean firing;
 	private boolean hitting;
-	private double dx;
+	//private double dx;
 	
 	public StandardEnemyModel(double x, double y, double r, double dx, double dy, double dr, int type, double health, double damageOnContact) {
 		super(x, y, r, type, WIDTH, HEIGHT, dx, dy, dr, health, damageOnContact);
@@ -19,25 +19,7 @@ public class StandardEnemyModel extends GameObjectAliveModel{
 		this.currentPosition = 0;
 		this.firing = false;
 		this.hitting = false;
-		this.dx = dx;
-	}
-	
-	public void moveEnemy() {
-		if(!this.firing && !this.hitting) {
-			if(this.getDx() < 0) {
-				this.currentPosition--;
-				if(this.currentPosition < -MAX_DISTANCE) {
-					this.setDx(this.dx);
-				}
-			} 
-			else if(this.getDx() > 0) {
-				this.currentPosition++;
-				if(this.currentPosition > MAX_DISTANCE) {
-					this.setDx(-this.dx);
-				}
-			}
-		}
-		
+		//this.dx = dx;
 	}
 
 	public int getCurrentPosition() {
@@ -59,18 +41,35 @@ public class StandardEnemyModel extends GameObjectAliveModel{
 	public void setHitting(boolean hitting) {
 		this.hitting = hitting;
 	}
+	
 	public static int getStandardDeathAnimationCounterValue() {
 		return STANDARD_DEATH_ANIMATION_COUNTER_VALUE;
 	}
+	
 	public int getDeathAnimationCounter() {
 		return deathAnimationCounter;
 	}
+	
 	public void setDeathAnimationCounter(int deathAnimationCounter) {
 		this.deathAnimationCounter = deathAnimationCounter;
 	}
+	
 	public void setCurrentPosition(int currentPosition) {
 		this.currentPosition = currentPosition;
 	}
+
+	public static double getMaxDistance() {
+		return MAX_DISTANCE;
+	}
+
+	/*public double getDx() {
+		return dx;
+	}
+
+	public void setDx(double dx) {
+		this.dx = dx;
+	}*/
+	
 	
 
 }

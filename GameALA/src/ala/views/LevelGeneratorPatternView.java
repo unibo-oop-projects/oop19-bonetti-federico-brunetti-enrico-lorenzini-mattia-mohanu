@@ -2,7 +2,6 @@ package ala.views;
 
 import java.util.ArrayList;
 import java.util.List;
-
 import ala.models.DebugInformations;
 import ala.models.HellShootingEnemyModel;
 import ala.models.HellShootingMiniBossModel;

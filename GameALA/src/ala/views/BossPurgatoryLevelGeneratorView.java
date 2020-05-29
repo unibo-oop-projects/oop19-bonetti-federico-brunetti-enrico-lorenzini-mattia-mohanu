@@ -39,7 +39,9 @@ public class BossPurgatoryLevelGeneratorView extends NormalPurgatoryLevelGenerat
 		appRoot.getChildren().add( BOSS_LAYER);
 		appRoot.getChildren().add( CAINO_HEALTH_LAYER);
 		appRoot.getChildren().add( ASTEROID_LAYER);
-		this.cainoView = new CainoView(BOSS_LAYER, purgatoryGameBossLevelModel.getCainoModel(), (LuciferModel)purgatoryGameBossLevelModel.getLuciferBasicModel(), new MoonView(MOON_LAYER, purgatoryGameBossLevelModel.getCainoModel().getMoonModel()),new AsteroidView(ASTEROID_LAYER, purgatoryGameBossLevelModel.getCainoModel().getAsteroidModel()), new BossHealthView(CAINO_HEALTH_LAYER, HEALTH_BAR_WIDTH, HEALTH_BAR_HEIGHT));
+		
+		Thread father = Thread.currentThread();
+		this.cainoView = new CainoView(BOSS_LAYER, purgatoryGameBossLevelModel.getCainoModel(), (LuciferModel)purgatoryGameBossLevelModel.getLuciferBasicModel(), new MoonView(MOON_LAYER, purgatoryGameBossLevelModel.getCainoModel().getMoonModel()),new AsteroidView(ASTEROID_LAYER, purgatoryGameBossLevelModel.getCainoModel().getAsteroidModel()), new BossHealthView(CAINO_HEALTH_LAYER, HEALTH_BAR_WIDTH, HEALTH_BAR_HEIGHT), father);
 
 	}
 
