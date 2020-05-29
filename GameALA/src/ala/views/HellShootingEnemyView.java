@@ -6,12 +6,13 @@ import javafx.scene.layout.Pane;
 
 public class HellShootingEnemyView extends StandardEnemyView {
 
-	private static final Image HELL_ENEMY_SHOOTING = new Image(HellShootingEnemyView.class.getResource( "/HellEnemy1.gif").toExternalForm());
+	private static final Image HELL_ENEMY_SHOOTING_LEFT = new Image(HellShootingEnemyView.class.getResource( "/HellShootingEnemyLeft.gif").toExternalForm());
+	private static final Image HELL_ENEMY_SHOOTING_RIGHT = new Image(HellShootingEnemyView.class.getResource( "/HellShootingEnemyRight.gif").toExternalForm());
 
 	private Pane layer;
 	
 	public HellShootingEnemyView(Pane layer, StandardEnemyModel standardEnemyModel) {
-		super(layer, HELL_ENEMY_SHOOTING, standardEnemyModel);
+		super(layer, HELL_ENEMY_SHOOTING_LEFT, standardEnemyModel);
 		this.layer = layer;
 	}
 
@@ -23,12 +24,20 @@ public class HellShootingEnemyView extends StandardEnemyView {
 		this.layer = layer;
 	}
 	
-	public static Image getHellEnemyShooting() {
-		return HELL_ENEMY_SHOOTING;
+	public static Image getHellEnemyShootingLeft() {
+		return HELL_ENEMY_SHOOTING_LEFT;
 	}
 
-	public void hellEnemyShooting() {
-    	this.getImageView().setImage(HELL_ENEMY_SHOOTING);
+	public void hellEnemyShootingLeft() {
+    	this.getImageView().setImage(HELL_ENEMY_SHOOTING_LEFT);
+    }
+	
+	public static Image getHellEnemyShootingRight() {
+		return HELL_ENEMY_SHOOTING_RIGHT;
+	}
+
+	public void hellEnemyShootingRight() {
+    	this.getImageView().setImage(HELL_ENEMY_SHOOTING_RIGHT);
     }
 	
 }
