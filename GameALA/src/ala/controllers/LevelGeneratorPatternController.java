@@ -182,7 +182,8 @@ public class LevelGeneratorPatternController {
 	//These are all general methods, that group behaviors we usually want to be the same in all the levels.
 	public void removeGameObjectsIfNotVisible() {
 		Iterator<DynamicGameObjectController> iterOnDynamicObjects = getDynamicObjectsInScene().iterator();
-		   while( iterOnDynamicObjects.hasNext()) {
+		
+		while( iterOnDynamicObjects.hasNext()) {
 
 			 DynamicGameObjectController dynamicGameObjectController = iterOnDynamicObjects.next();
 
@@ -190,24 +191,28 @@ public class LevelGeneratorPatternController {
 			 if( dynamicGameObjectController.getGameObjectModel().getY() > this.levelGeneratorPatternView.getLuciferCamera().getTranslateY() && dynamicGameObjectController.getDynamicGameObjectModel().getType() != 8 && dynamicGameObjectController.getDynamicGameObjectModel().getType() != 7) {
 				 dynamicGameObjectController.getGameObjectView().removeFromLayer();
 				 iterOnDynamicObjects.remove();
+				 break;
 			 }
 			 
 			 // check lower screen bounds
 			 if( (dynamicGameObjectController.getGameObjectModel().getY() < this.levelGeneratorPatternView.getLuciferCamera().getTranslateY() + this.levelGeneratorPatternView.getGameLevelScene().getHeight())  && dynamicGameObjectController.getDynamicGameObjectModel().getType() != 8 && dynamicGameObjectController.getDynamicGameObjectModel().getType() != 7) {
 				 dynamicGameObjectController.getGameObjectView().removeFromLayer();
 				 iterOnDynamicObjects.remove();
+				 break;
 			 }
 			 
 			 // check left screen bounds
 			 if( (dynamicGameObjectController.getGameObjectModel().getX() + dynamicGameObjectController.getGameObjectModel().getWidth() < this.levelGeneratorPatternView.getLuciferCamera().getTranslateX()) && dynamicGameObjectController.getDynamicGameObjectModel().getType() != 8) {
 				 dynamicGameObjectController.getGameObjectView().removeFromLayer();
 				 iterOnDynamicObjects.remove();
+				 break;
 			 }
 
 			 // check right screen bounds
 			 if( (dynamicGameObjectController.getGameObjectModel().getX() > this.levelGeneratorPatternView.getLuciferCamera().getTranslateX() + this.levelGeneratorPatternView.getGameLevelScene().getWidth()) && dynamicGameObjectController.getDynamicGameObjectModel().getType() != 8) {
 				 dynamicGameObjectController.getGameObjectView().removeFromLayer();
 				 iterOnDynamicObjects.remove();
+				 break;
 			 }
 
 		   }
