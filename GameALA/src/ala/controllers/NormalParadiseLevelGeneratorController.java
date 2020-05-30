@@ -1,5 +1,7 @@
 package ala.controllers;
 
+import java.util.Iterator;
+
 import ala.models.CurrentLevelModel;
 import ala.models.NormalParadiseLevelGeneratorModel;
 import ala.models.SoundModel;
@@ -139,4 +141,37 @@ public class NormalParadiseLevelGeneratorController extends LevelGeneratorPatter
 		    }
 		}
 	}
+	
+	//Collisions between Lucifer and Other enemies , staticObjects or Dynamic objects:
+		public void checkLuciferCollisions() {
+				       //check the collisions between all the GameObjects in the list objectInscene and them whit Lucifer, these collisions will be always in all levels.
+				       Iterator<GameObjectAliveController> iterOnAliveHittedObjects = getAliveCharactersInScene().iterator();
+				       while( iterOnAliveHittedObjects.hasNext()) {
+					    //Search for collisions with static objects in scene.
+				    	     GameObjectAliveController aliveCharacterHitted = iterOnAliveHittedObjects.next();
+						     if( ((LuciferFlyController)getLuciferBasicController()).getGameObjectModel().getHitBox().checkCollision(aliveCharacterHitted.getGameObjectModel().getHitBox()) && aliveCharacterHitted.getGameObjectAliveModel().isAlive()) { 
+							     ((LuciferFlyController)getLuciferBasicController()).gettingDamaged(aliveCharacterHitted.getGameObjectModel().getDamageOnContact());
+						     }
+						    	 
+					   }
+				 
+					   //menage the collsionos between 2 attacks.
+					   //Search for collisions with dynamic objects in scene.
+					   Iterator<DynamicGameObjectController> iterOnDynamicObjects = getDynamicObjectsInScene().iterator();
+					   while(iterOnDynamicObjects.hasNext()) {
+						    DynamicGameObjectController dynamicObjectHitted = iterOnDynamicObjects.next();
+					    	if( ((LuciferFlyController)getLuciferBasicController()).getGameObjectModel().getHitBox().checkCollision(dynamicObjectHitted.getGameObjectModel().getHitBox()) && ((LuciferFlyController)getLuciferBasicController()).getGameObjectView().getLayer() != dynamicObjectHitted.getGameObjectView().getLayer()){
+							    	 //The alive object get damage
+							    	 ((LuciferFlyController)getLuciferBasicController()).gettingDamaged(dynamicObjectHitted.getGameObjectModel().getDamageOnContact());
+							    	 //The dynamic object is deleted
+								     iterOnDynamicObjects.remove();
+								     dynamicObjectHitted.getGameObjectView().removeFromLayer();
+							    	
+							}
+							    	 
+							     
+					    }
+					    
+					  
+		}
 }
