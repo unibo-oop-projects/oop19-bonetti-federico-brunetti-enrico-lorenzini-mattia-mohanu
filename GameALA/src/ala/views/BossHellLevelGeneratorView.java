@@ -1,7 +1,6 @@
 package ala.views;
 
 import ala.models.BossHellLevelGeneratorModel;
-import javafx.scene.Group;
 import javafx.scene.Scene;
 import javafx.scene.layout.Pane;
 import javafx.stage.Stage;
@@ -22,7 +21,7 @@ public class BossHellLevelGeneratorView extends NormalHellLevelGeneratorView{
 	private CerberoView cerberoView;
 	
 	//Constructor:
-	public BossHellLevelGeneratorView(Group sceneRoot, Scene levelScene, Stage stage, Scene menuScene, BossHellLevelGeneratorModel bossHellLevelGeneratorModel) {
+	public BossHellLevelGeneratorView(Pane sceneRoot, Scene levelScene, Stage stage, Scene menuScene, BossHellLevelGeneratorModel bossHellLevelGeneratorModel) {
 		super(sceneRoot, levelScene, stage, menuScene, bossHellLevelGeneratorModel);
 		
 		//Set up Cerbero Model variables:

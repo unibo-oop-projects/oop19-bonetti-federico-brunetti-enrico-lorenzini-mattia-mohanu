@@ -1,7 +1,6 @@
 package ala.views;
 
 import ala.models.BossParadiseLevelGeneratorModel;
-import javafx.scene.Group;
 import javafx.scene.Scene;
 import javafx.scene.layout.Pane;
 import javafx.stage.Stage;
@@ -23,7 +22,7 @@ public class BossParadiseLevelGeneratorView extends NormalParadiseLevelGenerator
     private ParadiseBossBackgroundView paradiseBossBackgroundView;
     
 	//Constructor:
-	public BossParadiseLevelGeneratorView(Group sceneRoot, Scene levelScene, Stage stage, Scene menuScene, BossParadiseLevelGeneratorModel bossParadiseLevelGeneratorModel) {
+	public BossParadiseLevelGeneratorView(Pane sceneRoot, Scene levelScene, Stage stage, Scene menuScene, BossParadiseLevelGeneratorModel bossParadiseLevelGeneratorModel) {
 		super(sceneRoot, levelScene, stage, menuScene, bossParadiseLevelGeneratorModel);
 		
 		this.bossParadiseLevelGeneratorModel = bossParadiseLevelGeneratorModel;

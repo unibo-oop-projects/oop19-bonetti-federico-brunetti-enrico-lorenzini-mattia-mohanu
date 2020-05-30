@@ -13,6 +13,8 @@ public abstract class LevelGeneratorPatternModel {
 	
 	private int lvlNumber;
 	private int lvlType;
+	
+	private int lvlHeight;
 		
 	private AnimationTimer gameLoop;
 	
@@ -53,12 +55,13 @@ public abstract class LevelGeneratorPatternModel {
 		    break;
 		    case 6: readMapAndGenerateLevel(LevelDataModel.getLevel6());
 		    break;
-		    
 		}
 	}
 
 	//this method generate the level from top to bottom
 	private void readMapAndGenerateLevel(String[] levelMap) {
+		this.lvlHeight = levelMap.length;
+		
 		for (int i = 1; i < levelMap.length; i++) {//Start from the second line because the first is always to let empty or for setting the boss spawn position.
             String line = levelMap[i];
             for (int j = 0; j < line.length(); j++) {
@@ -152,4 +155,9 @@ public abstract class LevelGeneratorPatternModel {
 	public int getLvlType() {
 		return lvlType;
 	}
+
+	public int getLvlHeight() {
+		return lvlHeight;
+	}
+	
 }

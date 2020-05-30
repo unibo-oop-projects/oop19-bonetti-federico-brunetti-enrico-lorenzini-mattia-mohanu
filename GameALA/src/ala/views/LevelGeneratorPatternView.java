@@ -8,6 +8,7 @@ import ala.models.HellShootingMiniBossModel;
 import ala.models.HellWalkingEnemyModel;
 import ala.models.HellWalkingMiniBossModel;
 import ala.models.LevelGeneratorPatternModel;
+import ala.models.LuciferBasicModel;
 import ala.models.LuciferFlyModel;
 import ala.models.LuciferModel;
 import ala.models.ParadiseShootingEnemyModel;
@@ -19,7 +20,8 @@ import ala.models.PurgatoryShootingEnemyModel;
 import ala.models.PurgatoryShootingMiniBossModel;
 import ala.models.PurgatoryWalkingEnemyModel;
 import ala.models.PurgatoryWalkingMiniBossModel;
-import javafx.scene.Group;
+import javafx.scene.Camera;
+import javafx.scene.PerspectiveCamera;
 import javafx.scene.Scene;
 import javafx.scene.control.Label;
 import javafx.scene.layout.Pane;
@@ -30,9 +32,10 @@ public class LevelGeneratorPatternView {
 
 	//Attributes:
 	//Game scene assigned to this level.
-	private Group sceneRoot;
+	private Pane sceneRoot;
     private Scene gameLevelScene;
 
+    private Camera luciferCamera = new PerspectiveCamera();
     private Stage stage;
     private Scene menuScene;
     
@@ -61,7 +64,7 @@ public class LevelGeneratorPatternView {
     
   	private LevelGeneratorPatternModel levelGeneratorPatternModel;//It isn't accessible from out of the class because if the controller wants to access it schould go to dirce access the model without pass from the view.
   	
-  	public LevelGeneratorPatternView(Group sceneRoot, Scene gameLevelScene, Stage stage, Scene menuScene, LevelGeneratorPatternModel levelGeneratorPatternModel) {
+  	public LevelGeneratorPatternView(Pane sceneRoot, Scene gameLevelScene, Stage stage, Scene menuScene, LevelGeneratorPatternModel levelGeneratorPatternModel) {
   		
   		this.standardEnemyViews = new ArrayList<StandardEnemyView>();
   		this.staticObjectsInSceneViews = new ArrayList<GameObjectView>();
@@ -82,10 +85,12 @@ public class LevelGeneratorPatternView {
 		debugLabel.setTextFill(Color.RED);
 		DEBUG_LAYER.getChildren().add(debugLabel);
 		
+		this.initContentView();
+		
 		//Add all layers to the Scene
 		addToScene();
 		
-		this.initContentView();
+		gameLevelScene.setCamera(luciferCamera);
   	}
   	
   	//Methods:
@@ -218,6 +223,11 @@ public class LevelGeneratorPatternView {
 		this.levelGeneratorPatternModel = levelGeneratorPatternModel;
 	}
 	
+	public Camera getLuciferCamera() {
+		return luciferCamera;
+	}
+	
+
 	//Methods:
 	public void addToScene() {
 		//Set up background View components:
@@ -238,6 +248,11 @@ public class LevelGeneratorPatternView {
 	
 	public void backToMenuScene() {
 		this.stage.setScene(this.menuScene);
+	}
+	
+	public void moveCamera(LuciferBasicModel luciferBasicModel) {
+		
+		 this.luciferCamera.setTranslateY(-500 + luciferBasicModel.getY());
 	}
 
 	

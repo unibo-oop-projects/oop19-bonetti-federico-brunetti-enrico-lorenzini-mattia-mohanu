@@ -7,6 +7,7 @@ import ala.models.CurrentLevelModel;
 import ala.models.LuciferModel;
 import ala.models.SoundModel;
 import ala.views.BossPurgatoryLevelGeneratorView;
+import ala.views.GameObjectView;
 import javafx.animation.AnimationTimer;
 
 public class BossPurgatoryLevelGeneratorController extends NormalPurgatoryLevelGeneratorController {
@@ -129,9 +130,9 @@ public class BossPurgatoryLevelGeneratorController extends NormalPurgatoryLevelG
 		    }
 		    
 		    //Search for collisions with static objects in scene.
-		    Iterator<GameObjectController> iterOnStaticObjects = getStaticObjectsInScene().iterator();
-		    while(iterOnStaticObjects.hasNext()) {
-		    	 GameObjectController staticObjectHitted = iterOnDynamicObjects.next();
+		   Iterator<GameObjectView> iterOnStaticObjects = this.bossPurgatoryLevelGeneratorView.getStaticObjectsInSceneViews().iterator();
+		   while(iterOnStaticObjects.hasNext()) {
+		    	 GameObjectView staticObjectHitted = iterOnStaticObjects.next();
 			     if( getLuciferBasicController().getGameObjectModel().getHitBox().checkCollision(staticObjectHitted.getGameObjectModel().getHitBox())) { 
 			    	 System.out.println(staticObjectHitted.getGameObjectModel().getType() + "Is Hit by " + getLuciferBasicController().getGameObjectModel().getType());
 			    	 if(staticObjectHitted.getGameObjectModel().getType() == 1)//FireBall will be ATTACK for including also other attacks ex. arrow of angels ecc...

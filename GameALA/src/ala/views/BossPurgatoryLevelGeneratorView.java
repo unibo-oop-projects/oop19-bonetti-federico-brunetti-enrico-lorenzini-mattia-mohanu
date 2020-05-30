@@ -3,7 +3,6 @@ package ala.views;
 
 import ala.models.BossPurgatoryLevelGeneratorModel;
 import ala.models.LuciferModel;
-import javafx.scene.Group;
 import javafx.scene.Scene;
 import javafx.scene.layout.Pane;
 import javafx.stage.Stage;
@@ -27,7 +26,7 @@ public class BossPurgatoryLevelGeneratorView extends NormalPurgatoryLevelGenerat
     private PurgatoryBossBackgroundView purgatoryBossBackgroundView;
     
 	//Constructor:
-	public BossPurgatoryLevelGeneratorView(Group sceneRoot, Scene levelScene, Stage stage, Scene menuScene, BossPurgatoryLevelGeneratorModel purgatoryGameBossLevelModel) {
+	public BossPurgatoryLevelGeneratorView(Pane sceneRoot, Scene levelScene, Stage stage, Scene menuScene, BossPurgatoryLevelGeneratorModel purgatoryGameBossLevelModel) {
 		super(sceneRoot, levelScene, stage, menuScene, purgatoryGameBossLevelModel);
 
 		this.bossPurgatoryLevelGeneratorModel = purgatoryGameBossLevelModel;

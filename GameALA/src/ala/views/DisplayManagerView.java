@@ -6,7 +6,6 @@ import java.util.List;
 import javafx.event.EventHandler;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
-import javafx.scene.Group;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
@@ -19,6 +18,7 @@ import javafx.scene.layout.BackgroundPosition;
 import javafx.scene.layout.BackgroundRepeat;
 import javafx.scene.layout.BackgroundSize;
 import javafx.scene.layout.HBox;
+import javafx.scene.layout.Pane;
 import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
@@ -41,9 +41,15 @@ import ala.models.SaveGameModel;
 import ala.models.SoundModel;
 
 public class DisplayManagerView {	
+	//Attributes:
+	private static final double SCENE_WIDTH = 1280;
+    private static final double SCENE_HEIGHT = 720;
+	private static final int BUTTON_WIDTH = 150;
+	private static final int BUTTON_HEIGHT =40;
+	
 	//GameLevel root node and scene:
-	Group gameDemoLevelRoot = new Group();
-	Scene gameDemoLevelScene = new Scene(this.gameDemoLevelRoot, SCENE_WIDTH, SCENE_HEIGHT);
+	Pane gameDemoLevelRoot = new Pane();
+	Scene gameDemoLevelScene;
 		
 	//Music
 	private SoundModel music = new SoundModel();
@@ -73,62 +79,57 @@ public class DisplayManagerView {
 	private BackgroundImage heavenButtonImage=new BackgroundImage(HEAVEN_BUTTONS_BACKGROUND, BackgroundRepeat.NO_REPEAT, BackgroundRepeat.NO_REPEAT, BackgroundPosition.DEFAULT, BackgroundSize.DEFAULT);
 	private Background heavenButtonBackground= new Background(heavenButtonImage);
 		
-	//Attributes:
-	private static final double SCENE_WIDTH = 1280;
-    private static final double SCENE_HEIGHT = 720;
-	private static final int BUTTON_WIDTH = 150;
-	private static final int BUTTON_HEIGHT =40;
+	//Save and load game
+	private SaveGameModel game = new SaveGameModel();
+
+	//Current level
+	private List<Button> levelButtonList = new ArrayList<Button>();
+	private CurrentLevelModel level=new CurrentLevelModel(this.levelButtonList);
 	
-		//Save and load game
-		private SaveGameModel game = new SaveGameModel();
+	//Main Menu Contents:
+	private Button newGameButton;
+	private Button loadGameButton;
+	private Button settingsButton;
+	private Button exitGameButton;
+	private VBox mainMenuBox;
+	//Create GameMenu scene:
+	private Scene mainMenuScene;
 	
-		//Current level
-		private List<Button> levelButtonList = new ArrayList<Button>();
-		private CurrentLevelModel level=new CurrentLevelModel(this.levelButtonList);
-		
-		//Main Menu Contents:
-		private Button newGameButton;
-		private Button loadGameButton;
-		private Button settingsButton;
-		private Button exitGameButton;
-		private VBox mainMenuBox;
-		//Create GameMenu scene:
-		private Scene mainMenuScene;
-		
-		//Settings Contents:
-		private Button soundOffButton;
-		private Button soundOnButton;
-		private Button mainMenuButton0;
-		private VBox mainSettingBox;
-		private Scene settingsScene;
-		
-		//Choose Level Menu contents:
-		private Button saveGameButton;
-		private Button mainMenuButton1;
-		private Button level1;
-		private Button level2;
-		private Button level3;
-		private Button level4;
-		private Button level5;
-		private Button level6;
-		private VBox chooseLevelMenuBox;
-		private VBox chooseLevelLevelsBox;
-		private HBox chooseLevelMainBox;
-		//choose level Menu scene:
-		private Scene chooseLevelMenuScene;
-		   
-		//Exit Game Menu contents:
-		private Label exitGameLabel;
-		private Button exitGameYes;
-		private Button exitGameNo;
-		private HBox exitGameHBox;
-		private VBox exitGameMainBox;
-		//Exit Game Menu scene:
-		private Scene exitGameMenuScene;
+	//Settings Contents:
+	private Button soundOffButton;
+	private Button soundOnButton;
+	private Button mainMenuButton0;
+	private VBox mainSettingBox;
+	private Scene settingsScene;
+	
+	//Choose Level Menu contents:
+	private Button saveGameButton;
+	private Button mainMenuButton1;
+	private Button level1;
+	private Button level2;
+	private Button level3;
+	private Button level4;
+	private Button level5;
+	private Button level6;
+	private VBox chooseLevelMenuBox;
+	private VBox chooseLevelLevelsBox;
+	private HBox chooseLevelMainBox;
+	//choose level Menu scene:
+	private Scene chooseLevelMenuScene;
+	   
+	//Exit Game Menu contents:
+	private Label exitGameLabel;
+	private Button exitGameYes;
+	private Button exitGameNo;
+	private HBox exitGameHBox;
+	private VBox exitGameMainBox;
+	//Exit Game Menu scene:
+	private Scene exitGameMenuScene;
 		//----------------------------------------------
 		
 		//Constructor
 		public DisplayManagerView(Stage currentDisplayed) {
+			this.gameDemoLevelScene = new Scene(this.gameDemoLevelRoot, SCENE_WIDTH, SCENE_HEIGHT);
 			
 			//Create Main Menu:
 	    	//New game button: start a new game.
