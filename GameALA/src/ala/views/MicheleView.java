@@ -82,76 +82,80 @@ public class MicheleView implements Boss{
 				}
 
     			transition.stop();
-    			while(micheleModel.isAlive() && getFather().getState().toString() != "TERMINATED") {
-    				rand = random.nextInt(2);
-    				
-    				switch(rand) {
-    					case 0:
-    						if(micheleModel.isAlive()) {
-    							micheleGoLeftFirstTime();
-    						}
-
-    		    			try {
-    							Thread.sleep(1000);
-    						} catch (InterruptedException e) {
-    							// TODO Auto-generated catch block
-    							e.printStackTrace();
-    						}
-    		    	
-    		    			pTransition.stop();
-    						
-    		    			if(micheleModel.isAlive()) {
-    		    				movingMichele();
-    	        				setFireAttackRunning(true);
-    	        				fireCounter();
-    		    			}
-    	        			
-    	    				try {
-    							Thread.sleep(4020);
-    						} catch (InterruptedException e) {
-    							// TODO Auto-generated catch block
-    							e.printStackTrace();
-    						}
-    	    				
-    	    				if(micheleModel.isAlive()) {
-    	    					setFireAttackRunning(false);
-    	    					micheleFromLeftToCenter();
-    	    				}
-    	    				
-    	    				try {
-    							Thread.sleep(1000);
-    						} catch (InterruptedException e) {
-    							// TODO Auto-generated catch block
-    							e.printStackTrace();
-    						}
-    	    				
-    						break;
-    					case 1:
-    						if(micheleModel.isAlive()) {
-    							micheleSwordAttack();
-    						}
-    						
-    	    				try {
-    							Thread.sleep(6000);
-    						} catch (InterruptedException e) {
-    							// TODO Auto-generated catch block
-    							e.printStackTrace();
-    						}
-    	    				
-    	    				break;
+    			
+    			while(micheleModel.isAlive()) {
+    				if(getFather().getState().toString() == "TERMINATED") {
+    					micheleModel.setHealth(0);
     				}
-    				pTransition.stop();
+	    				rand = random.nextInt(2);
+	    				switch(rand) {
+	    					case 0:
+	    						if(micheleModel.isAlive() || getFather().getState().toString() != "TERMINATED") {
+	    							micheleGoLeftFirstTime();
+	    						}
+	
+	    		    			try {
+	    							Thread.sleep(1000);
+	    						} catch (InterruptedException e) {
+	    							// TODO Auto-generated catch block
+	    							e.printStackTrace();
+	    						}
+	    		    	
+	    		    			pTransition.stop();
+	    						
+	    		    			if(micheleModel.isAlive() || getFather().getState().toString() != "TERMINATED") {
+	    		    				movingMichele();
+	    	        				setFireAttackRunning(true);
+	    	        				fireCounter();
+	    		    			}
+	    	        			
+	    	    				try {
+	    							Thread.sleep(4020);
+	    						} catch (InterruptedException e) {
+	    							// TODO Auto-generated catch block
+	    							e.printStackTrace();
+	    						}
+	    	    				
+	    	    				if(micheleModel.isAlive() || getFather().getState().toString() != "TERMINATED") {
+	    	    					setFireAttackRunning(false);
+	    	    					micheleFromLeftToCenter();
+	    	    				}
+	    	    				
+	    	    				try {
+	    							Thread.sleep(1000);
+	    						} catch (InterruptedException e) {
+	    							// TODO Auto-generated catch block
+	    							e.printStackTrace();
+	    						}
+	    	    				
+	    						break;
+	    					case 1:
+	    						if(micheleModel.isAlive() ||  getFather().getState().toString() != "TERMINATED") {
+	    							micheleSwordAttack();
+	    						}
+	    						
+	    	    				try {
+	    							Thread.sleep(6000);
+	    						} catch (InterruptedException e) {
+	    							// TODO Auto-generated catch block
+	    							e.printStackTrace();
+	    						}
+	    	    				
+	    	    				break;
+	    				}
+	    				pTransition.stop();
+	    			}
     			}
-    		}
 		};
 		thread.start();
 	}
-	
+
 	public void fireCounter() {
 		thread2 = new Thread() {
 			public void run() {
+				System.out.println(father.getState()+ "A");
 				int rand;
-				while(isFireAttacksRunning() && getFather().getState().toString() != "TERMINATED") {
+				while(isFireAttacksRunning() || getFather().getState().toString() != "TERMINATED") {
 
 					rand = random.nextInt(3);
 					try {
@@ -160,7 +164,8 @@ public class MicheleView implements Boss{
 						// TODO Auto-generated catch block
 						e.printStackTrace(); 
 					}
-					if(isFireAttacksRunning() && micheleModel.isAlive()) {
+					if((isFireAttacksRunning() && micheleModel.isAlive()) ||  getFather().getState().toString() != "TERMINATED") {
+						System.out.println(father.getState());
 						micheleFire();
 					
 						try {
@@ -173,7 +178,7 @@ public class MicheleView implements Boss{
 						transition.stop();
 					}
 
-					if(micheleModel.isAlive()) {
+					if(micheleModel.isAlive() ||  getFather().getState().toString() != "TERMINATED") {
 						micheleCalmPose();
 					}
 				}
@@ -181,12 +186,12 @@ public class MicheleView implements Boss{
 		};
 		thread2.start();
 	}
-	
+
 	public void stop() {
 		pTransition.stop();
 		transition.stop();
 	}
-	
+
 	public void enterStageMichelePath(){
 		transition.setNode(getMichele());
 	   	transition.setDuration(Duration.millis(4000));
