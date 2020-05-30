@@ -8,6 +8,7 @@ import ala.models.HellShootingMiniBossModel;
 import ala.models.HellWalkingEnemyModel;
 import ala.models.HellWalkingMiniBossModel;
 import ala.models.LevelGeneratorPatternModel;
+import ala.models.LuciferBasicModel;
 import ala.models.LuciferFlyModel;
 import ala.models.LuciferModel;
 import ala.models.ParadiseShootingEnemyModel;
@@ -19,6 +20,8 @@ import ala.models.PurgatoryShootingEnemyModel;
 import ala.models.PurgatoryShootingMiniBossModel;
 import ala.models.PurgatoryWalkingEnemyModel;
 import ala.models.PurgatoryWalkingMiniBossModel;
+import javafx.scene.Camera;
+import javafx.scene.PerspectiveCamera;
 import javafx.scene.Scene;
 import javafx.scene.control.Label;
 import javafx.scene.layout.Pane;
@@ -32,6 +35,7 @@ public class LevelGeneratorPatternView {
 	private Pane sceneRoot;
     private Scene gameLevelScene;
 
+    private Camera luciferCamera = new PerspectiveCamera();
     private Stage stage;
     private Scene menuScene;
     
@@ -86,6 +90,7 @@ public class LevelGeneratorPatternView {
 		//Add all layers to the Scene
 		addToScene();
 		
+		gameLevelScene.setCamera(luciferCamera);
   	}
   	
   	//Methods:
@@ -218,26 +223,35 @@ public class LevelGeneratorPatternView {
 		this.levelGeneratorPatternModel = levelGeneratorPatternModel;
 	}
 	
+	public Camera getLuciferCamera() {
+		return luciferCamera;
+	}
+
 	//Methods:
 	public void addToScene() {
 		//Set up background View components:
-		//this.sceneRoot.getChildren().add( BACKGROUND_LAYER);
+		this.sceneRoot.getChildren().add( BACKGROUND_LAYER);
 		
 		//Set up the view scenario elements:
 		this.sceneRoot.getChildren().add( SCENARIO_LAYER);
 		
     	//Set up Lucifer View components:
-		//this.sceneRoot.getChildren().add( LUCIFER_LAYER);
+		this.sceneRoot.getChildren().add( LUCIFER_LAYER);
     	
     	//Set up Debug View components:
-		//this.sceneRoot.getChildren().add( DEBUG_LAYER);
+		this.sceneRoot.getChildren().add( DEBUG_LAYER);
 		
 		//Set up enemies components:
-		//this.sceneRoot.getChildren().add( ENEMIES_LAYER);
+		this.sceneRoot.getChildren().add( ENEMIES_LAYER);
 	}
 	
 	public void backToMenuScene() {
 		this.stage.setScene(this.menuScene);
+	}
+	
+	public void moveCamera(LuciferBasicModel luciferBasicModel) {
+		
+		 this.luciferCamera.setTranslateY(-500 + luciferBasicModel.getY());
 	}
 
 	

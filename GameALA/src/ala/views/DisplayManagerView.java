@@ -21,7 +21,6 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
-import javafx.scene.shape.Rectangle;
 import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
 import javafx.stage.Stage;
@@ -130,9 +129,7 @@ public class DisplayManagerView {
 		
 		//Constructor
 		public DisplayManagerView(Stage currentDisplayed) {
-			Rectangle bg = new Rectangle(1280, 720);
-			this.gameDemoLevelRoot.getChildren().add(bg);
-			this.gameDemoLevelScene = new Scene(this.gameDemoLevelRoot);
+			this.gameDemoLevelScene = new Scene(this.gameDemoLevelRoot, SCENE_WIDTH, SCENE_HEIGHT);
 			
 			//Create Main Menu:
 	    	//New game button: start a new game.

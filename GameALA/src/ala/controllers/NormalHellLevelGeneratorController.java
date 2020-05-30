@@ -50,6 +50,9 @@ public class NormalHellLevelGeneratorController extends LevelGeneratorPatternCon
         	((LuciferController)getLuciferBasicController()).updateLuciferData();
         	((LuciferController)getLuciferBasicController()).getDynamicGameObjectModel().move();
         	((LuciferController)getLuciferBasicController()).getDynamicGameObjectView().updateUI();
+        	
+        	//Move Camera:
+        	normalHellLevelGeneratorView.moveCamera(getLuciferBasicController().getLuciferBasicModel());
 	        
 	        //Enemy fire test
 	        enemiesAttack();
@@ -146,58 +149,28 @@ public class NormalHellLevelGeneratorController extends LevelGeneratorPatternCon
 
 			 DynamicGameObjectController dynamicGameObjectController = iterOnDynamicObjects.next();
 
-			 // check lower screen bounds
-			 if( dynamicGameObjectController.getGameObjectModel().getY() > this.normalHellLevelGeneratorView.getGameLevelScene().getHeight() && dynamicGameObjectController.getDynamicGameObjectModel().getType() != 8) {
-				 dynamicGameObjectController.getGameObjectView().removeFromLayer();
-				 iterOnDynamicObjects.remove();
-			 }
-			 
 			 // check upper screen bounds
-			 if( (dynamicGameObjectController.getGameObjectModel().getY() + dynamicGameObjectController.getGameObjectView().getImageView().getImage().getHeight()) < 0  && dynamicGameObjectController.getDynamicGameObjectModel().getType() != 8) {
+			 if( dynamicGameObjectController.getGameObjectModel().getY() > this.normalHellLevelGeneratorView.getLuciferCamera().getTranslateY() && dynamicGameObjectController.getDynamicGameObjectModel().getType() != 8 && dynamicGameObjectController.getDynamicGameObjectModel().getType() != 7) {
 				 dynamicGameObjectController.getGameObjectView().removeFromLayer();
 				 iterOnDynamicObjects.remove();
 			 }
 			 
-			 // check right screen bounds
-			 if( dynamicGameObjectController.getGameObjectModel().getX() > this.normalHellLevelGeneratorView.getGameLevelScene().getWidth() && dynamicGameObjectController.getDynamicGameObjectModel().getType() != 8) {
+			 // check lower screen bounds
+			 if( (dynamicGameObjectController.getGameObjectModel().getY() < this.normalHellLevelGeneratorView.getLuciferCamera().getTranslateY() + 720)  && dynamicGameObjectController.getDynamicGameObjectModel().getType() != 8 && dynamicGameObjectController.getDynamicGameObjectModel().getType() != 7) {
+				 dynamicGameObjectController.getGameObjectView().removeFromLayer();
+				 iterOnDynamicObjects.remove();
+			 }
+			 
+			 // check left screen bounds
+			 if( dynamicGameObjectController.getGameObjectModel().getX() < this.normalHellLevelGeneratorView.getLuciferCamera().getTranslateX() && dynamicGameObjectController.getDynamicGameObjectModel().getType() != 8) {
 				 dynamicGameObjectController.getGameObjectView().removeFromLayer();
 				 iterOnDynamicObjects.remove();
 			 }
 
 			 // check left screen bounds
-			 if( (dynamicGameObjectController.getGameObjectModel().getX() + dynamicGameObjectController.getGameObjectView().getImageView().getImage().getWidth()) < 0 && dynamicGameObjectController.getDynamicGameObjectModel().getType() != 8) {
+			 if( (dynamicGameObjectController.getGameObjectModel().getX() > this.normalHellLevelGeneratorView.getLuciferCamera().getTranslateX() + 1280) && dynamicGameObjectController.getDynamicGameObjectModel().getType() != 8) {
 				 dynamicGameObjectController.getGameObjectView().removeFromLayer();
 				 iterOnDynamicObjects.remove();
-			 }
-
-		   }
-		   Iterator<GameObjectController> iterOnStaticObjects = getStaticObjectsInScene().iterator();
-		   while( iterOnStaticObjects.hasNext()) {
-
-			 GameObjectController gameObjectController = iterOnStaticObjects.next();
-
-			 // check lower screen bounds
-			 if( gameObjectController.getGameObjectModel().getY() > this.normalHellLevelGeneratorView.getGameLevelScene().getHeight()) {
-			  gameObjectController.getGameObjectView().removeFromLayer();
-			  iterOnStaticObjects.remove();
-			 }
-			 
-			 // check upper screen bounds
-			 if( (gameObjectController.getGameObjectModel().getY() + gameObjectController.getGameObjectView().getImageView().getImage().getHeight()) < 0) {
-			  gameObjectController.getGameObjectView().removeFromLayer();
-			  iterOnStaticObjects.remove();
-			 }
-			 
-			 // check right screen bounds
-			 if( gameObjectController.getGameObjectModel().getX() > this.normalHellLevelGeneratorView.getGameLevelScene().getWidth()) {
-			  gameObjectController.getGameObjectView().removeFromLayer();
-			  iterOnStaticObjects.remove();
-			 }
-
-			 // check left screen bounds
-			 if( (gameObjectController.getGameObjectModel().getX() + gameObjectController.getGameObjectView().getImageView().getImage().getWidth()) < 0) {
-			  gameObjectController.getGameObjectView().removeFromLayer();
-			  iterOnStaticObjects.remove();
 			 }
 
 		   }
