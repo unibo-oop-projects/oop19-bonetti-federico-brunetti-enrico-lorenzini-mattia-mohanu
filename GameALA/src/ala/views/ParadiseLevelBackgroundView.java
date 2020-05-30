@@ -14,7 +14,7 @@ public class ParadiseLevelBackgroundView extends GameObjectView {
 	public ParadiseLevelBackgroundView(Pane layer, GameObjectModel gameObjectModel) {
 		super(layer, PARADISE_LEVEL_BACKGROUND, gameObjectModel);
 	}
-	
+
 	//Getters&Setters:
 	public BackgroundPatternModel getBackgroundPatternModel() {
 		return backgroundPatternModel;
@@ -23,5 +23,4 @@ public class ParadiseLevelBackgroundView extends GameObjectView {
 	public void setBackgroundPatternModel(BackgroundPatternModel backgroundPatternModel) {
 		this.backgroundPatternModel = backgroundPatternModel;
 	}
-
 }
