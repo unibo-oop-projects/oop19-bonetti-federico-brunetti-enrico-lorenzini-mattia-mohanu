@@ -7,7 +7,7 @@ import javafx.scene.layout.Pane;
 
 public class HellLevelBackgroundView extends GameObjectView{
 
-	private static final Image HELL_LEVEL_BACKGROUND = new Image(HellLevelBackgroundView.class.getResource( "/background.png").toExternalForm());
+	private static final Image HELL_LEVEL_BACKGROUND = new Image(HellLevelBackgroundView.class.getResource( "/HellBackground.png").toExternalForm());
 	
 	private BackgroundPatternModel backgroundPatternModel;
 	

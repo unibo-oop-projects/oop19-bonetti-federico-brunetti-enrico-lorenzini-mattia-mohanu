@@ -11,7 +11,7 @@ public class NormalPurgatoryLevelGeneratorView extends LevelGeneratorPatternView
   	private NormalPurgatoryLevelGeneratorModel normalPurgatoryLevelgeneratorModel;
     
     //private BossBackgroundView bossBackgroundView; da mettere nel boss
-    private PurgatoryBossBackgroundView purgatoryLevelBackgroundView;//Da implementare. sarà identica al background del boss ma si 
+    private PurgatoryLevelBackgroundView purgatoryLevelBackgroundView;//Da implementare. sarà identica al background del boss ma si 
                                                             //potrà muovere quindi sara dinamica in vosta dello scorrimento del livello.
 
     public NormalPurgatoryLevelGeneratorView(Pane sceneRoot, Scene gameLevelScene, Stage stage, Scene menuScene, NormalPurgatoryLevelGeneratorModel normalPurgatoryLevelGeneratorModel) {
@@ -19,7 +19,7 @@ public class NormalPurgatoryLevelGeneratorView extends LevelGeneratorPatternView
     	
     	this.normalPurgatoryLevelgeneratorModel = normalPurgatoryLevelGeneratorModel;
     	//Set up Background components:
-    	purgatoryLevelBackgroundView = new PurgatoryBossBackgroundView(getBACKGROUND_LAYER(), normalPurgatoryLevelGeneratorModel.getBackgroundPatternModel());
+    	purgatoryLevelBackgroundView = new PurgatoryLevelBackgroundView(getBACKGROUND_LAYER(), normalPurgatoryLevelGeneratorModel.getBackgroundPatternModel());
     }
 
 	
@@ -32,7 +32,9 @@ public class NormalPurgatoryLevelGeneratorView extends LevelGeneratorPatternView
 		this.normalPurgatoryLevelgeneratorModel = normalPurgatoryLevelGeneratorModel;
 	}
 
-	public PurgatoryBossBackgroundView getPurgatoryLevelBackgroundView() {
+
+	public PurgatoryLevelBackgroundView getPurgatoryLevelBackgroundView() {
 		return purgatoryLevelBackgroundView;
 	}
+
 }

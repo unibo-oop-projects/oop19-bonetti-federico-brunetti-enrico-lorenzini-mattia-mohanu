@@ -11,7 +11,7 @@ public class NormalParadiseLevelGeneratorView extends LevelGeneratorPatternView 
   	private NormalParadiseLevelGeneratorModel normalParadiseLevelGeneratorModel;
     
     //private BossBackgroundView bossBackgroundView; da mettere nel boss
-    private ParadiseBossBackgroundView paradiseBossBackgroundView;//Da implementare. sarà identica al background del boss ma si 
+    private ParadiseLevelBackgroundView paradiseLevelBackgroundView;//Da implementare. sarà identica al background del boss ma si 
                                                             //potrà muovere quindi sara dinamica in vosta dello scorrimento del livello.
 
     public NormalParadiseLevelGeneratorView(Pane sceneRoot, Scene gameLevelScene, Stage stage, Scene menuScene, NormalParadiseLevelGeneratorModel normalParadiseLevelGeneratorModel) {
@@ -19,7 +19,7 @@ public class NormalParadiseLevelGeneratorView extends LevelGeneratorPatternView 
     	
     	this.normalParadiseLevelGeneratorModel = normalParadiseLevelGeneratorModel;
     	//Set up Background components:
-    	paradiseBossBackgroundView = new ParadiseBossBackgroundView(getBACKGROUND_LAYER(), normalParadiseLevelGeneratorModel.getBackgroundPatternModel());
+    	paradiseLevelBackgroundView = new ParadiseLevelBackgroundView(getBACKGROUND_LAYER(), normalParadiseLevelGeneratorModel.getBackgroundPatternModel());
     }
 
 	
@@ -28,17 +28,12 @@ public class NormalParadiseLevelGeneratorView extends LevelGeneratorPatternView 
 		return normalParadiseLevelGeneratorModel;
 	}
 
-	public ParadiseBossBackgroundView getParadiseBossBackgroundView() {
-		return paradiseBossBackgroundView;
-	}
-
-
-	public void setParadiseBossBackgroundView(ParadiseBossBackgroundView paradiseBossBackgroundView) {
-		this.paradiseBossBackgroundView = paradiseBossBackgroundView;
-	}
-
-
 	public void setNormalParadiseLevelGeneratorModel(NormalParadiseLevelGeneratorModel normalParadiseLevelGeneratorModel) {
 		this.normalParadiseLevelGeneratorModel = normalParadiseLevelGeneratorModel;
+	}
+
+
+	public ParadiseLevelBackgroundView getParadiseLevelBackgroundView() {
+		return paradiseLevelBackgroundView;
 	}
 }
