@@ -81,10 +81,11 @@ public class LevelGeneratorPatternView {
 		debugLabel.setTextFill(Color.RED);
 		DEBUG_LAYER.getChildren().add(debugLabel);
 		
+		this.initContentView();
+		
 		//Add all layers to the Scene
 		addToScene();
 		
-		this.initContentView();
   	}
   	
   	//Methods:
@@ -226,7 +227,7 @@ public class LevelGeneratorPatternView {
 		this.sceneRoot.getChildren().add( SCENARIO_LAYER);
 		
     	//Set up Lucifer View components:
-		this.sceneRoot.getChildren().add( LUCIFER_LAYER);
+		//this.sceneRoot.getChildren().add( LUCIFER_LAYER);
     	
     	//Set up Debug View components:
 		//this.sceneRoot.getChildren().add( DEBUG_LAYER);

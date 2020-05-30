@@ -80,54 +80,52 @@ public class DisplayManagerView {
 	private BackgroundImage heavenButtonImage=new BackgroundImage(HEAVEN_BUTTONS_BACKGROUND, BackgroundRepeat.NO_REPEAT, BackgroundRepeat.NO_REPEAT, BackgroundPosition.DEFAULT, BackgroundSize.DEFAULT);
 	private Background heavenButtonBackground= new Background(heavenButtonImage);
 		
+	//Save and load game
+	private SaveGameModel game = new SaveGameModel();
+
+	//Current level
+	private List<Button> levelButtonList = new ArrayList<Button>();
+	private CurrentLevelModel level=new CurrentLevelModel(this.levelButtonList);
 	
+	//Main Menu Contents:
+	private Button newGameButton;
+	private Button loadGameButton;
+	private Button settingsButton;
+	private Button exitGameButton;
+	private VBox mainMenuBox;
+	//Create GameMenu scene:
+	private Scene mainMenuScene;
 	
-		//Save and load game
-		private SaveGameModel game = new SaveGameModel();
+	//Settings Contents:
+	private Button soundOffButton;
+	private Button soundOnButton;
+	private Button mainMenuButton0;
+	private VBox mainSettingBox;
+	private Scene settingsScene;
 	
-		//Current level
-		private List<Button> levelButtonList = new ArrayList<Button>();
-		private CurrentLevelModel level=new CurrentLevelModel(this.levelButtonList);
-		
-		//Main Menu Contents:
-		private Button newGameButton;
-		private Button loadGameButton;
-		private Button settingsButton;
-		private Button exitGameButton;
-		private VBox mainMenuBox;
-		//Create GameMenu scene:
-		private Scene mainMenuScene;
-		
-		//Settings Contents:
-		private Button soundOffButton;
-		private Button soundOnButton;
-		private Button mainMenuButton0;
-		private VBox mainSettingBox;
-		private Scene settingsScene;
-		
-		//Choose Level Menu contents:
-		private Button saveGameButton;
-		private Button mainMenuButton1;
-		private Button level1;
-		private Button level2;
-		private Button level3;
-		private Button level4;
-		private Button level5;
-		private Button level6;
-		private VBox chooseLevelMenuBox;
-		private VBox chooseLevelLevelsBox;
-		private HBox chooseLevelMainBox;
-		//choose level Menu scene:
-		private Scene chooseLevelMenuScene;
-		   
-		//Exit Game Menu contents:
-		private Label exitGameLabel;
-		private Button exitGameYes;
-		private Button exitGameNo;
-		private HBox exitGameHBox;
-		private VBox exitGameMainBox;
-		//Exit Game Menu scene:
-		private Scene exitGameMenuScene;
+	//Choose Level Menu contents:
+	private Button saveGameButton;
+	private Button mainMenuButton1;
+	private Button level1;
+	private Button level2;
+	private Button level3;
+	private Button level4;
+	private Button level5;
+	private Button level6;
+	private VBox chooseLevelMenuBox;
+	private VBox chooseLevelLevelsBox;
+	private HBox chooseLevelMainBox;
+	//choose level Menu scene:
+	private Scene chooseLevelMenuScene;
+	   
+	//Exit Game Menu contents:
+	private Label exitGameLabel;
+	private Button exitGameYes;
+	private Button exitGameNo;
+	private HBox exitGameHBox;
+	private VBox exitGameMainBox;
+	//Exit Game Menu scene:
+	private Scene exitGameMenuScene;
 		//----------------------------------------------
 		
 		//Constructor
