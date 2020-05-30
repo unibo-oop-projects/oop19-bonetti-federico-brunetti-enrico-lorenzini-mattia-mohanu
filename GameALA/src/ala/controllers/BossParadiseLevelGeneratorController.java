@@ -76,6 +76,8 @@ public class BossParadiseLevelGeneratorController extends NormalParadiseLevelGen
 						 bossParadiseLevelGeneratorModel.getGameLoop().stop();
 						 SoundModel.menuMusic();
 						 bossParadiseLevelGeneratorView.backToMenuScene();
+						 
+						 
 					 }
 				 }
    	         }
