@@ -1,9 +1,6 @@
 package ala.controllers;
 
-import java.util.Iterator;
-
 import ala.models.CurrentLevelModel;
-import ala.models.LuciferModel;
 import ala.models.NormalHellLevelGeneratorModel;
 import ala.models.SoundModel;
 import ala.views.NormalHellLevelGeneratorView;
@@ -95,6 +92,7 @@ public class NormalHellLevelGeneratorController extends LevelGeneratorPatternCon
 		normalHellLevelGeneratorModel.getGameLoop().start();
 	}
 	
+	//Methods:
 	//The following methods are used in the CreateGameLoop method.
 	public void moveObjectsInScene() {
         // move attacks GameObjects internally
@@ -141,136 +139,5 @@ public class NormalHellLevelGeneratorController extends LevelGeneratorPatternCon
 		    	((HellShootingMiniBossController)gameObjectAliveController).fire(getLuciferBasicController().getLuciferBasicModel().getX(), getLuciferBasicController().getLuciferBasicModel().getY() );
 		    }
 		}
-	}
-	
-	public void removeGameObjectsIfNotVisible() {
-		Iterator<DynamicGameObjectController> iterOnDynamicObjects = getDynamicObjectsInScene().iterator();
-		   while( iterOnDynamicObjects.hasNext()) {
-
-			 DynamicGameObjectController dynamicGameObjectController = iterOnDynamicObjects.next();
-
-			 // check upper screen bounds
-			 if( dynamicGameObjectController.getGameObjectModel().getY() > this.normalHellLevelGeneratorView.getLuciferCamera().getTranslateY() && dynamicGameObjectController.getDynamicGameObjectModel().getType() != 8 && dynamicGameObjectController.getDynamicGameObjectModel().getType() != 7) {
-				 dynamicGameObjectController.getGameObjectView().removeFromLayer();
-				 iterOnDynamicObjects.remove();
-			 }
-			 
-			 // check lower screen bounds
-			 if( (dynamicGameObjectController.getGameObjectModel().getY() < this.normalHellLevelGeneratorView.getLuciferCamera().getTranslateY() + 720)  && dynamicGameObjectController.getDynamicGameObjectModel().getType() != 8 && dynamicGameObjectController.getDynamicGameObjectModel().getType() != 7) {
-				 dynamicGameObjectController.getGameObjectView().removeFromLayer();
-				 iterOnDynamicObjects.remove();
-			 }
-			 
-			 // check left screen bounds
-			 if( dynamicGameObjectController.getGameObjectModel().getX() < this.normalHellLevelGeneratorView.getLuciferCamera().getTranslateX() && dynamicGameObjectController.getDynamicGameObjectModel().getType() != 8) {
-				 dynamicGameObjectController.getGameObjectView().removeFromLayer();
-				 iterOnDynamicObjects.remove();
-			 }
-
-			 // check left screen bounds
-			 if( (dynamicGameObjectController.getGameObjectModel().getX() > this.normalHellLevelGeneratorView.getLuciferCamera().getTranslateX() + 1280) && dynamicGameObjectController.getDynamicGameObjectModel().getType() != 8) {
-				 dynamicGameObjectController.getGameObjectView().removeFromLayer();
-				 iterOnDynamicObjects.remove();
-			 }
-
-		   }
-	}
-	
-	//Collisions between Lucifer and Other enemies , staticObjects or Dynamic objects:
-		public void checkLuciferCollisions() {
-				       //check the collisions between all the GameObjects in the list objectInscene and them whit Lucifer, these collisions will be always in all levels.
-				       Iterator<GameObjectAliveController> iterOnAliveHittedObjects = getAliveCharactersInScene().iterator();
-				       while( iterOnAliveHittedObjects.hasNext()) {
-					    //Search for collisions with static objects in scene.
-				    	     GameObjectAliveController aliveCharacterHitted = iterOnAliveHittedObjects.next();
-						     if( ((LuciferController)getLuciferBasicController()).getGameObjectModel().getHitBox().checkCollision(aliveCharacterHitted.getGameObjectModel().getHitBox()) && aliveCharacterHitted.getGameObjectAliveModel().isAlive()) { 
-							     ((LuciferController)getLuciferBasicController()).gettingDamaged(aliveCharacterHitted.getGameObjectModel().getDamageOnContact());
-						     }
-						    	 
-					   }
-				 
-					   //menage the collsionos between 2 attacks.
-					   //Search for collisions with dynamic objects in scene.
-					   Iterator<DynamicGameObjectController> iterOnDynamicObjects = getDynamicObjectsInScene().iterator();
-					   while(iterOnDynamicObjects.hasNext()) {
-						    DynamicGameObjectController dynamicObjectHitted = iterOnDynamicObjects.next();
-					    	if( ((LuciferController)getLuciferBasicController()).getGameObjectModel().getHitBox().checkCollision(dynamicObjectHitted.getGameObjectModel().getHitBox()) && ((LuciferController)getLuciferBasicController()).getGameObjectView().getLayer() != dynamicObjectHitted.getGameObjectView().getLayer()){
-							    	 System.out.println(dynamicObjectHitted.getGameObjectModel().getType() + "Is Hit by " + ((LuciferController)getLuciferBasicController()).getGameObjectModel().getType());
-							    	 //The alive object get damage
-							    	 ((LuciferController)getLuciferBasicController()).gettingDamaged(dynamicObjectHitted.getGameObjectModel().getDamageOnContact());
-							    	 //The dynamic object is deleted
-								     iterOnDynamicObjects.remove();
-								     dynamicObjectHitted.getGameObjectView().removeFromLayer();
-							    	
-							}
-							    	 
-							     
-					    }
-					    
-					    //Search for collisions with static objects in scene.
-					    Iterator<GameObjectController> iterOnStaticObjects = getStaticObjectsInScene().iterator();
-					    while(iterOnStaticObjects.hasNext()) {
-					    	 GameObjectController staticObjectHitted = iterOnDynamicObjects.next();
-						     if( ((LuciferController)getLuciferBasicController()).getGameObjectModel().getHitBox().checkCollision(staticObjectHitted.getGameObjectModel().getHitBox())) { 
-						    	 System.out.println(staticObjectHitted.getGameObjectModel().getType() + "Is Hit by " + ((LuciferController)getLuciferBasicController()).getGameObjectModel().getType());
-						    	 if(staticObjectHitted.getGameObjectModel().getType() == 1)//FireBall will be ATTACK for including also other attacks ex. arrow of angels ecc...
-							    	{
-						    		 	//block lucifer Y if he is on a new platform.
-										if(((LuciferController)getLuciferBasicController()).getGameObjectModel().getY() <= staticObjectHitted.getGameObjectModel().getY() - LuciferModel.getLuciferHeight()) {
-							    			 ((LuciferController)getLuciferBasicController()).getLuciferModel().setY(staticObjectHitted.getGameObjectModel().getY() - LuciferModel.getLuciferHeight());
-							    		 }
-							    	}
-						     }
-					    }
-		}
-	
-	
-	
-	//Collisions between Enemies and Other enemies , staticObjects or Dynamic objects:
-	public void checkAliveObjectInSceneCollisions() {
-		Iterator<GameObjectAliveController> iterOnAliveObjects = getAliveCharactersInScene().iterator();
-		while(iterOnAliveObjects.hasNext()) {
-			
-		       GameObjectAliveController aliveCharacterInScene = iterOnAliveObjects.next();
-		       //check the collisions between all the GameObjects in the list objectInscene and them whit Lucifer, these collisions will be always in all levels.
-		       Iterator<GameObjectAliveController> iterOnAliveHittedObjects = getAliveCharactersInScene().iterator();
-		       while( iterOnAliveHittedObjects.hasNext()) {
-			    //Search for collisions with static objects in scene.
-		    	     GameObjectAliveController aliveCharacterHitted = iterOnAliveHittedObjects.next();
-				     if( aliveCharacterInScene.getGameObjectModel().getHitBox().checkCollision(aliveCharacterHitted.getGameObjectModel().getHitBox()) && aliveCharacterHitted != aliveCharacterInScene && aliveCharacterInScene.getGameObjectView().getLayer() != aliveCharacterHitted.getGameObjectView().getLayer() && aliveCharacterHitted.getGameObjectAliveModel().isAlive()) { 
-				    	 aliveCharacterInScene.gettingDamaged(aliveCharacterHitted.getGameObjectModel().getDamageOnContact());
-				     }
-				    	 
-			   }
-		 
-			   //menage the collsionos between 2 attacks.
-			   //Search for collisions with dynamic objects in scene.
-			   Iterator<DynamicGameObjectController> iterOnDynamicObjects = getDynamicObjectsInScene().iterator();
-			   while(iterOnDynamicObjects.hasNext()) {
-				    DynamicGameObjectController dynamicObjectHitted = iterOnDynamicObjects.next();
-			    	if( aliveCharacterInScene.getGameObjectModel().getHitBox().checkCollision(dynamicObjectHitted.getGameObjectModel().getHitBox()) && aliveCharacterInScene.getGameObjectView().getLayer() != dynamicObjectHitted.getGameObjectView().getLayer()){
-					    	 //the alive object get damage
-					    	 aliveCharacterInScene.gettingDamaged(dynamicObjectHitted.getGameObjectModel().getDamageOnContact());
-					    	 //The dynamic object is deleted
-						     iterOnDynamicObjects.remove();
-						     dynamicObjectHitted.getGameObjectView().removeFromLayer();
-					 }
-			    }
-			    
-			    //Search for collisions with static objects in scene.
-			    Iterator<GameObjectController> iterOnStaticObjects = getStaticObjectsInScene().iterator();
-			    while(iterOnStaticObjects.hasNext()) {
-			    	 GameObjectController staticObjectHitted = iterOnDynamicObjects.next();
-				     if( aliveCharacterInScene.getGameObjectModel().getHitBox().checkCollision(staticObjectHitted.getGameObjectModel().getHitBox())) { 
-				    	 if(staticObjectHitted.getGameObjectModel().getType() == 8)//FireBall will be ATTACK for including also other attacks ex. arrow of angels ecc...
-					    	{
-				    		 	//block lucifer Y if he is on a new platform.
-								if(aliveCharacterInScene.getGameObjectModel().getY() <= staticObjectHitted.getGameObjectModel().getY() - LuciferModel.getLuciferHeight()) {
-									aliveCharacterInScene.getGameObjectModel().setY(staticObjectHitted.getGameObjectModel().getY() - LuciferModel.getLuciferHeight());
-					    		 }
-					    	}
-				     }
-			    }
-	     }
 	}
 }

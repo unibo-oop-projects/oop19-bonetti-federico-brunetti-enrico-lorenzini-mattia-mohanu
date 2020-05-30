@@ -226,6 +226,7 @@ public class LevelGeneratorPatternView {
 	public Camera getLuciferCamera() {
 		return luciferCamera;
 	}
+	
 
 	//Methods:
 	public void addToScene() {
