@@ -6,6 +6,7 @@ import ala.models.BossParadiseLevelGeneratorModel;
 import ala.models.LuciferModel;
 import ala.models.SoundModel;
 import ala.views.BossParadiseLevelGeneratorView;
+import ala.views.GameObjectView;
 import javafx.animation.AnimationTimer;
 
 public class BossParadiseLevelGeneratorController extends NormalParadiseLevelGeneratorController {
@@ -156,8 +157,8 @@ public class BossParadiseLevelGeneratorController extends NormalParadiseLevelGen
 					    }
 					    
 					    //Search for collisions with static objects in scene.
-					    Iterator<GameObjectController> iterOnStaticObjects = getStaticObjectsInScene().iterator();
-					    while(iterOnStaticObjects.hasNext()) {
+					   Iterator<GameObjectView> iterOnStaticObjects = this.bossParadiseLevelGeneratorView.getStaticObjectsInSceneViews().iterator();
+					   while(iterOnStaticObjects.hasNext()) {
 					    	 GameObjectController staticObjectHitted = iterOnDynamicObjects.next();
 						     if( getLuciferBasicController().getGameObjectModel().getHitBox().checkCollision(staticObjectHitted.getGameObjectModel().getHitBox())) { 
 						    	 System.out.println(staticObjectHitted.getGameObjectModel().getType() + "Is Hit by " + getLuciferBasicController().getGameObjectModel().getType());

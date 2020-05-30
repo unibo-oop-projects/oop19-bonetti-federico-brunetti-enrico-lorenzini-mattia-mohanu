@@ -7,6 +7,7 @@ import ala.models.CurrentLevelModel;
 import ala.models.LuciferModel;
 import ala.models.SoundModel;
 import ala.views.BossHellLevelGeneratorView;
+import ala.views.GameObjectView;
 import javafx.animation.AnimationTimer;
 
 public class BossHellLevelGeneratorController extends NormalHellLevelGeneratorController{//FARE CLASSE PADRE CHE UNISCA I TRATTI COMUNI DI GAMEBOSSLEVELCONTROLLER E GAMELEVELCONTROLLER.
@@ -138,9 +139,9 @@ public class BossHellLevelGeneratorController extends NormalHellLevelGeneratorCo
 				    }
 				    
 				    //Search for collisions with static objects in scene.
-				    Iterator<GameObjectController> iterOnStaticObjects = getStaticObjectsInScene().iterator();
+				    Iterator<GameObjectView> iterOnStaticObjects = this.bossHellLevelGeneratorView.getStaticObjectsInSceneViews().iterator();
 				    while(iterOnStaticObjects.hasNext()) {
-				    	 GameObjectController staticObjectHitted = iterOnDynamicObjects.next();
+				    	 GameObjectView staticObjectHitted = iterOnStaticObjects.next();
 					     if( ((LuciferController)getLuciferBasicController()).getGameObjectModel().getHitBox().checkCollision(staticObjectHitted.getGameObjectModel().getHitBox())) { 
 					    	 System.out.println(staticObjectHitted.getGameObjectModel().getType() + "Is Hit by " + ((LuciferController)getLuciferBasicController()).getGameObjectModel().getType());
 					    	 if(staticObjectHitted.getGameObjectModel().getType() == 1)//FireBall will be ATTACK for including also other attacks ex. arrow of angels ecc...

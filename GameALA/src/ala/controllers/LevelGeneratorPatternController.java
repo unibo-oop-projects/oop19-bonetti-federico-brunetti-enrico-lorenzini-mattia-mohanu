@@ -19,6 +19,7 @@ import ala.models.PurgatoryShootingEnemyModel;
 import ala.models.PurgatoryShootingMiniBossModel;
 import ala.models.PurgatoryWalkingEnemyModel;
 import ala.models.PurgatoryWalkingMiniBossModel;
+import ala.views.GameObjectView;
 import ala.views.HellShootingEnemyView;
 import ala.views.HellShootingMiniBossView;
 import ala.views.HellWalkingEnemyView;
@@ -39,7 +40,6 @@ public class LevelGeneratorPatternController {
 	
 	//Attributes:
     //Sprites(GameObjects) container except for Boss related objects:
-    private List<GameObjectController> staticObjectsInScene; //to pass at every controller for permit their to generate gameobjects.
     private List<DynamicGameObjectController> dynamicObjectsInScene; //to pass at every controller for permit their to generate gameobjects.
     private List<GameObjectAliveController> aliveCharactersInScene; 
     
@@ -51,7 +51,6 @@ public class LevelGeneratorPatternController {
     
     //Constructor:
     public LevelGeneratorPatternController(LevelGeneratorPatternModel levelGeneratorPatternModel, LevelGeneratorPatternView levelGeneratorPatternView) {
-    	this.staticObjectsInScene = new ArrayList<GameObjectController>();
         this.aliveCharactersInScene = new ArrayList<GameObjectAliveController>();
         this.dynamicObjectsInScene = new ArrayList<DynamicGameObjectController>();
         
@@ -154,10 +153,6 @@ public class LevelGeneratorPatternController {
 	}
 
     //getters&Setters:
-    public List<GameObjectController> getStaticObjectsInScene() {
-		return staticObjectsInScene;
-	}
-
 	public List<DynamicGameObjectController> getDynamicObjectsInScene() {
 		return dynamicObjectsInScene;
 	}
@@ -245,18 +240,23 @@ public class LevelGeneratorPatternController {
 				    }
 				    
 				    //Search for collisions with static objects in scene.
-				    Iterator<GameObjectController> iterOnStaticObjects = getStaticObjectsInScene().iterator();
+				    Iterator<GameObjectView> iterOnStaticObjects = this.levelGeneratorPatternView.getStaticObjectsInSceneViews().iterator();
 				    while(iterOnStaticObjects.hasNext()) {
-				    	 GameObjectController staticObjectHitted = iterOnDynamicObjects.next();
+				    	 GameObjectView staticObjectHitted = iterOnStaticObjects.next();
 					     if( ((LuciferController)getLuciferBasicController()).getGameObjectModel().getHitBox().checkCollision(staticObjectHitted.getGameObjectModel().getHitBox())) { 
-					    	 System.out.println(staticObjectHitted.getGameObjectModel().getType() + "Is Hit by " + ((LuciferController)getLuciferBasicController()).getGameObjectModel().getType());
-					    	 if(staticObjectHitted.getGameObjectModel().getType() == 1)//FireBall will be ATTACK for including also other attacks ex. arrow of angels ecc...
+					    	 if(staticObjectHitted.getGameObjectModel().getType() == 1)
 						    	{
 					    		 	//block lucifer Y if he is on a new platform.
-									if(((LuciferController)getLuciferBasicController()).getGameObjectModel().getY() <= staticObjectHitted.getGameObjectModel().getY() - LuciferModel.getLuciferHeight()) {
-						    			 ((LuciferController)getLuciferBasicController()).getLuciferModel().setY(staticObjectHitted.getGameObjectModel().getY() - LuciferModel.getLuciferHeight());
+					    		  System.out.println("Lucifer" + ((LuciferController)getLuciferBasicController()).getGameObjectModel().getY());
+					    		  System.out.println(staticObjectHitted.getGameObjectModel().getY());
+					    		  if(((LuciferController)getLuciferBasicController()).getGameObjectModel().getY() <= staticObjectHitted.getGameObjectModel().getY() - LuciferModel.getLuciferHeight()) {
+										System.out.println("Hitted");
+										((LuciferController)getLuciferBasicController()).getLuciferModel().setY(staticObjectHitted.getGameObjectModel().getY() - LuciferModel.getLuciferHeight());
+						    			 ((LuciferController)getLuciferBasicController()).getLuciferModel().setCurrentJumpHeight(0);
 						    		 }
 						    	}
+					    	 else
+					    		 System.out.println("Not Hitted");
 					     }
 				    }
 	}
@@ -290,21 +290,6 @@ public class LevelGeneratorPatternController {
 						     iterOnDynamicObjects.remove();
 						     dynamicObjectHitted.getGameObjectView().removeFromLayer();
 					 }
-			    }
-			    
-			    //Search for collisions with static objects in scene.
-			    Iterator<GameObjectController> iterOnStaticObjects = getStaticObjectsInScene().iterator();
-			    while(iterOnStaticObjects.hasNext()) {
-			    	 GameObjectController staticObjectHitted = iterOnDynamicObjects.next();
-				     if( aliveCharacterInScene.getGameObjectModel().getHitBox().checkCollision(staticObjectHitted.getGameObjectModel().getHitBox())) { 
-				    	 if(staticObjectHitted.getGameObjectModel().getType() == 8)//FireBall will be ATTACK for including also other attacks ex. arrow of angels ecc...
-					    	{
-				    		 	//block lucifer Y if he is on a new platform.
-								if(aliveCharacterInScene.getGameObjectModel().getY() <= staticObjectHitted.getGameObjectModel().getY() - LuciferModel.getLuciferHeight()) {
-									aliveCharacterInScene.getGameObjectModel().setY(staticObjectHitted.getGameObjectModel().getY() - LuciferModel.getLuciferHeight());
-					    		 }
-					    	}
-				     }
 			    }
 	     }
 	}
