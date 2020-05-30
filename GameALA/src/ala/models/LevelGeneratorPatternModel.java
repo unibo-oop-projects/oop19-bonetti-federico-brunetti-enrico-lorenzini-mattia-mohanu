@@ -53,7 +53,6 @@ public abstract class LevelGeneratorPatternModel {
 		    break;
 		    case 6: readMapAndGenerateLevel(LevelDataModel.getLevel6());
 		    break;
-		    
 		}
 	}
 

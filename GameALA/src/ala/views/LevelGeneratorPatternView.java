@@ -19,7 +19,6 @@ import ala.models.PurgatoryShootingEnemyModel;
 import ala.models.PurgatoryShootingMiniBossModel;
 import ala.models.PurgatoryWalkingEnemyModel;
 import ala.models.PurgatoryWalkingMiniBossModel;
-import javafx.scene.Group;
 import javafx.scene.Scene;
 import javafx.scene.control.Label;
 import javafx.scene.layout.Pane;
@@ -30,7 +29,7 @@ public class LevelGeneratorPatternView {
 
 	//Attributes:
 	//Game scene assigned to this level.
-	private Group sceneRoot;
+	private Pane sceneRoot;
     private Scene gameLevelScene;
 
     private Stage stage;
@@ -61,7 +60,7 @@ public class LevelGeneratorPatternView {
     
   	private LevelGeneratorPatternModel levelGeneratorPatternModel;//It isn't accessible from out of the class because if the controller wants to access it schould go to dirce access the model without pass from the view.
   	
-  	public LevelGeneratorPatternView(Group sceneRoot, Scene gameLevelScene, Stage stage, Scene menuScene, LevelGeneratorPatternModel levelGeneratorPatternModel) {
+  	public LevelGeneratorPatternView(Pane sceneRoot, Scene gameLevelScene, Stage stage, Scene menuScene, LevelGeneratorPatternModel levelGeneratorPatternModel) {
   		
   		this.standardEnemyViews = new ArrayList<StandardEnemyView>();
   		this.staticObjectsInSceneViews = new ArrayList<GameObjectView>();
@@ -221,7 +220,7 @@ public class LevelGeneratorPatternView {
 	//Methods:
 	public void addToScene() {
 		//Set up background View components:
-		this.sceneRoot.getChildren().add( BACKGROUND_LAYER);
+		//this.sceneRoot.getChildren().add( BACKGROUND_LAYER);
 		
 		//Set up the view scenario elements:
 		this.sceneRoot.getChildren().add( SCENARIO_LAYER);
@@ -230,10 +229,10 @@ public class LevelGeneratorPatternView {
 		this.sceneRoot.getChildren().add( LUCIFER_LAYER);
     	
     	//Set up Debug View components:
-		this.sceneRoot.getChildren().add( DEBUG_LAYER);
+		//this.sceneRoot.getChildren().add( DEBUG_LAYER);
 		
 		//Set up enemies components:
-		this.sceneRoot.getChildren().add( ENEMIES_LAYER);
+		//this.sceneRoot.getChildren().add( ENEMIES_LAYER);
 	}
 	
 	public void backToMenuScene() {

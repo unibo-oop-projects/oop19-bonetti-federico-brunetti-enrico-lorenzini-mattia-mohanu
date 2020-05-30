@@ -6,7 +6,6 @@ import java.util.List;
 import javafx.event.EventHandler;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
-import javafx.scene.Group;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
@@ -19,8 +18,10 @@ import javafx.scene.layout.BackgroundPosition;
 import javafx.scene.layout.BackgroundRepeat;
 import javafx.scene.layout.BackgroundSize;
 import javafx.scene.layout.HBox;
+import javafx.scene.layout.Pane;
 import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
+import javafx.scene.shape.Rectangle;
 import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
 import javafx.stage.Stage;
@@ -41,9 +42,15 @@ import ala.models.SaveGameModel;
 import ala.models.SoundModel;
 
 public class DisplayManagerView {	
+	//Attributes:
+	private static final double SCENE_WIDTH = 1280;
+    private static final double SCENE_HEIGHT = 720;
+	private static final int BUTTON_WIDTH = 150;
+	private static final int BUTTON_HEIGHT =40;
+	
 	//GameLevel root node and scene:
-	Group gameDemoLevelRoot = new Group();
-	Scene gameDemoLevelScene = new Scene(this.gameDemoLevelRoot, SCENE_WIDTH, SCENE_HEIGHT);
+	Pane gameDemoLevelRoot = new Pane();
+	Scene gameDemoLevelScene;
 		
 	//Music
 	private SoundModel music = new SoundModel();
@@ -73,11 +80,7 @@ public class DisplayManagerView {
 	private BackgroundImage heavenButtonImage=new BackgroundImage(HEAVEN_BUTTONS_BACKGROUND, BackgroundRepeat.NO_REPEAT, BackgroundRepeat.NO_REPEAT, BackgroundPosition.DEFAULT, BackgroundSize.DEFAULT);
 	private Background heavenButtonBackground= new Background(heavenButtonImage);
 		
-	//Attributes:
-	private static final double SCENE_WIDTH = 1280;
-    private static final double SCENE_HEIGHT = 720;
-	private static final int BUTTON_WIDTH = 150;
-	private static final int BUTTON_HEIGHT =40;
+	
 	
 		//Save and load game
 		private SaveGameModel game = new SaveGameModel();
@@ -129,6 +132,9 @@ public class DisplayManagerView {
 		
 		//Constructor
 		public DisplayManagerView(Stage currentDisplayed) {
+			Rectangle bg = new Rectangle(1280, 720);
+			this.gameDemoLevelRoot.getChildren().add(bg);
+			this.gameDemoLevelScene = new Scene(this.gameDemoLevelRoot);
 			
 			//Create Main Menu:
 	    	//New game button: start a new game.
