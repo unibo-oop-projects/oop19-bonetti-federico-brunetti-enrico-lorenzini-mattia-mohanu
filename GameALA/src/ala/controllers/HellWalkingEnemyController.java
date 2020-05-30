@@ -20,6 +20,10 @@ public class HellWalkingEnemyController extends StandardEnemyController {
 		this.hellWalkingEnemyView.hellEnemyWalkingRight();
 	}
 	
+	public HellWalkingEnemyController(HellWalkingMiniBossModel hellWalkingMiniBossModel, HellWalkingMiniBossView hellWalkingMiniBossView, List<DynamicGameObjectController> dynamicObjectsInScene) {
+		super(hellWalkingMiniBossModel, hellWalkingMiniBossView, dynamicObjectsInScene);
+	}
+	
 	public void moveEnemy() {
 		if(this.hellWalkingEnemyModel.getDx() < 0) {
 			this.hellWalkingEnemyModel.setCurrentPosition(this.hellWalkingEnemyModel.getCurrentPosition() - 1);
@@ -35,10 +39,6 @@ public class HellWalkingEnemyController extends StandardEnemyController {
 				this.hellWalkingEnemyView.hellEnemyWalkingLeft();
 			}
 		}
-	}
-	
-	public HellWalkingEnemyController(HellWalkingMiniBossModel hellWalkingMiniBossModel, HellWalkingMiniBossView hellWalkingMiniBossView, List<DynamicGameObjectController> dynamicObjectsInScene) {
-		super(hellWalkingMiniBossModel, hellWalkingMiniBossView, dynamicObjectsInScene);
 	}
 
 	public HellWalkingEnemyView getHellWalkingEnemyView() {

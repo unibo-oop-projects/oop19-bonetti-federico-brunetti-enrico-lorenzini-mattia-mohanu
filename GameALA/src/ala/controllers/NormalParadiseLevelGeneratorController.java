@@ -124,7 +124,16 @@ public class NormalParadiseLevelGeneratorController extends LevelGeneratorPatter
 		// move GameObjects internally
 		for(GameObjectAliveController gameObjectAliveController: getAliveCharactersInScene()) {
 		    if(gameObjectAliveController.getDynamicGameObjectModel().getType() == 4) {
-		    	((ParadiseShootingEnemyController)gameObjectAliveController).moveEnemy();
+		    	((ParadiseShootingEnemyController)gameObjectAliveController).getParadiseShootingEnemyModel().moveEnemy();
+		    }
+		    if(gameObjectAliveController.getDynamicGameObjectModel().getType() == 3) {
+		    	((ParadiseWalkingEnemyController)gameObjectAliveController).getParadiseWalkingEnemyModel().moveEnemy();
+		    }
+		   if(gameObjectAliveController.getDynamicGameObjectModel().getType() == 6) {
+		    	((ParadiseShootingMiniBossController)gameObjectAliveController).getParadiseShootingMiniBossModel().moveEnemy();
+		    }
+		    if(gameObjectAliveController.getDynamicGameObjectModel().getType() == 5) {
+		    	((ParadiseWalkingMiniBossController)gameObjectAliveController).getParadiseWalkingMiniBossModel().moveEnemy();
 		    }
 		    gameObjectAliveController.getDynamicGameObjectModel().move();
 		}
@@ -139,6 +148,15 @@ public class NormalParadiseLevelGeneratorController extends LevelGeneratorPatter
 		for(GameObjectAliveController gameObjectAliveController: getAliveCharactersInScene()) {
 		    if(gameObjectAliveController.getDynamicGameObjectModel().getType() == 4) {
 		    	((ParadiseShootingEnemyController)gameObjectAliveController).fire();
+		    }
+		    if(gameObjectAliveController.getDynamicGameObjectModel().getType() == 3) {
+		    	((ParadiseWalkingEnemyController)gameObjectAliveController).walkingEnemyAttack();
+		    }
+		    if(gameObjectAliveController.getDynamicGameObjectModel().getType() == 5) {
+		    	((ParadiseWalkingMiniBossController)gameObjectAliveController).walkingEnemyAttack();
+		    }
+		    if(gameObjectAliveController.getDynamicGameObjectModel().getType() == 6) {
+		    	((ParadiseShootingMiniBossController)gameObjectAliveController).fire();
 		    }
 		}
 	}
@@ -215,7 +233,12 @@ public class NormalParadiseLevelGeneratorController extends LevelGeneratorPatter
 				    	     GameObjectAliveController aliveCharacterHitted = iterOnAliveHittedObjects.next();
 						     if(getLuciferBasicController().getGameObjectModel().getHitBox().checkCollision(aliveCharacterHitted.getGameObjectModel().getHitBox()) && aliveCharacterHitted.getGameObjectAliveModel().isAlive()) { 
 						    	 System.out.println(aliveCharacterHitted.getGameObjectModel().getType() + "Is Hit by " + getLuciferBasicController().getGameObjectModel().getType());
-							    
+						    	 if(aliveCharacterHitted.getDynamicGameObjectModel().getType() == 3) {
+								    	((ParadiseWalkingEnemyController)aliveCharacterHitted).getParadiseWalkingEnemyModel().setAttacking(true);
+								 }
+						    	 if(aliveCharacterHitted.getDynamicGameObjectModel().getType() == 5) {
+								    	((ParadiseWalkingMiniBossController)aliveCharacterHitted).getParadiseWalkingMiniBossModel().setAttacking(true);
+								 }
 						    	 getLuciferBasicController().gettingDamaged(aliveCharacterHitted.getGameObjectModel().getDamageOnContact());
 						     }
 						    	 

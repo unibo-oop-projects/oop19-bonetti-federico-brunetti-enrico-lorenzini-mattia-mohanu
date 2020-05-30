@@ -19,6 +19,21 @@ public class ParadiseShootingMiniBossController extends ParadiseShootingEnemyCon
 		this.paradiseShootingMiniBossView.paradiseMiniBossShooting();
 	}
 
+	public ParadiseShootingMiniBossModel getParadiseShootingMiniBossModel() {
+		return paradiseShootingMiniBossModel;
+	}
+
+	public ParadiseShootingMiniBossView getParadiseShootingMiniBossView() {
+		return paradiseShootingMiniBossView;
+	}
+
+	public void setParadiseShootingMiniBossModel(ParadiseShootingMiniBossModel paradiseShootingMiniBossModel) {
+		this.paradiseShootingMiniBossModel = paradiseShootingMiniBossModel;
+	}
+
+	public void setParadiseShootingMiniBossView(ParadiseShootingMiniBossView paradiseShootingMiniBossView) {
+		this.paradiseShootingMiniBossView = paradiseShootingMiniBossView;
+	}
 
 	public void fire() {
 		if(this.paradiseShootingMiniBossModel.isAlive()) {

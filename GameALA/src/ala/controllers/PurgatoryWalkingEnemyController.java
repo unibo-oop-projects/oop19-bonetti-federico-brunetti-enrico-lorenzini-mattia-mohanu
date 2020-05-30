@@ -20,6 +20,10 @@ public class PurgatoryWalkingEnemyController extends StandardEnemyController {
 		this.purgatoryWalkingEnemyView.purgatoryEnemyWalkingRight();
 	}
 	
+	public PurgatoryWalkingEnemyController(PurgatoryWalkingMiniBossModel purgatoryWalkingMiniBossModel, PurgatoryWalkingMiniBossView purgatoryWalkingMiniBossView, List<DynamicGameObjectController> dynamicObjectsInScene) {
+		super(purgatoryWalkingMiniBossModel, purgatoryWalkingMiniBossView, dynamicObjectsInScene);
+	}
+	
 	public void moveEnemy() {
 		if(this.purgatoryWalkingEnemyModel.getDx() < 0) {
 			this.purgatoryWalkingEnemyModel.setCurrentPosition(this.purgatoryWalkingEnemyModel.getCurrentPosition() - 1);
@@ -35,10 +39,6 @@ public class PurgatoryWalkingEnemyController extends StandardEnemyController {
 				this.purgatoryWalkingEnemyView.purgatoryEnemyWalkingLeft();
 			}
 		}
-	}
-	
-	public PurgatoryWalkingEnemyController(PurgatoryWalkingMiniBossModel purgatoryWalkingMiniBossModel, PurgatoryWalkingMiniBossView purgatoryWalkingMiniBossView, List<DynamicGameObjectController> dynamicObjectsInScene) {
-		super(purgatoryWalkingMiniBossModel, purgatoryWalkingMiniBossView, dynamicObjectsInScene);
 	}
 
 	public PurgatoryWalkingEnemyView getPurgatoryWalkingEnemyView() {

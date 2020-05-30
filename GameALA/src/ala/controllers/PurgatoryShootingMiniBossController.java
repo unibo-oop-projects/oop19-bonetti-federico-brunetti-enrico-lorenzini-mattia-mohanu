@@ -16,7 +16,7 @@ public class PurgatoryShootingMiniBossController extends PurgatoryShootingEnemyC
 		super(purgatoryShootingMiniBossModel, purgatoryShootingMiniBossView, dynamicObjectsInScene);
 		this.purgatoryShootingMiniBossModel = purgatoryShootingMiniBossModel;
 		this.purgatoryShootingMiniBossView = purgatoryShootingMiniBossView;
-		this.purgatoryShootingMiniBossView.purgatoryMiniBossShooting();
+		this.purgatoryShootingMiniBossView.purgatoryMiniBossShootingLeft();
 	}
 
 	public PurgatoryShootingMiniBossModel getPurgatoryShootingMiniBossModel() {
@@ -36,13 +36,15 @@ public class PurgatoryShootingMiniBossController extends PurgatoryShootingEnemyC
 	}
 
 	public void fire(double x, double y) {
-		if(this.purgatoryShootingMiniBossModel.isAlive() && y <= this.purgatoryShootingMiniBossModel.getY()) {
+		if(this.purgatoryShootingMiniBossModel.isAlive() && y <= this.purgatoryShootingMiniBossModel.getY() + 50) {
 			if(this.getFireRate() == 0) {
 				FireBallModel fireballModel;
 				if(x <= this.purgatoryShootingMiniBossModel.getX()) {
+					this.purgatoryShootingMiniBossView.purgatoryMiniBossShootingLeft();
 					fireballModel = new FireBallModel(this.getStandardEnemyModel().getX(), this.getStandardEnemyModel().getY() + this.getStandardEnemyModel().getHeight() / 2, getRLeft(), this.purgatoryShootingMiniBossModel.getType(), -getDx(), getDy(), getFireballDamageOnContact());
 					
 				} else {
+					this.purgatoryShootingMiniBossView.purgatoryMiniBossShootingRight();
 					fireballModel = new FireBallModel(this.getStandardEnemyModel().getX(), this.getStandardEnemyModel().getY() + this.getStandardEnemyModel().getHeight() / 2, getRRight(), this.purgatoryShootingMiniBossModel.getType(), getDx(), getDy(), getFireballDamageOnContact());
 				}
 				FireBallView fireballView = new FireBallView(this.getStandardEnemyView().getLayer(), fireballModel);
