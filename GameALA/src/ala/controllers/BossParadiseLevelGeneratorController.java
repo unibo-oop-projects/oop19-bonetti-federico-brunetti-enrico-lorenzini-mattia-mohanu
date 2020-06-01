@@ -26,6 +26,7 @@ public class BossParadiseLevelGeneratorController extends NormalParadiseLevelGen
 		this.micheleController = new MicheleController(bossParadiseLevelGeneratorModel.getMicheleModel(), bossParadiseLevelGeneratorView.getMicheleView(), this.getDynamicObjectsInScene());
 
 		this.getDynamicObjectsInScene().add(micheleController.getLightBallController());
+		this.getLuciferBasicController().getLuciferBasicModel().setDy(0);
 	}
 	
     //Getters & Setters:
@@ -159,7 +160,7 @@ public class BossParadiseLevelGeneratorController extends NormalParadiseLevelGen
 					    //Search for collisions with static objects in scene.
 					   Iterator<GameObjectView> iterOnStaticObjects = this.bossParadiseLevelGeneratorView.getStaticObjectsInSceneViews().iterator();
 					   while(iterOnStaticObjects.hasNext()) {
-					    	 GameObjectController staticObjectHitted = iterOnDynamicObjects.next();
+					    	 GameObjectView staticObjectHitted = iterOnStaticObjects.next();
 						     if( getLuciferBasicController().getGameObjectModel().getHitBox().checkCollision(staticObjectHitted.getGameObjectModel().getHitBox())) { 
 						    	 System.out.println(staticObjectHitted.getGameObjectModel().getType() + "Is Hit by " + getLuciferBasicController().getGameObjectModel().getType());
 						    	 if(staticObjectHitted.getGameObjectModel().getType() == 1)//FireBall will be ATTACK for including also other attacks ex. arrow of angels ecc...

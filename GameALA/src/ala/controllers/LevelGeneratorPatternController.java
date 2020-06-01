@@ -249,20 +249,22 @@ public class LevelGeneratorPatternController {
 				    while(iterOnStaticObjects.hasNext()) {
 				    	 GameObjectView staticObjectHitted = iterOnStaticObjects.next();
 					     if( ((LuciferController)getLuciferBasicController()).getGameObjectModel().getHitBox().checkCollision(staticObjectHitted.getGameObjectModel().getHitBox())) { 
-					    	 if(staticObjectHitted.getGameObjectModel().getType() == 1)
-						    	{
-					    		 	//block lucifer Y if he is on a new platform.
-					    		  System.out.println("Lucifer" + ((LuciferController)getLuciferBasicController()).getGameObjectModel().getY());
-					    		  System.out.println(staticObjectHitted.getGameObjectModel().getY());
-					    		  if(((LuciferController)getLuciferBasicController()).getGameObjectModel().getY() <= staticObjectHitted.getGameObjectModel().getY() - LuciferModel.getLuciferHeight()) {
-										System.out.println("Hitted");
-										((LuciferController)getLuciferBasicController()).getLuciferModel().setY(staticObjectHitted.getGameObjectModel().getY() - LuciferModel.getLuciferHeight());
-						    			 ((LuciferController)getLuciferBasicController()).getLuciferModel().setCurrentJumpHeight(0);
+					    	 System.out.println("hitted" + ((LuciferController)getLuciferBasicController()).getLuciferModel().getCurrentJumpHeight());
+					    		  
+					    	 if(staticObjectHitted.getGameObjectModel().getType() == 1) {
+					    		  //block lucifer Y if he is on a new platform.
+					    		  if(getLuciferBasicController().getGameObjectModel().getY() <= staticObjectHitted.getGameObjectModel().getY()) {
+										getLuciferBasicController().getLuciferBasicModel().setY(staticObjectHitted.getGameObjectModel().getY() - 122);//Because the platform image has a white space above.
+						    			((LuciferController)getLuciferBasicController()).getLuciferModel().setCurrentJumpHeight(0);
+						    			//((LuciferController)getLuciferBasicController()).getLuciferModel().setDy(0);
 						    		 }
 						    	}
-					    	 else
-					    		 System.out.println("Not Hitted");
+					     }else if( ((LuciferController)getLuciferBasicController()).getLuciferModel().getDy() == 0.0){
+					    	 ((LuciferController)getLuciferBasicController()).getLuciferModel().setCurrentJumpHeight(1);
+					    	 ((LuciferController)getLuciferBasicController()).getLuciferModel().setDy(1);
 					     }
+					     System.out.println(((LuciferController)getLuciferBasicController()).getLuciferModel().getCurrentJumpHeight());
+				    		
 				    }
 	}
 		

@@ -60,7 +60,7 @@ public class NormalHellLevelGeneratorController extends LevelGeneratorPatternCon
 			   
 			//Check collisions between all the objects into objectInScene list.
 			checkAliveObjectInSceneCollisions();
-			checkLuciferCollisions();
+			
 			
 		     //Update and show debug info:
 			 normalHellLevelGeneratorModel.getDebugInformations().calculateFPS();
@@ -76,6 +76,8 @@ public class NormalHellLevelGeneratorController extends LevelGeneratorPatternCon
 				 CurrentLevelModel.unlock();
 
 			 }
+			 
+	        checkLuciferCollisions();
 			 
 			 if(!((LuciferController)getLuciferBasicController()).getLuciferModel().isAlive()) {
 				 normalHellLevelGeneratorModel.setDeathAnimationCounter(normalHellLevelGeneratorModel.getDeathAnimationCounter() + 1);
