@@ -9,12 +9,14 @@ public class HellWalkingEnemyModel extends StandardEnemyModel {
 	private static final double DX = 2; 
 	private static final double DY = 0;
 	private static final double DR = 0;
+	private static final double WIDTH = 256;
+	private static final double HEIGHT = 128;
 
 	public HellWalkingEnemyModel(double x, double y) {
-		super(x, y, R, DX, DY, DR, TYPE, HEALTH, DAMAGE_ON_CONTACT);
+		super(x, y, R, DX, DY, DR, TYPE, HEALTH, DAMAGE_ON_CONTACT, WIDTH, HEIGHT);
 	}
 	
 	public HellWalkingEnemyModel(double x, double y, double r, double dx, double dy, double dr, int type, double health, double damageOnContact) {
-		super(x, y, r, dx, dy, dr, type, health, damageOnContact);
+		super(x, y, r, dx, dy, dr, type, health, damageOnContact, WIDTH, HEIGHT);
 	}
 }
