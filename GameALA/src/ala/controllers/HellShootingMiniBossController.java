@@ -36,7 +36,7 @@ public class HellShootingMiniBossController extends HellShootingEnemyController 
 	}
 
 	public void fire(double x, double y) {
-		if(this.hellShootingMiniBossModel.isAlive() && y <= this.hellShootingMiniBossModel.getY() + 50) {
+		if(this.hellShootingMiniBossModel.isAlive() && this.hellShootingMiniBossModel.isRanged() && y <= this.hellShootingMiniBossModel.getY() + 50) {
 			if(this.getFireRate() == 0) {
 				FireBallModel fireballModel;
 				if(x <= this.hellShootingMiniBossModel.getX()) {

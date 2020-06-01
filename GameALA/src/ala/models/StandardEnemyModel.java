@@ -4,14 +4,16 @@ public class StandardEnemyModel extends GameObjectAliveModel{
 	
 	private static final double MAX_DISTANCE = 100;
 	private static final int STANDARD_DEATH_ANIMATION_COUNTER_VALUE = 0;
-	private int deathAnimationCounter;
 	
+	private int deathAnimationCounter;
 	private int currentPosition;
+	private boolean ranged;
 	
 	public StandardEnemyModel(double x, double y, double r, double dx, double dy, double dr, int type, double health, double damageOnContact, double width, double height) {
 		super(x, y, r, type, width, height, dx, dy, dr, health, damageOnContact);
 		this.deathAnimationCounter = STANDARD_DEATH_ANIMATION_COUNTER_VALUE;
 		this.currentPosition = 0;
+		this.ranged = false;
 	}
 
 	public int getCurrentPosition() {
@@ -36,6 +38,23 @@ public class StandardEnemyModel extends GameObjectAliveModel{
 
 	public static double getMaxDistance() {
 		return MAX_DISTANCE;
+	}
+
+	public boolean isRanged() {
+		return ranged;
+	}
+
+	public void setRanged(boolean ranged) {
+		this.ranged = ranged;
+	}
+
+	public void checkRanged(double luciferY) {
+		if(Math.abs(luciferY) - Math.abs(this.getY()) < 650) {
+			this.setRanged(true);
+		} else {
+			this.setRanged(false);
+		}
+		
 	}
 
 }

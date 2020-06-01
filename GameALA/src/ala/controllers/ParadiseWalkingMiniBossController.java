@@ -34,7 +34,7 @@ public class ParadiseWalkingMiniBossController extends ParadiseWalkingEnemyContr
 	}
 
 	public void walkingEnemyAttack() {
-		if(this.paradiseWalkingMiniBossModel.isAlive()) {
+		if(this.paradiseWalkingMiniBossModel.isAlive() && this.paradiseWalkingMiniBossModel.isRanged()) {
 			if(this.paradiseWalkingMiniBossModel.isAttacking()) {
 				if(this.getCounter() == 0) {
 					this.paradiseWalkingMiniBossView.paradiseMiniBossAttack();
