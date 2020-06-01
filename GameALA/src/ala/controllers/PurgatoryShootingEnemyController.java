@@ -80,7 +80,7 @@ public class PurgatoryShootingEnemyController extends StandardEnemyController {
 	}
 
 	public void fire(double x, double y) {
-		if(this.purgatoryShootingEnemyModel.isAlive() && y <= this.purgatoryShootingEnemyModel.getY() + 50) {
+		if(this.purgatoryShootingEnemyModel.isAlive() && this.purgatoryShootingEnemyModel.isRanged() && y <= this.purgatoryShootingEnemyModel.getY() + 50) {
 			if(this.fireRate == 0) {
 				FireBallModel fireballModel ;
 				if(x <= this.purgatoryShootingEnemyModel.getX()) {

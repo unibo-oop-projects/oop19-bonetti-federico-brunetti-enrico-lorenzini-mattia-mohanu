@@ -103,6 +103,7 @@ public class NormalPurgatoryLevelGeneratorController extends LevelGeneratorPatte
 		// move GameObjects internally
 		for(GameObjectAliveController gameObjectAliveController: getAliveCharactersInScene()) {
 			((StandardEnemyController)gameObjectAliveController).death();
+			((StandardEnemyController)gameObjectAliveController).getStandardEnemyModel().checkRanged(this.getLuciferBasicController().getLuciferBasicModel().getY());
 		    if(gameObjectAliveController.getDynamicGameObjectModel().getType() == 3) {
 		    	((PurgatoryWalkingEnemyController)gameObjectAliveController).moveEnemy();
 		    }

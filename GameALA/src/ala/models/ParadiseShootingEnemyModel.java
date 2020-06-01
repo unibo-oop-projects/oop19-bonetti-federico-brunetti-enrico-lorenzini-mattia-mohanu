@@ -39,7 +39,7 @@ public class ParadiseShootingEnemyModel extends StandardEnemyModel {
 				if(this.getCurrentPosition() < -StandardEnemyModel.getMaxDistance()) {
 					this.setDx(DX);
 				}
-			} 
+			}
 			else if(this.getDx() > 0) {
 				this.setCurrentPosition(this.getCurrentPosition() + 1);
 				if(this.getCurrentPosition() > StandardEnemyModel.getMaxDistance()) {

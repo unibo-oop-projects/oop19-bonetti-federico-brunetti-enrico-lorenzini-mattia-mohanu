@@ -80,7 +80,7 @@ public class HellShootingEnemyController extends StandardEnemyController {
 	}
 
 	public void fire(double x, double y) {
-		if(this.hellShootingEnemyModel.isAlive() && y <= this.hellShootingEnemyModel.getY() + 50) {
+		if(this.hellShootingEnemyModel.isAlive() && this.hellShootingEnemyModel.isRanged() && y <= this.hellShootingEnemyModel.getY() + 50) {
 			if(this.fireRate == 0) {
 				FireBallModel fireballModel;
 				if(x <= this.hellShootingEnemyModel.getX()) {
