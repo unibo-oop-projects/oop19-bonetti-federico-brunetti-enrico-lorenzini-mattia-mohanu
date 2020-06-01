@@ -54,16 +54,6 @@ public class ParadiseShootingMiniBossController extends ParadiseShootingEnemyCon
 					ArrowView newArrowView = new ArrowView(this.getStandardEnemyView().getLayer(), newArrowModel);
 					getDynamicObjectsInScene().add(new ArrowController(newArrowModel, newArrowView));
 			} 		
-		}else {
-			if(this.paradiseShootingMiniBossModel.getDeathAnimationCounter() >= 60) {
-				this.paradiseShootingMiniBossView.getLayer().getChildren().remove(this.paradiseShootingMiniBossView.getImageView());
-			}
-			else {
-				this.paradiseShootingMiniBossModel.setDeathAnimationCounter(this.paradiseShootingMiniBossModel.getDeathAnimationCounter() + 1);
-				paradiseShootingMiniBossModel.setDx(0);
-				paradiseShootingMiniBossModel.setDy(0);
-			}
-			
 		}
 	}
 }

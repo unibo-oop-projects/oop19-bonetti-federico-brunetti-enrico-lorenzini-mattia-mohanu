@@ -31,7 +31,7 @@ public class ParadiseShootingEnemyModel extends StandardEnemyModel {
 	}
 
 	public void moveEnemy() {
-		if(!this.firing) {
+		if(this.isAlive() && !this.firing) {
 			if(this.getDx() < 0) {
 				this.setCurrentPosition(this.getCurrentPosition() - 1);
 				if(this.getCurrentPosition() < -StandardEnemyModel.getMaxDistance()) {

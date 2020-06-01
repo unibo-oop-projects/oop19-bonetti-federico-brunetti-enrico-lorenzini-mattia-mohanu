@@ -27,18 +27,20 @@ public class PurgatoryWalkingMiniBossController extends PurgatoryWalkingEnemyCon
 	}
 	
 	public void moveEnemy() {
-		if(this.purgatoryWalkingMiniBossModel.getDx() < 0) {
-			this.purgatoryWalkingMiniBossModel.setCurrentPosition(this.purgatoryWalkingMiniBossModel.getCurrentPosition() - 1);
-			if(this.purgatoryWalkingMiniBossModel.getCurrentPosition() < -StandardEnemyModel.getMaxDistance()) {
-				this.purgatoryWalkingMiniBossModel.setDx(-this.purgatoryWalkingMiniBossModel.getDx());
-				this.purgatoryWalkingMiniBossView.purgatoryMiniBossWalkingRight();
-			}
-		} 
-		else if(this.purgatoryWalkingMiniBossModel.getDx() > 0) {
-			this.purgatoryWalkingMiniBossModel.setCurrentPosition(this.purgatoryWalkingMiniBossModel.getCurrentPosition() + 1);
-			if(this.purgatoryWalkingMiniBossModel.getCurrentPosition() > StandardEnemyModel.getMaxDistance()) {
-				this.purgatoryWalkingMiniBossModel.setDx(-this.purgatoryWalkingMiniBossModel.getDx());
-				this.purgatoryWalkingMiniBossView.purgatoryMiniBossWalkingLeft();
+		if(this.purgatoryWalkingMiniBossModel.isAlive()) {
+			if(this.purgatoryWalkingMiniBossModel.getDx() < 0) {
+				this.purgatoryWalkingMiniBossModel.setCurrentPosition(this.purgatoryWalkingMiniBossModel.getCurrentPosition() - 1);
+				if(this.purgatoryWalkingMiniBossModel.getCurrentPosition() < -StandardEnemyModel.getMaxDistance()) {
+					this.purgatoryWalkingMiniBossModel.setDx(-this.purgatoryWalkingMiniBossModel.getDx());
+					this.purgatoryWalkingMiniBossView.purgatoryMiniBossWalkingRight();
+				}
+			} 
+			else if(this.purgatoryWalkingMiniBossModel.getDx() > 0) {
+				this.purgatoryWalkingMiniBossModel.setCurrentPosition(this.purgatoryWalkingMiniBossModel.getCurrentPosition() + 1);
+				if(this.purgatoryWalkingMiniBossModel.getCurrentPosition() > StandardEnemyModel.getMaxDistance()) {
+					this.purgatoryWalkingMiniBossModel.setDx(-this.purgatoryWalkingMiniBossModel.getDx());
+					this.purgatoryWalkingMiniBossView.purgatoryMiniBossWalkingLeft();
+				}
 			}
 		}
 	}

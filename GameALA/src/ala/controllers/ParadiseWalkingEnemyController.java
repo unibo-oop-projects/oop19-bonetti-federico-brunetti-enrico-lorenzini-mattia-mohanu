@@ -29,18 +29,20 @@ public class ParadiseWalkingEnemyController extends StandardEnemyController {
 	}
 	
 	public void walkingEnemyAttack() {
-		if(this.paradiseWalkingEnemyModel.isAttacking()) {
-			if(this.counter == 0) {
-				this.paradiseWalkingEnemyView.archangelAttack();
-				this.tempDx = this.paradiseWalkingEnemyModel.getDx();
-				this.paradiseWalkingEnemyModel.setDx(0);
-			}
-			this.counter++;
-			if(this.counter == 60) {
-				this.paradiseWalkingEnemyModel.setAttacking(false);
-				this.counter = 0;
-				this.paradiseWalkingEnemyModel.setDx(tempDx);
-				this.paradiseWalkingEnemyView.archangelWalk();
+		if(this.paradiseWalkingEnemyModel.isAlive()) {
+			if(this.paradiseWalkingEnemyModel.isAttacking()) {
+				if(this.counter == 0) {
+					this.paradiseWalkingEnemyView.archangelAttack();
+					this.tempDx = this.paradiseWalkingEnemyModel.getDx();
+					this.paradiseWalkingEnemyModel.setDx(0);
+				}
+				this.counter++;
+				if(this.counter == 60) {
+					this.paradiseWalkingEnemyModel.setAttacking(false);
+					this.counter = 0;
+					this.paradiseWalkingEnemyModel.setDx(tempDx);
+					this.paradiseWalkingEnemyView.archangelWalk();
+				}
 			}
 		}
 	}

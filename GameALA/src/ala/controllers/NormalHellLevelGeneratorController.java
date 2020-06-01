@@ -108,7 +108,8 @@ public class NormalHellLevelGeneratorController extends LevelGeneratorPatternCon
 		}
         
 		// move GameObjects internally
-		for(GameObjectAliveController gameObjectAliveController: getAliveCharactersInScene()) { 
+		for(GameObjectAliveController gameObjectAliveController: getAliveCharactersInScene()) {
+			((StandardEnemyController)gameObjectAliveController).death();
 		    if(gameObjectAliveController.getDynamicGameObjectModel().getType() == 3) {
 		    	((HellWalkingEnemyController)gameObjectAliveController).moveEnemy();
 		    }

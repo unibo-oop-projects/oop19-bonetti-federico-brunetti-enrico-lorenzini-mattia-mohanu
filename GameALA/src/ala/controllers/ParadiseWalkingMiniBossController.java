@@ -34,18 +34,20 @@ public class ParadiseWalkingMiniBossController extends ParadiseWalkingEnemyContr
 	}
 
 	public void walkingEnemyAttack() {
-		if(this.paradiseWalkingMiniBossModel.isAttacking()) {
-			if(this.getCounter() == 0) {
-				this.paradiseWalkingMiniBossView.paradiseMiniBossAttack();
-				this.setTempDx(this.paradiseWalkingMiniBossModel.getDx());
-				this.paradiseWalkingMiniBossModel.setDx(0);
-			}
-			this.setCounter(this.getCounter() + 1);
-			if(this.getCounter() == 60) {
-				this.paradiseWalkingMiniBossModel.setAttacking(false);
-				this.setCounter(0);
-				this.paradiseWalkingMiniBossModel.setDx(this.getTempDx());
-				this.paradiseWalkingMiniBossView.paradiseMiniBossWalking();
+		if(this.paradiseWalkingMiniBossModel.isAlive()) {
+			if(this.paradiseWalkingMiniBossModel.isAttacking()) {
+				if(this.getCounter() == 0) {
+					this.paradiseWalkingMiniBossView.paradiseMiniBossAttack();
+					this.setTempDx(this.paradiseWalkingMiniBossModel.getDx());
+					this.paradiseWalkingMiniBossModel.setDx(0);
+				}
+				this.setCounter(this.getCounter() + 1);
+				if(this.getCounter() == 60) {
+					this.paradiseWalkingMiniBossModel.setAttacking(false);
+					this.setCounter(0);
+					this.paradiseWalkingMiniBossModel.setDx(this.getTempDx());
+					this.paradiseWalkingMiniBossView.paradiseMiniBossWalking();
+				}
 			}
 		}
 	}
