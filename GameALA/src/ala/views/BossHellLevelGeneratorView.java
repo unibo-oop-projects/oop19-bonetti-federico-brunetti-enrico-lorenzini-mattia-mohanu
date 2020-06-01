@@ -17,12 +17,16 @@ public class BossHellLevelGeneratorView extends NormalHellLevelGeneratorView{
 	private Pane FIRERAIN_CERBERO_LAYER = new Pane();
 	private Pane HEALTH_CERBERO_LAYER = new Pane();
 	
+	HellBossBackgroundView hellBossBackgroundView;
+	
 	//Cerbero Model Variables:
 	private CerberoView cerberoView;
 	
 	//Constructor:
 	public BossHellLevelGeneratorView(Pane sceneRoot, Scene levelScene, Stage stage, Scene menuScene, BossHellLevelGeneratorModel bossHellLevelGeneratorModel) {
 		super(sceneRoot, levelScene, stage, menuScene, bossHellLevelGeneratorModel);
+		
+		this.hellBossBackgroundView = new HellBossBackgroundView(getBACKGROUND_LAYER(), bossHellLevelGeneratorModel.getBackgroundPatternModel());
 		
 		//Set up Cerbero Model variables:
 		this.bossHellLevelGeneratorModel = bossHellLevelGeneratorModel;
