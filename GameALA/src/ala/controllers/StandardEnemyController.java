@@ -32,6 +32,19 @@ public class StandardEnemyController extends GameObjectAliveController {
 		this.standardEnemyView = standardEnemyView;
 	}
 	
+	public void death() {
+		if(!this.standardEnemyModel.isAlive()) {
+			if(this.standardEnemyModel.getDeathAnimationCounter() >= 60) {
+				this.standardEnemyView.getLayer().getChildren().remove(this.standardEnemyView.getImageView());
+			}
+			else {
+				this.standardEnemyModel.setDeathAnimationCounter(this.standardEnemyModel.getDeathAnimationCounter() + 1);
+				this.standardEnemyModel.setDx(0);
+				this.standardEnemyModel.setDy(0);
+			}
+		}
+	}
+	
 	public void gettingDamaged(double damage) {
 		super.gettingDamaged(damage);
     	if(!this.standardEnemyModel.isAlive()) {
