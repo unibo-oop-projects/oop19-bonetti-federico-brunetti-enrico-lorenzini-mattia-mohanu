@@ -42,6 +42,7 @@ public class NormalHellLevelGeneratorController extends LevelGeneratorPatternCon
 		    // get keyboard input for: horizontal and jump movements
 		    
         	((LuciferController)getLuciferBasicController()).moveLucifer( normalHellLevelGeneratorView.getInputManager().isMovingLeft(), normalHellLevelGeneratorView.getInputManager().isMovingRight(), normalHellLevelGeneratorView.getInputManager().isJumping());
+        	checkLuciferCollisions();
         	((LuciferController)getLuciferBasicController()).getLuciferModel().jumpManager();
         	((LuciferController)getLuciferBasicController()).luciferAttack(getDynamicObjectsInScene(), normalHellLevelGeneratorView.getInputManager().isUsingMeleeAttack(), normalHellLevelGeneratorView.getInputManager().isUsingRangedAttack(), normalHellLevelGeneratorView.getInputManager().isUsingFinalAttack());
         	((LuciferController)getLuciferBasicController()).updateLuciferData();
@@ -60,7 +61,7 @@ public class NormalHellLevelGeneratorController extends LevelGeneratorPatternCon
 			   
 			//Check collisions between all the objects into objectInScene list.
 			checkAliveObjectInSceneCollisions();
-			checkLuciferCollisions();
+			
 			
 		     //Update and show debug info:
 			 normalHellLevelGeneratorModel.getDebugInformations().calculateFPS();
