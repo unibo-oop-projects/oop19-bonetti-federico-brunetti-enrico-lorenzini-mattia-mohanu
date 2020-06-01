@@ -240,8 +240,6 @@ public class LevelGeneratorPatternController {
 							     dynamicObjectHitted.getGameObjectView().removeFromLayer();
 						    	
 						}
-						    	 
-						     
 				    }
 				    
 				    //Search for collisions with static objects in scene.
@@ -254,9 +252,11 @@ public class LevelGeneratorPatternController {
 					    	 if(staticObjectHitted.getGameObjectModel().getType() == 1) {
 					    		  //block lucifer Y if he is on a new platform.
 					    		  if(getLuciferBasicController().getGameObjectModel().getY() <= staticObjectHitted.getGameObjectModel().getY()) {
-										getLuciferBasicController().getLuciferBasicModel().setY(staticObjectHitted.getGameObjectModel().getY() - 122);//Because the platform image has a white space above.
+					    			  	if(this.levelGeneratorPatternView.getInputManager().isJumping()) {
+							    			((LuciferController)getLuciferBasicController()).getLuciferModel().setCurrentJumpHeight(-100);
+					    			  	}
 						    			((LuciferController)getLuciferBasicController()).getLuciferModel().setCurrentJumpHeight(0);
-						    			//((LuciferController)getLuciferBasicController()).getLuciferModel().setDy(0);
+										getLuciferBasicController().getLuciferBasicModel().setY(staticObjectHitted.getGameObjectModel().getY() - 122);//Because the platform image has a white space above.
 						    		 }
 						    	}
 					     }else if( ((LuciferController)getLuciferBasicController()).getLuciferModel().getDy() == 0.0){

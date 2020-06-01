@@ -153,33 +153,34 @@ public class MicheleView implements Boss{
 	public void fireCounter() {
 		thread2 = new Thread() {
 			public void run() {
-				System.out.println(father.getState()+ "A");
 				int rand;
-				while(isFireAttacksRunning() || getFather().getState().toString() != "TERMINATED") {
+				while(isFireAttacksRunning() && micheleModel.isAlive()) {
 
-					rand = random.nextInt(3);
-					try {
-						TimeUnit.SECONDS.sleep(rand);
-					} catch (InterruptedException e) {
-						// TODO Auto-generated catch block
-						e.printStackTrace(); 
-					}
-					if((isFireAttacksRunning() && micheleModel.isAlive()) ||  getFather().getState().toString() != "TERMINATED") {
-						System.out.println(father.getState());
-						micheleFire();
-					
+					if( getFather().getState().toString() != "TERMINATED") {
+						
+						rand = random.nextInt(3);
 						try {
-							TimeUnit.SECONDS.sleep(1);
+							TimeUnit.SECONDS.sleep(rand);
 						} catch (InterruptedException e) {
 							// TODO Auto-generated catch block
-							e.printStackTrace();
+							e.printStackTrace(); 
 						}
-					
-						transition.stop();
-					}
-
-					if(micheleModel.isAlive() ||  getFather().getState().toString() != "TERMINATED") {
-						micheleCalmPose();
+						if((isFireAttacksRunning() && micheleModel.isAlive())) {
+							micheleFire();
+						
+							try {
+								TimeUnit.SECONDS.sleep(1);
+							} catch (InterruptedException e) {
+								// TODO Auto-generated catch block
+								e.printStackTrace();
+							}
+						
+							transition.stop();
+						}
+	
+						if(micheleModel.isAlive()) {
+							micheleCalmPose();
+						}
 					}
 				}
 			}
