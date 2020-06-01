@@ -256,10 +256,12 @@ public class LevelGeneratorPatternController {
 					    		  if(getLuciferBasicController().getGameObjectModel().getY() <= staticObjectHitted.getGameObjectModel().getY()) {
 										getLuciferBasicController().getLuciferBasicModel().setY(staticObjectHitted.getGameObjectModel().getY() - 122);//Because the platform image has a white space above.
 						    			((LuciferController)getLuciferBasicController()).getLuciferModel().setCurrentJumpHeight(0);
+						    			//((LuciferController)getLuciferBasicController()).getLuciferModel().setDy(0);
 						    		 }
 						    	}
-					     }else if( ((LuciferController)getLuciferBasicController()).getLuciferModel().getCurrentJumpHeight() == 0.0){
-					    	 ((LuciferController)getLuciferBasicController()).getLuciferModel().setDy(3);
+					     }else if( ((LuciferController)getLuciferBasicController()).getLuciferModel().getDy() == 0.0){
+					    	 ((LuciferController)getLuciferBasicController()).getLuciferModel().setCurrentJumpHeight(1);
+					    	 ((LuciferController)getLuciferBasicController()).getLuciferModel().setDy(1);
 					     }
 					     System.out.println(((LuciferController)getLuciferBasicController()).getLuciferModel().getCurrentJumpHeight());
 				    		
