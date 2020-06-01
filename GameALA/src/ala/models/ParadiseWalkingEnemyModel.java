@@ -9,16 +9,18 @@ public class ParadiseWalkingEnemyModel extends StandardEnemyModel {
 	private static final double DX = 2;
 	private static final double DY = 0;
 	private static final double DR = 0;
+	private static final double WIDTH = 64;
+	private static final double HEIGHT = 128;
 	
 	private boolean attacking;
 
 	public ParadiseWalkingEnemyModel(double x, double y) {
-		super(x, y, R, DX, DY, DR, TYPE, HEALTH, DAMAGE_ON_CONTACT);
+		super(x, y, R, DX, DY, DR, TYPE, HEALTH, DAMAGE_ON_CONTACT, WIDTH, HEIGHT);
 		this.attacking = false;
 	}
 	
 	public ParadiseWalkingEnemyModel(double x, double y, double r, double dx, double dy, double dr, int type, double health, double damageOnContact) {
-		super(x, y, R, dx, dy, dr, type, health, damageOnContact);
+		super(x, y, R, dx, dy, dr, type, health, damageOnContact, WIDTH, HEIGHT);
 		this.attacking = false;
 	}
 	

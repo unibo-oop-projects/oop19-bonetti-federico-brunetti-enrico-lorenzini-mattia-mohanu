@@ -2,16 +2,14 @@ package ala.models;
 
 public class StandardEnemyModel extends GameObjectAliveModel{
 	
-	private static final double WIDTH = 64;
-	private static final double HEIGHT = 128;
 	private static final double MAX_DISTANCE = 100;
 	private static final int STANDARD_DEATH_ANIMATION_COUNTER_VALUE = 0;
 	private int deathAnimationCounter;
 	
 	private int currentPosition;
 	
-	public StandardEnemyModel(double x, double y, double r, double dx, double dy, double dr, int type, double health, double damageOnContact) {
-		super(x, y, r, type, WIDTH, HEIGHT, dx, dy, dr, health, damageOnContact);
+	public StandardEnemyModel(double x, double y, double r, double dx, double dy, double dr, int type, double health, double damageOnContact, double width, double height) {
+		super(x, y, r, type, width, height, dx, dy, dr, health, damageOnContact);
 		this.deathAnimationCounter = STANDARD_DEATH_ANIMATION_COUNTER_VALUE;
 		this.currentPosition = 0;
 	}
