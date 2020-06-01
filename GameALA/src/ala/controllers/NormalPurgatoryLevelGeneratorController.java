@@ -102,11 +102,12 @@ public class NormalPurgatoryLevelGeneratorController extends LevelGeneratorPatte
         
 		// move GameObjects internally
 		for(GameObjectAliveController gameObjectAliveController: getAliveCharactersInScene()) {
-		    if(gameObjectAliveController.getDynamicGameObjectModel().getType() == 4) {
-		    	((PurgatoryShootingEnemyController)gameObjectAliveController).moveEnemy();
-		    }
+			((StandardEnemyController)gameObjectAliveController).death();
 		    if(gameObjectAliveController.getDynamicGameObjectModel().getType() == 3) {
 		    	((PurgatoryWalkingEnemyController)gameObjectAliveController).moveEnemy();
+		    }
+		    if(gameObjectAliveController.getDynamicGameObjectModel().getType() == 5) {
+		    	((PurgatoryWalkingMiniBossController)gameObjectAliveController).moveEnemy();
 		    }
 		    gameObjectAliveController.getDynamicGameObjectModel().move();
 		}
@@ -120,6 +121,9 @@ public class NormalPurgatoryLevelGeneratorController extends LevelGeneratorPatte
 	public void enemiesAttack() {
 		for(GameObjectAliveController gameObjectAliveController: getAliveCharactersInScene()) {
 		    if(gameObjectAliveController.getDynamicGameObjectModel().getType() == 4) {
+		    	((PurgatoryShootingEnemyController)gameObjectAliveController).fire(this.getLuciferBasicController().getLuciferBasicModel().getX(), this.getLuciferBasicController().getLuciferBasicModel().getY());
+		    }
+		    if(gameObjectAliveController.getDynamicGameObjectModel().getType() == 6) {
 		    	((PurgatoryShootingEnemyController)gameObjectAliveController).fire(this.getLuciferBasicController().getLuciferBasicModel().getX(), this.getLuciferBasicController().getLuciferBasicModel().getY());
 		    }
 		}

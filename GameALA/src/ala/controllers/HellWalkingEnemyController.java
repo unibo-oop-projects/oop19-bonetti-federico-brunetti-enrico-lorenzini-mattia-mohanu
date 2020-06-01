@@ -20,25 +20,27 @@ public class HellWalkingEnemyController extends StandardEnemyController {
 		this.hellWalkingEnemyView.hellEnemyWalkingRight();
 	}
 	
-	public void moveEnemy() {
-		if(this.hellWalkingEnemyModel.getDx() < 0) {
-			this.hellWalkingEnemyModel.setCurrentPosition(this.hellWalkingEnemyModel.getCurrentPosition() - 1);
-			if(this.hellWalkingEnemyModel.getCurrentPosition() < -StandardEnemyModel.getMaxDistance()) {
-				this.hellWalkingEnemyModel.setDx(-this.hellWalkingEnemyModel.getDx());
-				this.hellWalkingEnemyView.hellEnemyWalkingRight();
-			}
-		} 
-		else if(this.hellWalkingEnemyModel.getDx() > 0) {
-			this.hellWalkingEnemyModel.setCurrentPosition(this.hellWalkingEnemyModel.getCurrentPosition() + 1);
-			if(this.hellWalkingEnemyModel.getCurrentPosition() > StandardEnemyModel.getMaxDistance()) {
-				this.hellWalkingEnemyModel.setDx(-this.hellWalkingEnemyModel.getDx());
-				this.hellWalkingEnemyView.hellEnemyWalkingLeft();
-			}
-		}
-	}
-	
 	public HellWalkingEnemyController(HellWalkingMiniBossModel hellWalkingMiniBossModel, HellWalkingMiniBossView hellWalkingMiniBossView, List<DynamicGameObjectController> dynamicObjectsInScene) {
 		super(hellWalkingMiniBossModel, hellWalkingMiniBossView, dynamicObjectsInScene);
+	}
+	
+	public void moveEnemy() {
+		if(this.hellWalkingEnemyModel.isAlive()) {
+			if(this.hellWalkingEnemyModel.getDx() < 0) {
+				this.hellWalkingEnemyModel.setCurrentPosition(this.hellWalkingEnemyModel.getCurrentPosition() - 1);
+				if(this.hellWalkingEnemyModel.getCurrentPosition() < -StandardEnemyModel.getMaxDistance()) {
+					this.hellWalkingEnemyModel.setDx(-this.hellWalkingEnemyModel.getDx());
+					this.hellWalkingEnemyView.hellEnemyWalkingRight();
+				}
+			} 
+			else if(this.hellWalkingEnemyModel.getDx() > 0) {
+				this.hellWalkingEnemyModel.setCurrentPosition(this.hellWalkingEnemyModel.getCurrentPosition() + 1);
+				if(this.hellWalkingEnemyModel.getCurrentPosition() > StandardEnemyModel.getMaxDistance()) {
+					this.hellWalkingEnemyModel.setDx(-this.hellWalkingEnemyModel.getDx());
+					this.hellWalkingEnemyView.hellEnemyWalkingLeft();
+				}
+			}
+		}
 	}
 
 	public HellWalkingEnemyView getHellWalkingEnemyView() {

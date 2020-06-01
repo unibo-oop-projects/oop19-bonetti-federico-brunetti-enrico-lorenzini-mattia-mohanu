@@ -6,12 +6,13 @@ import javafx.scene.layout.Pane;
 
 public class HellShootingMiniBossView extends StandardEnemyView {
 
-	private static final Image HELL_MINI_BOSS_SHOOTING = new Image(HellShootingMiniBossView.class.getResource( "/HellEnemy3.gif").toExternalForm());
+	private static final Image HELL_MINI_BOSS_SHOOTING_LEFT = new Image(HellShootingMiniBossView.class.getResource( "/HellShootingMiniBossLeft.gif").toExternalForm());
+	private static final Image HELL_MINI_BOSS_SHOOTING_RIGHT = new Image(HellShootingMiniBossView.class.getResource( "/HellShootingMiniBossRight.gif").toExternalForm());
 
 	private Pane layer;
 	
 	public HellShootingMiniBossView(Pane layer, StandardEnemyModel standardEnemyModel) {
-		super(layer, HELL_MINI_BOSS_SHOOTING, standardEnemyModel);
+		super(layer, HELL_MINI_BOSS_SHOOTING_LEFT, standardEnemyModel);
 		this.layer = layer;
 	}
 
@@ -23,11 +24,19 @@ public class HellShootingMiniBossView extends StandardEnemyView {
 		this.layer = layer;
 	}
 
-	public static Image getHellMiniBossShooting() {
-		return HELL_MINI_BOSS_SHOOTING;
+	public static Image getHellMiniBossShootingLeft() {
+		return HELL_MINI_BOSS_SHOOTING_LEFT;
 	}
 
-	public void hellMiniBossShooting() {
-    	this.getImageView().setImage(HELL_MINI_BOSS_SHOOTING);
+	public void hellMiniBossShootingLeft() {
+    	this.getImageView().setImage(HELL_MINI_BOSS_SHOOTING_LEFT);
+    }
+	
+	public static Image getHellMiniBossShootingRight() {
+		return HELL_MINI_BOSS_SHOOTING_RIGHT;
+	}
+
+	public void hellMiniBossShootingRight() {
+    	this.getImageView().setImage(HELL_MINI_BOSS_SHOOTING_RIGHT);
     }
 }

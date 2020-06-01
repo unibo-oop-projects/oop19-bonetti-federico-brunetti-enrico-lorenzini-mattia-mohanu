@@ -32,23 +32,17 @@ public class StandardEnemyController extends GameObjectAliveController {
 		this.standardEnemyView = standardEnemyView;
 	}
 	
-
-	public void moveEnemy() {
-		/*if(!this.standardEnemyModel.isFiring() && !this.standardEnemyModel.isHitting()) {
-			if(this.standardEnemyModel.getDx() < 0) {
-				this.standardEnemyModel.setCurrentPosition(this.standardEnemyModel.getCurrentPosition() - 1);
-				if(this.standardEnemyModel.getCurrentPosition() < -StandardEnemyModel.getMaxDistance()) {
-					this.standardEnemyModel.setDx(this.standardEnemyModel.getDx());
-				}
-			} 
-			else if(this.standardEnemyModel.getDx() > 0) {
-				this.standardEnemyModel.setCurrentPosition(this.standardEnemyModel.getCurrentPosition() + 1);
-				if(this.standardEnemyModel.getCurrentPosition() > StandardEnemyModel.getMaxDistance()) {
-					this.standardEnemyModel.setDx(-this.standardEnemyModel.getDx());
-				}
+	public void death() {
+		if(!this.standardEnemyModel.isAlive()) {
+			if(this.standardEnemyModel.getDeathAnimationCounter() >= 60) {
+				this.standardEnemyView.getLayer().getChildren().remove(this.standardEnemyView.getImageView());
 			}
-		}*/
-		
+			else {
+				this.standardEnemyModel.setDeathAnimationCounter(this.standardEnemyModel.getDeathAnimationCounter() + 1);
+				this.standardEnemyModel.setDx(0);
+				this.standardEnemyModel.setDy(0);
+			}
+		}
 	}
 	
 	public void gettingDamaged(double damage) {

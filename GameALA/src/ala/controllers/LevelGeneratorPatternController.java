@@ -288,7 +288,7 @@ public class LevelGeneratorPatternController {
 			   Iterator<DynamicGameObjectController> iterOnDynamicObjects = getDynamicObjectsInScene().iterator();
 			   while(iterOnDynamicObjects.hasNext()) {
 				    DynamicGameObjectController dynamicObjectHitted = iterOnDynamicObjects.next();
-			    	if( aliveCharacterInScene.getGameObjectModel().getHitBox().checkCollision(dynamicObjectHitted.getGameObjectModel().getHitBox()) && aliveCharacterInScene.getGameObjectView().getLayer() != dynamicObjectHitted.getGameObjectView().getLayer()){
+			    	if( aliveCharacterInScene.getGameObjectModel().getHitBox().checkCollision(dynamicObjectHitted.getGameObjectModel().getHitBox()) && aliveCharacterInScene.getGameObjectModel().getType() != dynamicObjectHitted.getGameObjectModel().getType() && aliveCharacterInScene.getGameObjectAliveModel().isAlive()){
 					    	 //the alive object get damage
 					    	 aliveCharacterInScene.gettingDamaged(dynamicObjectHitted.getGameObjectModel().getDamageOnContact());
 					    	 //The dynamic object is deleted

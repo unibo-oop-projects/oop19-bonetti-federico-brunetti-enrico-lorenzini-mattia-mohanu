@@ -80,16 +80,6 @@ public class ParadiseShootingEnemyController extends StandardEnemyController {
 					ArrowView newArrowView = new ArrowView(this.getStandardEnemyView().getLayer(), newArrowModel);
 					getDynamicObjectsInScene().add(new ArrowController(newArrowModel, newArrowView));
 			} 		
-		}else {
-			if(this.paradiseShootingEnemyModel.getDeathAnimationCounter() >= 60) {
-				this.paradiseShootingEnemyView.getLayer().getChildren().remove(this.paradiseShootingEnemyView.getImageView());
-			}
-			else {
-				this.paradiseShootingEnemyModel.setDeathAnimationCounter(this.paradiseShootingEnemyModel.getDeathAnimationCounter() + 1);
-				paradiseShootingEnemyModel.setDx(0);
-				paradiseShootingEnemyModel.setDy(0);
-			}
-			
 		}
 	}
 		

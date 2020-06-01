@@ -9,17 +9,19 @@ import ala.views.ParadiseWalkingMiniBossView;
 
 public class ParadiseWalkingEnemyController extends StandardEnemyController {
 	
+	private ParadiseWalkingEnemyModel paradiseWalkingEnemyModel;
 	private ParadiseWalkingEnemyView paradiseWalkingEnemyView;
 	
-	private boolean attack;
 	private int counter;
+	private double tempDx;
 		
-	public ParadiseWalkingEnemyController(ParadiseWalkingEnemyModel walkingEnemyModel, ParadiseWalkingEnemyView paradiseWalkingEnemyView, List<DynamicGameObjectController> dynamicObjectsInScene) {
-		super(walkingEnemyModel, paradiseWalkingEnemyView, dynamicObjectsInScene);
+	public ParadiseWalkingEnemyController(ParadiseWalkingEnemyModel paradiseWalkingEnemyModel, ParadiseWalkingEnemyView paradiseWalkingEnemyView, List<DynamicGameObjectController> dynamicObjectsInScene) {
+		super(paradiseWalkingEnemyModel, paradiseWalkingEnemyView, dynamicObjectsInScene);
+		this.paradiseWalkingEnemyModel = paradiseWalkingEnemyModel;
 		this.paradiseWalkingEnemyView = paradiseWalkingEnemyView;
 		this.paradiseWalkingEnemyView.archangelWalk();
-		this.attack = false;
 		this.counter = 0;
+		this.tempDx = 0;
 	}
 	
 	public ParadiseWalkingEnemyController(ParadiseWalkingMiniBossModel paradiseWalkingMiniBossModel, ParadiseWalkingMiniBossView paradiseWalkingMiniBossView, List<DynamicGameObjectController> dynamicObjectsInScene) {
@@ -27,33 +29,54 @@ public class ParadiseWalkingEnemyController extends StandardEnemyController {
 	}
 	
 	public void walkingEnemyAttack() {
-		if(this.attack) {
-			if(this.counter == 0) {
-				this.paradiseWalkingEnemyView.archangelAttack();
-			}
-			this.counter++;
-			if(this.counter == 60) {
-				this.attack = false;
-				this.counter = 0;
-				this.paradiseWalkingEnemyView.archangelWalk();
+		if(this.paradiseWalkingEnemyModel.isAlive()) {
+			if(this.paradiseWalkingEnemyModel.isAttacking()) {
+				if(this.counter == 0) {
+					this.paradiseWalkingEnemyView.archangelAttack();
+					this.tempDx = this.paradiseWalkingEnemyModel.getDx();
+					this.paradiseWalkingEnemyModel.setDx(0);
+				}
+				this.counter++;
+				if(this.counter == 60) {
+					this.paradiseWalkingEnemyModel.setAttacking(false);
+					this.counter = 0;
+					this.paradiseWalkingEnemyModel.setDx(tempDx);
+					this.paradiseWalkingEnemyView.archangelWalk();
+				}
 			}
 		}
-	}
-
-	public boolean isAttack() {
-		return attack;
 	}
 
 	public int getCounter() {
 		return counter;
 	}
 
-	public void setAttack(boolean attack) {
-		this.attack = attack;
-	}
-
 	public void setCounter(int counter) {
 		this.counter = counter;
+	}
+
+	public double getTempDx() {
+		return tempDx;
+	}
+
+	public void setTempDx(double tempDx) {
+		this.tempDx = tempDx;
+	}
+
+	public ParadiseWalkingEnemyModel getParadiseWalkingEnemyModel() {
+		return paradiseWalkingEnemyModel;
+	}
+
+	public ParadiseWalkingEnemyView getParadiseWalkingEnemyView() {
+		return paradiseWalkingEnemyView;
+	}
+
+	public void setParadiseWalkingEnemyModel(ParadiseWalkingEnemyModel paradiseWalkingEnemyModel) {
+		this.paradiseWalkingEnemyModel = paradiseWalkingEnemyModel;
+	}
+
+	public void setParadiseWalkingEnemyView(ParadiseWalkingEnemyView paradiseWalkingEnemyView) {
+		this.paradiseWalkingEnemyView = paradiseWalkingEnemyView;
 	}
 	
 }

@@ -19,6 +19,21 @@ public class ParadiseShootingMiniBossController extends ParadiseShootingEnemyCon
 		this.paradiseShootingMiniBossView.paradiseMiniBossShooting();
 	}
 
+	public ParadiseShootingMiniBossModel getParadiseShootingMiniBossModel() {
+		return paradiseShootingMiniBossModel;
+	}
+
+	public ParadiseShootingMiniBossView getParadiseShootingMiniBossView() {
+		return paradiseShootingMiniBossView;
+	}
+
+	public void setParadiseShootingMiniBossModel(ParadiseShootingMiniBossModel paradiseShootingMiniBossModel) {
+		this.paradiseShootingMiniBossModel = paradiseShootingMiniBossModel;
+	}
+
+	public void setParadiseShootingMiniBossView(ParadiseShootingMiniBossView paradiseShootingMiniBossView) {
+		this.paradiseShootingMiniBossView = paradiseShootingMiniBossView;
+	}
 
 	public void fire() {
 		if(this.paradiseShootingMiniBossModel.isAlive()) {
@@ -39,16 +54,6 @@ public class ParadiseShootingMiniBossController extends ParadiseShootingEnemyCon
 					ArrowView newArrowView = new ArrowView(this.getStandardEnemyView().getLayer(), newArrowModel);
 					getDynamicObjectsInScene().add(new ArrowController(newArrowModel, newArrowView));
 			} 		
-		}else {
-			if(this.paradiseShootingMiniBossModel.getDeathAnimationCounter() >= 60) {
-				this.paradiseShootingMiniBossView.getLayer().getChildren().remove(this.paradiseShootingMiniBossView.getImageView());
-			}
-			else {
-				this.paradiseShootingMiniBossModel.setDeathAnimationCounter(this.paradiseShootingMiniBossModel.getDeathAnimationCounter() + 1);
-				paradiseShootingMiniBossModel.setDx(0);
-				paradiseShootingMiniBossModel.setDy(0);
-			}
-			
 		}
 	}
 }

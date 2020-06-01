@@ -2,44 +2,20 @@ package ala.models;
 
 public class StandardEnemyModel extends GameObjectAliveModel{
 	
-	private static final double WIDTH = 64;
-	private static final double HEIGHT = 128;
 	private static final double MAX_DISTANCE = 100;
 	private static final int STANDARD_DEATH_ANIMATION_COUNTER_VALUE = 0;
 	private int deathAnimationCounter;
 	
 	private int currentPosition;
-	private boolean firing;
-	private boolean hitting;
-	//private double dx;
 	
-	public StandardEnemyModel(double x, double y, double r, double dx, double dy, double dr, int type, double health, double damageOnContact) {
-		super(x, y, r, type, WIDTH, HEIGHT, dx, dy, dr, health, damageOnContact);
+	public StandardEnemyModel(double x, double y, double r, double dx, double dy, double dr, int type, double health, double damageOnContact, double width, double height) {
+		super(x, y, r, type, width, height, dx, dy, dr, health, damageOnContact);
 		this.deathAnimationCounter = STANDARD_DEATH_ANIMATION_COUNTER_VALUE;
 		this.currentPosition = 0;
-		this.firing = false;
-		this.hitting = false;
-		//this.dx = dx;
 	}
 
 	public int getCurrentPosition() {
 		return currentPosition;
-	}
-
-	public boolean isFiring() {
-		return firing;
-	}
-
-	public void setFiring(boolean firing) {
-		this.firing = firing;
-	}
-	
-	public boolean isHitting() {
-		return hitting;
-	}
-	
-	public void setHitting(boolean hitting) {
-		this.hitting = hitting;
 	}
 	
 	public static int getStandardDeathAnimationCounterValue() {
@@ -61,16 +37,6 @@ public class StandardEnemyModel extends GameObjectAliveModel{
 	public static double getMaxDistance() {
 		return MAX_DISTANCE;
 	}
-
-	/*public double getDx() {
-		return dx;
-	}
-
-	public void setDx(double dx) {
-		this.dx = dx;
-	}*/
-	
-	
 
 }
 

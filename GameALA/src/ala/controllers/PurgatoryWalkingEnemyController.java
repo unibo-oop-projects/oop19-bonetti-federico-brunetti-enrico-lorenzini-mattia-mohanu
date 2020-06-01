@@ -20,25 +20,27 @@ public class PurgatoryWalkingEnemyController extends StandardEnemyController {
 		this.purgatoryWalkingEnemyView.purgatoryEnemyWalkingRight();
 	}
 	
-	public void moveEnemy() {
-		if(this.purgatoryWalkingEnemyModel.getDx() < 0) {
-			this.purgatoryWalkingEnemyModel.setCurrentPosition(this.purgatoryWalkingEnemyModel.getCurrentPosition() - 1);
-			if(this.purgatoryWalkingEnemyModel.getCurrentPosition() < -StandardEnemyModel.getMaxDistance()) {
-				this.purgatoryWalkingEnemyModel.setDx(-this.purgatoryWalkingEnemyModel.getDx());
-				this.purgatoryWalkingEnemyView.purgatoryEnemyWalkingRight();
-			}
-		} 
-		else if(this.purgatoryWalkingEnemyModel.getDx() > 0) {
-			this.purgatoryWalkingEnemyModel.setCurrentPosition(this.purgatoryWalkingEnemyModel.getCurrentPosition() + 1);
-			if(this.purgatoryWalkingEnemyModel.getCurrentPosition() > StandardEnemyModel.getMaxDistance()) {
-				this.purgatoryWalkingEnemyModel.setDx(-this.purgatoryWalkingEnemyModel.getDx());
-				this.purgatoryWalkingEnemyView.purgatoryEnemyWalkingLeft();
-			}
-		}
-	}
-	
 	public PurgatoryWalkingEnemyController(PurgatoryWalkingMiniBossModel purgatoryWalkingMiniBossModel, PurgatoryWalkingMiniBossView purgatoryWalkingMiniBossView, List<DynamicGameObjectController> dynamicObjectsInScene) {
 		super(purgatoryWalkingMiniBossModel, purgatoryWalkingMiniBossView, dynamicObjectsInScene);
+	}
+	
+	public void moveEnemy() {
+		if(this.purgatoryWalkingEnemyModel.isAlive()) {
+			if(this.purgatoryWalkingEnemyModel.getDx() < 0) {
+				this.purgatoryWalkingEnemyModel.setCurrentPosition(this.purgatoryWalkingEnemyModel.getCurrentPosition() - 1);
+				if(this.purgatoryWalkingEnemyModel.getCurrentPosition() < -StandardEnemyModel.getMaxDistance()) {
+					this.purgatoryWalkingEnemyModel.setDx(-this.purgatoryWalkingEnemyModel.getDx());
+					this.purgatoryWalkingEnemyView.purgatoryEnemyWalkingRight();
+				}
+			} 
+			else if(this.purgatoryWalkingEnemyModel.getDx() > 0) {
+				this.purgatoryWalkingEnemyModel.setCurrentPosition(this.purgatoryWalkingEnemyModel.getCurrentPosition() + 1);
+				if(this.purgatoryWalkingEnemyModel.getCurrentPosition() > StandardEnemyModel.getMaxDistance()) {
+					this.purgatoryWalkingEnemyModel.setDx(-this.purgatoryWalkingEnemyModel.getDx());
+					this.purgatoryWalkingEnemyView.purgatoryEnemyWalkingLeft();
+				}
+			}
+		}
 	}
 
 	public PurgatoryWalkingEnemyView getPurgatoryWalkingEnemyView() {

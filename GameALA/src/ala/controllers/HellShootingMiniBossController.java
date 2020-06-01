@@ -16,7 +16,7 @@ public class HellShootingMiniBossController extends HellShootingEnemyController 
 		super(hellShootingMiniBossModel, hellShootingMiniBossView, dynamicObjectsInScene);
 		this.hellShootingMiniBossModel = hellShootingMiniBossModel;
 		this.hellShootingMiniBossView = hellShootingMiniBossView;
-		this.hellShootingMiniBossView.hellMiniBossShooting();
+		this.hellShootingMiniBossView.hellMiniBossShootingLeft();
 	}
 
 	public HellShootingMiniBossView getHellShootingMiniBossView() {
@@ -36,13 +36,15 @@ public class HellShootingMiniBossController extends HellShootingEnemyController 
 	}
 
 	public void fire(double x, double y) {
-		if(this.hellShootingMiniBossModel.isAlive() && y <= this.hellShootingMiniBossModel.getY()) {
+		if(this.hellShootingMiniBossModel.isAlive() && y <= this.hellShootingMiniBossModel.getY() + 50) {
 			if(this.getFireRate() == 0) {
 				FireBallModel fireballModel;
 				if(x <= this.hellShootingMiniBossModel.getX()) {
+					this.hellShootingMiniBossView.hellMiniBossShootingLeft();
 					fireballModel = new FireBallModel(this.getStandardEnemyModel().getX(), this.getStandardEnemyModel().getY() + this.getStandardEnemyModel().getHeight() / 2, getRLeft(), this.hellShootingMiniBossModel.getType(), -getDx(), getDy(), getFireballDamageOnContact());
 					
 				} else {
+					this.hellShootingMiniBossView.hellMiniBossShootingRight();
 					fireballModel = new FireBallModel(this.getStandardEnemyModel().getX(), this.getStandardEnemyModel().getY() + this.getStandardEnemyModel().getHeight() / 2, getRRight(), this.hellShootingMiniBossModel.getType(), getDx(), getDy(), getFireballDamageOnContact());
 				}
 				FireBallView fireballView = new FireBallView(this.getStandardEnemyView().getLayer(), fireballModel);
