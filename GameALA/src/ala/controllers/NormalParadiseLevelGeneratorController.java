@@ -20,7 +20,7 @@ public class NormalParadiseLevelGeneratorController extends LevelGeneratorPatter
     	super(normalParadiseLevelGeneratorModel, normalParadiseLevelGeneratorView);
     	this.normalParadiseLevelGeneratorModel = normalParadiseLevelGeneratorModel;
     	this.normalParadiseLevelGeneratorView = normalParadiseLevelGeneratorView;
-    	this.normalParadiseLevelGeneratorModel.getLuciferBasicModel().setDy(-0.5);
+    	this.getLuciferBasicController().getLuciferBasicModel().setDy(-0.5);
     }
     
     //Getters&Setters:
@@ -69,7 +69,9 @@ public class NormalParadiseLevelGeneratorController extends LevelGeneratorPatter
 		    ((LuciferFlyController)getLuciferBasicController()).getDynamicGameObjectView().updateUI();
 	        
 			//Move Camera:
-        	normalParadiseLevelGeneratorView.moveCamera(getLuciferBasicController().getLuciferBasicModel());
+		    if(getLuciferBasicController().getLuciferBasicModel().getY() >= 720 - getLuciferBasicController().getLuciferBasicModel().getHeight()) {
+		    	normalParadiseLevelGeneratorView.moveCamera(getLuciferBasicController().getLuciferBasicModel());
+		    }
 		    
 	        //Enemy fire test
 	        enemiesAttack();
