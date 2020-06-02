@@ -40,7 +40,6 @@ public class NormalHellLevelGeneratorController extends LevelGeneratorPatternCon
 		    
 		    //Updates lucifer and Cerbero internal and on screen position and variables:
 		    // get keyboard input for: horizontal and jump movements
-		    
         	((LuciferController)getLuciferBasicController()).moveLucifer( normalHellLevelGeneratorView.getInputManager().isMovingLeft(), normalHellLevelGeneratorView.getInputManager().isMovingRight(), normalHellLevelGeneratorView.getInputManager().isJumping());
         	((LuciferController)getLuciferBasicController()).getLuciferModel().jumpManager();
         	((LuciferController)getLuciferBasicController()).luciferAttack(getDynamicObjectsInScene(), normalHellLevelGeneratorView.getInputManager().isUsingMeleeAttack(), normalHellLevelGeneratorView.getInputManager().isUsingRangedAttack(), normalHellLevelGeneratorView.getInputManager().isUsingFinalAttack());
@@ -59,6 +58,7 @@ public class NormalHellLevelGeneratorController extends LevelGeneratorPatternCon
 			removeGameObjectsIfNotVisible();
 			   
 			//Check collisions between all the objects into objectInScene list.
+			checkLuciferCollisions();
 			checkAliveObjectInSceneCollisions();
 			
 			
@@ -76,8 +76,6 @@ public class NormalHellLevelGeneratorController extends LevelGeneratorPatternCon
 				 CurrentLevelModel.unlock();
 
 			 }
-			 
-	        checkLuciferCollisions();
 			 
 			 if(!((LuciferController)getLuciferBasicController()).getLuciferModel().isAlive()) {
 				 normalHellLevelGeneratorModel.setDeathAnimationCounter(normalHellLevelGeneratorModel.getDeathAnimationCounter() + 1);
