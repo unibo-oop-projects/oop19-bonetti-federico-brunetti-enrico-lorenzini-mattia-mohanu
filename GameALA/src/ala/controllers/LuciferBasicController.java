@@ -51,4 +51,12 @@ public class LuciferBasicController extends GameObjectAliveController {
 			this.luciferBasicView.getLuciferStaminaView().getStatusBar().setWidth(this.luciferBasicView.getLuciferStaminaView().getStatusBar().getWidth()+1);
 		}
 	}
+	
+
+	public void exitLevel(boolean isEscPressed) {
+			if (isEscPressed) {
+			luciferBasicModel.setHealth(0);
+		}
+	}
+	
 }
