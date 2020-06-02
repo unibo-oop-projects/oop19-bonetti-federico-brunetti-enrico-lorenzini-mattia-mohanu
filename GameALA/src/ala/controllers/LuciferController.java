@@ -6,7 +6,9 @@ import ala.models.FireBallModel;
 import ala.views.FireBallView;
 import ala.views.LuciferBasicView;
 import ala.views.LuciferView;
+import ala.views.ScratchView;
 import ala.models.LuciferModel;
+import ala.models.ScratchModel;
 
 public class LuciferController extends LuciferBasicController {
 	//Attributes:
@@ -85,20 +87,28 @@ public class LuciferController extends LuciferBasicController {
 
 	public void luciferAttack(List<DynamicGameObjectController> objectsInScene, boolean isMeleeAttackPressed, boolean isRangedAttackPressed, boolean isFinalAttackPressed) {//To implements the final attack
 		if(luciferModel.isAlive()) {
-		if( isMeleeAttackPressed) {
-    		switch(luciferModel.getLastDirection()) {//Change the current image only if lucifer was moving to the Right or was waiting
-	    		case -1: luciferView.setImgLuciferScratchLeft();
-	    				break;
-	    		case 1: luciferView.setImgLuciferScratchRight();
-	    				break;
-	    		case 0: if(!this.luciferView.luciferDirection()) {
-	    				    luciferView.setImgLuciferScratchLeft();
-	    		        }
-	    		        else {
-	    		        	luciferView.setImgLuciferScratchRight();
-	    		        }
-	    				break;
-    		}
+			ScratchModel newScratchModel = new ScratchModel();
+			if( isMeleeAttackPressed) {
+				switch(luciferModel.getLastDirection()) {//Change the current image only if lucifer was moving to the Right or was waiting
+		    		case -1:luciferView.setImgLuciferScratchLeft();
+		    			newScratchModel = new ScratchModel(luciferView.getImageView().getLayoutX() - luciferView.getImageView().getImage().getWidth(), luciferView.getImageView().getLayoutY(), 180, this.luciferModel.getType());
+		    			break;
+		    		case 1: luciferView.setImgLuciferScratchRight();
+						newScratchModel = new ScratchModel(luciferView.getImageView().getLayoutX() + luciferView.getImageView().getImage().getWidth(), luciferView.getImageView().getLayoutY(), 0, this.luciferModel.getType());
+						break;
+		    		case 0: 
+		    			if(!this.luciferView.luciferDirection()) {
+					    	luciferView.setImgLuciferScratchLeft();
+					    	newScratchModel = new ScratchModel(luciferView.getImageView().getLayoutX() - luciferView.getImageView().getImage().getWidth(), luciferView.getImageView().getLayoutY(), 180, this.luciferModel.getType());
+			        	} else {
+			        		luciferView.setImgLuciferScratchRight();
+			        		newScratchModel = new ScratchModel(luciferView.getImageView().getLayoutX() + luciferView.getImageView().getImage().getWidth(), luciferView.getImageView().getLayoutY(), 0, this.luciferModel.getType());
+			        	}
+		    		break;
+				}
+			    ScratchView newScratchView = new ScratchView(luciferView.getLayer(), newScratchModel);
+			    this.addNewObjectInScene(new ScratchController(newScratchModel, newScratchView));
+			 	luciferModel.setAnimationCounter(0);
     	} else if(isRangedAttackPressed && luciferModel.getRangedAttackChargeCounter() >= LuciferModel.getRangedAttackChargeTime()) {	
     		FireBallModel newFireBallModel = new FireBallModel();
     		switch(luciferModel.getLastDirection()) {//Change the current image only if lucifer was moving to the Right or was waiting

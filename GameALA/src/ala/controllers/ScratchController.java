@@ -1,0 +1,27 @@
+package ala.controllers;
+
+import ala.models.ScratchModel;
+import ala.views.ScratchView;
+
+public class ScratchController extends DynamicGameObjectController {
+	//Attributes:
+	private ScratchModel scratchModel;
+	private ScratchView scratchView;
+	
+	//Constructor:
+	public ScratchController(ScratchModel scratchModel, ScratchView scratchView) {
+		super(scratchModel, scratchView);
+		this.scratchModel = scratchModel;
+		this.scratchView = scratchView;
+	}
+
+	//Getter 'n Setter
+	public ScratchModel getScratchModel() {
+		return scratchModel;
+	}
+
+	public ScratchView getScratchView() {
+		return scratchView;
+	}
+
+}
