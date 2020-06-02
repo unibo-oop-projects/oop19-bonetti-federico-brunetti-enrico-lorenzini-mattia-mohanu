@@ -43,6 +43,7 @@ public class NormalPurgatoryLevelGeneratorController extends LevelGeneratorPatte
         	((LuciferController)getLuciferBasicController()).moveLucifer( normalPurgatoryLevelGeneratorView.getInputManager().isMovingLeft(), normalPurgatoryLevelGeneratorView.getInputManager().isMovingRight(), normalPurgatoryLevelGeneratorView.getInputManager().isJumping());
         	((LuciferController)getLuciferBasicController()).getLuciferModel().jumpManager();
         	((LuciferController)getLuciferBasicController()).luciferAttack(getDynamicObjectsInScene(), normalPurgatoryLevelGeneratorView.getInputManager().isUsingMeleeAttack(), normalPurgatoryLevelGeneratorView.getInputManager().isUsingRangedAttack(), normalPurgatoryLevelGeneratorView.getInputManager().isUsingFinalAttack());
+        	((LuciferController)getLuciferBasicController()).exitLevel(normalPurgatoryLevelGeneratorView.getInputManager().isExitingLevel());
         	((LuciferController)getLuciferBasicController()).updateLuciferData();
         	((LuciferController)getLuciferBasicController()).getDynamicGameObjectModel().move();
         	((LuciferController)getLuciferBasicController()).getDynamicGameObjectView().updateUI();

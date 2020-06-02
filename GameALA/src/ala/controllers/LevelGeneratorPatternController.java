@@ -242,29 +242,22 @@ public class LevelGeneratorPatternController {
 						}
 				    }
 				    
+				   ((LuciferController)getLuciferBasicController()).getLuciferModel().setLuciferOnPlatform(false);
 				    //Search for collisions with static objects in scene.
 				    Iterator<GameObjectView> iterOnStaticObjects = this.levelGeneratorPatternView.getStaticObjectsInSceneViews().iterator();
 				    while(iterOnStaticObjects.hasNext()) {
 				    	 GameObjectView staticObjectHitted = iterOnStaticObjects.next();
 					     if( ((LuciferController)getLuciferBasicController()).getGameObjectModel().getHitBox().checkCollision(staticObjectHitted.getGameObjectModel().getHitBox())) { 
-					    	 System.out.println("hitted" + ((LuciferController)getLuciferBasicController()).getLuciferModel().getCurrentJumpHeight());
-					    		  
 					    	 if(staticObjectHitted.getGameObjectModel().getType() == 1) {
 					    		  //block lucifer Y if he is on a new platform.
-					    		  if(getLuciferBasicController().getGameObjectModel().getY() <= staticObjectHitted.getGameObjectModel().getY()) {
-					    			  	if(this.levelGeneratorPatternView.getInputManager().isJumping()) {
-							    			((LuciferController)getLuciferBasicController()).getLuciferModel().setCurrentJumpHeight(-100);
-					    			  	}
-						    			((LuciferController)getLuciferBasicController()).getLuciferModel().setCurrentJumpHeight(0);
-										getLuciferBasicController().getLuciferBasicModel().setY(staticObjectHitted.getGameObjectModel().getY() - 122);//Because the platform image has a white space above.
-						    		 }
-						    	}
-					     }else if( ((LuciferController)getLuciferBasicController()).getLuciferModel().getDy() == 0.0){
-					    	 ((LuciferController)getLuciferBasicController()).getLuciferModel().setCurrentJumpHeight(1);
-					    	 ((LuciferController)getLuciferBasicController()).getLuciferModel().setDy(1);
+					    		  if(getLuciferBasicController().getGameObjectModel().getY() <= staticObjectHitted.getGameObjectModel().getY() + 300)
+					    		  {
+								      ((LuciferController)getLuciferBasicController()).getLuciferModel().setCurrentJumpHeight(0);
+									  ((LuciferController)getLuciferBasicController()).getLuciferModel().setDy(0);
+									  ((LuciferController)getLuciferBasicController()).getLuciferModel().setLuciferOnPlatform(true);
+						    	  }
+						     }
 					     }
-					     System.out.println(((LuciferController)getLuciferBasicController()).getLuciferModel().getCurrentJumpHeight());
-				    		
 				    }
 	}
 		

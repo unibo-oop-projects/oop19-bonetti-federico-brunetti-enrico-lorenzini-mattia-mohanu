@@ -56,6 +56,7 @@ public class BossHellLevelGeneratorController extends NormalHellLevelGeneratorCo
    			    ((LuciferController)getLuciferBasicController()).moveLucifer(bossHellLevelGeneratorView.getInputManager().isMovingLeft(), bossHellLevelGeneratorView.getInputManager().isMovingRight(), bossHellLevelGeneratorView.getInputManager().isJumping());
    			    ((LuciferController)getLuciferBasicController()).getLuciferModel().jumpManager();
    			    ((LuciferController)getLuciferBasicController()).luciferAttack(getDynamicObjectsInScene(), bossHellLevelGeneratorView.getInputManager().isUsingMeleeAttack(), bossHellLevelGeneratorView.getInputManager().isUsingRangedAttack(), bossHellLevelGeneratorView.getInputManager().isUsingFinalAttack());
+   			    ((LuciferController)getLuciferBasicController()).exitLevel(bossHellLevelGeneratorView.getInputManager().isExitingLevel());
    			    ((LuciferController)getLuciferBasicController()).updateLuciferData();
    			    ((LuciferController)getLuciferBasicController()).getDynamicGameObjectModel().move();
    			    ((LuciferController)getLuciferBasicController()).getDynamicGameObjectView().updateUI();

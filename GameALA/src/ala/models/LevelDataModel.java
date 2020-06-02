@@ -56,7 +56,7 @@ public class LevelDataModel {
 		        "000070000000000000",
 		        "000000000000000000",
 		        "000000000000000000",
-		        "100001000010001000",
+		        "10000010010001000",
 		    };
 	 
 	 private static final String[] LEVEL2 = new String[] {

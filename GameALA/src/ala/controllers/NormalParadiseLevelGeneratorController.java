@@ -64,6 +64,7 @@ public class NormalParadiseLevelGeneratorController extends LevelGeneratorPatter
 		    
 		    ((LuciferFlyController)getLuciferBasicController()).luciferMoveFly( normalParadiseLevelGeneratorView.getInputManager().isMovingLeft(), normalParadiseLevelGeneratorView.getInputManager().isMovingRight());
 		    ((LuciferFlyController)getLuciferBasicController()).luciferAttackFly(getDynamicObjectsInScene(), normalParadiseLevelGeneratorView.getInputManager().isUsingMeleeAttack(), normalParadiseLevelGeneratorView.getInputManager().isUsingRangedAttack(), normalParadiseLevelGeneratorView.getInputManager().isUsingFinalAttack());
+		    ((LuciferController)getLuciferBasicController()).exitLevel(normalParadiseLevelGeneratorView.getInputManager().isExitingLevel());
 		    ((LuciferFlyController)getLuciferBasicController()).updateLuciferData();
 		    ((LuciferFlyController)getLuciferBasicController()).getDynamicGameObjectModel().move();
 		    ((LuciferFlyController)getLuciferBasicController()).getDynamicGameObjectView().updateUI();

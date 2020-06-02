@@ -137,4 +137,10 @@ public class LuciferController extends LuciferBasicController {
 		}
 	}
 
+	public void exitLevel(boolean isEscPressed) {
+			if (isEscPressed) {
+			luciferModel.setHealth(0);
+		}
+	}
 }
+

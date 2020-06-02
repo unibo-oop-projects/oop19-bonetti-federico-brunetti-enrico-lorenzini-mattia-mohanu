@@ -7,6 +7,7 @@ public class LuciferModel extends LuciferBasicModel {
 	private static final double DELTA_JUMP_MAX_VELOCITY = 50; //Lucifer sprite move up of this value every frame.
 	private static final double DELTA_JUMP_MED_VELOCITY = 20;
 	private static final double LUCIFER_SPEED = 4;
+	private boolean luciferOnPlatform = false;
 
 	//Constructor:
 	public LuciferModel(double x, double y) {
@@ -34,9 +35,20 @@ public class LuciferModel extends LuciferBasicModel {
 		this.currentJumpHeight = currentJumpHeight;
 	}
 
+	public boolean isLuciferOnPlatform() {
+		return luciferOnPlatform;
+	}
+
+	public void setLuciferOnPlatform(boolean luciferOnPlatform) {
+		this.luciferOnPlatform = luciferOnPlatform;
+	}
+
 	//Methods:
 	public void jumpManager() {
-		if(this.getDy() < 0) {
+		if(this.getDy() == 0 && !this.luciferOnPlatform) {
+			this.setDy(3);
+		}
+		else if(this.getDy() < 0) {
 			if(currentJumpHeight < 100) {
 				currentJumpHeight += DELTA_JUMP_MAX_VELOCITY;
 			}else if(currentJumpHeight < 300 && currentJumpHeight >= 100) {
@@ -61,8 +73,8 @@ public class LuciferModel extends LuciferBasicModel {
 			}else if(currentJumpHeight > 0 && currentJumpHeight <= 100) {
 				currentJumpHeight -= DELTA_JUMP_MAX_VELOCITY;
 				this.setDy(DELTA_JUMP_MAX_VELOCITY);
-			}else if(currentJumpHeight == 0) {//MAX_JUMP_HEIGHT should be a multiple of DELTA_JUMP is very important for this.
-				this.setDy(0);
+			}else if(!this.luciferOnPlatform) {//MAX_JUMP_HEIGHT should be a multiple of DELTA_JUMP is very important for this.
+				this.currentJumpHeight = MAX_JUMP_HEIGHT;
 			}
 			
 			
