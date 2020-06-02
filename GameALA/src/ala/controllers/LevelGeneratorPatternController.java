@@ -250,12 +250,15 @@ public class LevelGeneratorPatternController {
 					     if( ((LuciferController)getLuciferBasicController()).getGameObjectModel().getHitBox().checkCollision(staticObjectHitted.getGameObjectModel().getHitBox())) { 
 					    	 if(staticObjectHitted.getGameObjectModel().getType() == 1) {
 					    		  //block lucifer Y if he is on a new platform.
-					    		  if(getLuciferBasicController().getGameObjectModel().getY() <= staticObjectHitted.getGameObjectModel().getY() + 300)
-					    		  {
+					    		  if(getLuciferBasicController().getGameObjectModel().getY() <= staticObjectHitted.getGameObjectModel().getY() && !((LuciferController)getLuciferBasicController()).getLuciferModel().isLuciferOnPlatform()){
 								      ((LuciferController)getLuciferBasicController()).getLuciferModel().setCurrentJumpHeight(0);
 									  ((LuciferController)getLuciferBasicController()).getLuciferModel().setDy(0);
 									  ((LuciferController)getLuciferBasicController()).getLuciferModel().setLuciferOnPlatform(true);
+						    		  ((LuciferController)getLuciferBasicController()).getLuciferModel().setY(staticObjectHitted.getGameObjectModel().getY() - 112);
+						    		  
 						    	  }
+					    		  
+					    		 
 						     }
 					     }
 				    }

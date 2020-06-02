@@ -6,6 +6,7 @@ public class LuciferModel extends LuciferBasicModel {
 	private double currentJumpHeight = 0;
 	private static final double DELTA_JUMP_MAX_VELOCITY = 50; //Lucifer sprite move up of this value every frame.
 	private static final double DELTA_JUMP_MED_VELOCITY = 20;
+	private static final double DELTA_JUMP_MIN_VELOCITY = 10;
 	private static final double LUCIFER_SPEED = 4;
 	private boolean luciferOnPlatform = false;
 
@@ -46,7 +47,7 @@ public class LuciferModel extends LuciferBasicModel {
 	//Methods:
 	public void jumpManager() {
 		if(this.getDy() == 0 && !this.luciferOnPlatform) {
-			this.setDy(3);
+			this.setDy(5);
 		}
 		else if(this.getDy() < 0) {
 			if(currentJumpHeight < 100) {
@@ -55,18 +56,18 @@ public class LuciferModel extends LuciferBasicModel {
 				currentJumpHeight += DELTA_JUMP_MED_VELOCITY;
 				this.setDy(-DELTA_JUMP_MED_VELOCITY);
 			}else if(currentJumpHeight < MAX_JUMP_HEIGHT && currentJumpHeight >= 300) {
-				currentJumpHeight += LuciferBasicModel.getDeltaJumpMinVelocity();
-				this.setDy(-LuciferBasicModel.getDeltaJumpMinVelocity());
+				currentJumpHeight += DELTA_JUMP_MIN_VELOCITY;
+				this.setDy(-DELTA_JUMP_MIN_VELOCITY);
 			}else if(currentJumpHeight == MAX_JUMP_HEIGHT) {
-					this.setDy(LuciferBasicModel.getDeltaJumpMinVelocity());
-					currentJumpHeight -= LuciferBasicModel.getDeltaJumpMinVelocity();//Because the first cycle go down
+					this.setDy(DELTA_JUMP_MIN_VELOCITY);
+					currentJumpHeight -= DELTA_JUMP_MIN_VELOCITY;//Because the first cycle go down
 				}
 			
 		}
 		else if(this.getDy() > 0) {
 			
 			if(currentJumpHeight <= MAX_JUMP_HEIGHT && currentJumpHeight > 300) {
-				currentJumpHeight -= LuciferBasicModel.getDeltaJumpMinVelocity();
+				currentJumpHeight -= DELTA_JUMP_MIN_VELOCITY;
 			}else if(currentJumpHeight <= 300 && currentJumpHeight > 100) {
 				currentJumpHeight -= DELTA_JUMP_MED_VELOCITY;
 				this.setDy(DELTA_JUMP_MED_VELOCITY);
