@@ -3,10 +3,8 @@ package ala.controllers;
 import java.util.Iterator;
 
 import ala.models.BossParadiseLevelGeneratorModel;
-import ala.models.LuciferModel;
 import ala.models.SoundModel;
 import ala.views.BossParadiseLevelGeneratorView;
-import ala.views.GameObjectView;
 import javafx.animation.AnimationTimer;
 
 public class BossParadiseLevelGeneratorController extends NormalParadiseLevelGeneratorController {
@@ -122,7 +120,7 @@ public class BossParadiseLevelGeneratorController extends NormalParadiseLevelGen
 	    //Collisions between Lucifer and Other enemies , staticObjects or Dynamic objects and Bosses:
 		public void checkLuciferCollisions() {
 				       //check the collisions between all the GameObjects in the list objectInscene and them whit Lucifer, these collisions will be always in all levels.
-				       Iterator<GameObjectAliveController> iterOnAliveHittedObjects = getAliveCharactersInScene().iterator();
+				       Iterator<StandardEnemyController> iterOnAliveHittedObjects = this.getEnemyCharactersInScene().iterator();
 				       while( iterOnAliveHittedObjects.hasNext()) {
 					    //Search for collisions with static objects in scene.
 				    	     GameObjectAliveController aliveCharacterHitted = iterOnAliveHittedObjects.next();
@@ -156,22 +154,6 @@ public class BossParadiseLevelGeneratorController extends NormalParadiseLevelGen
 							 }
 							    	 
 							     
-					    }
-					    
-					    //Search for collisions with static objects in scene.
-					   Iterator<GameObjectView> iterOnStaticObjects = this.bossParadiseLevelGeneratorView.getStaticObjectsInSceneViews().iterator();
-					   while(iterOnStaticObjects.hasNext()) {
-					    	 GameObjectView staticObjectHitted = iterOnStaticObjects.next();
-						     if( getLuciferBasicController().getGameObjectModel().getHitBox().checkCollision(staticObjectHitted.getGameObjectModel().getHitBox())) { 
-						    	 System.out.println(staticObjectHitted.getGameObjectModel().getType() + "Is Hit by " + getLuciferBasicController().getGameObjectModel().getType());
-						    	 if(staticObjectHitted.getGameObjectModel().getType() == 1)//FireBall will be ATTACK for including also other attacks ex. arrow of angels ecc...
-							    	{
-						    		 	//block lucifer Y if he is on a new platform.
-										if(getLuciferBasicController().getGameObjectModel().getY() <= staticObjectHitted.getGameObjectModel().getY() - LuciferModel.getLuciferHeight()) {
-											getLuciferBasicController().getLuciferBasicModel().setY(staticObjectHitted.getGameObjectModel().getY() - LuciferModel.getLuciferHeight());
-							    		 }
-							    	}
-						     }
 					    }
 					    
 					    //check the collisions with Lucifer:

@@ -41,7 +41,7 @@ public class LevelGeneratorPatternController {
 	//Attributes:
     //Sprites(GameObjects) container except for Boss related objects:
     private List<DynamicGameObjectController> dynamicObjectsInScene; //to pass at every controller for permit their to generate gameobjects.
-    private List<GameObjectAliveController> aliveCharactersInScene; 
+    private List<StandardEnemyController> enemyCharactersInScene; 
     
     private LevelGeneratorPatternModel levelGeneratorPatternModel;
     private LevelGeneratorPatternView levelGeneratorPatternView;
@@ -51,7 +51,7 @@ public class LevelGeneratorPatternController {
     
     //Constructor:
     public LevelGeneratorPatternController(LevelGeneratorPatternModel levelGeneratorPatternModel, LevelGeneratorPatternView levelGeneratorPatternView) {
-        this.aliveCharactersInScene = new ArrayList<GameObjectAliveController>();
+        this.enemyCharactersInScene = new ArrayList<StandardEnemyController>();
         this.dynamicObjectsInScene = new ArrayList<DynamicGameObjectController>();
         
         this.levelGeneratorPatternModel = levelGeneratorPatternModel;
@@ -66,17 +66,17 @@ public class LevelGeneratorPatternController {
 	    for(int i=0; i<this.levelGeneratorPatternView.getStandardEnemyViews().size();i++) {
 	    	switch(this.levelGeneratorPatternModel.getStandardEnemyModels().get(i).getType()) {
 		    case 3: switch(this.levelGeneratorPatternModel.getLvlType()){ //spawn walking enemy chunk
-                          case 1: this.aliveCharactersInScene.add(new HellWalkingEnemyController(
+                          case 1: this.enemyCharactersInScene.add(new HellWalkingEnemyController(
       	    					  (HellWalkingEnemyModel)(this.levelGeneratorPatternModel.getStandardEnemyModels().get(i)),
       	  	    				  (HellWalkingEnemyView)(this.levelGeneratorPatternView.getStandardEnemyViews().get(i)),
       	  	    				  this.dynamicObjectsInScene));
                                   break;
-                          case 2: this.aliveCharactersInScene.add(new PurgatoryWalkingEnemyController(
+                          case 2: this.enemyCharactersInScene.add(new PurgatoryWalkingEnemyController(
       	    					  (PurgatoryWalkingEnemyModel)(this.levelGeneratorPatternModel.getStandardEnemyModels().get(i)),
       	  	    				  (PurgatoryWalkingEnemyView)(this.levelGeneratorPatternView.getStandardEnemyViews().get(i)),
       	  	    				  this.dynamicObjectsInScene));
                                   break;
-                          case 3: this.aliveCharactersInScene.add(new ParadiseWalkingEnemyController(
+                          case 3: this.enemyCharactersInScene.add(new ParadiseWalkingEnemyController(
       	    					  (ParadiseWalkingEnemyModel)(this.levelGeneratorPatternModel.getStandardEnemyModels().get(i)),
       	  	    				  (ParadiseWalkingEnemyView)(this.levelGeneratorPatternView.getStandardEnemyViews().get(i)),
       	  	    				  this.dynamicObjectsInScene));
@@ -84,17 +84,17 @@ public class LevelGeneratorPatternController {
                      }
                      break;
             case 4: switch(this.levelGeneratorPatternModel.getLvlType()){ //spawn shooting enemy chunk
-                          case 1: this.aliveCharactersInScene.add(new HellShootingEnemyController(
+                          case 1: this.enemyCharactersInScene.add(new HellShootingEnemyController(
       	    					  (HellShootingEnemyModel)(this.levelGeneratorPatternModel.getStandardEnemyModels().get(i)),
       	  	    				  (HellShootingEnemyView)(this.levelGeneratorPatternView.getStandardEnemyViews().get(i)),
       	  	    				  this.dynamicObjectsInScene));
                                   break;
-                          case 2: this.aliveCharactersInScene.add(new PurgatoryShootingEnemyController(
+                          case 2: this.enemyCharactersInScene.add(new PurgatoryShootingEnemyController(
       	    					  (PurgatoryShootingEnemyModel)(this.levelGeneratorPatternModel.getStandardEnemyModels().get(i)),
       	  	    				  (PurgatoryShootingEnemyView)(this.levelGeneratorPatternView.getStandardEnemyViews().get(i)),
       	  	    				  this.dynamicObjectsInScene));
                                   break;
-                          case 3: this.aliveCharactersInScene.add(new ParadiseShootingEnemyController(
+                          case 3: this.enemyCharactersInScene.add(new ParadiseShootingEnemyController(
       	    					  (ParadiseShootingEnemyModel)(this.levelGeneratorPatternModel.getStandardEnemyModels().get(i)),
       	  	    				  (ParadiseShootingEnemyView)(this.levelGeneratorPatternView.getStandardEnemyViews().get(i)),
       	  	    				  this.dynamicObjectsInScene));
@@ -102,17 +102,17 @@ public class LevelGeneratorPatternController {
                     }
                     break;
             case 5: switch(this.levelGeneratorPatternModel.getLvlType()){ //spawn shooting enemy chunk
-                          case 1: this.aliveCharactersInScene.add(new HellWalkingMiniBossController(
+                          case 1: this.enemyCharactersInScene.add(new HellWalkingMiniBossController(
       	    					  (HellWalkingMiniBossModel)(this.levelGeneratorPatternModel.getStandardEnemyModels().get(i)),
       	  	    				  (HellWalkingMiniBossView)(this.levelGeneratorPatternView.getStandardEnemyViews().get(i)),
       	  	    				  this.dynamicObjectsInScene));
                                   break;
-                          case 2: this.aliveCharactersInScene.add(new PurgatoryWalkingMiniBossController(
+                          case 2: this.enemyCharactersInScene.add(new PurgatoryWalkingMiniBossController(
       	    					  (PurgatoryWalkingMiniBossModel)(this.levelGeneratorPatternModel.getStandardEnemyModels().get(i)),
       	  	    				  (PurgatoryWalkingMiniBossView)(this.levelGeneratorPatternView.getStandardEnemyViews().get(i)),
       	  	    				  this.dynamicObjectsInScene));
                                   break;
-                          case 3: this.aliveCharactersInScene.add(new ParadiseWalkingMiniBossController(
+                          case 3: this.enemyCharactersInScene.add(new ParadiseWalkingMiniBossController(
       	    					  (ParadiseWalkingMiniBossModel)(this.levelGeneratorPatternModel.getStandardEnemyModels().get(i)),
       	  	    				  (ParadiseWalkingMiniBossView)(this.levelGeneratorPatternView.getStandardEnemyViews().get(i)),
       	  	    				  this.dynamicObjectsInScene));
@@ -120,17 +120,17 @@ public class LevelGeneratorPatternController {
                     }
                     break;
             case 6: switch(this.levelGeneratorPatternModel.getLvlType()){ //spawn shooting enemy chunk
-                          case 1: this.aliveCharactersInScene.add(new HellShootingMiniBossController(
+                          case 1: this.enemyCharactersInScene.add(new HellShootingMiniBossController(
       	    					  (HellShootingMiniBossModel)(this.levelGeneratorPatternModel.getStandardEnemyModels().get(i)),
       	  	    				  (HellShootingMiniBossView)(this.levelGeneratorPatternView.getStandardEnemyViews().get(i)),
       	  	    				  this.dynamicObjectsInScene));
                                   break;
-                          case 2: this.aliveCharactersInScene.add(new PurgatoryShootingMiniBossController(
+                          case 2: this.enemyCharactersInScene.add(new PurgatoryShootingMiniBossController(
       	    					  (PurgatoryShootingMiniBossModel)(this.levelGeneratorPatternModel.getStandardEnemyModels().get(i)),
       	  	    				  (PurgatoryShootingMiniBossView)(this.levelGeneratorPatternView.getStandardEnemyViews().get(i)),
       	  	    				  this.dynamicObjectsInScene));
                                   break;
-                          case 3: this.aliveCharactersInScene.add(new ParadiseShootingMiniBossController(
+                          case 3: this.enemyCharactersInScene.add(new ParadiseShootingMiniBossController(
       	    					  (ParadiseShootingMiniBossModel)(this.levelGeneratorPatternModel.getStandardEnemyModels().get(i)),
       	  	    				  (ParadiseShootingMiniBossView)(this.levelGeneratorPatternView.getStandardEnemyViews().get(i)),
       	  	    				  this.dynamicObjectsInScene));
@@ -157,8 +157,8 @@ public class LevelGeneratorPatternController {
 		return dynamicObjectsInScene;
 	}
 
-	public List<GameObjectAliveController> getAliveCharactersInScene() {
-		return aliveCharactersInScene;
+	public List<StandardEnemyController> getEnemyCharactersInScene() {
+		return enemyCharactersInScene;
 	}
 
 	public LevelGeneratorPatternModel getLevelGeneratorPatternModel() {
@@ -175,22 +175,19 @@ public class LevelGeneratorPatternController {
 	
 	//Methods:
 	//These are all general methods, that group behaviors we usually want to be the same in all the levels.
-	public void removeGameObjectsIfNotVisible() {
+	public void removeGameObjectsIfNotVisible() {//Boss attacks cannot be removed because they use the seme instance of an object to do every attack, so after they couldn't attack again. This problem derive from the impossibility to menage an external list from inside a thread.
 		Iterator<DynamicGameObjectController> iterOnDynamicObjects = getDynamicObjectsInScene().iterator();
-		
 		while( iterOnDynamicObjects.hasNext()) {
-
 			 DynamicGameObjectController dynamicGameObjectController = iterOnDynamicObjects.next();
-
-			 // check upper screen bounds
-			 if( dynamicGameObjectController.getGameObjectModel().getY() > this.levelGeneratorPatternView.getLuciferCamera().getTranslateY() && dynamicGameObjectController.getDynamicGameObjectModel().getType() != 8 && dynamicGameObjectController.getDynamicGameObjectModel().getType() != 7) {
+			 // check lower screen bounds
+			 if( dynamicGameObjectController.getGameObjectModel().getY() > (this.levelGeneratorPatternView.getLuciferCamera().getTranslateY() + this.levelGeneratorPatternView.getGameLevelScene().getHeight()) && dynamicGameObjectController.getDynamicGameObjectModel().getType() != 8) {
 				 dynamicGameObjectController.getGameObjectView().removeFromLayer();
 				 iterOnDynamicObjects.remove();
 				 break;
 			 }
 			 
-			 // check lower screen bounds
-			 if( (dynamicGameObjectController.getGameObjectModel().getY() < this.levelGeneratorPatternView.getLuciferCamera().getTranslateY() + this.levelGeneratorPatternView.getGameLevelScene().getHeight())  && dynamicGameObjectController.getDynamicGameObjectModel().getType() != 8 && dynamicGameObjectController.getDynamicGameObjectModel().getType() != 7) {
+			 // check upper screen bounds
+			 if( dynamicGameObjectController.getGameObjectModel().getY() < this.levelGeneratorPatternView.getLuciferCamera().getTranslateY()  && dynamicGameObjectController.getDynamicGameObjectModel().getType() != 8 ) {
 				 dynamicGameObjectController.getGameObjectView().removeFromLayer();
 				 iterOnDynamicObjects.remove();
 				 break;
@@ -216,12 +213,12 @@ public class LevelGeneratorPatternController {
 	//Collisions between Lucifer and Other enemies , staticObjects or Dynamic objects:
 	public void checkLuciferCollisions() {
 			       //check the collisions between all the GameObjects in the list objectInscene and them whit Lucifer, these collisions will be always in all levels.
-			       Iterator<GameObjectAliveController> iterOnAliveHittedObjects = getAliveCharactersInScene().iterator();
+			       Iterator<StandardEnemyController> iterOnAliveHittedObjects = enemyCharactersInScene.iterator();
 			       while( iterOnAliveHittedObjects.hasNext()) {
 				    //Search for collisions with static objects in scene.
-			    	     GameObjectAliveController aliveCharacterHitted = iterOnAliveHittedObjects.next();
-					     if( ((LuciferController)getLuciferBasicController()).getGameObjectModel().getHitBox().checkCollision(aliveCharacterHitted.getGameObjectModel().getHitBox()) && aliveCharacterHitted.getGameObjectAliveModel().isAlive()) { 
-						     ((LuciferController)getLuciferBasicController()).gettingDamaged(aliveCharacterHitted.getGameObjectModel().getDamageOnContact());
+			    	     StandardEnemyController enemyCharacterHitted = iterOnAliveHittedObjects.next();
+					     if( ((LuciferController)getLuciferBasicController()).getGameObjectModel().getHitBox().checkCollision(enemyCharacterHitted.getGameObjectModel().getHitBox()) && enemyCharacterHitted.getGameObjectAliveModel().isAlive()) { 
+						     ((LuciferController)getLuciferBasicController()).gettingDamaged(enemyCharacterHitted.getGameObjectModel().getDamageOnContact());
 					     }
 					    	 
 				   }
@@ -266,29 +263,15 @@ public class LevelGeneratorPatternController {
 		
 	//Collisions between Enemies and Other enemies , staticObjects or Dynamic objects:
 	public void checkAliveObjectInSceneCollisions() {
-		Iterator<GameObjectAliveController> iterOnAliveObjects = getAliveCharactersInScene().iterator();
-		while(iterOnAliveObjects.hasNext()) {
-			
-		       GameObjectAliveController aliveCharacterInScene = iterOnAliveObjects.next();
-		       //check the collisions between all the GameObjects in the list objectInscene and them whit Lucifer, these collisions will be always in all levels.
-		       Iterator<GameObjectAliveController> iterOnAliveHittedObjects = getAliveCharactersInScene().iterator();
-		       while( iterOnAliveHittedObjects.hasNext()) {
-			    //Search for collisions with static objects in scene.
-		    	     GameObjectAliveController aliveCharacterHitted = iterOnAliveHittedObjects.next();
-				     if( aliveCharacterInScene.getGameObjectModel().getHitBox().checkCollision(aliveCharacterHitted.getGameObjectModel().getHitBox()) && aliveCharacterHitted != aliveCharacterInScene && aliveCharacterInScene.getGameObjectView().getLayer() != aliveCharacterHitted.getGameObjectView().getLayer() && aliveCharacterHitted.getGameObjectAliveModel().isAlive()) { 
-				    	 aliveCharacterInScene.gettingDamaged(aliveCharacterHitted.getGameObjectModel().getDamageOnContact());
-				     }
-				    	 
-			   }
-		 
-			   //menage the collsionos between 2 attacks.
-			   //Search for collisions with dynamic objects in scene.
-			   Iterator<DynamicGameObjectController> iterOnDynamicObjects = getDynamicObjectsInScene().iterator();
+		Iterator<StandardEnemyController> iterOnEnemyObjects = enemyCharactersInScene.iterator();
+		while(iterOnEnemyObjects.hasNext()) {
+            StandardEnemyController enemyHitted = iterOnEnemyObjects.next();
+			Iterator<DynamicGameObjectController> iterOnDynamicObjects = getDynamicObjectsInScene().iterator();
 			   while(iterOnDynamicObjects.hasNext()) {
 				    DynamicGameObjectController dynamicObjectHitted = iterOnDynamicObjects.next();
-			    	if( aliveCharacterInScene.getGameObjectModel().getHitBox().checkCollision(dynamicObjectHitted.getGameObjectModel().getHitBox()) && aliveCharacterInScene.getGameObjectModel().getType() != dynamicObjectHitted.getGameObjectModel().getType() && aliveCharacterInScene.getGameObjectAliveModel().isAlive()){
-					    	 //the alive object get damage
-					    	 aliveCharacterInScene.gettingDamaged(dynamicObjectHitted.getGameObjectModel().getDamageOnContact());
+			    	if( enemyHitted.getGameObjectModel().getHitBox().checkCollision(dynamicObjectHitted.getGameObjectModel().getHitBox()) && enemyHitted.getGameObjectAliveModel().isAlive() && enemyHitted.getGameObjectAliveView().getLayer() != dynamicObjectHitted.getGameObjectView().getLayer()){
+			    		     //the alive object get damage
+			    		     enemyHitted.gettingDamaged(dynamicObjectHitted.getGameObjectModel().getDamageOnContact());
 					    	 //The dynamic object is deleted
 						     iterOnDynamicObjects.remove();
 						     dynamicObjectHitted.getGameObjectView().removeFromLayer();

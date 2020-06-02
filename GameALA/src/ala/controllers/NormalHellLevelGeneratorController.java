@@ -51,7 +51,7 @@ public class NormalHellLevelGeneratorController extends LevelGeneratorPatternCon
         	//Move Camera:
         	normalHellLevelGeneratorView.moveCamera(getLuciferBasicController().getLuciferBasicModel());
 	        
-	        //Enemy fire test
+	        //Enemy fire:
 	        enemiesAttack();
 	        
 			// check GameObjects visibility
@@ -102,41 +102,37 @@ public class NormalHellLevelGeneratorController extends LevelGeneratorPatternCon
         // move attacks GameObjects internally
 		for(DynamicGameObjectController dynamicGameObjectController: getDynamicObjectsInScene()) {
 		    dynamicGameObjectController.getDynamicGameObjectModel().move();
-		}
-
-		// move GameObjects on screen
-		for(DynamicGameObjectController dynamicGameObjectController: getDynamicObjectsInScene() ) {
-			if(dynamicGameObjectController.getDynamicGameObjectModel().getType() != 8) {
+		    
+		    // move attacks on screen
+		    if(dynamicGameObjectController.getDynamicGameObjectModel().getType() != 8) {
 				dynamicGameObjectController.getDynamicGameObjectView().getImageView().relocate( dynamicGameObjectController.getGameObjectModel().getX(), dynamicGameObjectController.getGameObjectModel().getY());
 			}
 		}
-        
-		// move GameObjects internally
-		for(GameObjectAliveController gameObjectAliveController: getAliveCharactersInScene()) {
-			((StandardEnemyController)gameObjectAliveController).death();
-			((StandardEnemyController)gameObjectAliveController).getStandardEnemyModel().checkRanged(this.getLuciferBasicController().getLuciferBasicModel().getY());
-		    if(gameObjectAliveController.getDynamicGameObjectModel().getType() == 3) {
-		    	((HellWalkingEnemyController)gameObjectAliveController).moveEnemy();
-		    }
-		    if(gameObjectAliveController.getDynamicGameObjectModel().getType() == 5) {
-		    	((HellWalkingMiniBossController)gameObjectAliveController).moveEnemy();
-		    }
-		    gameObjectAliveController.getDynamicGameObjectModel().move();
-		}
 
-		// move GameObjects on screen
-		for(GameObjectAliveController gameObjectAliveController: getAliveCharactersInScene() ) {
-			gameObjectAliveController.getDynamicGameObjectView().getImageView().relocate( gameObjectAliveController.getGameObjectModel().getX(), gameObjectAliveController.getGameObjectModel().getY());
+		// move enemies internally
+		for(StandardEnemyController standardEnemyController: this.getEnemyCharactersInScene()) {
+			((StandardEnemyController)standardEnemyController).death();
+			((StandardEnemyController)standardEnemyController).getStandardEnemyModel().checkRanged(this.getLuciferBasicController().getLuciferBasicModel().getY());
+		    if(standardEnemyController.getDynamicGameObjectModel().getType() == 3) {
+		    	((HellWalkingEnemyController)standardEnemyController).moveEnemy();
+		    }
+		    if(standardEnemyController.getDynamicGameObjectModel().getType() == 5) {
+		    	((HellWalkingMiniBossController)standardEnemyController).moveEnemy();
+		    }
+		    standardEnemyController.getDynamicGameObjectModel().move();
+		    
+		    //Move enemies on screen:
+		    standardEnemyController.getDynamicGameObjectView().getImageView().relocate( standardEnemyController.getGameObjectModel().getX(), standardEnemyController.getGameObjectModel().getY());
 		}
 	}
 	
 	public void enemiesAttack() {
-		for(GameObjectAliveController gameObjectAliveController: getAliveCharactersInScene()) {
-		    if(gameObjectAliveController.getDynamicGameObjectModel().getType() == 4) {
-		    	((HellShootingEnemyController)gameObjectAliveController).fire(getLuciferBasicController().getLuciferBasicModel().getX(), getLuciferBasicController().getLuciferBasicModel().getY() );
+		for(StandardEnemyController standardEnemyController: this.getEnemyCharactersInScene()) {
+		    if(standardEnemyController.getDynamicGameObjectModel().getType() == 4) {
+		    	((HellShootingEnemyController)standardEnemyController).fire(getLuciferBasicController().getLuciferBasicModel().getX(), getLuciferBasicController().getLuciferBasicModel().getY() );
 		    }
-		    if(gameObjectAliveController.getDynamicGameObjectModel().getType() == 6) {
-		    	((HellShootingMiniBossController)gameObjectAliveController).fire(getLuciferBasicController().getLuciferBasicModel().getX(), getLuciferBasicController().getLuciferBasicModel().getY() );
+		    if(standardEnemyController.getDynamicGameObjectModel().getType() == 6) {
+		    	((HellShootingMiniBossController)standardEnemyController).fire(getLuciferBasicController().getLuciferBasicModel().getX(), getLuciferBasicController().getLuciferBasicModel().getY() );
 		    }
 		}
 	}

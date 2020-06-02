@@ -4,7 +4,6 @@ import java.util.Iterator;
 
 import ala.models.BossPurgatoryLevelGeneratorModel;
 import ala.models.CurrentLevelModel;
-import ala.models.LuciferModel;
 import ala.models.SoundModel;
 import ala.views.BossPurgatoryLevelGeneratorView;
 import ala.views.GameObjectView;
@@ -96,13 +95,11 @@ public class BossPurgatoryLevelGeneratorController extends NormalPurgatoryLevelG
 	
 	public void checkLuciferCollisions() {
 	       //check the collisions between all the GameObjects in the list objectInscene and them whit Lucifer, these collisions will be always in all levels.
-	       Iterator<GameObjectAliveController> iterOnAliveHittedObjects = getAliveCharactersInScene().iterator();
-	       while( iterOnAliveHittedObjects.hasNext()) {
+	       Iterator<StandardEnemyController> iterOnEnemyObjects = this.getEnemyCharactersInScene().iterator();
+	       while( iterOnEnemyObjects.hasNext()) {
 		    //Search for collisions with static objects in scene.
-	    	     GameObjectAliveController aliveCharacterHitted = iterOnAliveHittedObjects.next();
+	    	     GameObjectAliveController aliveCharacterHitted = iterOnEnemyObjects.next();
 			     if( getLuciferBasicController().getGameObjectModel().getHitBox().checkCollision(aliveCharacterHitted.getGameObjectModel().getHitBox()) && aliveCharacterHitted.getGameObjectAliveModel().isAlive()) { 
-			    	 System.out.println(aliveCharacterHitted.getGameObjectModel().getType() + "Is Hit by " + getLuciferBasicController().getGameObjectModel().getType());
-				    
 			    	 getLuciferBasicController().gettingDamaged(aliveCharacterHitted.getGameObjectModel().getDamageOnContact());
 			     }
 			    	 
@@ -130,19 +127,24 @@ public class BossPurgatoryLevelGeneratorController extends NormalPurgatoryLevelG
 				 }
 		    }
 		    
+		   ((LuciferController)getLuciferBasicController()).getLuciferModel().setLuciferOnPlatform(false);
 		    //Search for collisions with static objects in scene.
-		   Iterator<GameObjectView> iterOnStaticObjects = this.bossPurgatoryLevelGeneratorView.getStaticObjectsInSceneViews().iterator();
-		   while(iterOnStaticObjects.hasNext()) {
+		    Iterator<GameObjectView> iterOnStaticObjects = this.bossPurgatoryLevelGeneratorView.getStaticObjectsInSceneViews().iterator();
+		    while(iterOnStaticObjects.hasNext()) {
 		    	 GameObjectView staticObjectHitted = iterOnStaticObjects.next();
-			     if( getLuciferBasicController().getGameObjectModel().getHitBox().checkCollision(staticObjectHitted.getGameObjectModel().getHitBox())) { 
-			    	 System.out.println(staticObjectHitted.getGameObjectModel().getType() + "Is Hit by " + getLuciferBasicController().getGameObjectModel().getType());
-			    	 if(staticObjectHitted.getGameObjectModel().getType() == 1)//FireBall will be ATTACK for including also other attacks ex. arrow of angels ecc...
-				    	{
-			    		 	//block lucifer Y if he is on a new platform.
-							if(this.getLuciferBasicController().getGameObjectModel().getY() <= staticObjectHitted.getGameObjectModel().getY() - LuciferModel.getLuciferHeight()) {
-				    			 this.getLuciferBasicController().getLuciferBasicModel().setY(staticObjectHitted.getGameObjectModel().getY() - LuciferModel.getLuciferHeight());
-				    		 }
-				    	}
+			     if( ((LuciferController)getLuciferBasicController()).getGameObjectModel().getHitBox().checkCollision(staticObjectHitted.getGameObjectModel().getHitBox())) { 
+			    	 if(staticObjectHitted.getGameObjectModel().getType() == 1) {
+			    		  //block lucifer Y if he is on a new platform.
+			    		  if(getLuciferBasicController().getGameObjectModel().getY() <= staticObjectHitted.getGameObjectModel().getY() && !((LuciferController)getLuciferBasicController()).getLuciferModel().isLuciferOnPlatform()){
+						      ((LuciferController)getLuciferBasicController()).getLuciferModel().setCurrentJumpHeight(0);
+							  ((LuciferController)getLuciferBasicController()).getLuciferModel().setDy(0);
+							  ((LuciferController)getLuciferBasicController()).getLuciferModel().setLuciferOnPlatform(true);
+				    		  ((LuciferController)getLuciferBasicController()).getLuciferModel().setY(staticObjectHitted.getGameObjectModel().getY() - 112);
+				    		  
+				    	  }
+			    		  
+			    		 
+				     }
 			     }
 		    }
 		    
