@@ -133,8 +133,9 @@ public class LuciferController extends LuciferBasicController {
 			 	luciferModel.setRangedAttackChargeCounter(0);
 			 	luciferModel.setAnimationCounter(0);
     			luciferView.getLuciferStaminaView().getStatusBar().setWidth(0);
-    		}
-		}
+    	}
+		//else if(isFinalAttack)
+	}
 	
 }
 

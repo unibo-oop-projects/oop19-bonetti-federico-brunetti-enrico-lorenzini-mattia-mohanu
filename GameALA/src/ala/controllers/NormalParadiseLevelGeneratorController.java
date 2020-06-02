@@ -183,12 +183,12 @@ public class NormalParadiseLevelGeneratorController extends LevelGeneratorPatter
 								    	((ParadiseWalkingMiniBossController)aliveCharacterHitted).getParadiseWalkingMiniBossModel().setAttacking(true);
 								 }
 						    	 getLuciferBasicController().gettingDamaged(aliveCharacterHitted.getGameObjectModel().getDamageOnContact());
-						     if( ((LuciferFlyController)getLuciferBasicController()).getGameObjectModel().getHitBox().checkCollision(aliveCharacterHitted.getGameObjectModel().getHitBox()) && aliveCharacterHitted.getGameObjectAliveModel().isAlive()) { 
-							     ((LuciferFlyController)getLuciferBasicController()).gettingDamaged(aliveCharacterHitted.getGameObjectModel().getDamageOnContact());
-						     }
+							     if( ((LuciferFlyController)getLuciferBasicController()).getGameObjectModel().getHitBox().checkCollision(aliveCharacterHitted.getGameObjectModel().getHitBox()) && aliveCharacterHitted.getGameObjectAliveModel().isAlive()) { 
+								     ((LuciferFlyController)getLuciferBasicController()).gettingDamaged(aliveCharacterHitted.getGameObjectModel().getDamageOnContact());
+							     }
 						    	 
-					   }
-				 
+					          }
+				       }
 					   //menage the collsionos between 2 attacks.
 					   //Search for collisions with dynamic objects in scene.
 					   Iterator<DynamicGameObjectController> iterOnDynamicObjects = getDynamicObjectsInScene().iterator();
@@ -207,6 +207,6 @@ public class NormalParadiseLevelGeneratorController extends LevelGeneratorPatter
 					    }
 					    
 					  
-		}
+		
 		}
 }

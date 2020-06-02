@@ -42,13 +42,20 @@ public class LuciferBasicController extends GameObjectAliveController {
     	}
 	}
 	
-	public void updateLuciferData() {//Increments charge counters each frames
-		this.luciferBasicModel.setRangedAttackChargeCounter(this.luciferBasicModel.getRangedAttackChargeCounter()+1);
-		this.luciferBasicModel.setMeleeAttackChargeCounter(this.luciferBasicModel.getMeleeAttackChargeCounter()+1);
-		System.out.println(this.luciferBasicModel.getMeleeAttackChargeCounter());
-		this.luciferBasicModel.setFinalAttackChargeCounter(this.luciferBasicModel.getFinalAttackChargeCounter()+1);
-		this.luciferBasicModel.setAnimationCounter(this.luciferBasicModel.getAnimationCounter()+1);
-		if(this.luciferBasicView.getLuciferStaminaView().getStatusBar().getWidth() <= 60) {
+	public void updateLuciferData() {//Increments charge counters each frames only if they aren't at the max limit.
+		if(this.luciferBasicModel.getRangedAttackChargeCounter() < LuciferBasicModel.getRangedAttackChargeTime()) {
+			this.luciferBasicModel.setRangedAttackChargeCounter(this.luciferBasicModel.getRangedAttackChargeCounter()+1);
+		}
+		if(this.luciferBasicModel.getMeleeAttackChargeCounter() < LuciferBasicModel.getMeleeAttackChargeTime()) {
+			this.luciferBasicModel.setMeleeAttackChargeCounter(this.luciferBasicModel.getMeleeAttackChargeCounter()+1);
+		}
+		if(this.luciferBasicModel.getFinalAttackChargeCounter() < LuciferBasicModel.getFinalAttackChargeTime()) {
+			this.luciferBasicModel.setFinalAttackChargeCounter(this.luciferBasicModel.getFinalAttackChargeCounter()+1);
+		}
+		if(this.luciferBasicModel.getAnimationCounter() < LuciferBasicModel.getAnimationTime()) {
+			this.luciferBasicModel.setAnimationCounter(this.luciferBasicModel.getAnimationCounter()+1);
+		}
+		if(this.luciferBasicView.getLuciferStaminaView().getStatusBar().getWidth() < 60) {
 			this.luciferBasicView.getLuciferStaminaView().getStatusBar().setWidth(this.luciferBasicView.getLuciferStaminaView().getStatusBar().getWidth()+1);
 		}
 	}
