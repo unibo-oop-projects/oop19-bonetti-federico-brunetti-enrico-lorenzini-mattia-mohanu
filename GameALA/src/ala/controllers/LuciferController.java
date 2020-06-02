@@ -3,6 +3,7 @@ package ala.controllers;
 import java.util.List;
 
 import ala.models.FireBallModel;
+import ala.models.LuciferBasicModel;
 import ala.views.FireBallView;
 import ala.views.LuciferBasicView;
 import ala.views.LuciferView;
@@ -134,7 +135,40 @@ public class LuciferController extends LuciferBasicController {
 			 	luciferModel.setAnimationCounter(0);
     			luciferView.getLuciferStaminaView().getStatusBar().setWidth(0);
     	}
-		//else if(isFinalAttack)
+		else if(isFinalAttackPressed && luciferModel.getFinalAttackChargeCounter() >= LuciferModel.getFinalAttackChargeTime()) {
+			FireBallModel newFireBallModelA = new FireBallModel();
+			FireBallModel newFireBallModelB = new FireBallModel();
+			for(int i = 0; i < LuciferBasicModel.getRangedAttacks(); i++) {
+	    		switch(luciferModel.getLastDirection()) {//Change the current image only if lucifer was moving to the Right or was waiting
+		    		case -1:luciferView.setImgLuciferFireballLeft();
+		    				newFireBallModelA = new FireBallModel(luciferView.getImageView().getLayoutX() + luciferView.getImageView().getImage().getWidth() / 2.0 - FireBallView.getImgFireBall().getWidth() / 2.0, luciferView.getImageView().getLayoutY(), 0, this.luciferModel.getType(), -LuciferModel.getRangedAttackSpeed(), -LuciferBasicModel.getRangedAttacksSpread()*i, LuciferModel.getRangedAttackDamage());
+		    				newFireBallModelB = new FireBallModel(luciferView.getImageView().getLayoutX() + luciferView.getImageView().getImage().getWidth() / 2.0 - FireBallView.getImgFireBall().getWidth() / 2.0, luciferView.getImageView().getLayoutY(), 180, this.luciferModel.getType(), LuciferModel.getRangedAttackSpeed(), -LuciferBasicModel.getRangedAttacksSpread()*i, LuciferModel.getRangedAttackDamage());
+		    				break;
+		    		case 1: luciferView.setImgLuciferFireballRight();
+		    				newFireBallModelA = new FireBallModel(luciferView.getImageView().getLayoutX() + luciferView.getImageView().getImage().getWidth() / 2.0 - FireBallView.getImgFireBall().getWidth() / 2.0, luciferView.getImageView().getLayoutY(), 180, this.luciferModel.getType(), LuciferModel.getRangedAttackSpeed(), -LuciferBasicModel.getRangedAttacksSpread()*i, LuciferModel.getRangedAttackDamage());
+		    				newFireBallModelB = new FireBallModel(luciferView.getImageView().getLayoutX() + luciferView.getImageView().getImage().getWidth() / 2.0 - FireBallView.getImgFireBall().getWidth() / 2.0, luciferView.getImageView().getLayoutY(), 0, this.luciferModel.getType(), -LuciferModel.getRangedAttackSpeed(), -LuciferBasicModel.getRangedAttacksSpread()*i, LuciferModel.getRangedAttackDamage());
+		    				break;
+		    		case 0: if(!this.luciferView.luciferDirection()) {
+		    				    luciferView.setImgLuciferFireballLeft();
+		    				    newFireBallModelA = new FireBallModel(luciferView.getImageView().getLayoutX() + luciferView.getImageView().getImage().getWidth() / 2.0 - FireBallView.getImgFireBall().getWidth() / 2.0, luciferView.getImageView().getLayoutY(), 0, this.luciferModel.getType(), -LuciferModel.getRangedAttackSpeed(), -LuciferBasicModel.getRangedAttacksSpread()*i, LuciferModel.getRangedAttackDamage());
+		    				    newFireBallModelB = new FireBallModel(luciferView.getImageView().getLayoutX() + luciferView.getImageView().getImage().getWidth() / 2.0 - FireBallView.getImgFireBall().getWidth() / 2.0, luciferView.getImageView().getLayoutY(), 180, this.luciferModel.getType(), LuciferModel.getRangedAttackSpeed(), -LuciferBasicModel.getRangedAttacksSpread()*i, LuciferModel.getRangedAttackDamage());
+		    		        }
+		    		        else {
+		    		        	luciferView.setImgLuciferFireballRight();
+		    		        	newFireBallModelA = new FireBallModel(luciferView.getImageView().getLayoutX() + luciferView.getImageView().getImage().getWidth() / 2.0 - FireBallView.getImgFireBall().getWidth() / 2.0, luciferView.getImageView().getLayoutY(), 180, this.luciferModel.getType(), LuciferModel.getRangedAttackSpeed(), -LuciferBasicModel.getRangedAttacksSpread()*i, LuciferModel.getRangedAttackDamage());
+		    		        	newFireBallModelB = new FireBallModel(luciferView.getImageView().getLayoutX() + luciferView.getImageView().getImage().getWidth() / 2.0 - FireBallView.getImgFireBall().getWidth() / 2.0, luciferView.getImageView().getLayoutY(), 0, this.luciferModel.getType(), -LuciferModel.getRangedAttackSpeed(), -LuciferBasicModel.getRangedAttacksSpread()*i, LuciferModel.getRangedAttackDamage());
+		    		        }
+		    				break;
+		    			}
+	    		    FireBallView newFireBallViewA = new FireBallView(luciferView.getLayer(), newFireBallModelA);
+	    		    FireBallView newFireBallViewB = new FireBallView(luciferView.getLayer(), newFireBallModelB);
+				    this.addNewObjectInScene(new FireBallController(newFireBallModelA, newFireBallViewA));
+				    this.addNewObjectInScene(new FireBallController(newFireBallModelB, newFireBallViewB));
+			}
+		 	luciferModel.setFinalAttackChargeCounter(0);
+		 	luciferModel.setAnimationCounter(0);
+			luciferView.getLuciferStaminaView().getStatusBar().setWidth(0);
+		}
 	}
 	
 }

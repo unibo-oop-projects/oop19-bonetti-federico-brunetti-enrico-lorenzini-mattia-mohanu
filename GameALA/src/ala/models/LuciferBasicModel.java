@@ -35,7 +35,7 @@ public class LuciferBasicModel extends GameObjectAliveModel {
 	private static final double ANIMATION_TIME = 60;
 	private double animationCounter = ANIMATION_TIME;
 	//Ranged Attack Bonus Variables(Possible Final Attack)
-	private static final double RANGED_ATTACKS = 9; // number of bullets which the cannon can fire in 1 shot (center, left, right)
+	private static final double RANGED_ATTACKS = 8; // number of bullets which the cannon can fire in 1 shot (center, left, right)
 	private static final double RANGED_ATTACKS_SPREAD = 0.6; // dx of left and right bullets
 	
 	//Constructor:

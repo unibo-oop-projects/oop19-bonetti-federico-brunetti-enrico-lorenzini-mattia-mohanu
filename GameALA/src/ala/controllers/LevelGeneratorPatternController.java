@@ -208,8 +208,7 @@ public class LevelGeneratorPatternController {
 			 }
 			 
 			//All the attacks that doesn't moving should be temporary and removed after a little delay, this is a magic by Ciccalicca.
-			 if(dynamicGameObjectController.getDynamicGameObjectModel().getDx() == 0 && dynamicGameObjectController.getDynamicGameObjectModel().getDy() == 0 && this.luciferBasicController.getLuciferBasicModel().getMeleeAttackChargeCounter() == 30) {
-					System.out.println("removed");
+			 if(dynamicGameObjectController.getDynamicGameObjectModel().getDx() == 0 && dynamicGameObjectController.getDynamicGameObjectModel().getDy() == 0 && this.luciferBasicController.getLuciferBasicModel().getMeleeAttackChargeCounter() == 30 && dynamicGameObjectController.getDynamicGameObjectModel().getType() != 8) {
 				    dynamicGameObjectController.getGameObjectView().removeFromLayer();
 					iterOnDynamicObjects.remove();
 				}
