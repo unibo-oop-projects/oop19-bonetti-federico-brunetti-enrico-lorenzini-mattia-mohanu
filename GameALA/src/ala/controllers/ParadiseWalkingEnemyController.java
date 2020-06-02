@@ -29,7 +29,7 @@ public class ParadiseWalkingEnemyController extends StandardEnemyController {
 	}
 	
 	public void walkingEnemyAttack() {
-		if(this.paradiseWalkingEnemyModel.isAlive()) {
+		if(this.paradiseWalkingEnemyModel.isAlive() && this.paradiseWalkingEnemyModel.isRanged()) {
 			if(this.paradiseWalkingEnemyModel.isAttacking()) {
 				if(this.counter == 0) {
 					this.paradiseWalkingEnemyView.archangelAttack();

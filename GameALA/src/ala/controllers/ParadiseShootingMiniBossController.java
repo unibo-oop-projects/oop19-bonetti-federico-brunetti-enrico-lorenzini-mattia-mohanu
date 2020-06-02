@@ -36,7 +36,7 @@ public class ParadiseShootingMiniBossController extends ParadiseShootingEnemyCon
 	}
 
 	public void fire() {
-		if(this.paradiseShootingMiniBossModel.isAlive()) {
+		if(this.paradiseShootingMiniBossModel.isAlive() && this.paradiseShootingMiniBossModel.isRanged()) {
 			if(this.paradiseShootingMiniBossModel.isFiring()) {
 				this.setFireRate(this.getFireRate() + 1);
 				if(this.getFireRate() == 60) {

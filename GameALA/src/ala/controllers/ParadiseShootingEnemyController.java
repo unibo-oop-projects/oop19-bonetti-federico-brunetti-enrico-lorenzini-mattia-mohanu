@@ -62,7 +62,7 @@ public class ParadiseShootingEnemyController extends StandardEnemyController {
 	}
 
 	public void fire() {
-		if(this.paradiseShootingEnemyModel.isAlive()) {
+		if(this.paradiseShootingEnemyModel.isAlive() && this.paradiseShootingEnemyModel.isRanged()) {
 			if(this.paradiseShootingEnemyModel.isFiring()) {
 				this.fireRate++;
 				if(this.fireRate == 60) {

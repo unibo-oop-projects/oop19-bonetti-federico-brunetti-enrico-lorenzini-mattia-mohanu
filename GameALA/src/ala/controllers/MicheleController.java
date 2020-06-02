@@ -33,7 +33,7 @@ public class MicheleController extends GameObjectAliveController implements Boss
 
     private void checkLightBall() {
     	this.micheleModel.getLightBallModel().setX(this.micheleView.getLightBallView().getLayer().translateXProperty().getValue());
-       	this.micheleModel.getLightBallModel().setY(-200 + this.micheleView.getLightBallView().getLayer().translateYProperty().getValue());
+       	this.micheleModel.getLightBallModel().setY(this.micheleView.getLightBallView().getLayer().translateYProperty().getValue());
         this.micheleModel.getLightBallModel().manualHitBoxMovement(this.getMicheleModel().getLightBallModel().getX(), this.getMicheleModel().getLightBallModel().getX() + 64, -200 + this.getMicheleModel().getLightBallModel().getY(), -200 + this.getMicheleModel().getLightBallModel().getY() + 64);
     }
 

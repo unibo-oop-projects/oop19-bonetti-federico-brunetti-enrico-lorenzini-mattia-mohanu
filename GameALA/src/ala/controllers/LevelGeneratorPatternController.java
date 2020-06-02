@@ -240,8 +240,6 @@ public class LevelGeneratorPatternController {
 							     dynamicObjectHitted.getGameObjectView().removeFromLayer();
 						    	
 						}
-						    	 
-						     
 				    }
 				    
 				   ((LuciferController)getLuciferBasicController()).getLuciferModel().setLuciferOnPlatform(false);
@@ -260,7 +258,6 @@ public class LevelGeneratorPatternController {
 						    	  }
 						     }
 					     }
-					     		
 				    }
 	}
 		

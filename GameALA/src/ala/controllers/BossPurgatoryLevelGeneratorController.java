@@ -49,6 +49,7 @@ public class BossPurgatoryLevelGeneratorController extends NormalPurgatoryLevelG
    			    ((LuciferController)getLuciferBasicController()).moveLucifer(bossPurgatoryLevelGeneratorView.getInputManager().isMovingLeft(), bossPurgatoryLevelGeneratorView.getInputManager().isMovingRight(), bossPurgatoryLevelGeneratorView.getInputManager().isJumping());
    			    ((LuciferController)getLuciferBasicController()).getLuciferModel().jumpManager();
    			    ((LuciferController)getLuciferBasicController()).luciferAttack(getDynamicObjectsInScene(), bossPurgatoryLevelGeneratorView.getInputManager().isUsingMeleeAttack(), bossPurgatoryLevelGeneratorView.getInputManager().isUsingRangedAttack(), bossPurgatoryLevelGeneratorView.getInputManager().isUsingFinalAttack());
+   			    ((LuciferController)getLuciferBasicController()).exitLevel(bossPurgatoryLevelGeneratorView.getInputManager().isExitingLevel());
    			    ((LuciferController)getLuciferBasicController()).updateLuciferData();
    			    ((LuciferController)getLuciferBasicController()).getDynamicGameObjectModel().move();
    			    ((LuciferController)getLuciferBasicController()).getDynamicGameObjectView().updateUI();

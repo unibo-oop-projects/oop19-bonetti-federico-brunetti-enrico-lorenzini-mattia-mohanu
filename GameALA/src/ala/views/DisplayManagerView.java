@@ -105,6 +105,7 @@ public class DisplayManagerView {
 	//Choose Level Menu contents:
 	private Button saveGameButton;
 	private Button mainMenuButton1;
+	private Button commandsButton;
 	private Button level1;
 	private Button level2;
 	private Button level3;
@@ -116,6 +117,11 @@ public class DisplayManagerView {
 	private HBox chooseLevelMainBox;
 	//choose level Menu scene:
 	private Scene chooseLevelMenuScene;
+	
+	private Label commandsLabel;
+	private Button backToLevelButton;
+	private VBox commandsMainBox;
+	private Scene commandsScene;
 	   
 	//Exit Game Menu contents:
 	private Label exitGameLabel;
@@ -229,6 +235,12 @@ public class DisplayManagerView {
 			this.saveGameButton.setBackground(this.menuButtonBackground);
 			this.saveGameButton.setOnAction(e->SaveGameModel.saveGame());
 			
+			//Commands Button
+			this.commandsButton = new Button("Commands");
+			DisplayManagerView.buttonStyle(this.commandsButton);
+			this.commandsButton.setBackground(this.menuButtonBackground);
+			this.commandsButton.setOnAction(e->currentDisplayed.setScene(this.commandsScene));
+			
 			//Return to main menu Button
 			this.mainMenuButton1 = new Button("Main Menu");
 			DisplayManagerView.buttonStyle(this.mainMenuButton1);
@@ -237,7 +249,7 @@ public class DisplayManagerView {
 			
 			//Menu box (left)
 			this.chooseLevelMenuBox = new VBox(BUTTON_HEIGHT);
-			this.chooseLevelMenuBox.getChildren().addAll(this.saveGameButton, this.mainMenuButton1);
+			this.chooseLevelMenuBox.getChildren().addAll(this.saveGameButton, this.commandsButton, this.mainMenuButton1);
 			this.chooseLevelMenuBox.setPadding(new Insets(BUTTON_WIDTH));
 			this.chooseLevelMenuBox.setAlignment(Pos.BASELINE_LEFT);
 			
@@ -349,15 +361,40 @@ public class DisplayManagerView {
 			this.chooseLevelMenuScene  = new Scene(this.chooseLevelMainBox, SCENE_WIDTH, SCENE_HEIGHT);
 			//----------------------------------------------
 			
-			//Create the exit to game menu:
+			//Create Commands menu:
+			//Commands label
+			this.commandsLabel=new Label();
+			this.commandsLabel.setText(
+					"Right arrow 	= Move right\n" +
+					"Left arrow	= Move left\n" +
+					"W 		 	= Range attack\n" +
+					"ESC			= Exit current level"
+					);
+			DisplayManagerView.labelStyle(this.commandsLabel);
+			
+			//Back to level menu Button
+			this.backToLevelButton = new Button("Levels Menu");
+			DisplayManagerView.buttonStyle(this.backToLevelButton);
+			this.backToLevelButton.setBackground(this.menuButtonBackground);
+			this.backToLevelButton.setOnAction(e->currentDisplayed.setScene(this.chooseLevelMenuScene));
+			
+			//Main command Box
+			this.commandsMainBox= new VBox();
+			this.commandsMainBox.getChildren().addAll(this.commandsLabel, this.backToLevelButton);
+			this.commandsMainBox.setPadding(new Insets(BUTTON_WIDTH));
+			this.commandsMainBox.setAlignment(Pos.CENTER);
+			this.commandsMainBox.setBackground(mainMenuBackground);
+			
+			//Commands Scene
+			this.commandsScene = new Scene(this.commandsMainBox, SCENE_WIDTH, SCENE_HEIGHT);
+			
+			//----------------------------------------------
+			
+			//Create exit game menu:
 			//Exit Label
 			this.exitGameLabel = new Label();
 			this.exitGameLabel.setText("Are you sure you want to close the game?");
-			this.exitGameLabel.setFont(Font.font("Helvetica", FontWeight.BOLD,30));
-			this.exitGameLabel.setStyle("-fx-background-color: rgba(100,100,100,0.7);" +
-					"-fx-background-radius: 10;" +
-					"-fx-opacity: 20;");
-			this.exitGameLabel.setTextFill(Color.BLACK);
+			DisplayManagerView.labelStyle(this.exitGameLabel);
 			
 			//Exit game button
 			this.exitGameYes = new Button("Yes");
@@ -389,7 +426,7 @@ public class DisplayManagerView {
 		//----------------------------------------------
 		
 		//Methods
-		//Buttons styles
+		//Buttons style
 		static void buttonStyle(Button b){
 			b.setMinSize( BUTTON_WIDTH, BUTTON_HEIGHT);
 			b.setTextFill(Color.BLACK);
@@ -410,6 +447,15 @@ public class DisplayManagerView {
 			            b.setEffect(null);
 			          }
 			        });
+		}
+		
+		//Label style
+		static void labelStyle(Label l) {
+			l.setFont(Font.font("Helvetica", FontWeight.BOLD,30));
+			l.setStyle("-fx-background-color: rgba(100,100,100,0.7);" +
+					"-fx-background-radius: 10;" +
+					"-fx-opacity: 20;");
+			l.setTextFill(Color.BLACK);
 		}
 		//----------------------------------------------
 

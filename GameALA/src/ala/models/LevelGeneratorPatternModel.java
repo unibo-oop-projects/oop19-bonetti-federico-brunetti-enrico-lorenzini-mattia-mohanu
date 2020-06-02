@@ -69,7 +69,9 @@ public abstract class LevelGeneratorPatternModel {
                     case '0':	//let empty chunk
                         break;
                     case '1': //spawn platform chunk
-                    	staticObjectsInSceneModels.add(new PlatformModel(j*CHUNK_WIDTH,i*CHUNCK_HEIGHT));
+                    	PlatformModel platform = new PlatformModel(j*CHUNK_WIDTH,i*CHUNCK_HEIGHT);
+                    	platform.getHitBox().manualHitBoxMovement(j*CHUNK_WIDTH, j*CHUNK_WIDTH + 540, i*CHUNCK_HEIGHT + 20, i*CHUNCK_HEIGHT + 100);
+                    	staticObjectsInSceneModels.add(platform);
                         break;
                     case '2': //spawn bonus objects, not implemented yet
                     	 break;

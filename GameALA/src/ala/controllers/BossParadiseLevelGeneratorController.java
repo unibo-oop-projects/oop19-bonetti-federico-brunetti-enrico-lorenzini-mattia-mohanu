@@ -48,6 +48,7 @@ public class BossParadiseLevelGeneratorController extends NormalParadiseLevelGen
    			    // get keyboard input for: horizontal and jump movements
    	        	((LuciferFlyController)getLuciferBasicController()).luciferMoveFly(bossParadiseLevelGeneratorView.getInputManager().isMovingLeft(), bossParadiseLevelGeneratorView.getInputManager().isMovingRight());
    	        	((LuciferFlyController)getLuciferBasicController()).luciferAttackFly(getDynamicObjectsInScene(), bossParadiseLevelGeneratorView.getInputManager().isUsingMeleeAttack(), bossParadiseLevelGeneratorView.getInputManager().isUsingRangedAttack(), bossParadiseLevelGeneratorView.getInputManager().isUsingFinalAttack());
+   	        	((LuciferController)getLuciferBasicController()).exitLevel(bossParadiseLevelGeneratorView.getInputManager().isExitingLevel());
    	        	((LuciferFlyController)getLuciferBasicController()).updateLuciferData();
    	        	((LuciferFlyController)getLuciferBasicController()).getDynamicGameObjectModel().move();
    	        	((LuciferFlyController)getLuciferBasicController()).getDynamicGameObjectView().updateUI();
@@ -73,8 +74,8 @@ public class BossParadiseLevelGeneratorController extends NormalParadiseLevelGen
 	               
 				 if(!getMicheleController().getMicheleModel().isAlive() || !getLuciferBasicController().getLuciferBasicModel().isAlive()) {
 					 bossParadiseLevelGeneratorModel.setDeathAnimationCounter(bossParadiseLevelGeneratorModel.getDeathAnimationCounter() + 1);
-					 bossParadiseLevelGeneratorModel.getMicheleModel().setHealth(0);
 					 if( bossParadiseLevelGeneratorModel.getDeathAnimationCounter() == 120) {
+						 bossParadiseLevelGeneratorModel.getMicheleModel().setHealth(0);
 						 bossParadiseLevelGeneratorModel.getGameLoop().stop();
 						 SoundModel.menuMusic();
 						 bossParadiseLevelGeneratorView.backToMenuScene();
