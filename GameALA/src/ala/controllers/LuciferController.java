@@ -14,7 +14,7 @@ public class LuciferController extends LuciferBasicController {
 	//Attributes:
     private LuciferModel luciferModel;
     private LuciferView luciferView;
-
+    
     //Constructors:
 	public LuciferController(LuciferModel luciferModel, LuciferView luciferView, List<DynamicGameObjectController> dynamicObjectsInScene) {
 		super(luciferModel, luciferView, dynamicObjectsInScene); //make this variable constants
@@ -86,7 +86,7 @@ public class LuciferController extends LuciferBasicController {
 	}
 
 	public void luciferAttack(List<DynamicGameObjectController> objectsInScene, boolean isMeleeAttackPressed, boolean isRangedAttackPressed, boolean isFinalAttackPressed) {//To implements the final attack
-		if(luciferModel.isAlive()) {
+		if(luciferModel.isAlive() && luciferModel.getMeleeAttackChargeCounter() >= LuciferModel.getMeleeAttackChargeTime()) {
 			ScratchModel newScratchModel = new ScratchModel();
 			if( isMeleeAttackPressed) {
 				switch(luciferModel.getLastDirection()) {//Change the current image only if lucifer was moving to the Right or was waiting
@@ -104,11 +104,13 @@ public class LuciferController extends LuciferBasicController {
 			        		luciferView.setImgLuciferScratchRight();
 			        		newScratchModel = new ScratchModel(luciferView.getImageView().getLayoutX() + luciferView.getImageView().getImage().getWidth(), luciferView.getImageView().getLayoutY(), 0, this.luciferModel.getType());
 			        	}
-		    		break;
+		    			break;
 				}
 			    ScratchView newScratchView = new ScratchView(luciferView.getLayer(), newScratchModel);
 			    this.addNewObjectInScene(new ScratchController(newScratchModel, newScratchView));
-			 	luciferModel.setAnimationCounter(0);
+			 	luciferModel.setMeleeAttackChargeCounter(0);
+			 	
+			   
     	} else if(isRangedAttackPressed && luciferModel.getRangedAttackChargeCounter() >= LuciferModel.getRangedAttackChargeTime()) {	
     		FireBallModel newFireBallModel = new FireBallModel();
     		switch(luciferModel.getLastDirection()) {//Change the current image only if lucifer was moving to the Right or was waiting
