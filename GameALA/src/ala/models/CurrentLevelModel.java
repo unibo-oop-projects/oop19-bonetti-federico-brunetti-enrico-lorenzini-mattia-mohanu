@@ -22,7 +22,9 @@ public class CurrentLevelModel {
 	}
 
 	public static void setCurrentLevel(int currentLevel) {
+		if(CurrentLevelModel.getCurrentLevel()<=currentLevel) {
 		CurrentLevelModel.currentLevel = currentLevel;
+		}
 	}
 
 	//Unlock all buttons
