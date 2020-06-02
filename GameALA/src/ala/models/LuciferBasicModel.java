@@ -23,14 +23,14 @@ public class LuciferBasicModel extends GameObjectAliveModel {
 	private static final double RANGED_ATTACK_CHARGE_TIME = 60; // the cannon can fire every n frames
 	private static final double MELEE_ATTACK_CHARGE_TIME = 60;
 
-	private static final double MELEE_DESPAWN_TIME = 30;
+	//private static final double MELEE_DESPAWN_TIME = 30;
 	
 	private static final double FINAL_ATTACK_CHARGE_TIME = 600; // 10 seconds
 	private double rangedAttackChargeCounter = RANGED_ATTACK_CHARGE_TIME; // initially the cannon is charged
 	private double meleeAttackChargeCounter = MELEE_ATTACK_CHARGE_TIME;
 	private double finalAttackChargeCounter = FINAL_ATTACK_CHARGE_TIME; // initially the cannon is charged
 	
-	private double meleeDespawnTimer = MELEE_DESPAWN_TIME;
+	//private double meleeDespawnTimer = MELEE_DESPAWN_TIME;
 	
 	private static final double ANIMATION_TIME = 60;
 	private double animationCounter = ANIMATION_TIME;
@@ -164,13 +164,5 @@ public class LuciferBasicModel extends GameObjectAliveModel {
     	else {
     		return false;
     	}
-	}
-
-	public double getMeleeDespawnTimer() {
-		return meleeDespawnTimer;
-	}
-
-	public void setMeleeDespawnTimer(double meleeDespawnTimer) {
-		this.meleeDespawnTimer = meleeDespawnTimer;
 	}
 }
