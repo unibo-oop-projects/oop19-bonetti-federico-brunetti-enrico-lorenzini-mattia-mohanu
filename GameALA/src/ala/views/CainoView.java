@@ -90,7 +90,7 @@ public class CainoView implements Boss {
 				}
 				pathTransition.stop();
 				
-				while(cainoModel.getHealth() >= 30 /*cainoModel.getMaxHealth()/2*/ && getFather().getState().toString() != "TERMINATED") {
+				while(cainoModel.getHealth() >= cainoModel.getMaxHealth()/2 && getFather().getState().toString() != "TERMINATED") {
 					cainoAttack();
 					try {
 						Thread.sleep(1000);

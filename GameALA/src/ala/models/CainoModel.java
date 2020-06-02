@@ -6,7 +6,7 @@ public class CainoModel extends GameObjectAliveModel {
 	private static final double CAINO_WIDTH = 86;
 	private static final double CAINO_D = 0;
 	private static final double CAINO_ROTATION = 0;
-	private static final double CAINO_MAX_HEALTH = 50;
+	private static final double CAINO_MAX_HEALTH = 300;
 	private static final double CAINO_ON_CONTACT = 1;
 	
 	private MoonModel moonModel;
