@@ -20,6 +20,7 @@ public class InputManagerView {
 	 private KeyCode rangedAttackKey = KeyCode.W;//Ranged Attack
 	 private KeyCode finalAttackKey = KeyCode.E;//Final attack
 	 private KeyCode jumpKey = KeyCode.SPACE;
+	 private KeyCode exitLevelKey = KeyCode.ESCAPE;
 	
 	 
 	 Scene scene;
@@ -94,6 +95,10 @@ public class InputManagerView {
 	 public boolean isJumping() {
 		 return keyboardBitSet.get(jumpKey.ordinal());
 	 }
+
+	public boolean isExitingLevel() {
+		return keyboardBitSet.get(exitLevelKey.ordinal());
+	}
 
 }
 

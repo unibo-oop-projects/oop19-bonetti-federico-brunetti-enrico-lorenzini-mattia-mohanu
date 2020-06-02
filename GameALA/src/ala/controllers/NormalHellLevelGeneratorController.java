@@ -44,6 +44,7 @@ public class NormalHellLevelGeneratorController extends LevelGeneratorPatternCon
         	((LuciferController)getLuciferBasicController()).moveLucifer( normalHellLevelGeneratorView.getInputManager().isMovingLeft(), normalHellLevelGeneratorView.getInputManager().isMovingRight(), normalHellLevelGeneratorView.getInputManager().isJumping());
         	((LuciferController)getLuciferBasicController()).getLuciferModel().jumpManager();
         	((LuciferController)getLuciferBasicController()).luciferAttack(getDynamicObjectsInScene(), normalHellLevelGeneratorView.getInputManager().isUsingMeleeAttack(), normalHellLevelGeneratorView.getInputManager().isUsingRangedAttack(), normalHellLevelGeneratorView.getInputManager().isUsingFinalAttack());
+        	((LuciferController)getLuciferBasicController()).exitLevel(normalHellLevelGeneratorView.getInputManager().isExitingLevel());
         	((LuciferController)getLuciferBasicController()).updateLuciferData();
         	((LuciferController)getLuciferBasicController()).getDynamicGameObjectModel().move();
         	((LuciferController)getLuciferBasicController()).getDynamicGameObjectView().updateUI();
@@ -66,8 +67,11 @@ public class NormalHellLevelGeneratorController extends LevelGeneratorPatternCon
 			 normalHellLevelGeneratorModel.getDebugInformations().calculateFPS();
 			 normalHellLevelGeneratorView.getDebugLabel().setText("FPS: " + normalHellLevelGeneratorModel.getDebugInformations().getFpsCurrent());//Number of sprites current on the screen and the overall fps of the game. 
                
+			 //Exit Level
+			 
+			
+			 
 			 //unlock next level if Lucifer arrive at the top
-
 			 if(getLuciferBasicController().getLuciferBasicModel().getY()==normalHellLevelGeneratorView.getLUCIFER_LAYER().getLayoutY()+200) {
 				 normalHellLevelGeneratorModel.getGameLoop().stop();
 				 SoundModel.menuMusic();
