@@ -86,7 +86,7 @@ public class NormalParadiseLevelGeneratorController extends LevelGeneratorPatter
 			checkLuciferCollisions();
 			
 		     //Update and show debug info:
-			normalParadiseLevelGeneratorModel.getDebugInformations().calculateFPS();
+			 normalParadiseLevelGeneratorModel.getDebugInformations().calculateFPS();
 			 normalParadiseLevelGeneratorView.getDebugLabel().setText("FPS: " + normalParadiseLevelGeneratorModel.getDebugInformations().getFpsCurrent());//Number of sprites current on the screen and the overall fps of the game. 
              
 			//unlock next level if Lucifer arrive at the top

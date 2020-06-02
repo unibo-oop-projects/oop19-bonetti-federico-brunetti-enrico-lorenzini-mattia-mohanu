@@ -9,7 +9,6 @@ public class LuciferBasicModel extends GameObjectAliveModel {
 	private static final double LUCIFER_WIDTH = 86;
 	private static final double LUCIFER_HEIGHT = 172;
 	
-	private static final double DELTA_JUMP_MIN_VELOCITY = 5;
     private double luciferSpeed;
     private int lastDirection = 0;
     private static final double LUCIFER_R = 0;
@@ -63,10 +62,6 @@ public class LuciferBasicModel extends GameObjectAliveModel {
 
 	public static double getLuciferHeight() {
 		return LUCIFER_HEIGHT;
-	}
-
-	public static double getDeltaJumpMinVelocity() {
-		return DELTA_JUMP_MIN_VELOCITY;
 	}
 
 	public double getLuciferSpeed() {
