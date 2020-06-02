@@ -44,10 +44,19 @@ public class LuciferBasicController extends GameObjectAliveController {
 	
 	public void updateLuciferData() {//Increments charge counters each frames
 		this.luciferBasicModel.setRangedAttackChargeCounter(this.luciferBasicModel.getRangedAttackChargeCounter()+1);
+		this.luciferBasicModel.setMeleeAttackChargeCounter(this.luciferBasicModel.getMeleeAttackChargeCounter()+1);
 		this.luciferBasicModel.setFinalAttackChargeCounter(this.luciferBasicModel.getFinalAttackChargeCounter()+1);
 		this.luciferBasicModel.setAnimationCounter(this.luciferBasicModel.getAnimationCounter()+1);
 		if(this.luciferBasicView.getLuciferStaminaView().getStatusBar().getWidth() <= 60) {
 			this.luciferBasicView.getLuciferStaminaView().getStatusBar().setWidth(this.luciferBasicView.getLuciferStaminaView().getStatusBar().getWidth()+1);
 		}
 	}
+	
+
+	public void exitLevel(boolean isEscPressed) {
+			if (isEscPressed) {
+			luciferBasicModel.setHealth(0);
+		}
+	}
+	
 }

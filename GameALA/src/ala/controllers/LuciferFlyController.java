@@ -5,20 +5,24 @@ import java.util.List;
 import ala.models.FireBallModel;
 import ala.models.LuciferBasicModel;
 import ala.models.LuciferFlyModel;
+import ala.models.ScratchModel;
 import ala.views.FireBallView;
 import ala.views.LuciferFlyView;
+import ala.views.ScratchView;
 
 public class LuciferFlyController extends LuciferBasicController {
 	
 	//attributes:
 	private LuciferFlyModel luciferFlyModel;
 	private LuciferFlyView luciferFlyView;
+	private ScratchModel newScratchModel;
 	
 	//Constructor:
 	public LuciferFlyController(LuciferFlyModel luciferFlyModel, LuciferFlyView luciferFlyView, List<DynamicGameObjectController> dynamicObjectsInScene) {
 		super(luciferFlyModel, luciferFlyView, dynamicObjectsInScene);
 		this.luciferFlyModel = luciferFlyModel;
 		this.luciferFlyView = luciferFlyView;
+		this.newScratchModel = new ScratchModel();
 	}
 	
 	//Getters&Setters:
@@ -62,6 +66,9 @@ public class LuciferFlyController extends LuciferBasicController {
 	public void luciferAttackFly(List<DynamicGameObjectController> objectsInScene, boolean isMeleeAttackPressed, boolean isRangedAttackPressed, boolean isFinalAttackPressed) {
 		if(isMeleeAttackPressed) {
 			this.luciferFlyView.setImgLuciferFlyScratch();
+			newScratchModel = new ScratchModel(luciferFlyView.getImageView().getLayoutX(), luciferFlyView.getImageView().getLayoutY() - luciferFlyView.getImageView().getImage().getHeight() / 2, 90, this.luciferFlyModel.getType());
+		    this.addNewObjectInScene(new ScratchController(newScratchModel, new ScratchView(luciferFlyView.getLayer(), newScratchModel)));
+		 	luciferFlyModel.setAnimationCounter(0);
 		} else if(isRangedAttackPressed && this.luciferFlyModel.getRangedAttackChargeCounter() >= LuciferBasicModel.getRangedAttackChargeTime()) {
 			this.luciferFlyView.setImgLuciferFlyFireball();
 			this.luciferFlyModel.setRangedAttackChargeCounter(0);

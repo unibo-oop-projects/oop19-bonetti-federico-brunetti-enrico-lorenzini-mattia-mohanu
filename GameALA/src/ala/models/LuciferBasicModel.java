@@ -1,5 +1,7 @@
 package ala.models;
 
+import java.util.List;
+
 public class LuciferBasicModel extends GameObjectAliveModel {
 
 	//Attributes:(To organize better)
@@ -20,10 +22,18 @@ public class LuciferBasicModel extends GameObjectAliveModel {
 	//Ranged Attack speed:
 	private static final double RANGED_ATTACK_SPEED = 12.0;
 	//Ranged Attack charge Variables
-	private static final double RANGED_ATTACK_CHARGE_TIME = 60; // the cannon can fire every n frames 
+	private static final double RANGED_ATTACK_CHARGE_TIME = 60; // the cannon can fire every n frames
+	private static final double MELEE_ATTACK_CHARGE_TIME = 60;
+
+	private static final double MELEE_DESPAWN_TIME = 30;
+	
 	private static final double FINAL_ATTACK_CHARGE_TIME = 600; // 10 seconds
 	private double rangedAttackChargeCounter = RANGED_ATTACK_CHARGE_TIME; // initially the cannon is charged
+	private double meleeAttackChargeCounter = MELEE_ATTACK_CHARGE_TIME;
 	private double finalAttackChargeCounter = FINAL_ATTACK_CHARGE_TIME; // initially the cannon is charged
+	
+	private double meleeDespawnTimer = MELEE_DESPAWN_TIME;
+	
 	private static final double ANIMATION_TIME = 60;
 	private double animationCounter = ANIMATION_TIME;
 	//Ranged Attack Bonus Variables(Possible Final Attack)
@@ -128,6 +138,18 @@ public class LuciferBasicModel extends GameObjectAliveModel {
 		this.animationCounter = animationCounter;
 	}
 	
+	public double getMeleeAttackChargeCounter() {
+		return meleeAttackChargeCounter;
+	}
+
+	public void setMeleeAttackChargeCounter(double meleeAttackChargeCounter) {
+		this.meleeAttackChargeCounter = meleeAttackChargeCounter;
+	}
+	
+	public static double getMeleeAttackChargeTime() {
+		return MELEE_ATTACK_CHARGE_TIME;
+	}
+	
 	//Methods:
 	public boolean checkBounds(boolean isLeftPressed, boolean isRightPressed) {
 		double newX = this.getX();
@@ -144,5 +166,17 @@ public class LuciferBasicModel extends GameObjectAliveModel {
     	else {
     		return false;
     	}
+	}
+
+	public double getMeleeDespawnTimer() {
+		return meleeDespawnTimer;
+	}
+
+	public void setMeleeDespawnTimer(double meleeDespawnTimer) {
+		this.meleeDespawnTimer = meleeDespawnTimer;
+	}
+
+	public List<Integer> getScratchTimer() {
+		return scratchTimer;
 	}
 }
