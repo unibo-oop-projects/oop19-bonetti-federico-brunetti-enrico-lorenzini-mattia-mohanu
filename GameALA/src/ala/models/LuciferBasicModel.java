@@ -1,7 +1,5 @@
 package ala.models;
 
-import java.util.List;
-
 public class LuciferBasicModel extends GameObjectAliveModel {
 
 	//Attributes:(To organize better)
@@ -179,9 +177,5 @@ public class LuciferBasicModel extends GameObjectAliveModel {
 
 	public void setMeleeDespawnTimer(double meleeDespawnTimer) {
 		this.meleeDespawnTimer = meleeDespawnTimer;
-	}
-
-	public List<Integer> getScratchTimer() {
-		return scratchTimer;
 	}
 }
