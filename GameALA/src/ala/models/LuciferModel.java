@@ -4,10 +4,12 @@ public class LuciferModel extends LuciferBasicModel {
 	//Attributes:
 	private static final double MAX_JUMP_HEIGHT = 400;
 	private double currentJumpHeight = 0;
+	private double currentJumpDelay = LUCIFER_JUMP_DELAY;
 	private static final double DELTA_JUMP_MAX_VELOCITY = 50; //Lucifer sprite move up of this value every frame.
 	private static final double DELTA_JUMP_MED_VELOCITY = 20;
 	private static final double DELTA_JUMP_MIN_VELOCITY = 10;
 	private static final double LUCIFER_X_SPEED = 5;
+	private static final double LUCIFER_JUMP_DELAY = 60;
 	private boolean luciferOnPlatform = false;
 
 	//Constructor:
@@ -46,6 +48,18 @@ public class LuciferModel extends LuciferBasicModel {
 
 	public static double getLuciferXSpeed() {
 		return LUCIFER_X_SPEED;
+	}
+	
+	public static double getLuciferJumpDelay() {
+		return LUCIFER_JUMP_DELAY;
+	}
+
+	public void setCurrentJumpDelay(double currentJumpDelay) {
+		this.currentJumpDelay = currentJumpDelay;
+	}
+
+	public double getCurrentJumpDelay() {
+		return currentJumpDelay;
 	}
 
 	//Methods:
