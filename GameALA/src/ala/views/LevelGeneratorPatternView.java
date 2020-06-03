@@ -140,8 +140,12 @@ public class LevelGeneratorPatternView {
      	//Platforms
          for(int i=0; i<this.levelGeneratorPatternModel.getStaticObjectsInSceneModels().size();i++) {
  		    switch(this.levelGeneratorPatternModel.getStaticObjectsInSceneModels().get(i).getType()) {
- 		        case 1: this.staticObjectsInSceneViews.add(new HellPlatformView(this.SCENARIO_LAYER,(PlatformModel)(this.levelGeneratorPatternModel.getStaticObjectsInSceneModels().get(i))));
- 			            break;
+ 		        case 1: switch(this.levelGeneratorPatternModel.getLvlType()) {
+ 		        			case 1: this.staticObjectsInSceneViews.add(new HellPlatformView(this.SCENARIO_LAYER,(PlatformModel)(this.levelGeneratorPatternModel.getStaticObjectsInSceneModels().get(i))));
+ 		        					break;
+ 		        			case 2: this.staticObjectsInSceneViews.add(new PurgatoryPlatformView(this.SCENARIO_LAYER,(PlatformModel)(this.levelGeneratorPatternModel.getStaticObjectsInSceneModels().get(i))));
+	        						break;
+ 		        		}
  		        case 2: //Bonus objectNot implemented yet.
  		                break;
  		    }
