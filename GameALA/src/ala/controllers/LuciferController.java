@@ -110,7 +110,7 @@ public class LuciferController extends LuciferBasicController {
 		    this.addNewObjectInScene(new ScratchController(newScratchModel, newScratchView));
 		 	luciferModel.setMeleeAttackChargeCounter(0);
     	} 
-		else if(isRangedAttackPressed && luciferModel.getRangedAttackChargeCounter() >= LuciferModel.getRangedAttackChargeTime()) {	
+		else if(isRangedAttackPressed && luciferModel.isAlive() && luciferModel.getRangedAttackChargeCounter() >= LuciferModel.getRangedAttackChargeTime()) {	
     		FireBallModel newFireBallModel = new FireBallModel();
     		switch(luciferModel.getLastDirection()) {//Change the current image only if lucifer was moving to the Right or was waiting
 	    		case -1:luciferView.setImgLuciferFireballLeft();
@@ -135,7 +135,7 @@ public class LuciferController extends LuciferBasicController {
 			 	luciferModel.setAnimationCounter(0);
     			luciferView.getLuciferStaminaView().getStatusBar().setWidth(0);
     	}
-		else if(isFinalAttackPressed && luciferModel.getFinalAttackChargeCounter() >= LuciferModel.getFinalAttackChargeTime()) {
+		else if(isFinalAttackPressed && luciferModel.isAlive() && luciferModel.getFinalAttackChargeCounter() >= LuciferModel.getFinalAttackChargeTime()) {
 			FireBallModel newFireBallModelA = new FireBallModel();
 			FireBallModel newFireBallModelB = new FireBallModel();
 			for(int i = 0; i < LuciferBasicModel.getRangedAttacks(); i++) {
