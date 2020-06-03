@@ -50,6 +50,8 @@ public class NormalHellLevelGeneratorController extends LevelGeneratorPatternCon
         	
         	//Move Camera:
         	normalHellLevelGeneratorView.moveCamera(getLuciferBasicController().getLuciferBasicModel());
+        	normalHellLevelGeneratorView.getLuciferBasicView().getLuciferHealthView().getStatusBar().setLayoutY(getLuciferBasicController().getLuciferBasicModel().getY() + getLuciferBasicController().getLuciferBasicModel().getHeight());
+        	normalHellLevelGeneratorView.getLuciferBasicView().getLuciferStaminaView().getStatusBar().setLayoutY(getLuciferBasicController().getLuciferBasicModel().getY() + getLuciferBasicController().getLuciferBasicModel().getHeight() + 20);
 	        
 	        //Enemy fire:
 	        enemiesAttack();
