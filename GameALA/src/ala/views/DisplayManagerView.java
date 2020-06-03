@@ -46,6 +46,8 @@ public class DisplayManagerView {
     private static final double SCENE_HEIGHT = 720;
 	private static final int BUTTON_WIDTH = 150;
 	private static final int BUTTON_HEIGHT =40;
+	private static final int BOX_PADDING =150;
+	private static final int BOX_SPACING =40;
 	
 	//GameLevel root node and scene:
 	Pane gameDemoLevelRoot = new Pane();
@@ -217,9 +219,8 @@ public class DisplayManagerView {
 			this.mainMenuButton0.setOnAction(e->currentDisplayed.setScene(this.mainMenuScene));
 			
 			//The box which contains all the preview buttons.
-			this.mainSettingBox = new VBox(BUTTON_HEIGHT);
+			this.mainSettingBox = new VBox(BOX_SPACING);
 			this.mainSettingBox.getChildren().addAll(this.soundOnButton, this.soundOffButton, this.mainMenuButton0);
-			this.mainSettingBox.setPadding(new Insets(BUTTON_WIDTH));
 			this.mainSettingBox.setAlignment(Pos.CENTER);
 			this.mainSettingBox.setBackground(mainMenuBackground);
 			
@@ -248,9 +249,9 @@ public class DisplayManagerView {
 			this.mainMenuButton1.setOnAction(e->currentDisplayed.setScene(this.mainMenuScene));
 			
 			//Menu box (left)
-			this.chooseLevelMenuBox = new VBox(BUTTON_HEIGHT);
+			this.chooseLevelMenuBox = new VBox(BOX_SPACING);
 			this.chooseLevelMenuBox.getChildren().addAll(this.saveGameButton, this.commandsButton, this.mainMenuButton1);
-			this.chooseLevelMenuBox.setPadding(new Insets(BUTTON_WIDTH));
+			this.chooseLevelMenuBox.setPadding(new Insets(BOX_PADDING));
 			this.chooseLevelMenuBox.setAlignment(Pos.BASELINE_LEFT);
 			
 			//List of levels
@@ -345,15 +346,15 @@ public class DisplayManagerView {
 	        });
 		
 			//Level box (right)
-			this.chooseLevelLevelsBox=new VBox(BUTTON_HEIGHT);
+			this.chooseLevelLevelsBox=new VBox(BOX_SPACING);
 			this.chooseLevelLevelsBox.getChildren().addAll(this.level6,this.level5,this.level4,this.level3,this.level2,this.level1);
-			this.chooseLevelLevelsBox.setPadding(new Insets(BUTTON_WIDTH));
+			this.chooseLevelLevelsBox.setPadding(new Insets(BOX_PADDING));
 			this.chooseLevelLevelsBox.setAlignment(Pos.TOP_LEFT);
 			
 			//Level Main Box
-			this.chooseLevelMainBox= new HBox(BUTTON_HEIGHT);
+			this.chooseLevelMainBox= new HBox(BOX_SPACING);
 			this.chooseLevelMainBox.getChildren().addAll(this.chooseLevelMenuBox,this.chooseLevelLevelsBox);
-			this.chooseLevelMainBox.setPadding(new Insets(BUTTON_WIDTH));
+			this.chooseLevelMainBox.setPadding(new Insets(BOX_PADDING));
 			this.chooseLevelMainBox.setAlignment(Pos.CENTER);
 			this.chooseLevelMainBox.setBackground(mainMenuBackground);
 			
@@ -379,9 +380,8 @@ public class DisplayManagerView {
 			this.backToLevelButton.setOnAction(e->currentDisplayed.setScene(this.chooseLevelMenuScene));
 			
 			//Main command Box
-			this.commandsMainBox= new VBox();
+			this.commandsMainBox= new VBox(BOX_SPACING);
 			this.commandsMainBox.getChildren().addAll(this.commandsLabel, this.backToLevelButton);
-			this.commandsMainBox.setPadding(new Insets(BUTTON_WIDTH));
 			this.commandsMainBox.setAlignment(Pos.CENTER);
 			this.commandsMainBox.setBackground(mainMenuBackground);
 			
@@ -409,14 +409,13 @@ public class DisplayManagerView {
 			this.exitGameNo.setOnAction(e->currentDisplayed.setScene(this.mainMenuScene));
 			
 			//yes && no box
-			this.exitGameHBox = new HBox(BUTTON_HEIGHT);
+			this.exitGameHBox = new HBox(BOX_SPACING);
 			this.exitGameHBox.getChildren().addAll(this.exitGameNo, this.exitGameYes);
 			this.exitGameHBox.setAlignment(Pos.CENTER);
 			
 			//The main box which contains all the preview buttons.
-			this.exitGameMainBox = new VBox(BUTTON_HEIGHT);
+			this.exitGameMainBox = new VBox(BOX_SPACING);
 			this.exitGameMainBox.getChildren().addAll(this.exitGameLabel, this.exitGameHBox);
-			this.exitGameMainBox.setPadding(new Insets(BUTTON_WIDTH));
 			this.exitGameMainBox.setAlignment(Pos.CENTER);
 			this.exitGameMainBox.setBackground(mainMenuBackground);
 			
