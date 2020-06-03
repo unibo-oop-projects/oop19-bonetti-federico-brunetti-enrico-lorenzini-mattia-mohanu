@@ -7,7 +7,7 @@ import javafx.scene.layout.Pane;
 
 public class ParadiseLevelBackgroundView extends GameObjectView {
 
-	private static final Image PARADISE_LEVEL_BACKGROUND = new Image(ParadiseLevelBackgroundView.class.getResource( "/ParadiseBackground.png").toExternalForm());
+	private static final Image PARADISE_LEVEL_BACKGROUND = new Image(ParadiseLevelBackgroundView.class.getResource( "/ParadiseNormalBackground.png").toExternalForm());
 	
 	private BackgroundPatternModel backgroundPatternModel;
 	

@@ -47,14 +47,14 @@ public class LuciferController extends LuciferBasicController {
 				luciferModel.setDy(-LuciferModel.getDeltaJumpMaxVelocity());
 			}
 			if( isLeftPressed && !isRightPressed  && !luciferModel.checkBounds(isLeftPressed, isRightPressed)) {
-				luciferModel.setDx(-luciferModel.getLuciferSpeed());
+				luciferModel.setDx(-LuciferModel.getLuciferXSpeed());
 				if(luciferModel.getLastDirection() > -1) {//Change the current image only if lucifer was moving to the Right or was waiting
 					luciferView.setImgLuciferWalkLeft();
 					luciferModel.setLastDirection(-1);
 				}
     		
 			} else if( !isLeftPressed && isRightPressed && !luciferModel.checkBounds(isLeftPressed, isRightPressed)) {
-				luciferModel.setDx(luciferModel.getLuciferSpeed());
+				luciferModel.setDx(LuciferModel.getLuciferXSpeed());
 				if(luciferModel.getLastDirection() < 1) {//Change the current image only if lucifer was moving to the Left or was waiting
 					luciferView.setImgLuciferWalkRight();
 					luciferModel.setLastDirection(1);
