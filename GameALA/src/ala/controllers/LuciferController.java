@@ -43,11 +43,8 @@ public class LuciferController extends LuciferBasicController {
 	//Methods:
 	public void moveLucifer(boolean isLeftPressed, boolean isRightPressed, boolean isJumpPressed) {
 		if(luciferModel.isAlive()) {
-			this.luciferModel.setCurrentJumpDelay(this.luciferModel.getCurrentJumpDelay() + 1);
-			System.out.println(this.luciferModel.getCurrentJumpDelay());
-			if(isJumpPressed && luciferModel.getCurrentJumpHeight() == 0 && this.luciferModel.getCurrentJumpDelay() >= LuciferModel.getLuciferJumpDelay()) {
+			if(isJumpPressed && luciferModel.getCurrentJumpHeight() == 0 ) {
 				luciferModel.setDy(-LuciferModel.getDeltaJumpMaxVelocity());
-				this.luciferModel.setCurrentJumpDelay(0);
 			}
 			if( isLeftPressed && !isRightPressed  && !luciferModel.checkBounds(isLeftPressed, isRightPressed)) {
 				luciferModel.setDx(-LuciferModel.getLuciferXSpeed());
