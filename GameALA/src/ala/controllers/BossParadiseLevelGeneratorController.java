@@ -94,7 +94,6 @@ public class BossParadiseLevelGeneratorController extends NormalParadiseLevelGen
 		       //check the collisions with Lucifer:
 			    //Search for collisions with static objects in scene.
 			     if( micheleController.getGameObjectModel().getHitBox().checkCollision(getLuciferBasicController().getGameObjectModel().getHitBox()) && getLuciferBasicController().getGameObjectAliveModel().isAlive()) { 
-			    	 System.out.println(getLuciferBasicController().getGameObjectModel().getType() + "Is Hit by " + micheleController.getGameObjectModel().getType());
 				    
 			    	 micheleController.gettingDamaged(getLuciferBasicController().getGameObjectModel().getDamageOnContact());
 			     }
@@ -104,8 +103,7 @@ public class BossParadiseLevelGeneratorController extends NormalParadiseLevelGen
 			   Iterator<DynamicGameObjectController> iterOnDynamicObjects = getDynamicObjectsInScene().iterator();
 			   while(iterOnDynamicObjects.hasNext()) {
 				    DynamicGameObjectController dynamicObjectHitted = iterOnDynamicObjects.next();
-			    	if( micheleController.getGameObjectModel().getHitBox().checkCollision(dynamicObjectHitted.getGameObjectModel().getHitBox()) && micheleController.getGameObjectView().getLayer() != dynamicObjectHitted.getGameObjectView().getLayer() && dynamicObjectHitted.getGameObjectModel().getType() != 8){
-					    	 System.out.println(dynamicObjectHitted.getGameObjectModel().getType() + "Is Hit by " + micheleController.getGameObjectModel().getType());
+			    	if( micheleController.getGameObjectModel().getHitBox().checkCollision(dynamicObjectHitted.getGameObjectModel().getHitBox()) && micheleController.getGameObjectModel().getType() != dynamicObjectHitted.getGameObjectModel().getType() && dynamicObjectHitted.getGameObjectModel().getType() == 7){
 					    	 //alive object get damage
 					    	 micheleController.gettingDamaged(dynamicObjectHitted.getGameObjectModel().getDamageOnContact());
 					    	 //The dynamic object is deleted
