@@ -43,7 +43,7 @@ public class LevelGeneratorPatternView {
   	private InputManagerView inputManager;
   	
     //Lucifer variables:
-    private Pane LUCIFER_LAYER = new Pane(); //Layer that contains every Lucifer related entities: attacks, himself, helath and stamina bars.
+    private Pane LUCIFER_LAYER = new Pane(); //Layer that contains every Lucifer related entities: attacks, himself, health and stamina bars.
     private LuciferBasicView luciferBasicView;
 
     //Scenario variables:

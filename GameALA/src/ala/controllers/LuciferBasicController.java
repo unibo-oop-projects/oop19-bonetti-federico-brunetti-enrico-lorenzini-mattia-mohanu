@@ -51,6 +51,7 @@ public class LuciferBasicController extends GameObjectAliveController {
 		}
 		if(this.luciferBasicModel.getFinalAttackChargeCounter() < LuciferBasicModel.getFinalAttackChargeTime()) {
 			this.luciferBasicModel.setFinalAttackChargeCounter(this.luciferBasicModel.getFinalAttackChargeCounter()+1);
+			this.luciferBasicView.getLuciferFinalAttackBarView().getStatusBar().setWidth(this.luciferBasicView.getLuciferFinalAttackBarView().getStatusBar().getWidth()+0.2);
 		}
 		if(this.luciferBasicModel.getAnimationCounter() < LuciferBasicModel.getAnimationTime()) {
 			this.luciferBasicModel.setAnimationCounter(this.luciferBasicModel.getAnimationCounter()+1);
@@ -58,6 +59,7 @@ public class LuciferBasicController extends GameObjectAliveController {
 		if(this.luciferBasicView.getLuciferStaminaView().getStatusBar().getWidth() < 60) {
 			this.luciferBasicView.getLuciferStaminaView().getStatusBar().setWidth(this.luciferBasicView.getLuciferStaminaView().getStatusBar().getWidth()+1);
 		}
+		
 	}
 	
 

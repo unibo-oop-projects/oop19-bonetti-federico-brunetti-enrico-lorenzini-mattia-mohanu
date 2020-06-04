@@ -73,6 +73,7 @@ public class NormalParadiseLevelGeneratorController extends LevelGeneratorPatter
 		    	normalParadiseLevelGeneratorView.moveCamera(getLuciferBasicController().getLuciferBasicModel());
 		    	normalParadiseLevelGeneratorView.getLuciferBasicView().getLuciferHealthView().getStatusBar().setLayoutY(getLuciferBasicController().getLuciferBasicModel().getY() + getLuciferBasicController().getLuciferBasicModel().getHeight());
 	        	normalParadiseLevelGeneratorView.getLuciferBasicView().getLuciferStaminaView().getStatusBar().setLayoutY(getLuciferBasicController().getLuciferBasicModel().getY() + getLuciferBasicController().getLuciferBasicModel().getHeight() + 20);
+	        	normalParadiseLevelGeneratorView.getLuciferBasicView().getLuciferFinalAttackBarView().getStatusBar().setLayoutY(getLuciferBasicController().getLuciferBasicModel().getY() + getLuciferBasicController().getLuciferBasicModel().getHeight() + 40);
 		    }
         	
 		    

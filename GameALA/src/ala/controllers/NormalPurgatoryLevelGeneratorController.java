@@ -53,7 +53,8 @@ public class NormalPurgatoryLevelGeneratorController extends LevelGeneratorPatte
 		    	normalPurgatoryLevelGeneratorView.moveCamera(getLuciferBasicController().getLuciferBasicModel());
 		    	normalPurgatoryLevelGeneratorView.getLuciferBasicView().getLuciferHealthView().getStatusBar().setLayoutY(getLuciferBasicController().getLuciferBasicModel().getY() + getLuciferBasicController().getLuciferBasicModel().getHeight());
 	        	normalPurgatoryLevelGeneratorView.getLuciferBasicView().getLuciferStaminaView().getStatusBar().setLayoutY(getLuciferBasicController().getLuciferBasicModel().getY() + getLuciferBasicController().getLuciferBasicModel().getHeight() + 20);
-		    }
+	        	normalPurgatoryLevelGeneratorView.getLuciferBasicView().getLuciferFinalAttackBarView().getStatusBar().setLayoutY(getLuciferBasicController().getLuciferBasicModel().getY() + getLuciferBasicController().getLuciferBasicModel().getHeight() + 40);
+        	}
 	        //Enemy fire test
 	        enemiesAttack();
 	        

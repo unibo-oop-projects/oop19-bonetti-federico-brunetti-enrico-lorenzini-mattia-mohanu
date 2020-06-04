@@ -97,14 +97,6 @@ public class LuciferView extends LuciferBasicView {
 		this.luciferModel = luciferModel;
 	}
 
-	public LuciferHealthView getLuciferHealthView() {
-		return luciferHealthView;
-	}
-
-	public LuciferStaminaView getLuciferStaminaView() {
-		return luciferStaminaView;
-	}
-
 	//Methods:
 	public boolean luciferDirection() {//true RIGHT | false LEFT
 		return (this.getImageView().getImage().equals(IMG_LUCIFER_CALM_POSE_RIGHT) || this.getImageView().getImage().equals(IMG_LUCIFER_WALK_RIGHT) || this.getImageView().getImage().equals(IMG_LUCIFER_FIREBALL_RIGHT) || this.getImageView().getImage().equals(IMG_LUCIFER_SCRATCH_RIGHT));

@@ -9,16 +9,19 @@ public class LuciferBasicView extends GameObjectAliveView{
 	private static final double X_BARS_POSITION = 10;
     private static final double Y_HEALTH_BAR_POSITION = 650;
     private static final double Y_STAMINA_BAR_POSITION = 670;    
+    private static final double Y_FINAL_BAR_POSITION = 690;    
     
     private LuciferBasicModel luciferBasicModel;
-    LuciferHealthView luciferHealthView;
-    LuciferStaminaView luciferStaminaView;
+    private LuciferHealthView luciferHealthView;
+    private LuciferStaminaView luciferStaminaView;
+    private LuciferFinalAttackBarView luciferFinalAttackBarView;
     
     public LuciferBasicView(Pane layer, Image image, LuciferBasicModel luciferBasicModel) {
     	super(layer, image, luciferBasicModel);
     	this.luciferBasicModel = luciferBasicModel;
-    	this.luciferHealthView = new LuciferHealthView(layer, X_BARS_POSITION, Y_HEALTH_BAR_POSITION); //change the zero
+    	this.luciferHealthView = new LuciferHealthView(layer, X_BARS_POSITION, Y_HEALTH_BAR_POSITION); 
     	this.luciferStaminaView = new LuciferStaminaView(layer, X_BARS_POSITION, Y_STAMINA_BAR_POSITION);
+    	this.luciferFinalAttackBarView = new LuciferFinalAttackBarView(layer, X_BARS_POSITION, Y_FINAL_BAR_POSITION);
     }
     
     //Getters&Setters: 
@@ -36,5 +39,9 @@ public class LuciferBasicView extends GameObjectAliveView{
 
 	public LuciferStaminaView getLuciferStaminaView() {
 		return luciferStaminaView;
+	}
+
+	public LuciferFinalAttackBarView getLuciferFinalAttackBarView() {
+		return luciferFinalAttackBarView;
 	}
 }
