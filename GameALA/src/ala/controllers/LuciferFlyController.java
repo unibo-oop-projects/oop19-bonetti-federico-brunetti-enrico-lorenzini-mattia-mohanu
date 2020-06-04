@@ -79,8 +79,21 @@ public class LuciferFlyController extends LuciferBasicController {
 		    luciferFlyModel.setRangedAttackChargeCounter(0);
 		    luciferFlyModel.setAnimationCounter(0);
 		    luciferFlyView.getLuciferStaminaView().getStatusBar().setWidth(0);
-		} else if(isFinalAttackPressed && luciferFlyModel.isAlive()) {
-			//To implement
+		} else if(isFinalAttackPressed && luciferFlyModel.isAlive() && luciferFlyModel.getFinalAttackChargeCounter() >= LuciferModel.getFinalAttackChargeTime()) {
+			FireBallModel newFireBallModelA = new FireBallModel();
+			FireBallModel newFireBallModelB = new FireBallModel();
+			for(int i = 0; i < LuciferBasicModel.getRangedAttacks(); i++) {
+		    	luciferFlyView.setImgLuciferFlyFireball();
+		    	newFireBallModelA = new FireBallModel(luciferFlyView.getImageView().getLayoutX() + luciferFlyView.getImageView().getImage().getWidth() / 2.0 - FireBallView.getImgFireBall().getWidth() / 2.0, luciferFlyView.getImageView().getLayoutY(), 180, this.luciferFlyModel.getType(), LuciferModel.getRangedAttackSpeed(), -LuciferBasicModel.getRangedAttacksSpread()*i, LuciferModel.getRangedAttackDamage());
+		    	newFireBallModelB = new FireBallModel(luciferFlyView.getImageView().getLayoutX() + luciferFlyView.getImageView().getImage().getWidth() / 2.0 - FireBallView.getImgFireBall().getWidth() / 2.0, luciferFlyView.getImageView().getLayoutY(), 0, this.luciferFlyModel.getType(), -LuciferModel.getRangedAttackSpeed(), -LuciferBasicModel.getRangedAttacksSpread()*i, LuciferModel.getRangedAttackDamage());
+	    	    FireBallView newFireBallViewA = new FireBallView(luciferFlyView.getLayer(), newFireBallModelA);
+	   		    FireBallView newFireBallViewB = new FireBallView(luciferFlyView.getLayer(), newFireBallModelB);
+			    this.addNewObjectInScene(new FireBallController(newFireBallModelA, newFireBallViewA));
+			    this.addNewObjectInScene(new FireBallController(newFireBallModelB, newFireBallViewB));
+			}
+		 	luciferFlyModel.setFinalAttackChargeCounter(0);
+		 	luciferFlyModel.setAnimationCounter(0);
+			luciferFlyView.getLuciferStaminaView().getStatusBar().setWidth(0);
 		}
 	}
 	
