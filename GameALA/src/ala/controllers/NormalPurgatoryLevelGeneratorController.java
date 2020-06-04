@@ -48,6 +48,9 @@ public class NormalPurgatoryLevelGeneratorController extends LevelGeneratorPatte
         	((LuciferController)getLuciferBasicController()).getDynamicGameObjectModel().move();
         	((LuciferController)getLuciferBasicController()).getDynamicGameObjectView().updateUI();
 	        
+        	//Move Camera:
+        	normalPurgatoryLevelGeneratorView.moveCamera(getLuciferBasicController().getLuciferBasicModel());
+
 	        //Enemy fire test
 	        enemiesAttack();
 	        
