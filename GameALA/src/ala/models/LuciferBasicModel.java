@@ -9,7 +9,6 @@ public class LuciferBasicModel extends GameObjectAliveModel {
 	private static final double LUCIFER_WIDTH = 86;
 	private static final double LUCIFER_HEIGHT = 172;
 	
-    private double luciferSpeed;
     private int lastDirection = 0;
     private static final double LUCIFER_R = 0;
     private static final int LUCIFER_TYPE = 7;
@@ -20,11 +19,9 @@ public class LuciferBasicModel extends GameObjectAliveModel {
 	//Ranged Attack speed:
 	private static final double RANGED_ATTACK_SPEED = 12.0;
 	//Ranged Attack charge Variables
-	private static final double RANGED_ATTACK_CHARGE_TIME = 60; // the cannon can fire every n frames
-	private static final double MELEE_ATTACK_CHARGE_TIME = 60;
+	private static final double RANGED_ATTACK_CHARGE_TIME = 45; // the cannon can fire every n frames
+	private static final double MELEE_ATTACK_CHARGE_TIME = 30;
 
-	//private static final double MELEE_DESPAWN_TIME = 30;
-	
 	private static final double FINAL_ATTACK_CHARGE_TIME = 600; // 10 seconds
 	private double rangedAttackChargeCounter = RANGED_ATTACK_CHARGE_TIME; // initially the cannon is charged
 	private double meleeAttackChargeCounter = MELEE_ATTACK_CHARGE_TIME;
@@ -39,9 +36,12 @@ public class LuciferBasicModel extends GameObjectAliveModel {
 	private static final double RANGED_ATTACKS_SPREAD = 0.6; // dx of left and right bullets
 	
 	//Constructor:
-	LuciferBasicModel(double x, double y, double luciferSpeed) {
+	LuciferBasicModel(double x, double y) {
 		super(x, y, LUCIFER_R, LUCIFER_TYPE, LUCIFER_WIDTH, LUCIFER_HEIGHT, START_D, START_D, START_D, LUCIFER_MAX_HEALTH, LUCIFER_DAMAGE_ON_CONTACT);
-		this.luciferSpeed = luciferSpeed;
+	}
+	
+	LuciferBasicModel(double x, double y, double dX, double dY) {
+		super(x, y, LUCIFER_R, LUCIFER_TYPE, LUCIFER_WIDTH, LUCIFER_HEIGHT, dX, dY, START_D, LUCIFER_MAX_HEALTH, LUCIFER_DAMAGE_ON_CONTACT);
 	}
 
 	public static double getLuciferMaxHealth() {
@@ -62,10 +62,6 @@ public class LuciferBasicModel extends GameObjectAliveModel {
 
 	public static double getLuciferHeight() {
 		return LUCIFER_HEIGHT;
-	}
-
-	public double getLuciferSpeed() {
-		return luciferSpeed;
 	}
 
 	public int getLastDirection() {

@@ -45,9 +45,9 @@ public class LuciferFlyController extends LuciferBasicController {
 	public void luciferMoveFly(boolean isLeftPressed, boolean isRightPressed) {
 		if(luciferFlyModel.isAlive()) {
 			if(isLeftPressed && !isRightPressed && !luciferFlyModel.checkBounds(isLeftPressed, isRightPressed)) {
-				this.luciferFlyModel.setDx(-this.luciferFlyModel.getLuciferSpeed());
+				this.luciferFlyModel.setDx(-LuciferFlyModel.getLuciferXSpeed());
 			} else if(!isLeftPressed && isRightPressed && !luciferFlyModel.checkBounds(isLeftPressed, isRightPressed)) {
-				this.luciferFlyModel.setDx(this.luciferFlyModel.getLuciferSpeed());
+				this.luciferFlyModel.setDx(LuciferFlyModel.getLuciferXSpeed());
 			} else if(!isLeftPressed && !isRightPressed) {
 				this.luciferFlyModel.setDx(0);
 			}
@@ -69,7 +69,7 @@ public class LuciferFlyController extends LuciferBasicController {
 			this.addNewObjectInScene(new ScratchController(newScratchModel, new ScratchView(luciferFlyView.getLayer(), newScratchModel)));
 		 	luciferFlyModel.setMeleeAttackChargeCounter(0);
 			luciferFlyModel.setAnimationCounter(0);
-		} else if(isRangedAttackPressed && this.luciferFlyModel.getRangedAttackChargeCounter() >= LuciferBasicModel.getRangedAttackChargeTime()) {
+		} else if(isRangedAttackPressed && luciferFlyModel.isAlive() && this.luciferFlyModel.getRangedAttackChargeCounter() >= LuciferBasicModel.getRangedAttackChargeTime()) {
 			this.luciferFlyView.setImgLuciferFlyFireball();
 			this.luciferFlyModel.setRangedAttackChargeCounter(0);
 			this.luciferFlyModel.setAnimationCounter(0);
@@ -79,7 +79,7 @@ public class LuciferFlyController extends LuciferBasicController {
 		    luciferFlyModel.setRangedAttackChargeCounter(0);
 		    luciferFlyModel.setAnimationCounter(0);
 		    luciferFlyView.getLuciferStaminaView().getStatusBar().setWidth(0);
-		} else if(isFinalAttackPressed) {
+		} else if(isFinalAttackPressed && luciferFlyModel.isAlive()) {
 			//To implement
 		}
 	}

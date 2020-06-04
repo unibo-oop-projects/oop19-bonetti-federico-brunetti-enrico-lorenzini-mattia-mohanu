@@ -116,8 +116,9 @@ public class MicheleView implements Boss{
 	    							e.printStackTrace();
 	    						}
 	    	    				
+    	    					setFireAttackRunning(false);
+	    	    				
 	    	    				if(micheleModel.isAlive() || getFather().getState().toString() != "TERMINATED") {
-	    	    					setFireAttackRunning(false);
 	    	    					micheleFromLeftToCenter();
 	    	    				}
 	    	    				

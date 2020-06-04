@@ -49,7 +49,12 @@ public class NormalHellLevelGeneratorController extends LevelGeneratorPatternCon
         	((LuciferController)getLuciferBasicController()).getDynamicGameObjectView().updateUI();
         	
         	//Move Camera:
-        	normalHellLevelGeneratorView.moveCamera(getLuciferBasicController().getLuciferBasicModel());
+		    if(getLuciferBasicController().getLuciferBasicModel().getY() >= 720 - getLuciferBasicController().getLuciferBasicModel().getHeight()) {
+		    	normalHellLevelGeneratorView.moveCamera(getLuciferBasicController().getLuciferBasicModel());
+		    	normalHellLevelGeneratorView.getLuciferBasicView().getLuciferHealthView().getStatusBar().setLayoutY(getLuciferBasicController().getLuciferBasicModel().getY() + getLuciferBasicController().getLuciferBasicModel().getHeight());
+	        	normalHellLevelGeneratorView.getLuciferBasicView().getLuciferStaminaView().getStatusBar().setLayoutY(getLuciferBasicController().getLuciferBasicModel().getY() + getLuciferBasicController().getLuciferBasicModel().getHeight() + 20);
+		    }
+        	
 	        
 	        //Enemy fire:
 	        enemiesAttack();
@@ -72,7 +77,7 @@ public class NormalHellLevelGeneratorController extends LevelGeneratorPatternCon
 			
 			 
 			 //unlock next level if Lucifer arrive at the top
-			 if(getLuciferBasicController().getLuciferBasicModel().getY()==normalHellLevelGeneratorView.getLUCIFER_LAYER().getLayoutY()+200) {
+			 if(getLuciferBasicController().getLuciferBasicModel().getY()<=600) {
 				 normalHellLevelGeneratorModel.getGameLoop().stop();
 				 SoundModel.menuMusic();
 				 normalHellLevelGeneratorView.backToMenuScene();
