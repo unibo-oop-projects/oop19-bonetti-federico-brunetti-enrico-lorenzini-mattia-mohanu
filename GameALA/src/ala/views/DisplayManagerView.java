@@ -86,7 +86,7 @@ public class DisplayManagerView {
 
 	//Current level
 	private List<Button> levelButtonList = new ArrayList<Button>();
-	private CurrentLevelModel level=new CurrentLevelModel(this.levelButtonList);
+	private CurrentLevelModel level = new CurrentLevelModel(this.levelButtonList);
 	
 	//Main Menu Contents:
 	private Button newGameButton;
@@ -146,7 +146,7 @@ public class DisplayManagerView {
 	    	this.newGameButton.setBackground(this.menuButtonBackground);
 			this.newGameButton.setOnAction(e->{
 				currentDisplayed.setScene(this.chooseLevelMenuScene);
-				CurrentLevelModel.setCurrentLevel(5);
+				CurrentLevelModel.forceSetCurrentLevel0();
 				CurrentLevelModel.unlock();
 			});
 			
@@ -368,7 +368,10 @@ public class DisplayManagerView {
 			this.commandsLabel.setText(
 					"Right arrow 	= Move right\n" +
 					"Left arrow	= Move left\n" +
+					"Space		= Jump\n" +
+					"Q			= Fisical attack\n" +
 					"W 		 	= Range attack\n" +
+					"E			= Final attack\n"	+
 					"ESC			= Exit current level"
 					);
 			DisplayManagerView.labelStyle(this.commandsLabel);

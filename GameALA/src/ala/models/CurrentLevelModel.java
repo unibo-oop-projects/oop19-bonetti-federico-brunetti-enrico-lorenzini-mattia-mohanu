@@ -12,13 +12,28 @@ public class CurrentLevelModel {
 	//Constructor
 	public CurrentLevelModel(List<Button> levelButtonList) {
 		CurrentLevelModel.levelButtonList = levelButtonList;
-		CurrentLevelModel.setCurrentLevel(0);
+		CurrentLevelModel.forceSetCurrentLevel0();
 		CurrentLevelModel.unlock();
 	}
+	
+	//Unlock all buttons
+		public static void unlock() {
+			CurrentLevelModel.levelButtonList.forEach(e->{
+							if (getCurrentLevel()>=CurrentLevelModel.levelButtonList.indexOf(e)) {
+								e.setDisable(false);
+						} else {
+							e.setDisable(true);
+							}
+						});
+					}
 
 	//Getter & Setter
 	public static int getCurrentLevel() {
 		return CurrentLevelModel.currentLevel;
+	}
+	
+	public static void forceSetCurrentLevel0() {
+		CurrentLevelModel.currentLevel = 0;
 	}
 
 	public static void setCurrentLevel(int currentLevel) {
@@ -27,14 +42,5 @@ public class CurrentLevelModel {
 		}
 	}
 
-	//Unlock all buttons
-	public static void unlock() {
-		CurrentLevelModel.levelButtonList.forEach(e->{
-						if (getCurrentLevel()>=CurrentLevelModel.levelButtonList.indexOf(e)) {
-							e.setDisable(false);
-					} else {
-						e.setDisable(true);
-						}
-					});
-				}
+	
 }

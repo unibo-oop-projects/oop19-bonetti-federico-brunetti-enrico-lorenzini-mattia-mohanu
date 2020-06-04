@@ -16,8 +16,8 @@ public  class SoundModel {
 	private static File normPurgatoryMusic = new File("Coffin Dance Astronomia Folk-Metal Cover by Alina Gingertail  Dryante.wav");
 	private static File normParadiseMusic = new File("Assassins Creed III - Lindsey Stirling.wav");
 	private static File bossHellMusic = new File("Tabuu - Super Smash Bros Brawl.wav");
-	private static File bossPurgatoryMusic = new File("Tabuu - Super Smash Bros Brawl.wav");
-	private static File bossParadiselMusic = new File("Tabuu - Super Smash Bros Brawl.wav");
+	private static File bossPurgatoryMusic = new File("Villainous Boss Battle Theme - Dragon Ball Xenoverse 2 Extended.wav");
+	private static File bossParadiselMusic = new File("The Angels Among Demons.wav");
 	private static AudioInputStream audioImput;
 	private static Clip clip;
 	private static boolean isOn;
