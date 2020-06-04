@@ -93,7 +93,7 @@ public class LuciferFlyController extends LuciferBasicController {
 			}
 		 	luciferFlyModel.setFinalAttackChargeCounter(0);
 		 	luciferFlyModel.setAnimationCounter(0);
-			luciferFlyView.getLuciferStaminaView().getStatusBar().setWidth(0);
+			luciferFlyView.getLuciferFinalAttackBarView().getStatusBar().setWidth(0);
 		}
 	}
 	
