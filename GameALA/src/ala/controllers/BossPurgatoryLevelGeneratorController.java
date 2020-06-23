@@ -6,6 +6,7 @@ import ala.models.BossPurgatoryLevelGeneratorModel;
 import ala.models.CurrentLevelModel;
 import ala.models.SoundModel;
 import ala.views.BossPurgatoryLevelGeneratorView;
+import ala.views.DisplayManagerView;
 import ala.views.GameObjectView;
 import javafx.animation.AnimationTimer;
 
@@ -77,10 +78,12 @@ public class BossPurgatoryLevelGeneratorController extends NormalPurgatoryLevelG
 					 bossPurgatoryLevelGeneratorModel.getCainoModel().setHealth(0);
 					 if( bossPurgatoryLevelGeneratorModel.getDeathAnimationCounter() == 120) {
 						 bossPurgatoryLevelGeneratorModel.getGameLoop().stop();
-
 						 if (getLuciferBasicController().getLuciferBasicModel().isAlive()) {
 							 CurrentLevelModel.setCurrentLevel(4);
 							 CurrentLevelModel.unlock();
+							 DisplayManagerView.setMessage(true);
+						 } else {
+							 DisplayManagerView.setMessage(false);
 						 }
 						 SoundModel.menuMusic();
 						 bossPurgatoryLevelGeneratorView.backToMenuScene();

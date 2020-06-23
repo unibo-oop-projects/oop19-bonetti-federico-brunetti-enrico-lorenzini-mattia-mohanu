@@ -53,8 +53,8 @@ public class DisplayManagerView {
 	private static final int BOX_SPACING =40;
 	
 	//GameLevel root node and scene:
-	Pane gameDemoLevelRoot = new Pane();
-	Scene gameDemoLevelScene;
+	private Pane gameDemoLevelRoot = new Pane();
+	private Scene gameDemoLevelScene;
 		
 	//Music
 	private SoundModel music = new SoundModel();
@@ -136,6 +136,13 @@ public class DisplayManagerView {
 	private VBox exitGameMainBox;
 	//Exit Game Menu scene:
 	private Scene exitGameMenuScene;
+	
+	//Exit Level contents:
+	private static Label message;
+	private Button ok;
+	private VBox mainEvixLevelBox;
+	//Exit Level scene:
+	private static Scene exitLevelScene;
 		//----------------------------------------------
 		
 		//Constructor
@@ -432,7 +439,29 @@ public class DisplayManagerView {
 			this.exitGameMainBox.setBackground(mainMenuBackground);
 			
 			//Exit scene
-			this.exitGameMenuScene = new Scene(exitGameMainBox, SCENE_WIDTH, SCENE_HEIGHT);
+			this.exitGameMenuScene = new Scene(this.exitGameMainBox, SCENE_WIDTH, SCENE_HEIGHT);
+			
+			//----------------------------------------------
+			
+			//Back to levels menu label
+			DisplayManagerView.message = new Label();
+			DisplayManagerView.labelStyle(message);
+			
+			//Back to menu button
+			this.ok = new Button("OK");
+			DisplayManagerView.buttonStyle(ok);
+			this.ok.setBackground(this.menuButtonBackground);
+			this.ok.setOnAction(e->currentDisplayed.setScene(this.chooseLevelMenuScene));
+			
+			//The main box which contains all the preview buttons.
+			this.mainEvixLevelBox = new VBox(BOX_SPACING);
+			this.mainEvixLevelBox.getChildren().addAll(DisplayManagerView.message, this.ok);
+			this.mainEvixLevelBox.setPadding(new Insets(BOX_PADDING));
+			this.mainEvixLevelBox.setAlignment(Pos.CENTER);
+			this.mainEvixLevelBox.setBackground(mainMenuBackground);
+			
+			//Exit scene
+			DisplayManagerView.exitLevelScene = new Scene(this.mainEvixLevelBox, SCENE_WIDTH, SCENE_HEIGHT);
 		}
 		//----------------------------------------------
 		
@@ -478,6 +507,17 @@ public class DisplayManagerView {
 					"-fx-opacity: 20;");
 			label.setTextFill(Color.BLACK);
 		}
+		
+		/**
+		 * Set the end level message in the exit level scene
+		 * 
+		 * @param isCompleted
+		 */
+		public static void setMessage(boolean isCompleted) {
+			if(isCompleted) {
+				message.setText("Level completed!");}
+				else {message.setText("Level failed!");}
+		}
 		//----------------------------------------------
 
 		//Getter & Setter
@@ -495,5 +535,9 @@ public class DisplayManagerView {
 
 		public SaveGameModel getGame() {
 			return game;
+		}
+
+		public static Scene getEndLevelScene(){
+			return exitLevelScene;
 		}
 }

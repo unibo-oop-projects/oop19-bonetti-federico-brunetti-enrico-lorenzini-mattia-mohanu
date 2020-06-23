@@ -3,6 +3,7 @@ package ala.controllers;
 import ala.models.CurrentLevelModel;
 import ala.models.NormalPurgatoryLevelGeneratorModel;
 import ala.models.SoundModel;
+import ala.views.DisplayManagerView;
 import ala.views.NormalPurgatoryLevelGeneratorView;
 import javafx.animation.AnimationTimer;
 
@@ -73,6 +74,7 @@ public class NormalPurgatoryLevelGeneratorController extends LevelGeneratorPatte
 			//unlock next level if Lucifer arrive at the top
 			 if(getLuciferBasicController().getLuciferBasicModel().getY() == normalPurgatoryLevelGeneratorView.getLUCIFER_LAYER().getLayoutY()+200) {
 				 normalPurgatoryLevelGeneratorModel.getGameLoop().stop();
+				 DisplayManagerView.setMessage(true);
 				 normalPurgatoryLevelGeneratorView.backToMenuScene();
 				 SoundModel.menuMusic();
 				 CurrentLevelModel.setCurrentLevel(3);
@@ -83,6 +85,7 @@ public class NormalPurgatoryLevelGeneratorController extends LevelGeneratorPatte
 				 normalPurgatoryLevelGeneratorModel.setDeathAnimationCounter(normalPurgatoryLevelGeneratorModel.getDeathAnimationCounter() + 1);
 				 if( normalPurgatoryLevelGeneratorModel.getDeathAnimationCounter() == 120) {
 					 normalPurgatoryLevelGeneratorModel.getGameLoop().stop();
+					 DisplayManagerView.setMessage(false);
 					 SoundModel.menuMusic();
 					 normalPurgatoryLevelGeneratorView.backToMenuScene();
 				 }
