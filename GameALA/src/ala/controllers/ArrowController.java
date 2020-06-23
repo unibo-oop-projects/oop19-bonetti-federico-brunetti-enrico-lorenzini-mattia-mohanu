@@ -1,10 +1,5 @@
 package ala.controllers;
 
-	/**
-	 * the arrow's controller class
-	 * 
-	 */
-
 import ala.models.ArrowModel;
 import ala.views.ArrowView;
 

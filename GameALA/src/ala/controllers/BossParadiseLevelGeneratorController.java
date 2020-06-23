@@ -7,12 +7,7 @@ import ala.models.SoundModel;
 import ala.views.BossParadiseLevelGeneratorView;
 import javafx.animation.AnimationTimer;
 
-    /**
-     * this class implements the iterations between Michele and the main character
-     * 
-     */
-
-public class BossParadiseLevelGeneratorController extends NormalParadiseLevelGeneratorController implements BossLevelPattern {
+public class BossParadiseLevelGeneratorController extends NormalParadiseLevelGeneratorController {
 	//Attributes:
 	private BossParadiseLevelGeneratorModel bossParadiseLevelGeneratorModel;
 	private BossParadiseLevelGeneratorView bossParadiseLevelGeneratorView;
@@ -39,10 +34,6 @@ public class BossParadiseLevelGeneratorController extends NormalParadiseLevelGen
 	
 
 	//Methods:
-	/**
-	 * it manage the program in sixtieth of second. Then execute every operation in this time.
-	 * 
-	 */
 	public void createGameLoop() {
 		this.bossParadiseLevelGeneratorModel.setGameLoop(new AnimationTimer()  {
       	     
@@ -51,7 +42,7 @@ public class BossParadiseLevelGeneratorController extends NormalParadiseLevelGen
    			    // move GameObjects internally and on Screen
    			    moveObjectsInScene();
    			    
-   			    //Updates lucifer and Michele internal and on screen position and variables:
+   			    //Updates lucifer and Cerbero internal and on screen position and variables:
    			    // get keyboard input for: horizontal and jump movements
    	        	((LuciferFlyController)getLuciferBasicController()).luciferMoveFly(bossParadiseLevelGeneratorView.getInputManager().isMovingLeft(), bossParadiseLevelGeneratorView.getInputManager().isMovingRight());
    	        	((LuciferFlyController)getLuciferBasicController()).luciferAttackFly(getDynamicObjectsInScene(), bossParadiseLevelGeneratorView.getInputManager().isUsingMeleeAttack(), bossParadiseLevelGeneratorView.getInputManager().isUsingRangedAttack(), bossParadiseLevelGeneratorView.getInputManager().isUsingFinalAttack());
@@ -72,7 +63,7 @@ public class BossParadiseLevelGeneratorController extends NormalParadiseLevelGen
    				   
    				//Check collisions between all the objects into objectInScene list.
    				checkAliveObjectInSceneCollisions();
-   				checkBossCollisions();
+   				checkMicheleCollisions();
    				checkLuciferCollisions();
    				
    			     //Update and show debug info:
@@ -99,13 +90,7 @@ public class BossParadiseLevelGeneratorController extends NormalParadiseLevelGen
 	}
 	
 	//Collisions between Cerbero and Other In Scene entities:
-	
-	/**
-	 * every kind of collision with the boss is spotted and managed by this method
-	 * 
-	 */
-	
-	public void checkBossCollisions() {
+	public void checkMicheleCollisions() {
 		       //check the collisions with Lucifer:
 			    //Search for collisions with static objects in scene.
 			     if( micheleController.getGameObjectModel().getHitBox().checkCollision(getLuciferBasicController().getGameObjectModel().getHitBox()) && getLuciferBasicController().getGameObjectAliveModel().isAlive()) { 
@@ -113,7 +98,7 @@ public class BossParadiseLevelGeneratorController extends NormalParadiseLevelGen
 			    	 micheleController.gettingDamaged(getLuciferBasicController().getGameObjectModel().getDamageOnContact());
 			     }
 				    	 
-			   //menage the collsions between 2 attacks.
+			   //menage the collsionos between 2 attacks.
 			   //Search for collisions with dynamic objects in scene.
 			   Iterator<DynamicGameObjectController> iterOnDynamicObjects = getDynamicObjectsInScene().iterator();
 			   while(iterOnDynamicObjects.hasNext()) {
@@ -130,10 +115,7 @@ public class BossParadiseLevelGeneratorController extends NormalParadiseLevelGen
 			    }
 	     }
 	
-	   /**
-	    * every kind of collision with the main character is spotted and managed by this method
-	    * 
-	    */
+	    //Collisions between Lucifer and Other enemies , staticObjects or Dynamic objects and Bosses:
 		public void checkLuciferCollisions() {
 				       //check the collisions between all the GameObjects in the list objectInscene and them whit Lucifer, these collisions will be always in all levels.
 				       Iterator<StandardEnemyController> iterOnAliveHittedObjects = this.getEnemyCharactersInScene().iterator();
@@ -155,7 +137,7 @@ public class BossParadiseLevelGeneratorController extends NormalParadiseLevelGen
 						    DynamicGameObjectController dynamicObjectHitted = iterOnDynamicObjects.next();
 					    	if( getLuciferBasicController().getGameObjectModel().getHitBox().checkCollision(dynamicObjectHitted.getGameObjectModel().getHitBox()) && getLuciferBasicController().getGameObjectView().getLayer() != dynamicObjectHitted.getGameObjectView().getLayer()){
 							    	 System.out.println(dynamicObjectHitted.getGameObjectModel().getType() + "Is Hit by " + getLuciferBasicController().getGameObjectModel().getType());
-							    	 if(dynamicObjectHitted.getGameObjectModel().getType() != 8)//FireBall will be ype 8 (ATTACK) for including also other attacks (arrow of angels ecc...)
+							    	 if(dynamicObjectHitted.getGameObjectModel().getType() != 8)//FireBall will be ATTACK for including also other attacks ex. arrow of angels ecc...
 								    	{
 							    		 	 //The alive object get damage
 							    		 	 getLuciferBasicController().gettingDamaged(dynamicObjectHitted.getGameObjectModel().getDamageOnContact());
