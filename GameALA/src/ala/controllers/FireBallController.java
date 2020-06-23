@@ -10,7 +10,8 @@ public class FireBallController extends DynamicGameObjectController{
 	private FireBallView fireBallView;
 	
 	//Constructor:
-	public FireBallController(FireBallModel fireBallModel, FireBallView fireBallView) {
+	public FireBallController(FireBallModel fireBallModel, FireBallView fireBallView)
+	{
 		super(fireBallModel, fireBallView);
 		this.fireBallModel = fireBallModel;
 		this.fireBallView = fireBallView;
