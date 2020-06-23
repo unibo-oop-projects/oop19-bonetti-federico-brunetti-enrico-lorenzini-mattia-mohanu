@@ -4,12 +4,20 @@ import java.util.ArrayList;
 import java.util.List;
 import javafx.scene.control.Button;
 
+/**
+ *	This class contains a int that indicate your current level in the game and the list of all levels in the game
+ */
 public class CurrentLevelModel {
 	
 	private static int currentLevel;
 	private static List<Button> levelButtonList = new ArrayList<Button>();
 	
 	//Constructor
+	/**
+	 * Set your current level to 0 (Level 1)
+	 * 
+	 * @param levelButtonList
+	 */
 	public CurrentLevelModel(List<Button> levelButtonList) {
 		CurrentLevelModel.levelButtonList = levelButtonList;
 		CurrentLevelModel.forceSetCurrentLevel0();
@@ -17,6 +25,9 @@ public class CurrentLevelModel {
 	}
 	
 	//Unlock all buttons
+		/**
+		 * Unlock the levels based on your current game progression
+		 */
 		public static void unlock() {
 			CurrentLevelModel.levelButtonList.forEach(e->{
 							if (getCurrentLevel()>=CurrentLevelModel.levelButtonList.indexOf(e)) {
@@ -32,13 +43,21 @@ public class CurrentLevelModel {
 		return CurrentLevelModel.currentLevel;
 	}
 	
+	/**
+	 * Set your level to 0
+	 */
 	public static void forceSetCurrentLevel0() {
 		CurrentLevelModel.currentLevel = 0;
 	}
 
-	public static void setCurrentLevel(int currentLevel) {
-		if(CurrentLevelModel.getCurrentLevel()<=currentLevel) {
-		CurrentLevelModel.currentLevel = currentLevel;
+	/**
+	 * Update your level only if it higher than your current level
+	 * 
+	 * @param updateLevel
+	 */
+	public static void setCurrentLevel(int updateLevel) {
+		if(CurrentLevelModel.getCurrentLevel()<=updateLevel) {
+		CurrentLevelModel.currentLevel = updateLevel;
 		}
 	}
 

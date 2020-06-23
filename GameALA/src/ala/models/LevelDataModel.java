@@ -1,5 +1,15 @@
 package ala.models;
 
+/**
+ * Create 6 default levels;
+ * Levels 1,3,5 are normals levels with minions while levels 2,4,6 are Boss levels with no minions;
+ * The levels are composed of severals Strings that are decoded in LevelGenerator classes;
+ * Every number represents a chunk of the level with a different object in it, example:
+ * -7 is Lucifer
+ * -0 are empty chunks
+ * -1 are platforms
+ * -other numbers are different kind of minions
+ */
 public class LevelDataModel {
 
 	//maps of all levels

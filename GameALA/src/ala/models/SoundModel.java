@@ -9,6 +9,9 @@ import javax.sound.sampled.Clip;
 import javax.sound.sampled.LineUnavailableException;
 import javax.sound.sampled.UnsupportedAudioFileException;
 
+/**
+ * This class contains all game's musics
+ */
 public  class SoundModel {
 
 	private static File menuMusic = new File("Seven Nation Army.wav");
@@ -22,6 +25,9 @@ public  class SoundModel {
 	private static Clip clip;
 	private static boolean isOn;
 	
+	/**
+	 * Used only to start game's music
+	 */
 	public SoundModel() {
 		SoundModel.isOn= true;
 		try {
@@ -42,150 +48,45 @@ public  class SoundModel {
 	}
 	
 	public static void menuMusic() {
-		if (SoundModel.clip.isActive()) {
-			SoundModel.clip.close();
-			}
-		if (SoundModel.isOn) {
-		try {
-			SoundModel.audioImput = AudioSystem.getAudioInputStream(SoundModel.menuMusic);
-			try {
-				SoundModel.clip = AudioSystem.getClip();
-				SoundModel.clip.open(SoundModel.audioImput);
-				
-				SoundModel.clip.loop(Clip.LOOP_CONTINUOUSLY);
-				
-			} catch (LineUnavailableException e) {
-				e.printStackTrace();
-			}
-			
-		} catch (UnsupportedAudioFileException | IOException e) {
-			e.printStackTrace();
-		}
-		}
+		setMusic(menuMusic);
 	}
 	
-	public static void hellMusic() {
-		if (SoundModel.clip.isActive()) {
-			SoundModel.clip.close();
-			}
-		if (SoundModel.isOn) {
-			try {
-				SoundModel.audioImput = AudioSystem.getAudioInputStream(SoundModel.normHellMusic);
-				try {
-					SoundModel.clip = AudioSystem.getClip();
-					SoundModel.clip.open(SoundModel.audioImput);
-					
-					SoundModel.clip.loop(Clip.LOOP_CONTINUOUSLY);
-					
-				} catch (LineUnavailableException e) {
-					e.printStackTrace();
-				}
-				
-			} catch (UnsupportedAudioFileException | IOException e) {
-				e.printStackTrace();
-			}
-			}
+	public static void normHellMusic() {
+		setMusic(normHellMusic);
 	}
 	
-	public static void purgatoryMusic() {
-		if (SoundModel.clip.isActive()) {
-			SoundModel.clip.close();
-			}
-		if (SoundModel.isOn) {
-			try {
-				SoundModel.audioImput = AudioSystem.getAudioInputStream(SoundModel.normPurgatoryMusic);
-				try {
-					SoundModel.clip = AudioSystem.getClip();
-					SoundModel.clip.open(SoundModel.audioImput);
-					
-					SoundModel.clip.loop(Clip.LOOP_CONTINUOUSLY);
-					
-				} catch (LineUnavailableException e) {
-					e.printStackTrace();
-				}
-				
-			} catch (UnsupportedAudioFileException | IOException e) {
-				e.printStackTrace();
-			}
-			}
+	public static void normPurgatoryMusic() {
+		setMusic(normPurgatoryMusic);
 	}
 	
-	public static void paradiseMusic() {
-		if (SoundModel.clip.isActive()) {
-			SoundModel.clip.close();
-			}
-		if (SoundModel.isOn) {
-			try {
-				SoundModel.audioImput = AudioSystem.getAudioInputStream(SoundModel.normParadiseMusic);
-				try {
-					SoundModel.clip = AudioSystem.getClip();
-					SoundModel.clip.open(SoundModel.audioImput);
-					
-					SoundModel.clip.loop(Clip.LOOP_CONTINUOUSLY);
-					
-				} catch (LineUnavailableException e) {
-					e.printStackTrace();
-				}
-				
-			} catch (UnsupportedAudioFileException | IOException e) {
-				e.printStackTrace();
-			}
-			}
+	public static void normParadiseMusic() {
+		setMusic(normParadiseMusic);
 	}
 	
 	public static void bossHellMusic() {
-		if (SoundModel.clip.isActive()) {
-			SoundModel.clip.close();
-			}
-		if (SoundModel.isOn) {
-			try {
-				SoundModel.audioImput = AudioSystem.getAudioInputStream(SoundModel.bossHellMusic);
-				try {
-					SoundModel.clip = AudioSystem.getClip();
-					SoundModel.clip.open(SoundModel.audioImput);
-					
-					SoundModel.clip.loop(Clip.LOOP_CONTINUOUSLY);
-					
-				} catch (LineUnavailableException e) {
-					e.printStackTrace();
-				}
-				
-			} catch (UnsupportedAudioFileException | IOException e) {
-				e.printStackTrace();
-			}
-			}
+		setMusic(bossHellMusic);
 	}
 	
 	public static void bossPurgatoryMusic() {
-		if (SoundModel.clip.isActive()) {
-			SoundModel.clip.close();
-			}
-		if (SoundModel.isOn) {
-			try {
-				SoundModel.audioImput = AudioSystem.getAudioInputStream(SoundModel.bossPurgatoryMusic);
-				try {
-					SoundModel.clip = AudioSystem.getClip();
-					SoundModel.clip.open(SoundModel.audioImput);
-					
-					SoundModel.clip.loop(Clip.LOOP_CONTINUOUSLY);
-					
-				} catch (LineUnavailableException e) {
-					e.printStackTrace();
-				}
-				
-			} catch (UnsupportedAudioFileException | IOException e) {
-				e.printStackTrace();
-			}
-			}
+		setMusic(bossPurgatoryMusic);
 	}
 	
 	public static void bossParadiseMusic() {
+		setMusic(bossParadiselMusic);
+	}
+	
+	/**
+	 * Change the current music to the one you pass in
+	 * 
+	 * @param music
+	 */
+	private static void setMusic(File music) {
 		if (SoundModel.clip.isActive()) {
 			SoundModel.clip.close();
 			}
 		if (SoundModel.isOn) {
 			try {
-				SoundModel.audioImput = AudioSystem.getAudioInputStream(SoundModel.bossParadiselMusic);
+				SoundModel.audioImput = AudioSystem.getAudioInputStream(music);
 				try {
 					SoundModel.clip = AudioSystem.getClip();
 					SoundModel.clip.open(SoundModel.audioImput);
@@ -202,14 +103,17 @@ public  class SoundModel {
 			}
 	}
 	
-	
-	//Getter & Setter
-
+	/**
+	 *  Stop music
+	 */
 	public static void setOff() {
 		SoundModel.isOn = false;
 		SoundModel.clip.stop();
 	}
 
+	/**
+	 *  Start music
+	 */
 	public static void setOn() {
 		SoundModel.isOn = true;
 		SoundModel.clip.start();

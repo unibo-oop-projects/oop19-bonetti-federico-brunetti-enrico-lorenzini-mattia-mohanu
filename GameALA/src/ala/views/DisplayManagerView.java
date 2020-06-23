@@ -40,6 +40,9 @@ import ala.models.BossPurgatoryLevelGeneratorModel;
 import ala.models.SaveGameModel;
 import ala.models.SoundModel;
 
+/**
+ * Generate the game menu GUI
+ */
 public class DisplayManagerView {	
 	//Attributes:
 	private static final double SCENE_WIDTH = 1280;
@@ -136,6 +139,12 @@ public class DisplayManagerView {
 		//----------------------------------------------
 		
 		//Constructor
+		/**
+		 * Create all game menu scenes:
+		 * mainMenuScene, exitGameMenuScene, settingsScene, chooseLevelMenuScene, commandsScene
+		 * 
+		 * @param currentDisplayed
+		 */
 		public DisplayManagerView(Stage currentDisplayed) {
 			this.gameDemoLevelScene = new Scene(this.gameDemoLevelRoot, SCENE_WIDTH, SCENE_HEIGHT);
 			
@@ -266,7 +275,7 @@ public class DisplayManagerView {
 				NormalHellLevelGeneratorController level1Controller = new NormalHellLevelGeneratorController(level1Model, level1View);
 				currentDisplayed.setScene(gameDemoLevelScene);
 				level1Controller.createGameLoop();
-				SoundModel.hellMusic();
+				SoundModel.normHellMusic();
 				
 			});
 			
@@ -296,7 +305,7 @@ public class DisplayManagerView {
 				NormalPurgatoryLevelGeneratorController level3Controller = new NormalPurgatoryLevelGeneratorController(level3Model, level3View);
 				currentDisplayed.setScene(gameDemoLevelScene);
 				level3Controller.createGameLoop();
-				SoundModel.purgatoryMusic();
+				SoundModel.normPurgatoryMusic();
 
 				
 			});
@@ -327,7 +336,7 @@ public class DisplayManagerView {
 			    NormalParadiseLevelGeneratorController level5Controller = new NormalParadiseLevelGeneratorController(level5Model, level5View);
 			    currentDisplayed.setScene(gameDemoLevelScene);
 			    level5Controller.createGameLoop();
-			    SoundModel.paradiseMusic();
+			    SoundModel.normParadiseMusic();
 		    });
 			
 			//level6
@@ -429,35 +438,45 @@ public class DisplayManagerView {
 		
 		//Methods
 		//Buttons style
-		static void buttonStyle(Button b){
-			b.setMinSize( BUTTON_WIDTH, BUTTON_HEIGHT);
-			b.setTextFill(Color.BLACK);
-			b.setFont(Font.font("Helvetica", FontWeight.BOLD,20));
+		/**
+		 * Gives to a Button a default style
+		 * 
+		 * @param button
+		 */
+		static void buttonStyle(Button button){
+			button.setMinSize( BUTTON_WIDTH, BUTTON_HEIGHT);
+			button.setTextFill(Color.BLACK);
+			button.setFont(Font.font("Helvetica", FontWeight.BOLD,20));
 		
 			//Button Shadow
-			b.addEventHandler(MouseEvent.MOUSE_ENTERED,
+			button.addEventHandler(MouseEvent.MOUSE_ENTERED,
 			        new EventHandler<MouseEvent>() {
 			          @Override
 			          public void handle(MouseEvent e) {
-			            b.setEffect(new DropShadow());
+			            button.setEffect(new DropShadow());
 			          }
 			        });
-			    b.addEventHandler(MouseEvent.MOUSE_EXITED,
+			    button.addEventHandler(MouseEvent.MOUSE_EXITED,
 			        new EventHandler<MouseEvent>() {
 			          @Override
 			          public void handle(MouseEvent e) {
-			            b.setEffect(null);
+			            button.setEffect(null);
 			          }
 			        });
 		}
 		
 		//Label style
-		static void labelStyle(Label l) {
-			l.setFont(Font.font("Helvetica", FontWeight.BOLD,30));
-			l.setStyle("-fx-background-color: rgba(100,100,100,0.7);" +
+		/**
+		 * Gives to a Label a default style
+		 * 
+		 * @param label
+		 */
+		static void labelStyle(Label label) {
+			label.setFont(Font.font("Helvetica", FontWeight.BOLD,30));
+			label.setStyle("-fx-background-color: rgba(100,100,100,0.7);" +
 					"-fx-background-radius: 10;" +
 					"-fx-opacity: 20;");
-			l.setTextFill(Color.BLACK);
+			label.setTextFill(Color.BLACK);
 		}
 		//----------------------------------------------
 
