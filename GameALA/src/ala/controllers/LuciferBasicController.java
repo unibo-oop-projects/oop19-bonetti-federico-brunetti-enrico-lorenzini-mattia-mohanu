@@ -5,6 +5,7 @@ import java.util.List;
 import ala.models.LuciferBasicModel;
 import ala.views.LuciferBasicView;
 
+
 public class LuciferBasicController extends GameObjectAliveController {
 
 	//Attributes:
