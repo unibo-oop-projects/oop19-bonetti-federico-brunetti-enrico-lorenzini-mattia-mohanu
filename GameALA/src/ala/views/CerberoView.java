@@ -8,7 +8,12 @@ import javafx.scene.image.Image;
 import javafx.scene.layout.Pane;
 import javafx.util.Duration;
 
+/**
+ * CerberoView class
+ * 
+ */
 public class CerberoView implements Boss{
+	//Attributes:
 	private static Image imgCerberoCalmPose = new Image(CerberoView.class.getResource( "/Cerbero1.gif").toExternalForm()); //"calm" pose
 	private static Image imgCerberoBiting = new Image(CerberoView.class.getResource( "/Cerbero2.gif").toExternalForm());
 	private static Image imgCerberoFireAttack = new Image(CerberoView.class.getResource( "/Cerbero3.gif").toExternalForm());
@@ -33,6 +38,7 @@ public class CerberoView implements Boss{
     
     private Thread father;
 
+    //Constructor:
     public CerberoView(Pane cerberoLayer, CerberoModel cerberoModel, FireBallView fireBallView, FireRainView fireRainView, BossHealthView cerberoHealthBar, Thread father) {
     	this.cerberoLayer = cerberoLayer;
       	body = new CerberoBodyPartView(cerberoLayer, imgCerberoBody, cerberoModel.getCerberoBody());
@@ -116,6 +122,10 @@ public class CerberoView implements Boss{
 	}
 
 	//Methods:
+	/**
+	  * Set Cerbero's heads positions
+	  * 
+	  */
 	public void setPos(double x, double y)
     {
     	this.firstHead.getGameObjectModel().setX(x);
@@ -126,41 +136,65 @@ public class CerberoView implements Boss{
     	this.thirdHead.getGameObjectModel().setY(y);
     }
 	
+	/**
+	  * Align Cerbero's heads
+	  * 
+	  */
 	public void alignThreeHeads(double x, double y) {
     	this.firstHead.setTo(x, y);
     	this.secondHead.setTo(x+100, y);
     	this.thirdHead.setTo(x+200, y);
     	this.body.setTo(x+600, y);
     }
-    
+	
     public Pane getCerbero() {
     	return this.cerberoLayer;
     }
     
+    /**
+	  * Set Cerbero's calm position
+	  * 
+	  */
     public void calmPose() {
     	firstHead.getImageView().setImage(imgCerberoCalmPose);
     	secondHead.getImageView().setImage(imgCerberoCalmPose);
     	thirdHead.getImageView().setImage(imgCerberoCalmPose);
     }
     
+    /**
+	  * Set Cerbero's byting animation
+	  * 
+	  */
     public void bytingAnimation() {
     	firstHead.getImageView().setImage(imgCerberoBiting);
     	secondHead.getImageView().setImage(imgCerberoBiting);
     	thirdHead.getImageView().setImage(imgCerberoBiting);
     }
     
+    /**
+	  * Set Cerbero fire attack animation
+	  * 
+	  */
     public void fireAttack() {
     	firstHead.getImageView().setImage(imgCerberoCalmPose);
     	secondHead.getImageView().setImage(imgCerberoFireAttack);
     	thirdHead.getImageView().setImage(imgCerberoCalmPose);
     }
     
+    /**
+	  * Cerbero fire rain animation
+	  * 
+	  */
     public void fireRain() {
     	firstHead.getImageView().setImage(imgCerberoCalmPose);
     	secondHead.getImageView().setImage(imgCerberoCalmPose);
     	thirdHead.getImageView().setImage(imgCerberoFireAttack);
     }
     
+    /**
+	  * Cerbero explode animation
+	  * 
+	  */
     public void explode() {
     	firstHead.getImageView().setImage(imgExplosion);
     	secondHead.getImageView().setImage(imgExplosion);
@@ -172,6 +206,10 @@ public class CerberoView implements Boss{
     }
 
 	@Override
+	/**
+	  * Run method for Cerbero's animation
+	  * 
+	  */
 	public void run() {
 		this.thread = new Thread() {
     		public void run() {
@@ -280,7 +318,10 @@ public class CerberoView implements Boss{
     	};
         thread.start();
 	}
-	    
+	/**
+	  * Cerbero entering transition
+	  * 
+	  */
 	    public void enterStageCerberoPath() {
 	    	transition.setNode(getCerbero());
 	    	transition.setDuration(Duration.millis(4000));
@@ -290,6 +331,10 @@ public class CerberoView implements Boss{
 	    	transition.play();
 	    }
 	    
+	    /**
+		  * Cerbero byte
+		  * 
+		  */
 	    public void cerberoByte() {
 	    	bytingAnimation();
 	    	transition.setNode(getCerbero());
@@ -302,6 +347,10 @@ public class CerberoView implements Boss{
 	    	transition.play();
 	    }
 	    
+	    /**
+		  * Cerbero byte back
+		  * 
+		  */
 	    public void ceberoByteBack() {
 	    	transition.setNode(getCerbero());
 	    	transition.setDuration(Duration.millis(1000));
@@ -312,6 +361,10 @@ public class CerberoView implements Boss{
 	    	transition.play();
 	    }
 	    
+	    /**
+		  * start fireBall
+		  * 
+		  */
 	    public void cerberoFireBall() {
 	    	fireAttack();
 	    	transition.setNode(this.fireBallView.getLayer());
@@ -325,6 +378,10 @@ public class CerberoView implements Boss{
 	    	transition.play();
 	    }
 
+	    /**
+		  * end fireBall
+		  * 
+		  */
 	    public void fireBallEnd() {
 	    	transition.setNode(this.fireBallView.getLayer());
 	    	transition.setDuration(Duration.millis(1));
@@ -334,6 +391,10 @@ public class CerberoView implements Boss{
 	    	transition.play();
 	    }
 
+	    /**
+		  * start fireRain
+		  * 
+		  */
 	    public void cerberoFireRain() {
 	    	fireRain();
 	    	transition.setNode(this.fireRainView.getFireRainLayer());
@@ -345,6 +406,10 @@ public class CerberoView implements Boss{
 	    	transition.play();
 	    }
 
+	    /**
+		  * End fireRain
+		  * 
+		  */
 	    public void fireRainEnd() {
 	    	transition.setNode(this.fireRainView.getFireRainLayer());
 	    	transition.setDuration(Duration.millis(1));

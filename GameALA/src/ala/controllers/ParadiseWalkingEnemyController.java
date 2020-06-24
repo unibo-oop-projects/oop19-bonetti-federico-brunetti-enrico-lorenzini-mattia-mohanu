@@ -7,14 +7,20 @@ import ala.models.ParadiseWalkingMiniBossModel;
 import ala.views.ParadiseWalkingEnemyView;
 import ala.views.ParadiseWalkingMiniBossView;
 
+/**
+ * ParadiseWalkingEnemyController class
+ * 
+ */
 public class ParadiseWalkingEnemyController extends StandardEnemyController {
 	
+	//Attributes:
 	private ParadiseWalkingEnemyModel paradiseWalkingEnemyModel;
 	private ParadiseWalkingEnemyView paradiseWalkingEnemyView;
 	
 	private int counter;
 	private double tempDx;
 		
+	//Constructors:
 	public ParadiseWalkingEnemyController(ParadiseWalkingEnemyModel paradiseWalkingEnemyModel, ParadiseWalkingEnemyView paradiseWalkingEnemyView, List<DynamicGameObjectController> dynamicObjectsInScene) {
 		super(paradiseWalkingEnemyModel, paradiseWalkingEnemyView, dynamicObjectsInScene);
 		this.paradiseWalkingEnemyModel = paradiseWalkingEnemyModel;
@@ -28,6 +34,10 @@ public class ParadiseWalkingEnemyController extends StandardEnemyController {
 		super(paradiseWalkingMiniBossModel, paradiseWalkingMiniBossView, dynamicObjectsInScene);
 	}
 	
+	/**
+	 * Method that makes paradise miniboss attack when Lucifer enter in his range 
+	 * 
+	 */
 	public void walkingEnemyAttack() {
 		if(this.paradiseWalkingEnemyModel.isAlive() && this.paradiseWalkingEnemyModel.isRanged()) {
 			if(this.paradiseWalkingEnemyModel.isAttacking()) {
@@ -47,6 +57,7 @@ public class ParadiseWalkingEnemyController extends StandardEnemyController {
 		}
 	}
 
+	//Getters and setters:
 	public int getCounter() {
 		return counter;
 	}

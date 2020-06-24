@@ -1,5 +1,9 @@
 package ala.models;
 
+/**
+ * CerberoModel class
+ * 
+ */
 public class CerberoModel {
 	//Attributes:
 	private final static int CERBERO_TYPE = 8;

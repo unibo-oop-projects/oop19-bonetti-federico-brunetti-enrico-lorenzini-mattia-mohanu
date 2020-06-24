@@ -4,18 +4,25 @@ import ala.models.StandardEnemyModel;
 import javafx.scene.image.Image;
 import javafx.scene.layout.Pane;
 
+/**
+ * HellShootingEnemyView class
+ * 
+ */
 public class HellShootingEnemyView extends StandardEnemyView {
 
+	//Attributes:
 	private static final Image HELL_ENEMY_SHOOTING_LEFT = new Image(HellShootingEnemyView.class.getResource( "/HellShootingEnemyLeft.gif").toExternalForm());
 	private static final Image HELL_ENEMY_SHOOTING_RIGHT = new Image(HellShootingEnemyView.class.getResource( "/HellShootingEnemyRight.gif").toExternalForm());
 
 	private Pane layer;
 	
+	//Constructors:
 	public HellShootingEnemyView(Pane layer, StandardEnemyModel standardEnemyModel) {
 		super(layer, HELL_ENEMY_SHOOTING_LEFT, standardEnemyModel);
 		this.layer = layer;
 	}
 
+	//Getters and setters
 	public Pane getLayer() {
 		return layer;
 	}

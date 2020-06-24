@@ -1,5 +1,9 @@
 package ala.models;
 
+/**
+ * BossPurgatoryLevelGeneratorModel class
+ * 
+ */
 public class BossPurgatoryLevelGeneratorModel extends NormalPurgatoryLevelGeneratorModel {
 	//Attributes:
 	

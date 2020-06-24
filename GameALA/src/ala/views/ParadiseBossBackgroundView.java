@@ -5,12 +5,18 @@ import ala.models.GameObjectModel;
 import javafx.scene.image.Image;
 import javafx.scene.layout.Pane;
 
+/**
+ * ParadiseBossBackgroundView class
+ * 
+ */
 public class ParadiseBossBackgroundView extends GameObjectView{
     
+	//Attributes:
 	private static final Image PARADISE_BOSS_BACKGROUND = new Image(ParadiseBossBackgroundView.class.getResource( "/backgroundSky.png").toExternalForm());
 	
 	private BackgroundPatternModel backgroundPatternModel;
 	
+	//Constructor:
 	public ParadiseBossBackgroundView(Pane backgroundLayer, GameObjectModel gameObjectModel) {
 		super(backgroundLayer, PARADISE_BOSS_BACKGROUND, gameObjectModel);
 	}

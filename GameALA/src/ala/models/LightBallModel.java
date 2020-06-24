@@ -1,5 +1,9 @@
 package ala.models;
 
+/**
+ * LightBallModel class
+ * 
+ */
 public class LightBallModel extends DynamicGameObjectModel {
 	//Attributes:
 	private static final double LIGHTBALL_WIDTH = 64;

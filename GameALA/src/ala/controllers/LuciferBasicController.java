@@ -5,6 +5,10 @@ import java.util.List;
 import ala.models.LuciferBasicModel;
 import ala.views.LuciferBasicView;
 
+/**
+ * LuciferBasicController class
+ * 
+ */
 public class LuciferBasicController extends GameObjectAliveController {
 
 	//Attributes:
@@ -18,6 +22,7 @@ public class LuciferBasicController extends GameObjectAliveController {
 		this.luciferBasicView = luciferBasicView;
 	}
 
+	//Getters and Setters
 	public LuciferBasicModel getLuciferBasicModel() {
 		return luciferBasicModel;
 	}
@@ -34,6 +39,10 @@ public class LuciferBasicController extends GameObjectAliveController {
 		this.luciferBasicView = luciferBasicView;
 	}
 	
+	/**
+	 * Update Lucifer's lifepoints
+	 * 
+	 */
 	public void gettingDamaged(double damage) {
 		super.gettingDamaged(damage);
 		this.luciferBasicView.getLuciferHealthView().getStatusBar().setWidth(this.luciferBasicView.getLuciferHealthView().getStatusBar().getWidth() - (damage*100)/this.luciferBasicModel.getMaxHealth());
@@ -42,6 +51,10 @@ public class LuciferBasicController extends GameObjectAliveController {
     	}
 	}
 	
+	/**
+	 * Update Lucifer's stamina
+	 * 
+	 */
 	public void updateLuciferData() {//Increments charge counters each frames only if they aren't at the max limit.
 		if(this.luciferBasicModel.getRangedAttackChargeCounter() < LuciferBasicModel.getRangedAttackChargeTime()) {
 			this.luciferBasicModel.setRangedAttackChargeCounter(this.luciferBasicModel.getRangedAttackChargeCounter()+1);
@@ -62,7 +75,10 @@ public class LuciferBasicController extends GameObjectAliveController {
 		
 	}
 	
-
+	/**
+	 * Exit from level if esc is pressed
+	 * 
+	 */
 	public void exitLevel(boolean isEscPressed) {
 			if (isEscPressed) {
 			luciferBasicModel.setHealth(0);

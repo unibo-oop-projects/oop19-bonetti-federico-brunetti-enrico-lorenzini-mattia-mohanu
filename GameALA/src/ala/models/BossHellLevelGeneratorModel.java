@@ -1,5 +1,9 @@
 package ala.models;
 
+/**
+ * BossHellLevelGeneratorModel class
+ * 
+ */
 public class BossHellLevelGeneratorModel extends NormalHellLevelGeneratorModel{
 	//Attributes:
 	//Inferno Boss static variables:

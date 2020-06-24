@@ -5,6 +5,10 @@ import javafx.scene.Scene;
 import javafx.scene.layout.Pane;
 import javafx.stage.Stage;
 
+/**
+ * NormalPurgatoryLevelGeneratorView class
+ * 
+ */
 public class NormalPurgatoryLevelGeneratorView extends LevelGeneratorPatternView {
 
 	//Attributes:
@@ -14,6 +18,7 @@ public class NormalPurgatoryLevelGeneratorView extends LevelGeneratorPatternView
     private PurgatoryLevelBackgroundView purgatoryLevelBackgroundView;//Da implementare. sarà identica al background del boss ma si 
                                                             //potrà muovere quindi sara dinamica in vosta dello scorrimento del livello.
 
+    //Constructor:
     public NormalPurgatoryLevelGeneratorView(Pane sceneRoot, Scene gameLevelScene, Stage stage, Scene menuScene, NormalPurgatoryLevelGeneratorModel normalPurgatoryLevelGeneratorModel) {
     	super(sceneRoot, gameLevelScene, stage, menuScene, normalPurgatoryLevelGeneratorModel);
     	

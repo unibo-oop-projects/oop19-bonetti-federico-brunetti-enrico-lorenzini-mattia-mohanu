@@ -4,6 +4,10 @@ import ala.models.PlatformModel;
 import javafx.scene.image.Image;
 import javafx.scene.layout.Pane;
 
+/**
+ * PurgatoryPlatformView class
+ * 
+ */
 public class PurgatoryPlatformView extends GameObjectView{
 	//Attributes:
 	private static final Image IMG_PURGATORY_PLATFORM = new Image(HellPlatformView.class.getResource("/PurgatoryPlatform.png").toExternalForm());

@@ -3,6 +3,10 @@ package ala.controllers;
 import ala.models.FireBallModel;
 import ala.views.FireBallView;
 
+/**
+ * FireBall controller class
+ * 
+ */
 public class FireBallController extends DynamicGameObjectController{
 	
 	//Attributes:

@@ -1,5 +1,9 @@
 package ala.models;
 
+/**
+ * FireBall class
+ * 
+ */
 public class FireBallModel extends DynamicGameObjectModel{
 	//Attributes:
 	private static final double FIREBALL_WIDTH = 128;

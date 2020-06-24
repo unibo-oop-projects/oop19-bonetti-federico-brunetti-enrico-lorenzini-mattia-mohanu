@@ -1,5 +1,9 @@
 package ala.models;
 
+/**
+ * GameObjectModel class
+ * 
+ */
 public abstract class GameObjectModel{
 
     //Attributes:

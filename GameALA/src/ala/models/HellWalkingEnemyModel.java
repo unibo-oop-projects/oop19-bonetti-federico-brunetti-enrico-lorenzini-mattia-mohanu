@@ -1,7 +1,12 @@
 package ala.models;
 
+/**
+ * HellWalkingEnemyModel class
+ * 
+ */
 public class HellWalkingEnemyModel extends StandardEnemyModel {
 
+	//Attributes:
 	private static final int TYPE = 3;
 	private static final double HEALTH = 10;
 	private static final double DAMAGE_ON_CONTACT = 1;
@@ -12,6 +17,7 @@ public class HellWalkingEnemyModel extends StandardEnemyModel {
 	private static final double WIDTH = 256;
 	private static final double HEIGHT = 128;
 
+	//Constructors:
 	public HellWalkingEnemyModel(double x, double y) {
 		super(x, y, R, DX, DY, DR, TYPE, HEALTH, DAMAGE_ON_CONTACT, WIDTH, HEIGHT);
 	}

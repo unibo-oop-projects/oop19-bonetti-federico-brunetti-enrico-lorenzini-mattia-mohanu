@@ -5,6 +5,10 @@ import java.util.List;
 
 import javafx.animation.AnimationTimer;
 
+/**
+ * LevelGeneratorPatternModel class
+ * 
+ */
 public abstract class LevelGeneratorPatternModel {
 	
 	//Attributes:
@@ -40,7 +44,10 @@ public abstract class LevelGeneratorPatternModel {
 		this.initContentModel();
 	}
 	
-	//Methods:
+	/**
+	  * initialize map basing on level number
+	  * 
+	  */
 	private void initContentModel() {
 		switch (this.lvlNumber) {
 		    case 1: readMapAndGenerateLevel(LevelDataModel.getLevel1());
@@ -58,7 +65,10 @@ public abstract class LevelGeneratorPatternModel {
 		}
 	}
 
-	//this method generate the level from top to bottom
+	/**
+	  * this method generate the level from top to bottom
+	  * 
+	  */
 	private void readMapAndGenerateLevel(String[] levelMap) {
 		this.lvlHeight = levelMap.length;
 		

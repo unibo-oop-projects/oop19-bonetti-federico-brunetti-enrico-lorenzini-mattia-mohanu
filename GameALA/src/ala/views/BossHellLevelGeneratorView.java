@@ -5,6 +5,10 @@ import javafx.scene.Scene;
 import javafx.scene.layout.Pane;
 import javafx.stage.Stage;
 
+/**
+ * BossHellLevelGeneratorView class
+ * 
+ */
 public class BossHellLevelGeneratorView extends NormalHellLevelGeneratorView{
 	//Attributes:
 	private final static double HEALTH_BAR_WIDTH = 140;//these are parameters of the life's rectangle

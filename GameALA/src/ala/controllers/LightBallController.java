@@ -3,6 +3,10 @@ package ala.controllers;
 import ala.models.LightBallModel;
 import ala.views.LightBallView;
 
+/**
+ * LightBallController class
+ * 
+ */
 public class LightBallController extends DynamicGameObjectController {
 
 	//Attributes:

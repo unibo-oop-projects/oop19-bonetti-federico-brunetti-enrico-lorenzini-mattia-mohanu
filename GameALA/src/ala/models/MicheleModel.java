@@ -1,6 +1,12 @@
 package ala.models;
 
-public class MicheleModel extends GameObjectAliveModel{
+/**
+ * MicheleModel class
+ * 
+ */
+public class MicheleModel extends GameObjectAliveModel {
+	
+	//Attributes:
 	private static final int MICHELE_TYPE = 8;
 	private static final double MICHELE_HEIGHT = 256;
 	private static final double MICHELE_WIDTH = 256;
@@ -11,6 +17,7 @@ public class MicheleModel extends GameObjectAliveModel{
 
 	private LightBallModel lightBallModel;
 
+	//Constructors:
 	public MicheleModel(double x, double y, LightBallModel lightBallModel) {
 		super(x, y, MICHELE_ROTATION , MICHELE_TYPE, MICHELE_WIDTH, MICHELE_HEIGHT, START_D, START_D, START_D, MICHELE_MAX_HEALTH, DAMAGE_ON_CONTACT);
 		this.lightBallModel = lightBallModel;

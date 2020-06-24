@@ -40,6 +40,10 @@ import ala.models.BossPurgatoryLevelGeneratorModel;
 import ala.models.SaveGameModel;
 import ala.models.SoundModel;
 
+/**
+ * DisplayManagerView class
+ * 
+ */
 public class DisplayManagerView {	
 	//Attributes:
 	private static final double SCENE_WIDTH = 1280;
@@ -135,7 +139,7 @@ public class DisplayManagerView {
 	private Scene exitGameMenuScene;
 		//----------------------------------------------
 		
-		//Constructor
+		//Constructor:
 		public DisplayManagerView(Stage currentDisplayed) {
 			this.gameDemoLevelScene = new Scene(this.gameDemoLevelRoot, SCENE_WIDTH, SCENE_HEIGHT);
 			
@@ -427,8 +431,11 @@ public class DisplayManagerView {
 		}
 		//----------------------------------------------
 		
-		//Methods
-		//Buttons style
+		//Methods:
+		/**
+		  * Buttons style
+		  * 
+		  */
 		static void buttonStyle(Button b){
 			b.setMinSize( BUTTON_WIDTH, BUTTON_HEIGHT);
 			b.setTextFill(Color.BLACK);
@@ -451,7 +458,10 @@ public class DisplayManagerView {
 			        });
 		}
 		
-		//Label style
+		/**
+		  * Label style
+		  * 
+		  */
 		static void labelStyle(Label l) {
 			l.setFont(Font.font("Helvetica", FontWeight.BOLD,30));
 			l.setStyle("-fx-background-color: rgba(100,100,100,0.7);" +

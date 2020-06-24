@@ -3,6 +3,10 @@ package ala.controllers;
 import ala.models.FireRainModel;
 import ala.views.FireRainView;
 
+/**
+ * FireRain controller class
+ * 
+ */
 public class FireRainController {
 	//Attributes:
 	private FireRainModel fireRainModel;

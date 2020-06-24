@@ -1,5 +1,9 @@
 package ala.models;
 
+/**
+ * ScratchModel class
+ * 
+ */
 public class ScratchModel extends DynamicGameObjectModel {
 	//Attributes:
 	private static final double SCRATCH_WIDTH = 58;
@@ -9,6 +13,7 @@ public class ScratchModel extends DynamicGameObjectModel {
 	private static final double SCRATCH_DELTA_Y = 0;
 	private static final double DAMAGE_ON_CONTACT = 20;
 	
+	//Constructor:
 	public ScratchModel() { }
 	
 	public ScratchModel(double x, double y, double r, int type) {

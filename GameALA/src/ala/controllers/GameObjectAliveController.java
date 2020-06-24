@@ -4,6 +4,10 @@ import java.util.List;
 import ala.models.GameObjectAliveModel;
 import ala.views.GameObjectAliveView;
 
+/**
+ * GameObjectAlive controller class
+ * 
+ */
 public class GameObjectAliveController extends DynamicGameObjectController{
 	//Attributes:
 	private GameObjectAliveModel gameObjectAliveModel;
@@ -43,9 +47,18 @@ public class GameObjectAliveController extends DynamicGameObjectController{
 	}
 	
 	//Methods:
+	/**
+	 * update lifepoints of a GameObjectAlive object
+	 * 
+	 */
 	public void gettingDamaged(double damage) {
     	this.gameObjectAliveModel.setHealth(this.gameObjectAliveModel.getHealth() - damage);
 	}
+	
+	/**
+	 * add a GameObjectAlive object to dynamicObjectInScene list
+	 * 
+	 */
 	public void addNewObjectInScene(DynamicGameObjectController newDynamicGameObjectController) {
 		GameObjectAliveController.dynamicObjectsInScene.add(newDynamicGameObjectController);
 	}

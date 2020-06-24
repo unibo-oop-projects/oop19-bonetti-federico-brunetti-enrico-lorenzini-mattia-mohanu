@@ -3,6 +3,10 @@ package ala.controllers;
 import ala.models.DynamicGameObjectModel;
 import ala.views.DynamicGameObjectView;
 
+/**
+ * Dynamic Game Object controller class
+ * 
+ */
 public class DynamicGameObjectController extends GameObjectController {
 
 	//Attributes:

@@ -7,6 +7,10 @@ import javafx.scene.Scene;
 import javafx.scene.layout.Pane;
 import javafx.stage.Stage;
 
+/**
+ * BossPurgatoryLevelGeneratorView class
+ * 
+ */
 public class BossPurgatoryLevelGeneratorView extends NormalPurgatoryLevelGeneratorView {
 	
 	//Attributes:

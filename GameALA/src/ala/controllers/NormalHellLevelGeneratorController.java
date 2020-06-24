@@ -6,11 +6,16 @@ import ala.models.SoundModel;
 import ala.views.NormalHellLevelGeneratorView;
 import javafx.animation.AnimationTimer;
 
+/**
+ * NormalHellLevelGeneratorController class
+ * 
+ */
 public class NormalHellLevelGeneratorController extends LevelGeneratorPatternController{
 	//Attributes:
 	NormalHellLevelGeneratorModel normalHellLevelGeneratorModel;
 	NormalHellLevelGeneratorView normalHellLevelGeneratorView;
 	
+	//Constructors:
     public NormalHellLevelGeneratorController(NormalHellLevelGeneratorModel normalHellLevelGeneratorModel, NormalHellLevelGeneratorView normalHellLevelGeneratorView) {
     	super(normalHellLevelGeneratorModel, normalHellLevelGeneratorView);
     	
@@ -29,6 +34,10 @@ public class NormalHellLevelGeneratorController extends LevelGeneratorPatternCon
 
     
 	//Methods:
+	/**
+	 * Create game loop
+	 * 
+	 */
 	public  void createGameLoop() {
 
 		this.normalHellLevelGeneratorModel.setGameLoop(new AnimationTimer()  {
@@ -104,6 +113,10 @@ public class NormalHellLevelGeneratorController extends LevelGeneratorPatternCon
 	
 	//Methods:
 	//The following methods are used in the CreateGameLoop method.
+	/**
+	 * Method used in the CreateGameLoop method that moves objects in scene
+	 * 
+	 */
 	public void moveObjectsInScene() {
         // move attacks GameObjects internally
 		for(DynamicGameObjectController dynamicGameObjectController: getDynamicObjectsInScene()) {
@@ -132,6 +145,10 @@ public class NormalHellLevelGeneratorController extends LevelGeneratorPatternCon
 		}
 	}
 	
+	/**
+	 * Method used in the CreateGameLoop method that make hell enemies attack
+	 * 
+	 */
 	public void enemiesAttack() {
 		for(StandardEnemyController standardEnemyController: this.getEnemyCharactersInScene()) {
 		    if(standardEnemyController.getDynamicGameObjectModel().getType() == 4) {

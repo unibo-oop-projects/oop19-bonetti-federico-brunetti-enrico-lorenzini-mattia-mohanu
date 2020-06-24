@@ -4,6 +4,10 @@ import ala.models.LightBallModel;
 import javafx.scene.image.Image;
 import javafx.scene.layout.Pane;
 
+/**
+ * LightBallView class
+ * 
+ */
 public class LightBallView extends DynamicGameObjectView{
 	//Attributes:
 	private static final Image IMG_LIGHT_BALL = new Image(LightBallModel.class.getResource( "/Lightball.gif").toExternalForm());

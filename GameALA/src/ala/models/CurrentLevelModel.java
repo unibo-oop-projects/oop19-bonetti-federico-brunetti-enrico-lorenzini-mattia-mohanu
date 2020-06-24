@@ -4,12 +4,17 @@ import java.util.ArrayList;
 import java.util.List;
 import javafx.scene.control.Button;
 
+/**
+ * CurrentLevelModel class
+ * 
+ */
 public class CurrentLevelModel {
 	
+	//Attributes:
 	private static int currentLevel;
 	private static List<Button> levelButtonList = new ArrayList<Button>();
 	
-	//Constructor
+	//Constructor:
 	public CurrentLevelModel(List<Button> levelButtonList) {
 		CurrentLevelModel.levelButtonList = levelButtonList;
 		CurrentLevelModel.forceSetCurrentLevel0();
@@ -17,6 +22,10 @@ public class CurrentLevelModel {
 	}
 	
 	//Unlock all buttons
+	/**
+	 * method that unlock levels
+	 * 
+	 */
 		public static void unlock() {
 			CurrentLevelModel.levelButtonList.forEach(e->{
 							if (getCurrentLevel()>=CurrentLevelModel.levelButtonList.indexOf(e)) {

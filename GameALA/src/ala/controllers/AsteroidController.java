@@ -3,6 +3,11 @@ package ala.controllers;
 import ala.models.AsteroidModel;
 import ala.views.AsteroidView;
 
+   /**
+    * the Asteroid's controller class
+    * 
+    */
+
 public class AsteroidController extends DynamicGameObjectController {
 
 	//Attributes:
@@ -33,3 +38,4 @@ public class AsteroidController extends DynamicGameObjectController {
 		this.asteroidView = asteroidView;
 	}
 }
+

@@ -4,6 +4,10 @@ import ala.models.LuciferFlyModel;
 import javafx.scene.image.Image;
 import javafx.scene.layout.Pane;
 
+/**
+ * LuciferFlyView class
+ * 
+ */
 public class LuciferFlyView extends LuciferBasicView {
 
 	//Attributes:
@@ -14,6 +18,7 @@ public class LuciferFlyView extends LuciferBasicView {
     
     private LuciferFlyModel luciferFlyModel;
     
+    //Constructor:
     public LuciferFlyView(Pane layer, LuciferFlyModel luciferFlyModel) {
     	super(layer, IMG_LUCIFER_FLY, luciferFlyModel);
     	this.luciferFlyModel = luciferFlyModel;

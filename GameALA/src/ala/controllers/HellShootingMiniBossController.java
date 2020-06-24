@@ -7,11 +7,17 @@ import ala.models.HellShootingMiniBossModel;
 import ala.views.FireBallView;
 import ala.views.HellShootingMiniBossView;
 
+/**
+ * HellShootingMiniBossController class
+ * 
+ */
 public class HellShootingMiniBossController extends HellShootingEnemyController {
 	
+	//Attributes:
 	private HellShootingMiniBossModel hellShootingMiniBossModel;
 	private HellShootingMiniBossView hellShootingMiniBossView;
 
+	//Constructors:
 	public HellShootingMiniBossController(HellShootingMiniBossModel hellShootingMiniBossModel, HellShootingMiniBossView hellShootingMiniBossView, List<DynamicGameObjectController> dynamicObjectsInScene) {
 		super(hellShootingMiniBossModel, hellShootingMiniBossView, dynamicObjectsInScene);
 		this.hellShootingMiniBossModel = hellShootingMiniBossModel;
@@ -19,6 +25,7 @@ public class HellShootingMiniBossController extends HellShootingEnemyController 
 		this.hellShootingMiniBossView.hellMiniBossShootingLeft();
 	}
 
+	//Getters and setters:
 	public HellShootingMiniBossView getHellShootingMiniBossView() {
 		return hellShootingMiniBossView;
 	}
@@ -35,6 +42,10 @@ public class HellShootingMiniBossController extends HellShootingEnemyController 
 		this.hellShootingMiniBossModel = hellShootingMiniBossModel;
 	}
 
+	/**
+	 * generate a Fireball that goes left or right depending on Lucifer positiom every 3 seconds
+	 * 
+	 */
 	public void fire(double x, double y) {
 		if(this.hellShootingMiniBossModel.isAlive() && this.hellShootingMiniBossModel.isRanged() && y <= this.hellShootingMiniBossModel.getY() + 50) {
 			if(this.getFireRate() == 0) {

@@ -3,6 +3,10 @@ package ala.controllers;
 import ala.models.GameObjectModel;
 import ala.views.GameObjectView;
 
+/**
+ * GameObjectController class
+ * 
+ */
 public abstract class GameObjectController{
 
     //Attributes:

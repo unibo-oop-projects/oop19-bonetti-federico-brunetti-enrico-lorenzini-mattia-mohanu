@@ -8,6 +8,10 @@ import ala.models.SoundModel;
 import ala.views.NormalParadiseLevelGeneratorView;
 import javafx.animation.AnimationTimer;
 
+/**
+ * NormalParadiseLevelGeneratorController class
+ * 
+ */
 public class NormalParadiseLevelGeneratorController extends LevelGeneratorPatternController {
 
 	//Attributes:
@@ -50,6 +54,10 @@ public class NormalParadiseLevelGeneratorController extends LevelGeneratorPatter
 	
 
 	//Methods:
+	/**
+	 * Create game loop
+	 * 
+	 */
 	public  void createGameLoop() {
 		this.normalParadiseLevelGeneratorModel.setGameLoop(new AnimationTimer()  {
      	     
@@ -117,6 +125,10 @@ public class NormalParadiseLevelGeneratorController extends LevelGeneratorPatter
 	}
 	
 	//The following methods are used in the CreateGameLoop method.
+	/**
+	 * Method used in the CreateGameLoop method that make paradise objects move
+	 * 
+	 */
 	public void moveObjectsInScene() {
         // move GameObjects internally
 		for(DynamicGameObjectController dynamicGameObjectController: getDynamicObjectsInScene()) {
@@ -153,6 +165,10 @@ public class NormalParadiseLevelGeneratorController extends LevelGeneratorPatter
 		}
 	}
 	
+	/**
+	 * Method used in the CreateGameLoop method that make paradise enemies attack
+	 * 
+	 */
 	public void enemiesAttack() {
 		for(StandardEnemyController standardEnemyController: this.getEnemyCharactersInScene()) {
 		    if(standardEnemyController.getDynamicGameObjectModel().getType() == 4) {
@@ -170,7 +186,10 @@ public class NormalParadiseLevelGeneratorController extends LevelGeneratorPatter
 		}
 	}
 	
-	//Collisions between Lucifer and Other enemies , staticObjects or Dynamic objects:
+	/**
+	 * check collisions between Lucifer and other enemies
+	 * 
+	 */
 		public void checkLuciferCollisions() {
 				       //check the collisions between all the GameObjects in the list objectInscene and them whit Lucifer, these collisions will be always in all levels.
 				       Iterator<StandardEnemyController> iterOnAliveHittedObjects = this.getEnemyCharactersInScene().iterator();

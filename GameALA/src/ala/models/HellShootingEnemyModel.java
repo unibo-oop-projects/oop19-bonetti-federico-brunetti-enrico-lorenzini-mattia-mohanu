@@ -1,7 +1,12 @@
 package ala.models;
 
+/**
+ * make DynamicGameObject move
+ * 
+ */
 public class HellShootingEnemyModel extends StandardEnemyModel {
 
+	//Attributes:
 	private static final int TYPE = 4;
 	private static final double HEALTH = 10;
 	private static final double DAMAGE_ON_CONTACT = 0;
@@ -12,6 +17,7 @@ public class HellShootingEnemyModel extends StandardEnemyModel {
 	private static final double WIDTH = 128;
 	private static final double HEIGHT = 256;
 
+	//Constructors:
 	public HellShootingEnemyModel(double x, double y) {
 		super(x, y, R, DX, DY, DR, TYPE, HEALTH, DAMAGE_ON_CONTACT, WIDTH, HEIGHT);
 	}

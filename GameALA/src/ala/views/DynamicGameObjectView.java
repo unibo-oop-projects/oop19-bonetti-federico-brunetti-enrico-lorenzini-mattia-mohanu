@@ -4,6 +4,10 @@ import ala.models.DynamicGameObjectModel;
 import javafx.scene.image.Image;
 import javafx.scene.layout.Pane;
 
+/**
+ * DynamiGameObjectVIew class
+ * 
+ */
 public class DynamicGameObjectView extends GameObjectView{
 	//Attributes:
 	private DynamicGameObjectModel dynamicGameObjectModel;
@@ -23,7 +27,10 @@ public class DynamicGameObjectView extends GameObjectView{
 		this.dynamicGameObjectModel = dynamicGameObjectModel;
 	}
 	
-	//Methods:
+	/**
+	  * Relocate UI
+	  * 
+	  */
 	public void updateUI() {
         this.getImageView().relocate(this.getGameObjectModel().getX(), this.getGameObjectModel().getY());
         this.getImageView().setRotate(this.getGameObjectModel().getR());

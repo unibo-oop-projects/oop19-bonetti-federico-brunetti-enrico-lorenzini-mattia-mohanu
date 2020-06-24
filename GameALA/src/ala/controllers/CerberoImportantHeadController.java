@@ -5,6 +5,10 @@ import java.util.List;
 import ala.models.CerberoImportantHeadModel;
 import ala.views.CerberoBodyPartView;
 
+/**
+ * Cerbero's important Head controller class
+ * 
+ */
 public class CerberoImportantHeadController extends GameObjectAliveController{
 	//Attributes:
 	private CerberoImportantHeadModel importantHeadModel;

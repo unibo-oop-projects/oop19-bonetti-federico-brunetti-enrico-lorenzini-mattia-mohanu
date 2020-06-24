@@ -7,11 +7,17 @@ import ala.models.ParadiseShootingMiniBossModel;
 import ala.views.ArrowView;
 import ala.views.ParadiseShootingMiniBossView;
 
+/**
+ * ParadiseShootingMiniBossController class
+ * 
+ */
 public class ParadiseShootingMiniBossController extends ParadiseShootingEnemyController {
-
+	
+	//Attributes:
 	private ParadiseShootingMiniBossModel paradiseShootingMiniBossModel;
 	private ParadiseShootingMiniBossView paradiseShootingMiniBossView;
 
+	//Constructor:
 	public ParadiseShootingMiniBossController(ParadiseShootingMiniBossModel paradiseShootingMiniBossModel, ParadiseShootingMiniBossView paradiseShootingMiniBossView, List<DynamicGameObjectController> dynamicObjectsInScene) {
 		super(paradiseShootingMiniBossModel, paradiseShootingMiniBossView, dynamicObjectsInScene);
 		this.paradiseShootingMiniBossModel = paradiseShootingMiniBossModel;
@@ -19,6 +25,7 @@ public class ParadiseShootingMiniBossController extends ParadiseShootingEnemyCon
 		this.paradiseShootingMiniBossView.paradiseMiniBossShooting();
 	}
 
+	//Getters and setters:
 	public ParadiseShootingMiniBossModel getParadiseShootingMiniBossModel() {
 		return paradiseShootingMiniBossModel;
 	}
@@ -35,6 +42,10 @@ public class ParadiseShootingMiniBossController extends ParadiseShootingEnemyCon
 		this.paradiseShootingMiniBossView = paradiseShootingMiniBossView;
 	}
 
+	/**
+	 * Method that makes paradise miniboss stop and shoot arrows consequently
+	 * 
+	 */
 	public void fire() {
 		if(this.paradiseShootingMiniBossModel.isAlive() && this.paradiseShootingMiniBossModel.isRanged()) {
 			if(this.paradiseShootingMiniBossModel.isFiring()) {

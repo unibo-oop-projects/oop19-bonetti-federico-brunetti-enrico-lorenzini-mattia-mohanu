@@ -1,5 +1,9 @@
 package ala.models;
 
+/**
+ * NormalHellLevelGeneratorModel class
+ * 
+ */
 public class NormalHellLevelGeneratorModel extends LevelGeneratorPatternModel{
 
 	//Attributes:

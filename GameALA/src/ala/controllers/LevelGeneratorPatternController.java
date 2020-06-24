@@ -36,6 +36,10 @@ import ala.views.PurgatoryShootingMiniBossView;
 import ala.views.PurgatoryWalkingEnemyView;
 import ala.views.PurgatoryWalkingMiniBossView;
 
+/**
+ * LevelGeneratorPatternController
+ * 
+ */
 public class LevelGeneratorPatternController {
 	
 	//Attributes:
@@ -61,6 +65,10 @@ public class LevelGeneratorPatternController {
     }
 
     //Methos:
+    /**
+	 * Add elements on scene basing on level and objects type
+	 * 
+	 */
     private void initContentController() {
 		//Enemies
 	    for(int i=0; i<this.levelGeneratorPatternView.getStandardEnemyViews().size();i++) {
@@ -215,7 +223,10 @@ public class LevelGeneratorPatternController {
 		   }
 	}
 	
-	//Collisions between Lucifer and Other enemies , staticObjects or Dynamic objects:
+	/**
+	 * Check collisions between Lucifer and Other enemies, staticObjects or Dynamic objects
+	 * 
+	 */
 	public void checkLuciferCollisions() {
 			       //check the collisions between all the GameObjects in the list objectInscene and them whit Lucifer, these collisions will be always in all levels.
 			       Iterator<StandardEnemyController> iterOnAliveHittedObjects = enemyCharactersInScene.iterator();
@@ -266,7 +277,10 @@ public class LevelGeneratorPatternController {
 				    }
 	}
 		
-	//Collisions between Enemies and Other enemies , staticObjects or Dynamic objects:
+	/**
+	 * Collisions between Enemies and Other enemies , staticObjects or Dynamic objects
+	 * 
+	 */
 	public void checkAliveObjectInSceneCollisions() {
 		Iterator<StandardEnemyController> iterOnEnemyObjects = enemyCharactersInScene.iterator();
 		while(iterOnEnemyObjects.hasNext()) {

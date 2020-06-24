@@ -5,17 +5,24 @@ import java.util.List;
 import ala.models.StandardEnemyModel;
 import ala.views.StandardEnemyView;
 
+/**
+ * StandardEnemyController class
+ * 
+ */
 public class StandardEnemyController extends GameObjectAliveController {
 	
+	//Attributes:
 	private StandardEnemyModel standardEnemyModel;
 	private StandardEnemyView standardEnemyView;
 
+	//Constructor:
 	public StandardEnemyController(StandardEnemyModel standardEnemyModel, StandardEnemyView standardEnemyView, List<DynamicGameObjectController> dynamicObjectsInScene) {
 		super(standardEnemyModel, standardEnemyView, dynamicObjectsInScene);
 		this.standardEnemyModel = standardEnemyModel;
 		this.standardEnemyView = standardEnemyView;
 	}
 
+	//Getters and setters:
 	public StandardEnemyModel getStandardEnemyModel() {
 		return standardEnemyModel;
 	}
@@ -32,6 +39,10 @@ public class StandardEnemyController extends GameObjectAliveController {
 		this.standardEnemyView = standardEnemyView;
 	}
 	
+	/**
+	 * make that make StandardEnemyControllers objects die
+	 * 
+	 */
 	public void death() {
 		if(!this.standardEnemyModel.isAlive()) {
 			if(this.standardEnemyModel.getDeathAnimationCounter() >= 60) {
@@ -45,6 +56,10 @@ public class StandardEnemyController extends GameObjectAliveController {
 		}
 	}
 	
+	/**
+	 * method tha make StandardEnemyController get damage
+	 * 
+	 */
 	public void gettingDamaged(double damage) {
 		super.gettingDamaged(damage);
     	if(!this.standardEnemyModel.isAlive()) {

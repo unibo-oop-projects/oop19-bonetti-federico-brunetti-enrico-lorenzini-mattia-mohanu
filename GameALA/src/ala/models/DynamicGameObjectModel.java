@@ -1,12 +1,16 @@
 package ala.models;
 
+/**
+ * DynamicGameObjectModel class
+ * 
+ */
 public class DynamicGameObjectModel extends GameObjectModel{
 	//Attributes:
 	 private double dx;
 	 private double dy;
 	 private double dr;
 	 
-	 //constructors:
+	 //Constructors:
 	 public DynamicGameObjectModel() {}
 	 
 	 public DynamicGameObjectModel(double x, double y, double r, int type, double width, double height, double dx, double dy, double dr,  double damageOnContact) {
@@ -37,7 +41,11 @@ public class DynamicGameObjectModel extends GameObjectModel{
 	 }
 	
 	//Methods:
-	public void move() {
+	 /**
+	  * make DynamicGameObject move
+	  * 
+	  */
+	 public void move() {
         this.setX(this.getX() + dx);
         this.setY(this.getY() + dy);
         this.setR(this.getR() + dr);
@@ -45,7 +53,10 @@ public class DynamicGameObjectModel extends GameObjectModel{
         this.moveHitBox(dx, dy);
     }
     
-    
+	 /**
+	  * make hitBox move
+	  * 
+	  */
     public void moveHitBox(double dx, double dy) {
     	this.getHitBox().setLeftX(this.getHitBox().getLeftX()+dx);
     	this.getHitBox().setRightX(this.getHitBox().getRightX()+dx);
@@ -53,6 +64,10 @@ public class DynamicGameObjectModel extends GameObjectModel{
     	this.getHitBox().setHighY(this.getHitBox().getHighY()+dy);
     }
 
+    /**
+	  * make manual hitBox move
+	  * 
+	  */
     public void manualHitBoxMovement(double leftX, double rightX, double highY, double lowY) {
     	this.getHitBox().setLeftX(leftX);
     	this.getHitBox().setRightX(rightX);

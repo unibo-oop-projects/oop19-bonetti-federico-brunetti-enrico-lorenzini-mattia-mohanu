@@ -9,8 +9,13 @@ import javax.sound.sampled.Clip;
 import javax.sound.sampled.LineUnavailableException;
 import javax.sound.sampled.UnsupportedAudioFileException;
 
+/**
+ * SoundModel class
+ * 
+ */
 public  class SoundModel {
 
+	//Attributes:
 	private static File menuMusic = new File("Seven Nation Army.wav");
 	private static File normHellMusic = new File("we will rock you instrumental.wav");
 	private static File normPurgatoryMusic = new File("Coffin Dance Astronomia Folk-Metal Cover by Alina Gingertail  Dryante.wav");
@@ -22,6 +27,7 @@ public  class SoundModel {
 	private static Clip clip;
 	private static boolean isOn;
 	
+	//Constructor:
 	public SoundModel() {
 		SoundModel.isOn= true;
 		try {
@@ -41,6 +47,10 @@ public  class SoundModel {
 		}
 	}
 	
+	/**
+	  * set menu music
+	  * 
+	  */
 	public static void menuMusic() {
 		if (SoundModel.clip.isActive()) {
 			SoundModel.clip.close();
@@ -64,6 +74,10 @@ public  class SoundModel {
 		}
 	}
 	
+	/**
+	  * set hell music
+	  * 
+	  */
 	public static void hellMusic() {
 		if (SoundModel.clip.isActive()) {
 			SoundModel.clip.close();
@@ -87,6 +101,10 @@ public  class SoundModel {
 			}
 	}
 	
+	/**
+	  * set purgatory music
+	  * 
+	  */
 	public static void purgatoryMusic() {
 		if (SoundModel.clip.isActive()) {
 			SoundModel.clip.close();
@@ -110,6 +128,10 @@ public  class SoundModel {
 			}
 	}
 	
+	/**
+	  * set paradise music
+	  * 
+	  */
 	public static void paradiseMusic() {
 		if (SoundModel.clip.isActive()) {
 			SoundModel.clip.close();
@@ -133,6 +155,10 @@ public  class SoundModel {
 			}
 	}
 	
+	/**
+	  * set hell boss music
+	  * 
+	  */
 	public static void bossHellMusic() {
 		if (SoundModel.clip.isActive()) {
 			SoundModel.clip.close();
@@ -156,6 +182,10 @@ public  class SoundModel {
 			}
 	}
 	
+	/**
+	  * set purgatory boss music
+	  * 
+	  */
 	public static void bossPurgatoryMusic() {
 		if (SoundModel.clip.isActive()) {
 			SoundModel.clip.close();
@@ -179,6 +209,10 @@ public  class SoundModel {
 			}
 	}
 	
+	/**
+	  * set paradise boss music
+	  * 
+	  */
 	public static void bossParadiseMusic() {
 		if (SoundModel.clip.isActive()) {
 			SoundModel.clip.close();

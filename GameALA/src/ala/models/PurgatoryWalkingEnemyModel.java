@@ -1,7 +1,12 @@
 package ala.models;
 
+/**
+ * Purgatory WalkingEnemyModel class
+ * 
+ */
 public class PurgatoryWalkingEnemyModel extends StandardEnemyModel {
 
+	//Attributes:
 	private static final int TYPE = 3;
 	private static final double HEALTH = 10;
 	private static final double DAMAGE_ON_CONTACT = 1;
@@ -12,6 +17,7 @@ public class PurgatoryWalkingEnemyModel extends StandardEnemyModel {
 	private static final double WIDTH = 250;
 	private static final double HEIGHT = 250;
 
+	//Constructors:
 	public PurgatoryWalkingEnemyModel(double x, double y) {
 		super(x, y, R, DX, DY, DR, TYPE, HEALTH, DAMAGE_ON_CONTACT, WIDTH, HEIGHT);
 	}

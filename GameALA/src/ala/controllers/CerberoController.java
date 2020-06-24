@@ -4,6 +4,10 @@ import java.util.List;
 import ala.models.*;
 import ala.views.CerberoView;
 
+/**
+ * Cerbero's controller class
+ * 
+ */
 public class CerberoController implements BossPositionController {
 	
 	//Attributes:
@@ -85,28 +89,42 @@ public class CerberoController implements BossPositionController {
 	public void setImportantHeadController(CerberoImportantHeadController importantHeadController) {
 		this.importantHeadController = importantHeadController;
 	}
-
-	//Methods:
-	//Update the positions 
+ 
 	@Override
+	/**
+	    * this method update the positions
+	    * 
+	    */
 	public void checkPosition() {
     	this.checkCerberoPosition();
     	this.checkFireBall();
     	this.checkFireRain();
     }
-
+	
+	/**
+	    * update Cerbero position and hitbox movement
+	    * 
+	    */
     private void checkCerberoPosition() {
     	this.cerberoModel.getFirstHead().setX(1200 + this.cerberoView.getCerberoLayer().translateXProperty().getValue());
 	    this.cerberoModel.getFirstHead().setY(300 + this.cerberoView.getCerberoLayer().translateYProperty().getValue());
         this.cerberoModel.getFirstHead().manualHitBoxMovement(1200 + cerberoView.getCerberoLayer().translateXProperty().getValue() + 100, 1200 + cerberoView.getCerberoLayer().translateXProperty().getValue() + this.cerberoModel.getFirstHead().getWidth(), 100 + 300 + cerberoView.getCerberoLayer().translateYProperty().getValue(), 300 + cerberoView.getCerberoLayer().translateYProperty().getValue() + this.cerberoModel.getFirstHead().getHeight());
 	}
  
+    /**
+	    * update Fireball position and hitbox movement
+	    * 
+	    */
     private void checkFireBall() {
     	this.cerberoModel.getFireBallModel().setX(-400 + this.cerberoView.getFireBallView().getLayer().translateXProperty().getValue());
 	   	this.cerberoModel.getFireBallModel().setY(400 + this.cerberoView.getFireBallView().getLayer().translateYProperty().getValue());
 	    this.cerberoModel.getFireBallModel().manualHitBoxMovement(this.getCerberoModel().getFireBallModel().getX(), this.getCerberoModel().getFireBallModel().getX() + 128, this.getCerberoModel().getFireBallModel().getY(), this.getCerberoModel().getFireBallModel().getY() + 78);
 	}
 
+    /**
+	    * update FireRain position and hitbox movement
+	    * 
+	    */
 	private void checkFireRain() {
      	this.cerberoModel.getFireRainModel().getFireBallModelA().setX(this.cerberoView.getFireRainView().getFireBallViewA().getLayer().translateXProperty().getValue());
      	this.cerberoModel.getFireRainModel().getFireBallModelA().setY(this.cerberoView.getFireRainView().getFireBallViewA().getLayer().translateXProperty().getValue());
@@ -119,6 +137,10 @@ public class CerberoController implements BossPositionController {
      	this.cerberoModel.getFireRainModel().getFireBallModelC().getHitBox().manualHitBoxMovement(600 + cerberoView.getFireRainView().getFireBallViewA().getLayer().translateXProperty().getValue(), 600 + cerberoView.getFireRainView().getFireBallViewA().getLayer().translateXProperty().getValue() + 128, -400 + cerberoView.getFireRainView().getFireBallViewA().getLayer().translateYProperty().getValue(), -400 + cerberoView.getFireRainView().getFireBallViewA().getLayer().translateYProperty().getValue() + 78);		
 	}
 	
+	/**
+	    * check and update Cerbero's lifepoints
+	    * 
+	    */
 	public void gettingDamaged(double damage) {
 		this.importantHeadController.gettingDamaged(damage);
 		cerberoView.getCerberoHealthBar().getStatusBar().setWidth(cerberoView.getCerberoHealthBar().getStatusBar().getWidth() - (damage*1000)/cerberoModel.getFirstHead().getMaxHealth());

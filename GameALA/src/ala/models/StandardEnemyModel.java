@@ -1,7 +1,12 @@
 package ala.models;
 
+/**
+ * StandardEnemyModel class
+ * 
+ */
 public class StandardEnemyModel extends GameObjectAliveModel{
 	
+	//Attributes:
 	private static final double MAX_DISTANCE = 100;
 	private static final int STANDARD_DEATH_ANIMATION_COUNTER_VALUE = 0;
 	
@@ -9,6 +14,7 @@ public class StandardEnemyModel extends GameObjectAliveModel{
 	private int currentPosition;
 	private boolean ranged;
 	
+	//Constructors:
 	public StandardEnemyModel(double x, double y, double r, double dx, double dy, double dr, int type, double health, double damageOnContact, double width, double height) {
 		super(x, y, r, type, width, height, dx, dy, dr, health, damageOnContact);
 		this.deathAnimationCounter = STANDARD_DEATH_ANIMATION_COUNTER_VALUE;
@@ -16,6 +22,7 @@ public class StandardEnemyModel extends GameObjectAliveModel{
 		this.ranged = false;
 	}
 
+	//Getters and setters:
 	public int getCurrentPosition() {
 		return currentPosition;
 	}
@@ -48,6 +55,10 @@ public class StandardEnemyModel extends GameObjectAliveModel{
 		this.ranged = ranged;
 	}
 
+	/**
+	  * check if Lucifer is in range of enemy attacks
+	  * 
+	  */
 	public void checkRanged(double luciferY) {
 		if(Math.abs(luciferY) - Math.abs(this.getY()) < 650) {
 			this.setRanged(true);

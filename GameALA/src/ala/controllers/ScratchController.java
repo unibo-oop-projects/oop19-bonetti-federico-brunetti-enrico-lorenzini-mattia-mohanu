@@ -3,6 +3,10 @@ package ala.controllers;
 import ala.models.ScratchModel;
 import ala.views.ScratchView;
 
+/**
+ * ScratchController class
+ * 
+ */
 public class ScratchController extends DynamicGameObjectController {
 	//Attributes:
 	private ScratchModel scratchModel;

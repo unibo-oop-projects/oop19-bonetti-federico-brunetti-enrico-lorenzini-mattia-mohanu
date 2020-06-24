@@ -1,5 +1,9 @@
 package ala.models;
 
+/**
+ * FireRainModel class
+ * 
+ */
 public class FireRainModel {//FireBall Aggregator.
 	//Attributes:
 	private FireBallModel fireBallModelA;

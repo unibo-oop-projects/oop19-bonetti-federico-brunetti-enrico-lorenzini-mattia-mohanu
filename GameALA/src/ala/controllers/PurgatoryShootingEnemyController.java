@@ -9,8 +9,13 @@ import ala.views.FireBallView;
 import ala.views.PurgatoryShootingEnemyView;
 import ala.views.PurgatoryShootingMiniBossView;
 
+/**
+ * PurgatoryShootingEnemyController class 
+ * 
+ */
 public class PurgatoryShootingEnemyController extends StandardEnemyController {
 
+	//Attributes:
 	private static final double R_LEFT = 0;
 	private static final double R_RIGHT = 180;
 	private static final double DX = 7;
@@ -22,6 +27,7 @@ public class PurgatoryShootingEnemyController extends StandardEnemyController {
 	
 	private int fireRate;
 
+	//Constructors:
 	public PurgatoryShootingEnemyController(PurgatoryShootingEnemyModel purgatoryShootingEnemyModel, PurgatoryShootingEnemyView purgatoryShootingEnemyView, List<DynamicGameObjectController> dynamicObjectsInScene) {
 		super(purgatoryShootingEnemyModel, purgatoryShootingEnemyView, dynamicObjectsInScene);
 		this.purgatoryShootingEnemyModel = purgatoryShootingEnemyModel;
@@ -35,6 +41,7 @@ public class PurgatoryShootingEnemyController extends StandardEnemyController {
 		this.fireRate = 0;
 	}
 	
+	//Getters and setters:
 	public static double getRLeft() {
 		return R_LEFT;
 	}
@@ -79,6 +86,10 @@ public class PurgatoryShootingEnemyController extends StandardEnemyController {
 		this.fireRate = fireRate;
 	}
 
+	/**
+	 * Method that makes purgatory shooting enemies fire against Lucifer
+	 * 
+	 */
 	public void fire(double x, double y) {
 		if(this.purgatoryShootingEnemyModel.isAlive() && this.purgatoryShootingEnemyModel.isRanged() && y <= this.purgatoryShootingEnemyModel.getY() + 50) {
 			if(this.fireRate == 0) {

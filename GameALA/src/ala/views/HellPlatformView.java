@@ -4,6 +4,10 @@ import ala.models.PlatformModel;
 import javafx.scene.image.Image;
 import javafx.scene.layout.Pane;
 
+/**
+ * HellPlatformView class
+ * 
+ */
 public class HellPlatformView extends GameObjectView{
 	//Attributes:
 	private static final Image IMG_HELL_PLATFORM = new Image(HellPlatformView.class.getResource("/HellPlatform.gif").toExternalForm());

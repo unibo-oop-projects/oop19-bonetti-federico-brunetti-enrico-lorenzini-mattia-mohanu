@@ -1,8 +1,12 @@
 package ala.models;
 
+/**
+ * LuciferBasicModel class
+ * 
+ */
 public class LuciferBasicModel extends GameObjectAliveModel {
 
-	//Attributes:(To organize better)
+	//Attributes:
 	private static final double LUCIFER_MAX_HEALTH = 100;
 	private static final double LUCIFER_DAMAGE_ON_CONTACT = 0;
 	private static final double START_D = 0;
@@ -35,7 +39,7 @@ public class LuciferBasicModel extends GameObjectAliveModel {
 	private static final double RANGED_ATTACKS = 8; // number of bullets which the cannon can fire in 1 shot (center, left, right)
 	private static final double RANGED_ATTACKS_SPREAD = 0.6; // dx of left and right bullets
 	
-	//Constructor:
+	//Constructors:
 	LuciferBasicModel(double x, double y) {
 		super(x, y, LUCIFER_R, LUCIFER_TYPE, LUCIFER_WIDTH, LUCIFER_HEIGHT, START_D, START_D, START_D, LUCIFER_MAX_HEALTH, LUCIFER_DAMAGE_ON_CONTACT);
 	}
@@ -44,6 +48,7 @@ public class LuciferBasicModel extends GameObjectAliveModel {
 		super(x, y, LUCIFER_R, LUCIFER_TYPE, LUCIFER_WIDTH, LUCIFER_HEIGHT, dX, dY, START_D, LUCIFER_MAX_HEALTH, LUCIFER_DAMAGE_ON_CONTACT);
 	}
 
+	//Getters and setters:
 	public static double getLuciferMaxHealth() {
 		return LUCIFER_MAX_HEALTH;
 	}
@@ -144,7 +149,10 @@ public class LuciferBasicModel extends GameObjectAliveModel {
 		return MELEE_ATTACK_CHARGE_TIME;
 	}
 	
-	//Methods:
+	/**
+	  * check bounds to avoid Lucifer to exit from screen
+	  * 
+	  */
 	public boolean checkBounds(boolean isLeftPressed, boolean isRightPressed) {
 		double newX = this.getX();
     	// horizontal

@@ -1,7 +1,12 @@
 package ala.models;
 
+/**
+ * ParadiseShootingEnemyModel class
+ * 
+ */
 public class ParadiseShootingEnemyModel extends StandardEnemyModel {
 	
+	//Attributes:
 	private static final int TYPE = 4;
 	private static final double HEALTH = 10;
 	private static final double DAMAGE_ON_CONTACT = 0;
@@ -14,6 +19,7 @@ public class ParadiseShootingEnemyModel extends StandardEnemyModel {
 	
 	private boolean firing;
 
+	//Constructors:
 	public ParadiseShootingEnemyModel(double x, double y) {
 		super(x, y, R, DX, DY, DR, TYPE, HEALTH, DAMAGE_ON_CONTACT, WIDTH, HEIGHT);
 		this.firing = false;
@@ -24,6 +30,7 @@ public class ParadiseShootingEnemyModel extends StandardEnemyModel {
 		this.firing = false;
 	}
 	
+	//Getters and setters:
 	public boolean isFiring() {
 		return firing;
 	}
@@ -32,6 +39,10 @@ public class ParadiseShootingEnemyModel extends StandardEnemyModel {
 		this.firing = firing;
 	}
 
+	/**
+	  * make paradise shooting enemies move right and left up to a maximum distance
+	  * 
+	  */
 	public void moveEnemy() {
 		if(this.isAlive() && !this.firing) {
 			if(this.getDx() < 0) {

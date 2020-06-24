@@ -8,11 +8,17 @@ import ala.models.StandardEnemyModel;
 import ala.views.PurgatoryWalkingEnemyView;
 import ala.views.PurgatoryWalkingMiniBossView;
 
+/**
+ * PurgatoryWalkingEnemyController class
+ * 
+ */
 public class PurgatoryWalkingEnemyController extends StandardEnemyController {
 
+	//Attributes:
 	private PurgatoryWalkingEnemyModel purgatoryWalkingEnemyModel;
 	private PurgatoryWalkingEnemyView purgatoryWalkingEnemyView;
-		
+	
+	//Constructors:
 	public PurgatoryWalkingEnemyController(PurgatoryWalkingEnemyModel purgatoryWalkingEnemyModel, PurgatoryWalkingEnemyView purgatoryWalkingEnemyView, List<DynamicGameObjectController> dynamicObjectsInScene) {
 		super(purgatoryWalkingEnemyModel, purgatoryWalkingEnemyView, dynamicObjectsInScene);
 		this.purgatoryWalkingEnemyModel = purgatoryWalkingEnemyModel;
@@ -24,6 +30,10 @@ public class PurgatoryWalkingEnemyController extends StandardEnemyController {
 		super(purgatoryWalkingMiniBossModel, purgatoryWalkingMiniBossView, dynamicObjectsInScene);
 	}
 	
+	/**
+	 * make the purgatory enemy move left and right to walk on a platform
+	 * 
+	 */
 	public void moveEnemy() {
 		if(this.purgatoryWalkingEnemyModel.isAlive()) {
 			if(this.purgatoryWalkingEnemyModel.getDx() < 0) {
@@ -43,6 +53,7 @@ public class PurgatoryWalkingEnemyController extends StandardEnemyController {
 		}
 	}
 
+	//Getters and setters:
 	public PurgatoryWalkingEnemyView getPurgatoryWalkingEnemyView() {
 		return purgatoryWalkingEnemyView;
 	}

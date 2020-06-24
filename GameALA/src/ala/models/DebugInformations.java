@@ -1,5 +1,9 @@
 package ala.models;
 
+/**
+ * DebugInformations class
+ * 
+ */
 public class DebugInformations {
 
 	 //Attributes:
@@ -26,7 +30,10 @@ public class DebugInformations {
 	 
 	//Methods:
 	
-	// calculate fps:
+	/**
+	 * Method that calcolate FPS
+	 * 
+	 */
 	public void calculateFPS(){
     	this.frameCount++;
 	    long currTime = System.currentTimeMillis();

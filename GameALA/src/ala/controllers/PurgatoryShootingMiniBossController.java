@@ -7,11 +7,17 @@ import ala.models.PurgatoryShootingMiniBossModel;
 import ala.views.FireBallView;
 import ala.views.PurgatoryShootingMiniBossView;
 
+/**
+ * PurgatoryShootingMiniBossController class
+ * 
+ */
 public class PurgatoryShootingMiniBossController extends PurgatoryShootingEnemyController {
 
+	//Attributes:
 	private PurgatoryShootingMiniBossModel purgatoryShootingMiniBossModel;
 	private PurgatoryShootingMiniBossView purgatoryShootingMiniBossView;
 
+	//Constructor:
 	public PurgatoryShootingMiniBossController(PurgatoryShootingMiniBossModel purgatoryShootingMiniBossModel, PurgatoryShootingMiniBossView purgatoryShootingMiniBossView, List<DynamicGameObjectController> dynamicObjectsInScene) {
 		super(purgatoryShootingMiniBossModel, purgatoryShootingMiniBossView, dynamicObjectsInScene);
 		this.purgatoryShootingMiniBossModel = purgatoryShootingMiniBossModel;
@@ -19,6 +25,7 @@ public class PurgatoryShootingMiniBossController extends PurgatoryShootingEnemyC
 		this.purgatoryShootingMiniBossView.purgatoryMiniBossShootingLeft();
 	}
 
+	//Getters and setters:
 	public PurgatoryShootingMiniBossModel getPurgatoryShootingMiniBossModel() {
 		return purgatoryShootingMiniBossModel;
 	}
@@ -35,6 +42,10 @@ public class PurgatoryShootingMiniBossController extends PurgatoryShootingEnemyC
 		this.purgatoryShootingMiniBossView = purgatoryShootingMiniBossView;
 	}
 
+	/**
+	 * Method that makes purgatory shooting miniboss fire against Lucifer
+	 * 
+	 */
 	public void fire(double x, double y) {
 		if(this.purgatoryShootingMiniBossModel.isAlive() && this.purgatoryShootingMiniBossModel.isRanged() && y <= this.purgatoryShootingMiniBossModel.getY() + 50) {
 			if(this.getFireRate() == 0) {

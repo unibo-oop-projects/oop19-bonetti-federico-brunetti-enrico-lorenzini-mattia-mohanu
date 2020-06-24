@@ -1,5 +1,9 @@
 package ala.models;
 
+/**
+ * LuciferModel class
+ * 
+ */
 public class LuciferModel extends LuciferBasicModel {
 	//Attributes:
 	private static final double MAX_JUMP_HEIGHT = 400;
@@ -48,7 +52,10 @@ public class LuciferModel extends LuciferBasicModel {
 		return LUCIFER_X_SPEED;
 	}
 	
-	//Methods:
+	/**
+	  * manage Lucifer jumps on platforms
+	  * 
+	  */
 	public void jumpManager() {
 		if(this.getDy() == 0 && !this.luciferOnPlatform) {
 			this.setDy(5);

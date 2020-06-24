@@ -4,6 +4,10 @@ import ala.models.LuciferModel;
 import javafx.scene.image.Image;
 import javafx.scene.layout.Pane;
 
+/**
+ * LuciferView class
+ * 
+ */
 public class LuciferView extends LuciferBasicView {
 
 	//Attributes:
@@ -19,6 +23,7 @@ public class LuciferView extends LuciferBasicView {
     
     private LuciferModel luciferModel;
     
+    //Constructor:
     public LuciferView(Pane layer, LuciferModel luciferModel) {
     	super(layer, IMG_LUCIFER_CALM_POSE_RIGHT, luciferModel);
     	this.luciferModel = luciferModel;
@@ -98,7 +103,11 @@ public class LuciferView extends LuciferBasicView {
 	}
 
 	//Methods:
-	public boolean luciferDirection() {//true RIGHT | false LEFT
+	/**
+	 * Return true il Lucifer sprite is right and False if is left
+	 * 
+	 */
+	public boolean luciferDirection() {
 		return (this.getImageView().getImage().equals(IMG_LUCIFER_CALM_POSE_RIGHT) || this.getImageView().getImage().equals(IMG_LUCIFER_WALK_RIGHT) || this.getImageView().getImage().equals(IMG_LUCIFER_FIREBALL_RIGHT) || this.getImageView().getImage().equals(IMG_LUCIFER_SCRATCH_RIGHT));
 	}
 }

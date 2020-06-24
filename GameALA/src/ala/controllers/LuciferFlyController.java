@@ -11,6 +11,10 @@ import ala.views.FireBallView;
 import ala.views.LuciferFlyView;
 import ala.views.ScratchView;
 
+/**
+ * LuciferFlyController class
+ * 
+ */
 public class LuciferFlyController extends LuciferBasicController {
 	
 	//attributes:
@@ -41,7 +45,10 @@ public class LuciferFlyController extends LuciferBasicController {
 		this.luciferFlyView = luciferFlyView;
 	}
 
-	//Getters&Setters:
+	/**
+	 * Make Lucifer move with keyboard pression
+	 * 
+	 */
 	public void luciferMoveFly(boolean isLeftPressed, boolean isRightPressed) {
 		if(luciferFlyModel.isAlive()) {
 			if(isLeftPressed && !isRightPressed && !luciferFlyModel.checkBounds(isLeftPressed, isRightPressed)) {
@@ -60,8 +67,10 @@ public class LuciferFlyController extends LuciferBasicController {
 		}
 	}
 	
-	
-
+	/**
+	 * Make Lucifer attack with keyboard pression
+	 * 
+	 */
 	public void luciferAttackFly(List<DynamicGameObjectController> objectsInScene, boolean isMeleeAttackPressed, boolean isRangedAttackPressed, boolean isFinalAttackPressed) {
 		if(isMeleeAttackPressed && luciferFlyModel.isAlive() && luciferFlyModel.getMeleeAttackChargeCounter() >= LuciferModel.getMeleeAttackChargeTime()) {
 			this.luciferFlyView.setImgLuciferFlyScratch();

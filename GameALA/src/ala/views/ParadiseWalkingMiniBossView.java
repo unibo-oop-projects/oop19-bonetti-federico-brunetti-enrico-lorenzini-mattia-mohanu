@@ -4,18 +4,25 @@ import ala.models.StandardEnemyModel;
 import javafx.scene.image.Image;
 import javafx.scene.layout.Pane;
 
+/**
+ * ParadiseWalkingMiniBossView class
+ * 
+ */
 public class ParadiseWalkingMiniBossView extends StandardEnemyView {
 
+	//Attributes:
 	private static final Image PARADISE_MINI_BOSS_WALKING = new Image(HellWalkingMiniBossView.class.getResource( "/ParadiseWalkingMiniBossWalk.gif").toExternalForm());
 	private static final Image PARADISE_MINI_BOSS_WALKING_ATTACK = new Image(HellWalkingMiniBossView.class.getResource( "/ParadiseWalkingMiniBossAttack.gif").toExternalForm());
 
 	private Pane layer;
 	
+	//Constructor:
 	public ParadiseWalkingMiniBossView(Pane layer, StandardEnemyModel standardEnemyModel) {
 		super(layer, PARADISE_MINI_BOSS_WALKING, standardEnemyModel);
 		this.layer = layer;
 	}
 
+	//Getters and setters:
 	public Pane getLayer() {
 		return layer;
 	}

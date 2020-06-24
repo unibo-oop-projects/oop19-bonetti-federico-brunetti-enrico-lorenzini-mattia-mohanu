@@ -11,6 +11,10 @@ import ala.views.ScratchView;
 import ala.models.LuciferModel;
 import ala.models.ScratchModel;
 
+/**
+ * LuciferController class
+ * 
+ */
 public class LuciferController extends LuciferBasicController {
 	//Attributes:
     private LuciferModel luciferModel;
@@ -41,6 +45,10 @@ public class LuciferController extends LuciferBasicController {
 	}
 	
 	//Methods:
+	/**
+	 * Make Lucifer move with keyboard pression
+	 * 
+	 */
 	public void moveLucifer(boolean isLeftPressed, boolean isRightPressed, boolean isJumpPressed) {
 		if(luciferModel.isAlive()) {
 			if(isJumpPressed && luciferModel.getCurrentJumpHeight() == 0 ) {
@@ -86,6 +94,10 @@ public class LuciferController extends LuciferBasicController {
 		}
 	}
 
+	/**
+	 * Make Lucifer attack with keyboard pression
+	 * 
+	 */
 	public void luciferAttack(List<DynamicGameObjectController> objectsInScene, boolean isMeleeAttackPressed, boolean isRangedAttackPressed, boolean isFinalAttackPressed) {//To implements the final attack
 		if(isMeleeAttackPressed && luciferModel.isAlive() && luciferModel.getMeleeAttackChargeCounter() >= LuciferModel.getMeleeAttackChargeTime()) {
 			ScratchModel newScratchModel = new ScratchModel();

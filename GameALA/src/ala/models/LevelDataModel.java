@@ -1,5 +1,9 @@
 package ala.models;
 
+/**
+ * LevelDataModel class
+ * 
+ */
 public class LevelDataModel {
 
 	//maps of all levels

@@ -5,11 +5,18 @@ import ala.models.GameObjectModel;
 import javafx.scene.image.Image;
 import javafx.scene.layout.Pane;
 
+/**
+ * PurgatoryBossBackgroundView class
+ * 
+ */
 public class PurgatoryBossBackgroundView extends GameObjectView {
-private static final Image PURGATORY_BACKGROUND = new Image(PurgatoryBossBackgroundView.class.getResource( "/PurgatoryBackground.png").toExternalForm());
+	
+	//Attributes:
+	private static final Image PURGATORY_BACKGROUND = new Image(PurgatoryBossBackgroundView.class.getResource( "/PurgatoryBackground.png").toExternalForm());
 	
 	private BackgroundPatternModel backgroundPatternModel;
 	
+	//Constructor:
 	public PurgatoryBossBackgroundView(Pane backgroundLayer, GameObjectModel gameObjectModel) {
 		super(backgroundLayer, PURGATORY_BACKGROUND, gameObjectModel);
 	}

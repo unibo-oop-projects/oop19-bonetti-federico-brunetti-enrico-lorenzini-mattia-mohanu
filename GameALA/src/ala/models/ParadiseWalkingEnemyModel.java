@@ -1,7 +1,12 @@
 package ala.models;
 
+/**
+ * ParadiseWalkingEnemyModel class
+ * 
+ */
 public class ParadiseWalkingEnemyModel extends StandardEnemyModel {
 	
+	//Attributes:
 	private static final int TYPE = 3;
 	private static final double HEALTH = 20;
 	private static final double DAMAGE_ON_CONTACT = 1;
@@ -14,6 +19,7 @@ public class ParadiseWalkingEnemyModel extends StandardEnemyModel {
 	
 	private boolean attacking;
 
+	//Constructors:
 	public ParadiseWalkingEnemyModel(double x, double y) {
 		super(x, y, R, DX, DY, DR, TYPE, HEALTH, DAMAGE_ON_CONTACT, WIDTH, HEIGHT);
 		this.attacking = false;
@@ -24,6 +30,7 @@ public class ParadiseWalkingEnemyModel extends StandardEnemyModel {
 		this.attacking = false;
 	}
 	
+	//Getters and setters:
 	public boolean isAttacking() {
 		return attacking;
 	}
@@ -32,6 +39,10 @@ public class ParadiseWalkingEnemyModel extends StandardEnemyModel {
 		this.attacking = attacking;
 	}
 
+	/**
+	  * make paradise walking enemies move right and left if Lucifer is not engaged
+	  * 
+	  */
 	public void moveEnemy() {
 		if(this.isAlive() && !this.attacking) {
 			if(this.getDx() < 0) {

@@ -1,7 +1,12 @@
 package ala.models;
 
+/**
+ * HellWalkingMiniBossModel class
+ * 
+ */
 public class HellWalkingMiniBossModel extends HellWalkingEnemyModel {
 
+	//Attributes:
 	private static final int TYPE = 5;
 	private static final double HEALTH = 20;
 	private static final double DAMAGE_ON_CONTACT = 2;
@@ -10,6 +15,7 @@ public class HellWalkingMiniBossModel extends HellWalkingEnemyModel {
 	private static final double DY = 0;
 	private static final double DR = 0;
 
+	//Constructor:
 	public HellWalkingMiniBossModel(double x, double y) {
 		super(x, y, R, DX, DY, DR, TYPE, HEALTH, DAMAGE_ON_CONTACT);
 	}
