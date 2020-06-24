@@ -5,6 +5,7 @@ import java.util.Iterator;
 import ala.models.CurrentLevelModel;
 import ala.models.NormalParadiseLevelGeneratorModel;
 import ala.models.SoundModel;
+import ala.views.DisplayManagerView;
 import ala.views.NormalParadiseLevelGeneratorView;
 import javafx.animation.AnimationTimer;
 
@@ -103,6 +104,7 @@ public class NormalParadiseLevelGeneratorController extends LevelGeneratorPatter
 			//unlock next level if Lucifer arrive at the top
 			 if(getLuciferBasicController().getLuciferBasicModel().getY() == normalParadiseLevelGeneratorView.getLUCIFER_LAYER().getLayoutY()+200) {
 				 normalParadiseLevelGeneratorModel.getGameLoop().stop();
+				 DisplayManagerView.setMessage(true);
 				 normalParadiseLevelGeneratorView.backToMenuScene();
 				 SoundModel.menuMusic();
 				 CurrentLevelModel.setCurrentLevel(5);
@@ -113,6 +115,7 @@ public class NormalParadiseLevelGeneratorController extends LevelGeneratorPatter
 				 normalParadiseLevelGeneratorModel.setDeathAnimationCounter(normalParadiseLevelGeneratorModel.getDeathAnimationCounter() + 1);
 				 if( normalParadiseLevelGeneratorModel.getDeathAnimationCounter() == 120) {
 					 normalParadiseLevelGeneratorModel.getGameLoop().stop();
+					 DisplayManagerView.setMessage(false);
 					 SoundModel.menuMusic();
 					 normalParadiseLevelGeneratorView.backToMenuScene();
 				 }

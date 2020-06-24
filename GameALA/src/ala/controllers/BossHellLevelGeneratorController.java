@@ -6,6 +6,7 @@ import ala.models.CerberoModel;
 import ala.models.CurrentLevelModel;
 import ala.models.SoundModel;
 import ala.views.BossHellLevelGeneratorView;
+import ala.views.DisplayManagerView;
 import ala.views.GameObjectView;
 import javafx.animation.AnimationTimer;
 
@@ -96,7 +97,9 @@ public class BossHellLevelGeneratorController extends NormalHellLevelGeneratorCo
 						 if (getLuciferBasicController().getLuciferBasicModel().isAlive()) {
 							 CurrentLevelModel.setCurrentLevel(2);
 							 CurrentLevelModel.unlock();
-
+							 DisplayManagerView.setMessage(true);
+							 } else {
+								 DisplayManagerView.setMessage(false);
 							 }
 						 SoundModel.menuMusic();
 						 bossHellLevelGeneratorView.backToMenuScene();

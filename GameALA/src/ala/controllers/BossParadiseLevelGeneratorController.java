@@ -5,6 +5,7 @@ import java.util.Iterator;
 import ala.models.BossParadiseLevelGeneratorModel;
 import ala.models.SoundModel;
 import ala.views.BossParadiseLevelGeneratorView;
+import ala.views.DisplayManagerView;
 import javafx.animation.AnimationTimer;
 
     /**
@@ -83,6 +84,11 @@ public class BossParadiseLevelGeneratorController extends NormalParadiseLevelGen
 					 bossParadiseLevelGeneratorModel.setDeathAnimationCounter(bossParadiseLevelGeneratorModel.getDeathAnimationCounter() + 1);
 					 if( bossParadiseLevelGeneratorModel.getDeathAnimationCounter() == 120) {
 						 bossParadiseLevelGeneratorModel.getMicheleModel().setHealth(0);
+						 if(getLuciferBasicController().getLuciferBasicModel().isAlive()) {
+							 DisplayManagerView.setMessage(true);
+						 } else {
+							 DisplayManagerView.setMessage(false);
+						 }
 						 bossParadiseLevelGeneratorModel.getGameLoop().stop();
 						 SoundModel.menuMusic();
 						 bossParadiseLevelGeneratorView.backToMenuScene();

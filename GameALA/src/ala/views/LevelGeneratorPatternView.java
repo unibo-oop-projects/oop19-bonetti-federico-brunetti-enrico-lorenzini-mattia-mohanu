@@ -268,7 +268,7 @@ public class LevelGeneratorPatternView {
 	 * 
 	 */
 	public void backToMenuScene() {
-		this.stage.setScene(this.menuScene);
+		this.stage.setScene(DisplayManagerView.getEndLevelScene());
 	}
 	
 	/**
