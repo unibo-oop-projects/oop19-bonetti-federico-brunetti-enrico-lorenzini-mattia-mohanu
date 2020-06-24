@@ -4,7 +4,7 @@ package ala.models;
  * StandardEnemyModel class
  * 
  */
-public class StandardEnemyModel extends GameObjectAliveModel{
+public abstract class StandardEnemyModel extends GameObjectAliveModel{
 	
 	//Attributes:
 	private static final double MAX_DISTANCE = 100;

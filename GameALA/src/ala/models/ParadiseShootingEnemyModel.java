@@ -4,7 +4,7 @@ package ala.models;
  * ParadiseShootingEnemyModel class
  * 
  */
-public class ParadiseShootingEnemyModel extends StandardEnemyModel {
+public class ParadiseShootingEnemyModel extends StandardEnemyModel implements ParadiseEnemiesAbilitiesModel {
 	
 	//Attributes:
 	private static final int TYPE = 4;
@@ -43,6 +43,7 @@ public class ParadiseShootingEnemyModel extends StandardEnemyModel {
 	  * make paradise shooting enemies move right and left up to a maximum distance
 	  * 
 	  */
+	@Override
 	public void moveEnemy() {
 		if(this.isAlive() && !this.firing) {
 			if(this.getDx() < 0) {

@@ -11,7 +11,7 @@ import javafx.animation.AnimationTimer;
  * NormalHellLevelGeneratorController class
  * 
  */
-public class NormalHellLevelGeneratorController extends LevelGeneratorPatternController{
+public class NormalHellLevelGeneratorController extends LevelGeneratorPatternController implements NormalLevelGeneratorController {
 	//Attributes:
 	NormalHellLevelGeneratorModel normalHellLevelGeneratorModel;
 	NormalHellLevelGeneratorView normalHellLevelGeneratorView;
@@ -39,6 +39,7 @@ public class NormalHellLevelGeneratorController extends LevelGeneratorPatternCon
 	 * Create game loop
 	 * 
 	 */
+	@Override
 	public  void createGameLoop() {
 
 		this.normalHellLevelGeneratorModel.setGameLoop(new AnimationTimer()  {
@@ -118,6 +119,7 @@ public class NormalHellLevelGeneratorController extends LevelGeneratorPatternCon
 	 * Method used in the CreateGameLoop method that moves objects in scene
 	 * 
 	 */
+	@Override
 	public void moveObjectsInScene() {
         // move attacks GameObjects internally
 		for(DynamicGameObjectController dynamicGameObjectController: getDynamicObjectsInScene()) {
@@ -150,6 +152,7 @@ public class NormalHellLevelGeneratorController extends LevelGeneratorPatternCon
 	 * Method used in the CreateGameLoop method that make hell enemies attack
 	 * 
 	 */
+	@Override
 	public void enemiesAttack() {
 		for(StandardEnemyController standardEnemyController: this.getEnemyCharactersInScene()) {
 		    if(standardEnemyController.getDynamicGameObjectModel().getType() == 4) {

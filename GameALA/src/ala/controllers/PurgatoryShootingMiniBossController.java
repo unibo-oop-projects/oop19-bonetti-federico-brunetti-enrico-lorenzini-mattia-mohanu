@@ -11,7 +11,7 @@ import ala.views.PurgatoryShootingMiniBossView;
  * PurgatoryShootingMiniBossController class
  * 
  */
-public class PurgatoryShootingMiniBossController extends PurgatoryShootingEnemyController {
+public class PurgatoryShootingMiniBossController extends PurgatoryShootingEnemyController implements ShootingEnemiesAbilitiesController {
 
 	//Attributes:
 	private PurgatoryShootingMiniBossModel purgatoryShootingMiniBossModel;
@@ -46,6 +46,7 @@ public class PurgatoryShootingMiniBossController extends PurgatoryShootingEnemyC
 	 * Method that makes purgatory shooting miniboss fire against Lucifer
 	 * 
 	 */
+	@Override
 	public void fire(double x, double y) {
 		if(this.purgatoryShootingMiniBossModel.isAlive() && this.purgatoryShootingMiniBossModel.isRanged() && y <= this.purgatoryShootingMiniBossModel.getY() + 50) {
 			if(this.getFireRate() == 0) {

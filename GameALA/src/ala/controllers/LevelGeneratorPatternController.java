@@ -40,7 +40,7 @@ import ala.views.PurgatoryWalkingMiniBossView;
  * LevelGeneratorPatternController
  * 
  */
-public class LevelGeneratorPatternController {
+public abstract class LevelGeneratorPatternController {
 	
 	//Attributes:
     //Sprites(GameObjects) container except for Boss related objects:

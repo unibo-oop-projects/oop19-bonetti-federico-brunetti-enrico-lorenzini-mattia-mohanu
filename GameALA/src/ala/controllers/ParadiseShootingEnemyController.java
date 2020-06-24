@@ -12,7 +12,7 @@ import ala.views.ParadiseShootingMiniBossView;
  * ParadiseShootingEnemyController class
  * 
  */
-public class ParadiseShootingEnemyController extends StandardEnemyController {
+public class ParadiseShootingEnemyController extends StandardEnemyController implements ParadiseShootingEnemiesAbilitiesController {
 	
 	//Attributes:
 	private ParadiseShootingEnemyModel paradiseShootingEnemyModel;
@@ -69,6 +69,7 @@ public class ParadiseShootingEnemyController extends StandardEnemyController {
 	 * Method that makes paradise enemies stop and shoot arrows consequently
 	 * 
 	 */
+	@Override
 	public void fire() {
 		if(this.paradiseShootingEnemyModel.isAlive() && this.paradiseShootingEnemyModel.isRanged()) {
 			if(this.paradiseShootingEnemyModel.isFiring()) {

@@ -23,6 +23,7 @@ public class MicheleModel extends GameObjectAliveModel {
 		this.lightBallModel = lightBallModel;
 	}
 
+	//Getters and setters
 	public LightBallModel getLightBallModel() {
 		return lightBallModel;
 	}

@@ -4,7 +4,7 @@ package ala.models;
  * HitBox class
  * 
  */
-public class HitBox {
+public class HitBox implements HitBoxFeatures {
 	private double leftX;
 	private double rightX;
 	private double highY;
@@ -48,6 +48,7 @@ public class HitBox {
 	  * check collisions between hitBox
 	  * 
 	  */
+	@Override
 	public boolean checkCollision(HitBox otherHitBox) {
 		if(this.getRightX() >= otherHitBox.getLeftX() && this.getLeftX() <= otherHitBox.getRightX()) {
 			if(this.getHighY() <= otherHitBox.getLowY() && this.getLowY() >= otherHitBox.getHighY()) {
@@ -61,6 +62,7 @@ public class HitBox {
 	  * move hitBox setting specific values
 	  * 
 	  */
+	@Override
     public void manualHitBoxMovement(double leftX, double rightX, double highY, double lowY) {
     	this.setLeftX(leftX);
     	this.setRightX(rightX);

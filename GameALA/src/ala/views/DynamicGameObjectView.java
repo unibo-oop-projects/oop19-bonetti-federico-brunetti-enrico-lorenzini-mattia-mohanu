@@ -8,7 +8,7 @@ import javafx.scene.layout.Pane;
  * DynamiGameObjectVIew class
  * 
  */
-public class DynamicGameObjectView extends GameObjectView{
+public abstract class DynamicGameObjectView extends GameObjectView{
 	//Attributes:
 	private DynamicGameObjectModel dynamicGameObjectModel;
 

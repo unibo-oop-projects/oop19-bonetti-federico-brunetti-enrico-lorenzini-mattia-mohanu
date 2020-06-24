@@ -13,7 +13,7 @@ import ala.views.PurgatoryShootingMiniBossView;
  * PurgatoryShootingEnemyController class 
  * 
  */
-public class PurgatoryShootingEnemyController extends StandardEnemyController {
+public class PurgatoryShootingEnemyController extends StandardEnemyController implements ShootingEnemiesAbilitiesController {
 
 	//Attributes:
 	private static final double R_LEFT = 0;
@@ -90,6 +90,7 @@ public class PurgatoryShootingEnemyController extends StandardEnemyController {
 	 * Method that makes purgatory shooting enemies fire against Lucifer
 	 * 
 	 */
+	@Override
 	public void fire(double x, double y) {
 		if(this.purgatoryShootingEnemyModel.isAlive() && this.purgatoryShootingEnemyModel.isRanged() && y <= this.purgatoryShootingEnemyModel.getY() + 50) {
 			if(this.fireRate == 0) {

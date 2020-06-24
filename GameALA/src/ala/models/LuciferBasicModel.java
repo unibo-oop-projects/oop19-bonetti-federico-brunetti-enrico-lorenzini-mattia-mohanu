@@ -4,7 +4,7 @@ package ala.models;
  * LuciferBasicModel class
  * 
  */
-public class LuciferBasicModel extends GameObjectAliveModel {
+public abstract class LuciferBasicModel extends GameObjectAliveModel {
 
 	//Attributes:
 	private static final double LUCIFER_MAX_HEALTH = 100;

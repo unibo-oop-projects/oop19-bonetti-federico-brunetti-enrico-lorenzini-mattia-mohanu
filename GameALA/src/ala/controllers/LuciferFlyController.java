@@ -15,7 +15,7 @@ import ala.views.ScratchView;
  * LuciferFlyController class
  * 
  */
-public class LuciferFlyController extends LuciferBasicController {
+public class LuciferFlyController extends LuciferBasicController implements LuciferFlyAbilitiesController {
 	
 	//attributes:
 	private LuciferFlyModel luciferFlyModel;
@@ -49,7 +49,8 @@ public class LuciferFlyController extends LuciferBasicController {
 	 * Make Lucifer move with keyboard pression
 	 * 
 	 */
-	public void luciferMoveFly(boolean isLeftPressed, boolean isRightPressed) {
+	@Override
+	public void moveLucifer(boolean isLeftPressed, boolean isRightPressed) {
 		if(luciferFlyModel.isAlive()) {
 			if(isLeftPressed && !isRightPressed && !luciferFlyModel.checkBounds(isLeftPressed, isRightPressed)) {
 				this.luciferFlyModel.setDx(-LuciferFlyModel.getLuciferXSpeed());
@@ -71,7 +72,8 @@ public class LuciferFlyController extends LuciferBasicController {
 	 * Make Lucifer attack with keyboard pression
 	 * 
 	 */
-	public void luciferAttackFly(List<DynamicGameObjectController> objectsInScene, boolean isMeleeAttackPressed, boolean isRangedAttackPressed, boolean isFinalAttackPressed) {
+	@Override
+	public void luciferAttack(List<DynamicGameObjectController> objectsInScene, boolean isMeleeAttackPressed, boolean isRangedAttackPressed, boolean isFinalAttackPressed) {
 		if(isMeleeAttackPressed && luciferFlyModel.isAlive() && luciferFlyModel.getMeleeAttackChargeCounter() >= LuciferModel.getMeleeAttackChargeTime()) {
 			this.luciferFlyView.setImgLuciferFlyScratch();
 			ScratchModel newScratchModel = new ScratchModel(luciferFlyView.getImageView().getLayoutX(), luciferFlyView.getImageView().getLayoutY() - luciferFlyView.getImageView().getImage().getHeight() / 2, -90, this.luciferFlyModel.getType());

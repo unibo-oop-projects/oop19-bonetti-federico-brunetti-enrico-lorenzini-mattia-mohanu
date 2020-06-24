@@ -11,7 +11,7 @@ import ala.views.ParadiseWalkingMiniBossView;
  * ParadiseWalkingEnemyController class
  * 
  */
-public class ParadiseWalkingEnemyController extends StandardEnemyController {
+public class ParadiseWalkingEnemyController extends StandardEnemyController implements ParadiseWalkingEnemiesAbilitiesController {
 	
 	//Attributes:
 	private ParadiseWalkingEnemyModel paradiseWalkingEnemyModel;
@@ -35,9 +35,10 @@ public class ParadiseWalkingEnemyController extends StandardEnemyController {
 	}
 	
 	/**
-	 * Method that makes paradise miniboss attack when Lucifer enter in his range 
+	 * Method that makes paradise enemies attack when Lucifer enter in his range 
 	 * 
 	 */
+	@Override
 	public void walkingEnemyAttack() {
 		if(this.paradiseWalkingEnemyModel.isAlive() && this.paradiseWalkingEnemyModel.isRanged()) {
 			if(this.paradiseWalkingEnemyModel.isAttacking()) {

@@ -9,7 +9,7 @@ import ala.views.StandardEnemyView;
  * StandardEnemyController class
  * 
  */
-public class StandardEnemyController extends GameObjectAliveController {
+public abstract class StandardEnemyController extends GameObjectAliveController {
 	
 	//Attributes:
 	private StandardEnemyModel standardEnemyModel;

@@ -8,7 +8,7 @@ import ala.views.GameObjectAliveView;
  * GameObjectAlive controller class
  * 
  */
-public class GameObjectAliveController extends DynamicGameObjectController{
+public abstract class GameObjectAliveController extends DynamicGameObjectController{
 	//Attributes:
 	private GameObjectAliveModel gameObjectAliveModel;
 	private GameObjectAliveView gameObjectAliveView;

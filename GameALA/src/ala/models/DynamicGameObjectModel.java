@@ -4,7 +4,7 @@ package ala.models;
  * DynamicGameObjectModel class
  * 
  */
-public class DynamicGameObjectModel extends GameObjectModel{
+public abstract class DynamicGameObjectModel extends GameObjectModel{
 	//Attributes:
 	 private double dx;
 	 private double dy;

@@ -12,7 +12,7 @@ import ala.views.HellWalkingMiniBossView;
  * HellWalkingEnemyController class
  * 
  */
-public class HellWalkingEnemyController extends StandardEnemyController {
+public class HellWalkingEnemyController extends StandardEnemyController implements WalkingEnemiesAbilitiesController {
 
 	//Attributes:
 	private HellWalkingEnemyModel hellWalkingEnemyModel;
@@ -34,6 +34,7 @@ public class HellWalkingEnemyController extends StandardEnemyController {
 	 * make the enemy move left and right to walk on a platform
 	 * 
 	 */
+	@Override
 	public void moveEnemy() {
 		if(this.hellWalkingEnemyModel.isAlive()) {
 			if(this.hellWalkingEnemyModel.getDx() < 0) {

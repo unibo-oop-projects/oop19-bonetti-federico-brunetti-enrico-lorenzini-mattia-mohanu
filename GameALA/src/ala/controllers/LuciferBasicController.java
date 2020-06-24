@@ -9,7 +9,7 @@ import ala.views.LuciferBasicView;
  * LuciferBasicController class
  * 
  */
-public class LuciferBasicController extends GameObjectAliveController {
+public abstract class LuciferBasicController extends GameObjectAliveController {
 
 	//Attributes:
 	private LuciferBasicModel luciferBasicModel;

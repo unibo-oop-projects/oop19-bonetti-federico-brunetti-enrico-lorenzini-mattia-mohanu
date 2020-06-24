@@ -12,7 +12,7 @@ import ala.views.PurgatoryWalkingMiniBossView;
  * PurgatoryWalkingEnemyController class
  * 
  */
-public class PurgatoryWalkingEnemyController extends StandardEnemyController {
+public class PurgatoryWalkingEnemyController extends StandardEnemyController implements WalkingEnemiesAbilitiesController {
 
 	//Attributes:
 	private PurgatoryWalkingEnemyModel purgatoryWalkingEnemyModel;
@@ -34,6 +34,7 @@ public class PurgatoryWalkingEnemyController extends StandardEnemyController {
 	 * make the purgatory enemy move left and right to walk on a platform
 	 * 
 	 */
+	@Override
 	public void moveEnemy() {
 		if(this.purgatoryWalkingEnemyModel.isAlive()) {
 			if(this.purgatoryWalkingEnemyModel.getDx() < 0) {

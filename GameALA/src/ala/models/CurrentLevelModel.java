@@ -12,7 +12,6 @@ public class CurrentLevelModel {
 	/**
 	 * Set your current level to 0 (Level 1)
 	 * 
-	 * @param levelButtonList
 	 */
 	public CurrentLevelModel() {
 		CurrentLevelModel.forceSetCurrentLevel0();

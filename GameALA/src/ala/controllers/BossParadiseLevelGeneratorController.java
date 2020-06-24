@@ -54,8 +54,8 @@ public class BossParadiseLevelGeneratorController extends NormalParadiseLevelGen
    			    
    			    //Updates lucifer and Michele internal and on screen position and variables:
    			    // get keyboard input for: horizontal and jump movements
-   	        	((LuciferFlyController)getLuciferBasicController()).luciferMoveFly(bossParadiseLevelGeneratorView.getInputManager().isMovingLeft(), bossParadiseLevelGeneratorView.getInputManager().isMovingRight());
-   	        	((LuciferFlyController)getLuciferBasicController()).luciferAttackFly(getDynamicObjectsInScene(), bossParadiseLevelGeneratorView.getInputManager().isUsingMeleeAttack(), bossParadiseLevelGeneratorView.getInputManager().isUsingRangedAttack(), bossParadiseLevelGeneratorView.getInputManager().isUsingFinalAttack());
+   	        	((LuciferFlyController)getLuciferBasicController()).moveLucifer(bossParadiseLevelGeneratorView.getInputManager().isMovingLeft(), bossParadiseLevelGeneratorView.getInputManager().isMovingRight());
+   	        	((LuciferFlyController)getLuciferBasicController()).luciferAttack(getDynamicObjectsInScene(), bossParadiseLevelGeneratorView.getInputManager().isUsingMeleeAttack(), bossParadiseLevelGeneratorView.getInputManager().isUsingRangedAttack(), bossParadiseLevelGeneratorView.getInputManager().isUsingFinalAttack());
   	        	((LuciferFlyController)getLuciferBasicController()).exitLevel(bossParadiseLevelGeneratorView.getInputManager().isExitingLevel());
    	        	((LuciferFlyController)getLuciferBasicController()).updateLuciferData();
    	        	((LuciferFlyController)getLuciferBasicController()).getDynamicGameObjectModel().move();

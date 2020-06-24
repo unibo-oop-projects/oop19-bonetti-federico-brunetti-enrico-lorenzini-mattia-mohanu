@@ -11,7 +11,7 @@ import ala.views.HellShootingMiniBossView;
  * HellShootingMiniBossController class
  * 
  */
-public class HellShootingMiniBossController extends HellShootingEnemyController {
+public class HellShootingMiniBossController extends HellShootingEnemyController implements ShootingEnemiesAbilitiesController {
 	
 	//Attributes:
 	private HellShootingMiniBossModel hellShootingMiniBossModel;
@@ -46,6 +46,7 @@ public class HellShootingMiniBossController extends HellShootingEnemyController 
 	 * generate a Fireball that goes left or right depending on Lucifer positiom every 3 seconds
 	 * 
 	 */
+	@Override
 	public void fire(double x, double y) {
 		if(this.hellShootingMiniBossModel.isAlive() && this.hellShootingMiniBossModel.isRanged() && y <= this.hellShootingMiniBossModel.getY() + 50) {
 			if(this.getFireRate() == 0) {

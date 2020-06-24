@@ -4,7 +4,7 @@ package ala.models;
  * ParadiseWalkingEnemyModel class
  * 
  */
-public class ParadiseWalkingEnemyModel extends StandardEnemyModel {
+public class ParadiseWalkingEnemyModel extends StandardEnemyModel implements ParadiseEnemiesAbilitiesModel {
 	
 	//Attributes:
 	private static final int TYPE = 3;
@@ -43,6 +43,7 @@ public class ParadiseWalkingEnemyModel extends StandardEnemyModel {
 	  * make paradise walking enemies move right and left if Lucifer is not engaged
 	  * 
 	  */
+	@Override
 	public void moveEnemy() {
 		if(this.isAlive() && !this.attacking) {
 			if(this.getDx() < 0) {
