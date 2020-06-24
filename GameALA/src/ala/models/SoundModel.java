@@ -53,107 +53,34 @@ public  class SoundModel {
 	
 	/**
 	  * set menu music
-	  * 
 	  */
 	public static void menuMusic() {
 		setMusic(menuMusic);
 	}
-	
+
 	/**
 	  * set hell music
-	  * 
 	  */
-	public static void hellMusic() {
-		if (SoundModel.clip.isActive()) {
-			SoundModel.clip.close();
-			}
-		if (SoundModel.isOn) {
-			try {
-				SoundModel.audioImput = AudioSystem.getAudioInputStream(SoundModel.normHellMusic);
-				try {
-					SoundModel.clip = AudioSystem.getClip();
-					SoundModel.clip.open(SoundModel.audioImput);
-					
-					SoundModel.clip.loop(Clip.LOOP_CONTINUOUSLY);
-					
-				} catch (LineUnavailableException e) {
-					e.printStackTrace();
-				}
-				
-			} catch (UnsupportedAudioFileException | IOException e) {
-				e.printStackTrace();
-			}
-			}
-	}
-	
-	/**
-	  * set purgatory music
-	  * 
-	  */
-	public static void purgatoryMusic() {
-		if (SoundModel.clip.isActive()) {
-			SoundModel.clip.close();
-			}
-		if (SoundModel.isOn) {
-			try {
-				SoundModel.audioImput = AudioSystem.getAudioInputStream(SoundModel.normPurgatoryMusic);
-				try {
-					SoundModel.clip = AudioSystem.getClip();
-					SoundModel.clip.open(SoundModel.audioImput);
-					
-					SoundModel.clip.loop(Clip.LOOP_CONTINUOUSLY);
-					
-				} catch (LineUnavailableException e) {
-					e.printStackTrace();
-				}
-				
-			} catch (UnsupportedAudioFileException | IOException e) {
-				e.printStackTrace();
-			}
-			}
-	}
-	
-	/**
-	  * set paradise music
-	  * 
-	  */
-	public static void paradiseMusic() {
-		if (SoundModel.clip.isActive()) {
-			SoundModel.clip.close();
-			}
-		if (SoundModel.isOn) {
-			try {
-				SoundModel.audioImput = AudioSystem.getAudioInputStream(SoundModel.normParadiseMusic);
-				try {
-					SoundModel.clip = AudioSystem.getClip();
-					SoundModel.clip.open(SoundModel.audioImput);
-					
-					SoundModel.clip.loop(Clip.LOOP_CONTINUOUSLY);
-					
-				} catch (LineUnavailableException e) {
-					e.printStackTrace();
-				}
-				
-			} catch (UnsupportedAudioFileException | IOException e) {
-				e.printStackTrace();
-			}
-		}
-	}
 	public static void normHellMusic() {
 		setMusic(normHellMusic);
 	}
 	
+	/**
+	  * set purgatory music
+	  */
 	public static void normPurgatoryMusic() {
 		setMusic(normPurgatoryMusic);
 	}
 	
+	/**
+	  * set paradise music
+	  */
 	public static void normParadiseMusic() {
 		setMusic(normParadiseMusic);
 	}
 	
 	/**
 	  * set hell boss music
-	  * 
 	  */
 	public static void bossHellMusic() {
 		setMusic(bossHellMusic);
@@ -161,7 +88,6 @@ public  class SoundModel {
 	
 	/**
 	  * set purgatory boss music
-	  * 
 	  */
 	public static void bossPurgatoryMusic() {
 		setMusic(bossPurgatoryMusic);
@@ -169,7 +95,6 @@ public  class SoundModel {
 	
 	/**
 	  * set paradise boss music
-	  * 
 	  */
 	public static void bossParadiseMusic() {
 		setMusic(bossParadiselMusic);

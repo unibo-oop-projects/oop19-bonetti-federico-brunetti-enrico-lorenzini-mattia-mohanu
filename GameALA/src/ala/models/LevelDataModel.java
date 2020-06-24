@@ -3,7 +3,6 @@ package ala.models;
 /**
  * LevelDataModel class
  * 
-=======
  * Create 6 default levels;
  * Levels 1,3,5 are normals levels with minions while levels 2,4,6 are Boss levels with no minions;
  * The levels are composed of severals Strings that are decoded in LevelGenerator classes;
