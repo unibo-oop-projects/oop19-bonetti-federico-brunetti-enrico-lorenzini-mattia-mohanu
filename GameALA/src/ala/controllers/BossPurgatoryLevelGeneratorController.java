@@ -95,7 +95,7 @@ public class BossPurgatoryLevelGeneratorController extends NormalPurgatoryLevelG
 						 bossPurgatoryLevelGeneratorModel.getGameLoop().stop();
 						 if (getLuciferBasicController().getLuciferBasicModel().isAlive()) {
 							 CurrentLevelModel.setCurrentLevel(4);
-							 CurrentLevelModel.unlock();
+							 DisplayManagerView.unlock();
 							 DisplayManagerView.setMessage(true);
 						 } else {
 							 DisplayManagerView.setMessage(false);

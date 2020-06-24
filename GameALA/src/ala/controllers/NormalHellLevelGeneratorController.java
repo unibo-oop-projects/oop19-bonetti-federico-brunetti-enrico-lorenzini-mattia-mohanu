@@ -92,7 +92,7 @@ public class NormalHellLevelGeneratorController extends LevelGeneratorPatternCon
 				 normalHellLevelGeneratorView.backToMenuScene();
 				 SoundModel.menuMusic();
 				 CurrentLevelModel.setCurrentLevel(1);
-				 CurrentLevelModel.unlock();
+				 DisplayManagerView.unlock();
 
 			 }
 			 

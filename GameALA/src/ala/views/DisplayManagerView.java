@@ -90,8 +90,8 @@ public class DisplayManagerView {
 	private SaveGameModel game = new SaveGameModel();
 
 	//Current level
-	private List<Button> levelButtonList = new ArrayList<Button>();
-	private CurrentLevelModel level = new CurrentLevelModel(this.levelButtonList);
+	private static List<Button> levelButtonList = new ArrayList<Button>();
+	private CurrentLevelModel level = new CurrentLevelModel();
 	
 	//Main Menu Contents:
 	private Button newGameButton;
@@ -166,7 +166,7 @@ public class DisplayManagerView {
 			this.newGameButton.setOnAction(e->{
 				currentDisplayed.setScene(this.chooseLevelMenuScene);
 				CurrentLevelModel.forceSetCurrentLevel0();
-				CurrentLevelModel.unlock();
+				DisplayManagerView.unlock();
 			});
 			
 			//Load game button: load the last save you did.
@@ -179,7 +179,7 @@ public class DisplayManagerView {
 				} catch (FileNotFoundException e1) {
 					e1.printStackTrace();
 				}
-				CurrentLevelModel.unlock();
+				DisplayManagerView.unlock();
 				currentDisplayed.setScene(this.chooseLevelMenuScene);
 			});
 			
@@ -278,7 +278,7 @@ public class DisplayManagerView {
 			this.level1=new Button("Level 1");
 			DisplayManagerView.buttonStyle(this.level1);
 			this.level1.setBackground(this.hellButtonBackground);
-			levelButtonList.add(level1);
+			DisplayManagerView.levelButtonList.add(level1);
 			this.level1.setOnAction(e->{
 				NormalHellLevelGeneratorModel level1Model = new NormalHellLevelGeneratorModel(1);
 				NormalHellLevelGeneratorView level1View = new NormalHellLevelGeneratorView(this.gameDemoLevelRoot,this.gameDemoLevelScene,currentDisplayed,this.chooseLevelMenuScene,level1Model);
@@ -293,7 +293,7 @@ public class DisplayManagerView {
 			this.level2=new Button("Level 2");
 			DisplayManagerView.buttonStyle(this.level2);
 			this.level2.setBackground(this.hellButtonBackground);
-			this.levelButtonList.add(level2);
+			DisplayManagerView.levelButtonList.add(level2);
 			this.level2.setOnAction(e->{
 				BossHellLevelGeneratorModel level2Model = new BossHellLevelGeneratorModel(2);
 				BossHellLevelGeneratorView level2View = new BossHellLevelGeneratorView(this.gameDemoLevelRoot,this.gameDemoLevelScene,currentDisplayed,this.chooseLevelMenuScene, level2Model);
@@ -308,7 +308,7 @@ public class DisplayManagerView {
 			this.level3=new Button("Level 3");
 			DisplayManagerView.buttonStyle(this.level3);
 			this.level3.setBackground(this.earthlyButtonBackground);
-			this.levelButtonList.add(level3);
+			DisplayManagerView.levelButtonList.add(level3);
 			this.level3.setOnAction(e->{
 				NormalPurgatoryLevelGeneratorModel level3Model = new NormalPurgatoryLevelGeneratorModel(3);
 				NormalPurgatoryLevelGeneratorView level3View = new NormalPurgatoryLevelGeneratorView(this.gameDemoLevelRoot,this.gameDemoLevelScene,currentDisplayed,this.chooseLevelMenuScene, level3Model);
@@ -324,7 +324,7 @@ public class DisplayManagerView {
 			this.level4=new Button("Level 4");
 			DisplayManagerView.buttonStyle(this.level4);
 			this.level4.setBackground(this.earthlyButtonBackground);
-			this.levelButtonList.add(level4);
+			DisplayManagerView.levelButtonList.add(level4);
 			this.level4.setOnAction(e->{
 				BossPurgatoryLevelGeneratorModel level4Model = new BossPurgatoryLevelGeneratorModel(4);
 				BossPurgatoryLevelGeneratorView level4View = new BossPurgatoryLevelGeneratorView(this.gameDemoLevelRoot,this.gameDemoLevelScene,currentDisplayed,this.chooseLevelMenuScene, level4Model);
@@ -339,7 +339,7 @@ public class DisplayManagerView {
 			this.level5=new Button("Level 5");
 			DisplayManagerView.buttonStyle(this.level5);
 			this.level5.setBackground(this.heavenButtonBackground);
-			this.levelButtonList.add(level5);
+			DisplayManagerView.levelButtonList.add(level5);
 			this.level5.setOnAction(e->{
 				NormalParadiseLevelGeneratorModel level5Model = new NormalParadiseLevelGeneratorModel(5);
 			    NormalParadiseLevelGeneratorView level5View = new NormalParadiseLevelGeneratorView(this.gameDemoLevelRoot,this.gameDemoLevelScene,currentDisplayed,this.chooseLevelMenuScene, level5Model);
@@ -353,7 +353,7 @@ public class DisplayManagerView {
 			this.level6=new Button("Level 6");
 			DisplayManagerView.buttonStyle(this.level6);
 			this.level6.setBackground(this.heavenButtonBackground);
-			this.levelButtonList.add(level6);
+			DisplayManagerView.levelButtonList.add(level6);
 
 			this.level6.setOnAction(e-> {
 			    BossParadiseLevelGeneratorModel level6Model = new BossParadiseLevelGeneratorModel(6);
@@ -519,6 +519,20 @@ public class DisplayManagerView {
 				message.setText("Level completed!");}
 				else {message.setText("Level failed!");}
 		}
+		
+
+		/**
+		 * Unlock the levels based on your current game progression
+		 */
+		public static void unlock() {
+			DisplayManagerView.levelButtonList.forEach(e->{
+							if (CurrentLevelModel.getCurrentLevel()>=DisplayManagerView.levelButtonList.indexOf(e)) {
+								e.setDisable(false);
+						} else {
+							e.setDisable(true);
+							}
+						});
+					}
 		//----------------------------------------------
 
 		//Getter & Setter

@@ -96,7 +96,7 @@ public class BossHellLevelGeneratorController extends NormalHellLevelGeneratorCo
 						 bossHellLevelGeneratorModel.getCerberoModel().getFirstHead().setHealth(0);
 						 if (getLuciferBasicController().getLuciferBasicModel().isAlive()) {
 							 CurrentLevelModel.setCurrentLevel(2);
-							 CurrentLevelModel.unlock();
+							 DisplayManagerView.unlock();
 							 DisplayManagerView.setMessage(true);
 							 } else {
 								 DisplayManagerView.setMessage(false);

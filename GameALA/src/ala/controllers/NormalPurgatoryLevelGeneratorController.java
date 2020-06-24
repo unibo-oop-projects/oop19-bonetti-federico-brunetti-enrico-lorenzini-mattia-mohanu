@@ -86,7 +86,7 @@ public class NormalPurgatoryLevelGeneratorController extends LevelGeneratorPatte
 				 normalPurgatoryLevelGeneratorView.backToMenuScene();
 				 SoundModel.menuMusic();
 				 CurrentLevelModel.setCurrentLevel(3);
-				 CurrentLevelModel.unlock();
+				 DisplayManagerView.unlock();
 			 }
 			 
 			 if(!getLuciferBasicController().getLuciferBasicModel().isAlive()) {

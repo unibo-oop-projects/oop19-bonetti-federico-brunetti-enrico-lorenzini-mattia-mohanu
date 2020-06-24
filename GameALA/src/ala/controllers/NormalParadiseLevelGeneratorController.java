@@ -108,7 +108,7 @@ public class NormalParadiseLevelGeneratorController extends LevelGeneratorPatter
 				 normalParadiseLevelGeneratorView.backToMenuScene();
 				 SoundModel.menuMusic();
 				 CurrentLevelModel.setCurrentLevel(5);
-				 CurrentLevelModel.unlock();
+				 DisplayManagerView.unlock();
 			 }
 			 
 			 if(!getLuciferBasicController().getLuciferBasicModel().isAlive()) {
