@@ -1,5 +1,9 @@
 package ala.models;
 
+/**
+ * BossPurgatoryLevelGeneratorModel class
+ * 
+ */
 public class BossPurgatoryLevelGeneratorModel extends NormalPurgatoryLevelGeneratorModel {
 	//Attributes:
 	
@@ -17,6 +21,12 @@ public class BossPurgatoryLevelGeneratorModel extends NormalPurgatoryLevelGenera
 	private CainoModel cainoModel;
 	
 	//Constructor:
+	/**
+	 * Constructor
+	 * 
+	 * @param lvlNumber
+	 * 
+	 */
 	public BossPurgatoryLevelGeneratorModel(int lvlNumber) {
 		super(lvlNumber);
 		cainoModel = new CainoModel(CAINO_SPAWN_X, CAINO_SPAWN_Y, new MoonModel(MOON_SPAWN_X, MOON_SPAWN_Y), new AsteroidModel(ASTEROID_SPAWN_X, ASTEROID_SPAWN_Y, ASTEROID_ROTATION));

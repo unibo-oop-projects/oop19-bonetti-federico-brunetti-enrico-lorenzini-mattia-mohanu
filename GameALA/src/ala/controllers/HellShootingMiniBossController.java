@@ -7,11 +7,25 @@ import ala.models.HellShootingMiniBossModel;
 import ala.views.FireBallView;
 import ala.views.HellShootingMiniBossView;
 
-public class HellShootingMiniBossController extends HellShootingEnemyController {
+/**
+ * HellShootingMiniBossController class
+ * 
+ */
+public class HellShootingMiniBossController extends HellShootingEnemyController implements ShootingEnemiesAbilitiesController {
 	
+	//Attributes:
 	private HellShootingMiniBossModel hellShootingMiniBossModel;
 	private HellShootingMiniBossView hellShootingMiniBossView;
 
+	//Constructors:
+	/**
+	 * Constructor
+	 * 
+	 * @param hellShootingMiniBossModel
+	 * @param hellShootingMiniBossView
+	 * @param dynamicObjectsInScene
+	 * 
+	 */
 	public HellShootingMiniBossController(HellShootingMiniBossModel hellShootingMiniBossModel, HellShootingMiniBossView hellShootingMiniBossView, List<DynamicGameObjectController> dynamicObjectsInScene) {
 		super(hellShootingMiniBossModel, hellShootingMiniBossView, dynamicObjectsInScene);
 		this.hellShootingMiniBossModel = hellShootingMiniBossModel;
@@ -19,6 +33,7 @@ public class HellShootingMiniBossController extends HellShootingEnemyController 
 		this.hellShootingMiniBossView.hellMiniBossShootingLeft();
 	}
 
+	//Getters and setters:
 	public HellShootingMiniBossView getHellShootingMiniBossView() {
 		return hellShootingMiniBossView;
 	}
@@ -35,6 +50,16 @@ public class HellShootingMiniBossController extends HellShootingEnemyController 
 		this.hellShootingMiniBossModel = hellShootingMiniBossModel;
 	}
 
+	/**
+	 * generate a Fireball that goes left or right depending on Lucifer positiom every 3 seconds
+	 * 
+	 * @param x
+	 * 		  need to know Lucifer x position to know the tirection to fire on
+	 * @param y
+	 * 		  need to know Lucifer y position to know when to start firing
+	 * 
+	 */
+	@Override
 	public void fire(double x, double y) {
 		if(this.hellShootingMiniBossModel.isAlive() && this.hellShootingMiniBossModel.isRanged() && y <= this.hellShootingMiniBossModel.getY() + 50) {
 			if(this.getFireRate() == 0) {

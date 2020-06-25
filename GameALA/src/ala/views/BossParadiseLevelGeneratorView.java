@@ -5,6 +5,10 @@ import javafx.scene.Scene;
 import javafx.scene.layout.Pane;
 import javafx.stage.Stage;
 
+/**
+ * BossParadiseLevelGeneratorView class
+ * 
+ */
 public class BossParadiseLevelGeneratorView extends NormalParadiseLevelGeneratorView{
 	//Attributes:
 	private final static double HEALTH_BAR_WIDTH = 140;//DEVONO STARENEL MODEL
@@ -22,6 +26,16 @@ public class BossParadiseLevelGeneratorView extends NormalParadiseLevelGenerator
     private ParadiseBossBackgroundView paradiseBossBackgroundView;
     
 	//Constructor:
+    /**
+	  * Constructor
+	  * 
+	  * @param sceneRoot
+	  * @param levelScene
+	  * @param stage
+	  * @param menuScene
+	  * @param bossParadiseLevelGeneratorModel
+	  * 
+	  */
 	public BossParadiseLevelGeneratorView(Pane sceneRoot, Scene levelScene, Stage stage, Scene menuScene, BossParadiseLevelGeneratorModel bossParadiseLevelGeneratorModel) {
 		super(sceneRoot, levelScene, stage, menuScene, bossParadiseLevelGeneratorModel);
 		

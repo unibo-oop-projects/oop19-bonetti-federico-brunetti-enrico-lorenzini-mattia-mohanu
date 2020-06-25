@@ -1,7 +1,12 @@
 package ala.models;
 
-public class ParadiseWalkingEnemyModel extends StandardEnemyModel {
+/**
+ * ParadiseWalkingEnemyModel class
+ * 
+ */
+public class ParadiseWalkingEnemyModel extends StandardEnemyModel implements ParadiseEnemiesAbilitiesModel {
 	
+	//Attributes:
 	private static final int TYPE = 3;
 	private static final double HEALTH = 20;
 	private static final double DAMAGE_ON_CONTACT = 1;
@@ -14,16 +19,38 @@ public class ParadiseWalkingEnemyModel extends StandardEnemyModel {
 	
 	private boolean attacking;
 
+	//Constructors:
+	/**
+	  * Constructor
+	  * 
+	  * @param x
+	  * @param y
+	  * 
+	  */
 	public ParadiseWalkingEnemyModel(double x, double y) {
 		super(x, y, R, DX, DY, DR, TYPE, HEALTH, DAMAGE_ON_CONTACT, WIDTH, HEIGHT);
 		this.attacking = false;
 	}
 	
+	/**
+	  * Constructor
+	  * 
+	  * @param x
+	  * @param y
+	  * @param dx
+	  * @param dy
+	  * @param dr
+	  * @param type
+	  * @param health
+	  * @param damageOnContact
+	  * 
+	  */
 	public ParadiseWalkingEnemyModel(double x, double y, double r, double dx, double dy, double dr, int type, double health, double damageOnContact) {
 		super(x, y, R, dx, dy, dr, type, health, damageOnContact, WIDTH, HEIGHT);
 		this.attacking = false;
 	}
 	
+	//Getters and setters:
 	public boolean isAttacking() {
 		return attacking;
 	}
@@ -32,6 +59,11 @@ public class ParadiseWalkingEnemyModel extends StandardEnemyModel {
 		this.attacking = attacking;
 	}
 
+	/**
+	  * make paradise walking enemies move right and left if Lucifer is not engaged
+	  * 
+	  */
+	@Override
 	public void moveEnemy() {
 		if(this.isAlive() && !this.attacking) {
 			if(this.getDx() < 0) {

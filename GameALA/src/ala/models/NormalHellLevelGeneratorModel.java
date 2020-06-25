@@ -1,5 +1,9 @@
 package ala.models;
 
+/**
+ * NormalHellLevelGeneratorModel class
+ * 
+ */
 public class NormalHellLevelGeneratorModel extends LevelGeneratorPatternModel{
 
 	//Attributes:
@@ -17,6 +21,12 @@ public class NormalHellLevelGeneratorModel extends LevelGeneratorPatternModel{
   	private static final int INFERNO_LVL_TYPE = 1;
   	
     //Constructor:
+  	/**
+	  * Constructor
+	  * 
+	  * @param lvlNumber
+	  * 
+	  */
     public NormalHellLevelGeneratorModel(int lvlNumber) {//Load game Level resources:
     	super(lvlNumber, INFERNO_LVL_TYPE);
     	

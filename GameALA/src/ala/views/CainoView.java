@@ -12,7 +12,13 @@ import javafx.scene.shape.MoveTo;
 import javafx.scene.shape.Path;
 import javafx.util.Duration;
 
+/**
+ * CainoView class
+ * 
+ */
 public class CainoView implements Boss {
+	
+	//Attributes
 	private final static Image imgCainoCalmPoseLeft = new Image(CainoView.class.getResource("/CainoLeft.gif").toExternalForm()); 
 	private final static Image imgCainoAttackLeft = new Image(CainoView.class.getResource("/cainoAttackLeft.gif").toExternalForm());
 	private final static Image imgCainoKnockBackLeft = new Image(CainoView.class.getResource("/knockbackCainoLeft.gif").toExternalForm());
@@ -46,6 +52,19 @@ public class CainoView implements Boss {
 	
 	private Thread father;
 	
+	//Constructor:
+	/**
+	  * Constructor
+	  * 
+	  * @param cainoLayer
+	  * @param cainoModel
+	  * @param luciferModel
+	  * @param moonView
+	  * @param asteroidView
+	  * @param cainoHealthBar
+	  * @param father
+	  * 
+	  */
 	public CainoView(Pane cainoLayer, CainoModel cainoModel, LuciferModel luciferModel, MoonView moonView, AsteroidView asteroidView, BossHealthView cainoHealthBar, Thread father) {
 		this.caino = new CainoVisualEntity(cainoLayer, imgCainoCalmPoseLeft, cainoModel);
 		this.cainoLayer = cainoLayer;
@@ -72,6 +91,10 @@ public class CainoView implements Boss {
 	}
 
 	@Override
+	/**
+	  * run method for Caino's animation
+	  * 
+	  */
 	public void run() {
 		thread = new Thread() {
 			public void run() {
@@ -157,6 +180,10 @@ public class CainoView implements Boss {
 		thread.start();
 	}
 	
+	/**
+	  * make asteroids attack starts
+	  * 
+	  */
 	public void asteroidsAttack() {
 		asteroidsThread = new Thread() {
 			public void run(){
@@ -174,6 +201,10 @@ public class CainoView implements Boss {
 		asteroidsThread.start();
 	}
 	
+	/**
+	  * make Caino enter to main scene
+	  * 
+	  */
 	public void cainoEnterWithMoon() {
 		transition.setNode(getCainoLayer());
 	   	transition.setDuration(Duration.millis(4000));
@@ -186,6 +217,10 @@ public class CainoView implements Boss {
 	   	moonTransition.play();
 	}
 
+	/**
+	  * make Caino going down up to Lucifer height
+	  * 
+	  */
 	public void cainoGoToBattlefield() {
 		pathTransition.setNode(getCainoLayer());
 	   	pathTransition.setDuration(Duration.millis(1000));
@@ -205,6 +240,10 @@ public class CainoView implements Boss {
 	   	pathTransition.play();
 	}
 	
+	/**
+	  * Make caino going against Lucifer to attack him
+	  * 
+	  */
 	public void cainoAttack() {
 		pathTransitionAttack.setNode(getCainoLayer());
 	   	pathTransitionAttack.setDuration(Duration.millis(1000));
@@ -219,6 +258,10 @@ public class CainoView implements Boss {
 	   	path1.getElements().clear();
 	}
 	
+	/**
+	  * make Caino come up to moon when he lose half of his life
+	  * 
+	  */
 	public void backToTheMoon() {
 		pathTransitionToMoon.setNode(getCainoLayer());
 	   	pathTransitionToMoon.setDuration(Duration.millis(3000));
@@ -234,6 +277,10 @@ public class CainoView implements Boss {
 	   	path2.getElements().clear();
 	}
 	
+	/**
+	  * Change Caino sprites for differents attack animations
+	  * 
+	  */
 	public void cainoAttackAnimation(){
 		if(luciferModel.getX() < cainoModel.getX()) {
 			caino.getImageView().setImage(imgCainoAttackLeft);
@@ -242,6 +289,10 @@ public class CainoView implements Boss {
 		}
 	}
 	
+	/**
+	  * Change Caino sprites for differents calm pose animations
+	  * 
+	  */
 	public void cainoCalmPose(){
 		if(luciferModel.getX() < cainoModel.getX()) {
 			caino.getImageView().setImage(imgCainoCalmPoseLeft);
@@ -250,6 +301,10 @@ public class CainoView implements Boss {
 		}
 	}
 	
+	/**
+	  * Make rocks falling from the moon vertically basing on Lucifer position
+	  * 
+	  */
 	public void moonAttack() {
 		transition.setNode(asteroidView.getLayer());
 	   	transition.setDuration(Duration.millis(1000));
@@ -260,6 +315,10 @@ public class CainoView implements Boss {
 		transition.play();
 	}
 	
+	/**
+	  * Caino death animation (falling out of the screen)
+	  * 
+	  */
 	public void cainoDeath() {
 		pathTransitionDeath.setNode(getCainoLayer());
 	   	pathTransitionDeath.setDuration(Duration.millis(1000));
@@ -280,6 +339,10 @@ public class CainoView implements Boss {
 
 	}
 	
+	/**
+	  * Make Caino explode
+	  * 
+	  */
 	public void explode() {
 		deathThread = new Thread() {
 			public void run() {
@@ -295,6 +358,10 @@ public class CainoView implements Boss {
 		deathThread.start();
 	}
 	
+	/**
+	  * Stop all Caino's animations when he die
+	  * 
+	  */
 	public void stopCaino() {
 		pathTransition.stop();
 		pathTransitionAttack.stop();
@@ -304,6 +371,7 @@ public class CainoView implements Boss {
 		asteroidView.getImageView().setVisible(false);		
 	}
 	
+	//Getters and setters:
 	public CainoVisualEntity getCainoVisualEntity() {
 		return caino;
 	}

@@ -1,5 +1,9 @@
 package ala.models;
 
+/**
+ * NormalPurgatoryLevelGeneratorModel class
+ * 
+ */
 public class NormalPurgatoryLevelGeneratorModel extends LevelGeneratorPatternModel{
 
 	//Attributes:
@@ -16,6 +20,12 @@ public class NormalPurgatoryLevelGeneratorModel extends LevelGeneratorPatternMod
   	private static final int PURGATORY_LVL_TYPE = 2;
     
     //Constructor:
+  	/**
+	  * Constructor
+	  * 
+	  * @param lvlNumber
+	  * 
+	  */
     public NormalPurgatoryLevelGeneratorModel(int lvlNumber) {//Load game Level resources:
     	super(lvlNumber, PURGATORY_LVL_TYPE);
     	this.debugInformations = new DebugInformations();

@@ -10,10 +10,13 @@ import javax.sound.sampled.LineUnavailableException;
 import javax.sound.sampled.UnsupportedAudioFileException;
 
 /**
+ * SoundModel class
+ * 
  * This class contains all game's musics
  */
 public  class SoundModel {
 
+	//Attributes:
 	private static File menuMusic = new File("Seven Nation Army.wav");
 	private static File normHellMusic = new File("we will rock you instrumental.wav");
 	private static File normPurgatoryMusic = new File("Coffin Dance Astronomia Folk-Metal Cover by Alina Gingertail  Dryante.wav");
@@ -25,6 +28,7 @@ public  class SoundModel {
 	private static Clip clip;
 	private static boolean isOn;
 	
+	//Constructor:
 	/**
 	 * Used only to start game's music
 	 */
@@ -47,30 +51,51 @@ public  class SoundModel {
 		}
 	}
 	
+	/**
+	  * set menu music
+	  */
 	public static void menuMusic() {
 		setMusic(menuMusic);
 	}
-	
+
+	/**
+	  * set hell music
+	  */
 	public static void normHellMusic() {
 		setMusic(normHellMusic);
 	}
 	
+	/**
+	  * set purgatory music
+	  */
 	public static void normPurgatoryMusic() {
 		setMusic(normPurgatoryMusic);
 	}
 	
+	/**
+	  * set paradise music
+	  */
 	public static void normParadiseMusic() {
 		setMusic(normParadiseMusic);
 	}
 	
+	/**
+	  * set hell boss music
+	  */
 	public static void bossHellMusic() {
 		setMusic(bossHellMusic);
 	}
 	
+	/**
+	  * set purgatory boss music
+	  */
 	public static void bossPurgatoryMusic() {
 		setMusic(bossPurgatoryMusic);
 	}
 	
+	/**
+	  * set paradise boss music
+	  */
 	public static void bossParadiseMusic() {
 		setMusic(bossParadiselMusic);
 	}

@@ -4,6 +4,10 @@ import ala.models.LuciferBasicModel;
 import javafx.scene.image.Image;
 import javafx.scene.layout.Pane;
 
+/**
+ * LuciferBasicView class
+ * 
+ */
 public class LuciferBasicView extends GameObjectAliveView{
 	//Attributes:
 	private static final double X_BARS_POSITION = 10;
@@ -16,6 +20,15 @@ public class LuciferBasicView extends GameObjectAliveView{
     private LuciferStaminaView luciferStaminaView;
     private LuciferFinalAttackBarView luciferFinalAttackBarView;
     
+    //Constructor:
+    /**
+	  * Constructor
+	  * 
+	  * @param layer
+	  * @param image
+	  * @param luciferBasicModel
+	  * 
+	  */
     public LuciferBasicView(Pane layer, Image image, LuciferBasicModel luciferBasicModel) {
     	super(layer, image, luciferBasicModel);
     	this.luciferBasicModel = luciferBasicModel;

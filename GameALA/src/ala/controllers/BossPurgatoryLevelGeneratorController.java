@@ -10,12 +10,24 @@ import ala.views.DisplayManagerView;
 import ala.views.GameObjectView;
 import javafx.animation.AnimationTimer;
 
-public class BossPurgatoryLevelGeneratorController extends NormalPurgatoryLevelGeneratorController {
+    /**
+     * this class implements the iterations between Caino and the main character
+     * 
+     */
+
+public class BossPurgatoryLevelGeneratorController extends NormalPurgatoryLevelGeneratorController implements BossLevelPattern {
 	private BossPurgatoryLevelGeneratorModel bossPurgatoryLevelGeneratorModel;
 	private BossPurgatoryLevelGeneratorView bossPurgatoryLevelGeneratorView;
 
 	private CainoController cainoController;
 	
+	/**
+     * Constructor
+     * 
+     * @param bossPurgatoryLevelGeneratorModel
+     * @param bossPurgatoryLevelGeneratorView
+     * 
+     */
 	public BossPurgatoryLevelGeneratorController(BossPurgatoryLevelGeneratorModel bossPurgatoryLevelGeneratorModel, BossPurgatoryLevelGeneratorView bossPurgatoryLevelGeneratorView) {
 		super(bossPurgatoryLevelGeneratorModel, bossPurgatoryLevelGeneratorView);
 
@@ -27,6 +39,7 @@ public class BossPurgatoryLevelGeneratorController extends NormalPurgatoryLevelG
 		getDynamicObjectsInScene().add(cainoController.getAsteroidController());
 	}
 
+	//Getters 'n setters
 	public BossPurgatoryLevelGeneratorView getBossPurgatoryLevelGeneratorView() {
 		return bossPurgatoryLevelGeneratorView;
 	}
@@ -35,6 +48,15 @@ public class BossPurgatoryLevelGeneratorController extends NormalPurgatoryLevelG
 		return bossPurgatoryLevelGeneratorModel;
 	}
 	
+	public CainoController getCainoController() {
+		return cainoController;
+	}
+	
+	//Methods:
+	/**
+	 * it manage the program in sixtieth of second. Then execute every operation in this time.
+	 * 
+	 */
 	public void createGameLoop() {
 		this.bossPurgatoryLevelGeneratorModel.setGameLoop(new AnimationTimer()  {
       	     
@@ -66,7 +88,7 @@ public class BossPurgatoryLevelGeneratorController extends NormalPurgatoryLevelG
    				   
    				//Check collisions between all the objects into objectInScene list.
    				checkAliveObjectInSceneCollisions();
-   				checkCainoCollisions();
+   				checkBossCollisions();
    				checkLuciferCollisions();
    				
    			     //Update and show debug info:
@@ -80,7 +102,7 @@ public class BossPurgatoryLevelGeneratorController extends NormalPurgatoryLevelG
 						 bossPurgatoryLevelGeneratorModel.getGameLoop().stop();
 						 if (getLuciferBasicController().getLuciferBasicModel().isAlive()) {
 							 CurrentLevelModel.setCurrentLevel(4);
-							 CurrentLevelModel.unlock();
+							 DisplayManagerView.unlock();
 							 DisplayManagerView.setMessage(true);
 						 } else {
 							 DisplayManagerView.setMessage(false);
@@ -96,6 +118,10 @@ public class BossPurgatoryLevelGeneratorController extends NormalPurgatoryLevelG
 	        
 	}
 	
+	/**
+	 * every kind of collision with the main character is spotted and managed by this method
+	 * 
+	 */
 	public void checkLuciferCollisions() {
 	       //check the collisions between all the GameObjects in the list objectInscene and them whit Lucifer, these collisions will be always in all levels.
 	       Iterator<StandardEnemyController> iterOnEnemyObjects = this.getEnemyCharactersInScene().iterator();
@@ -159,9 +185,13 @@ public class BossPurgatoryLevelGeneratorController extends NormalPurgatoryLevelG
 		    	 getLuciferBasicController().gettingDamaged(cainoController.getGameObjectModel().getDamageOnContact());
 		     }
 	}
-  
+	
 	//Collisions between Cerbero and Other In Scene entities:
-	public void checkCainoCollisions() {
+	/**
+	 * every kind of collision with the boss is spotted and managed by this method
+	 * 
+	 */
+	public void checkBossCollisions() {
 	    //check the collisions with Lucifer:
 		    //Search for collisions with static objects in scene.
 		     if( cainoController.getGameObjectModel().getHitBox().checkCollision(getLuciferBasicController().getGameObjectModel().getHitBox()) && getLuciferBasicController().getGameObjectAliveModel().isAlive()) { 
@@ -181,10 +211,5 @@ public class BossPurgatoryLevelGeneratorController extends NormalPurgatoryLevelG
 					     dynamicObjectHitted.getGameObjectView().removeFromLayer();
       			}
 		   }
-	}
-
-	//Getters:
-	public CainoController getCainoController() {
-		return cainoController;
 	}
 }

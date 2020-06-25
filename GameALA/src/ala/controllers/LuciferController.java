@@ -11,12 +11,24 @@ import ala.views.ScratchView;
 import ala.models.LuciferModel;
 import ala.models.ScratchModel;
 
-public class LuciferController extends LuciferBasicController {
+/**
+ * LuciferController class
+ * 
+ */
+public class LuciferController extends LuciferBasicController implements LuciferAbilitiesController {
 	//Attributes:
     private LuciferModel luciferModel;
     private LuciferView luciferView;
     
     //Constructors:
+    /**
+     * Constructor
+     * 
+     * @param luciferModel
+     * @param luciferView
+     * @param dynamicObjectsInScene
+     * 
+     */
 	public LuciferController(LuciferModel luciferModel, LuciferView luciferView, List<DynamicGameObjectController> dynamicObjectsInScene) {
 		super(luciferModel, luciferView, dynamicObjectsInScene); //make this variable constants
 		this.luciferModel = luciferModel;
@@ -41,6 +53,15 @@ public class LuciferController extends LuciferBasicController {
 	}
 	
 	//Methods:
+	/**
+	 * Make Lucifer move with keyboard pression
+	 * 
+	 * @param isLeftPressed
+	 * @param isRightPressed
+	 * @param isJumpPressed
+	 * 		  
+	 */
+	@Override
 	public void moveLucifer(boolean isLeftPressed, boolean isRightPressed, boolean isJumpPressed) {
 		if(luciferModel.isAlive()) {
 			if(isJumpPressed && luciferModel.getCurrentJumpHeight() == 0 ) {
@@ -86,6 +107,16 @@ public class LuciferController extends LuciferBasicController {
 		}
 	}
 
+	/**
+	 * Make Lucifer attack with keyboard pression
+	 * 
+	 * @param objectsInScene
+	 * @param isMeleeAttackPressed
+	 * @param isRangedAttackPressed
+	 * @param isFinalAttackPressed
+	 * 
+	 */
+	@Override
 	public void luciferAttack(List<DynamicGameObjectController> objectsInScene, boolean isMeleeAttackPressed, boolean isRangedAttackPressed, boolean isFinalAttackPressed) {//To implements the final attack
 		if(isMeleeAttackPressed && luciferModel.isAlive() && luciferModel.getMeleeAttackChargeCounter() >= LuciferModel.getMeleeAttackChargeTime()) {
 			ScratchModel newScratchModel = new ScratchModel();

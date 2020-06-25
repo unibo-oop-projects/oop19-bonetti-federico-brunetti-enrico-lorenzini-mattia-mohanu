@@ -1,42 +1,22 @@
 package ala.models;
 
-import java.util.ArrayList;
-import java.util.List;
-import javafx.scene.control.Button;
-
-/**
- *	This class contains a int that indicate your current level in the game and the list of all levels in the game
- */
+	/**
+	 *	This class contains a int that indicate your current level in the game and the list of all levels in the game
+	 */
 public class CurrentLevelModel {
 	
+	//Attributes:
 	private static int currentLevel;
-	private static List<Button> levelButtonList = new ArrayList<Button>();
-	
+
 	//Constructor
 	/**
 	 * Set your current level to 0 (Level 1)
 	 * 
-	 * @param levelButtonList
 	 */
-	public CurrentLevelModel(List<Button> levelButtonList) {
-		CurrentLevelModel.levelButtonList = levelButtonList;
+	public CurrentLevelModel() {
 		CurrentLevelModel.forceSetCurrentLevel0();
-		CurrentLevelModel.unlock();
+		
 	}
-	
-	//Unlock all buttons
-		/**
-		 * Unlock the levels based on your current game progression
-		 */
-		public static void unlock() {
-			CurrentLevelModel.levelButtonList.forEach(e->{
-							if (getCurrentLevel()>=CurrentLevelModel.levelButtonList.indexOf(e)) {
-								e.setDisable(false);
-						} else {
-							e.setDisable(true);
-							}
-						});
-					}
 
 	//Getter & Setter
 	public static int getCurrentLevel() {

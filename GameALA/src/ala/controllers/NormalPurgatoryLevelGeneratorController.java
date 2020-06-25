@@ -7,12 +7,23 @@ import ala.views.DisplayManagerView;
 import ala.views.NormalPurgatoryLevelGeneratorView;
 import javafx.animation.AnimationTimer;
 
-public class NormalPurgatoryLevelGeneratorController extends LevelGeneratorPatternController {
+/**
+ * NormalPurgatoryLevelGeneratorController class
+ * 
+ */
+public class NormalPurgatoryLevelGeneratorController extends LevelGeneratorPatternController implements NormalLevelGeneratorController {
 	//Attributes:
 	NormalPurgatoryLevelGeneratorModel normalPurgatoryLevelGeneratorModel;
 	NormalPurgatoryLevelGeneratorView normalPurgatoryLevelGeneratorView;
 	
 	//Constructor:
+	/**
+	 * Constructor
+	 * 
+	 * @param normalPurgatoryLevelGeneratorModel
+	 * @param normalPurgatoryLevelGeneratorView
+	 * 
+	 */
     public NormalPurgatoryLevelGeneratorController(NormalPurgatoryLevelGeneratorModel normalPurgatoryLevelGeneratorModel, NormalPurgatoryLevelGeneratorView normalPurgatoryLevelGeneratorView) {
     	super( normalPurgatoryLevelGeneratorModel, normalPurgatoryLevelGeneratorView);
 
@@ -30,6 +41,11 @@ public class NormalPurgatoryLevelGeneratorController extends LevelGeneratorPatte
 	}
 
 	//Methods:
+	/**
+	 * Create game loop
+	 * 
+	 */
+	@Override
 	public  void createGameLoop() {
 		this.normalPurgatoryLevelGeneratorModel.setGameLoop(new AnimationTimer()  {
      	     
@@ -78,7 +94,7 @@ public class NormalPurgatoryLevelGeneratorController extends LevelGeneratorPatte
 				 normalPurgatoryLevelGeneratorView.backToMenuScene();
 				 SoundModel.menuMusic();
 				 CurrentLevelModel.setCurrentLevel(3);
-				 CurrentLevelModel.unlock();
+				 DisplayManagerView.unlock();
 			 }
 			 
 			 if(!getLuciferBasicController().getLuciferBasicModel().isAlive()) {
@@ -98,6 +114,11 @@ public class NormalPurgatoryLevelGeneratorController extends LevelGeneratorPatte
 	}
 	
 	//The following methods are used in the CreateGameLoop method.
+	/**
+	 * Method used in the CreateGameLoop method that make purgatory objects move
+	 * 
+	 */
+	@Override
 	public void moveObjectsInScene() {
         // move GameObjects internally
 		for(DynamicGameObjectController dynamicGameObjectController: getDynamicObjectsInScene()) {
@@ -129,6 +150,11 @@ public class NormalPurgatoryLevelGeneratorController extends LevelGeneratorPatte
 		}
 	}
 	
+	/**
+	 * Method used in the CreateGameLoop method that make purgatory enemies attack
+	 * 
+	 */
+	@Override
 	public void enemiesAttack() {
 		for(GameObjectAliveController standardEnemyController: this.getEnemyCharactersInScene()) {
 		    if(standardEnemyController.getDynamicGameObjectModel().getType() == 4) {

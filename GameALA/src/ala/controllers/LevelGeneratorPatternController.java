@@ -36,7 +36,11 @@ import ala.views.PurgatoryShootingMiniBossView;
 import ala.views.PurgatoryWalkingEnemyView;
 import ala.views.PurgatoryWalkingMiniBossView;
 
-public class LevelGeneratorPatternController {
+/**
+ * LevelGeneratorPatternController
+ * 
+ */
+public abstract class LevelGeneratorPatternController {
 	
 	//Attributes:
     //Sprites(GameObjects) container except for Boss related objects:
@@ -50,6 +54,13 @@ public class LevelGeneratorPatternController {
     private LuciferBasicController luciferBasicController;
     
     //Constructor:
+    /**
+	 * Constructor
+	 * 
+	 * @param levelGeneratorPatternModel
+	 * @param levelGeneratorPatternView
+	 * 
+	 */
     public LevelGeneratorPatternController(LevelGeneratorPatternModel levelGeneratorPatternModel, LevelGeneratorPatternView levelGeneratorPatternView) {
         this.enemyCharactersInScene = new ArrayList<StandardEnemyController>();
         this.dynamicObjectsInScene = new ArrayList<DynamicGameObjectController>();
@@ -61,6 +72,10 @@ public class LevelGeneratorPatternController {
     }
 
     //Methos:
+    /**
+	 * Add elements on scene basing on level and objects type
+	 * 
+	 */
     private void initContentController() {
 		//Enemies
 	    for(int i=0; i<this.levelGeneratorPatternView.getStandardEnemyViews().size();i++) {
@@ -174,7 +189,10 @@ public class LevelGeneratorPatternController {
 	}
 	
 	//Methods:
-	//These are all general methods, that group behaviors we usually want to be the same in all the levels.
+	/**
+	 * These are all general methods, that group behaviors we usually want to be the same in all the levels.
+	 * 
+	 */
 	public void removeGameObjectsIfNotVisible() {//Boss attacks cannot be removed because they use the seme instance of an object to do every attack, so after they couldn't attack again. This problem derive from the impossibility to menage an external list from inside a thread.
 		Iterator<DynamicGameObjectController> iterOnDynamicObjects = getDynamicObjectsInScene().iterator();
 		while( iterOnDynamicObjects.hasNext()) {
@@ -215,7 +233,10 @@ public class LevelGeneratorPatternController {
 		   }
 	}
 	
-	//Collisions between Lucifer and Other enemies , staticObjects or Dynamic objects:
+	/**
+	 * Check collisions between Lucifer and Other enemies, staticObjects or Dynamic objects
+	 * 
+	 */
 	public void checkLuciferCollisions() {
 			       //check the collisions between all the GameObjects in the list objectInscene and them whit Lucifer, these collisions will be always in all levels.
 			       Iterator<StandardEnemyController> iterOnAliveHittedObjects = enemyCharactersInScene.iterator();
@@ -266,7 +287,10 @@ public class LevelGeneratorPatternController {
 				    }
 	}
 		
-	//Collisions between Enemies and Other enemies , staticObjects or Dynamic objects:
+	/**
+	 * Collisions between Enemies and Other enemies , staticObjects or Dynamic objects
+	 * 
+	 */
 	public void checkAliveObjectInSceneCollisions() {
 		Iterator<StandardEnemyController> iterOnEnemyObjects = enemyCharactersInScene.iterator();
 		while(iterOnEnemyObjects.hasNext()) {

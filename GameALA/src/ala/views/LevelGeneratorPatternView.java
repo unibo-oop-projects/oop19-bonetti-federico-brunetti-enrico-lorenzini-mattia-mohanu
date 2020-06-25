@@ -28,7 +28,11 @@ import javafx.scene.layout.Pane;
 import javafx.scene.paint.Color;
 import javafx.stage.Stage;
 
-public class LevelGeneratorPatternView {
+/**
+ * LevelGeneratorPatternView class
+ * 
+ */
+public class LevelGeneratorPatternView implements LevelGeneratorView {
 
 	//Attributes:
 	//Game scene assigned to this level.
@@ -64,6 +68,17 @@ public class LevelGeneratorPatternView {
     
   	private LevelGeneratorPatternModel levelGeneratorPatternModel;//It isn't accessible from out of the class because if the controller wants to access it schould go to dirce access the model without pass from the view.
   	
+  	//Constructor:
+  	/**
+	  * Constructor
+	  * 
+	  * @param sceneRoot
+	  * @param gameLevelScene
+	  * @param stage
+	  * @param menuScene
+	  * @param levelGeneratorPatternModel
+	  * 
+	  */
   	public LevelGeneratorPatternView(Pane sceneRoot, Scene gameLevelScene, Stage stage, Scene menuScene, LevelGeneratorPatternModel levelGeneratorPatternModel) {
   		
   		this.standardEnemyViews = new ArrayList<StandardEnemyView>();
@@ -94,6 +109,10 @@ public class LevelGeneratorPatternView {
   	}
   	
   	//Methods:
+  	/**
+  	 * initialize game objects depending on level type
+  	 * 
+  	 */
   	 private void initContentView() {
      	//Enemies
          for(int i=0; i<this.levelGeneratorPatternModel.getStandardEnemyModels().size();i++) {
@@ -233,6 +252,11 @@ public class LevelGeneratorPatternView {
 	
 
 	//Methods:
+	/**
+	 * Add layers to scene
+	 * 
+	 */
+	@Override
 	public void addToScene() {
 		//Set up background View components:
 		this.sceneRoot.getChildren().add( BACKGROUND_LAYER);
@@ -250,10 +274,22 @@ public class LevelGeneratorPatternView {
 		this.sceneRoot.getChildren().add( ENEMIES_LAYER);
 	}
 	
+	/**
+	 * Come back to menu scene
+	 * 
+	 */
+	@Override
 	public void backToMenuScene() {
 		this.stage.setScene(DisplayManagerView.getEndLevelScene());
 	}
 	
+	/**
+	 * Move Camera fallowing Lucifer realtime position
+	 * 
+	 * @param luciferBasicModel
+	 * 
+	 */
+	@Override
 	public void moveCamera(LuciferBasicModel luciferBasicModel) {
 		
 		 this.luciferCamera.setTranslateY(-500 + luciferBasicModel.getY());

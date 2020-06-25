@@ -9,8 +9,13 @@ import ala.views.FireBallView;
 import ala.views.HellShootingEnemyView;
 import ala.views.HellShootingMiniBossView;
 
-public class HellShootingEnemyController extends StandardEnemyController {
+/**
+ * HellShootingEnemyController class
+ * 
+ */
+public class HellShootingEnemyController extends StandardEnemyController implements ShootingEnemiesAbilitiesController {
 	
+	//Attributes:
 	private static final double R_LEFT = 0;
 	private static final double R_RIGHT = 180;
 	private static final double DX = 5;
@@ -22,6 +27,15 @@ public class HellShootingEnemyController extends StandardEnemyController {
 	
 	private int fireRate;
 
+	//Constructors:
+	/**
+	 * Constructor 1
+	 * 
+	 * @param hellShootingEnemyModel
+	 * @param hellShootingEnemyView
+	 * @param dynamicObjectsInScene
+	 * 
+	 */
 	public HellShootingEnemyController(HellShootingEnemyModel hellShootingEnemyModel, HellShootingEnemyView hellShootingEnemyView, List<DynamicGameObjectController> dynamicObjectsInScene) {
 		super(hellShootingEnemyModel, hellShootingEnemyView, dynamicObjectsInScene);
 		this.hellShootingEnemyModel = hellShootingEnemyModel;
@@ -30,11 +44,20 @@ public class HellShootingEnemyController extends StandardEnemyController {
 		this.hellShootingEnemyView.hellEnemyShootingLeft();
 	}
 	
+	/**
+	 * Constructor 2
+	 * 
+	 * @param hellShootingMiniBossModel
+	 * @param hellShootingMiniBossView
+	 * @param dynamicObjectsInScene
+	 * 
+	 */
 	public HellShootingEnemyController(HellShootingMiniBossModel hellShootingMiniBossModel, HellShootingMiniBossView hellShootingMiniBossView, List<DynamicGameObjectController> dynamicObjectsInScene) {
 		super(hellShootingMiniBossModel, hellShootingMiniBossView, dynamicObjectsInScene);
 		this.fireRate = 0;
 	}
 
+	//Getters and setters:
 	public void setFireRate(int fireRate) {
 		this.fireRate = fireRate;
 	}
@@ -79,6 +102,17 @@ public class HellShootingEnemyController extends StandardEnemyController {
 		this.hellShootingEnemyView = hellShootingEnemyView;
 	}
 
+	//Methods
+	/**
+	 * generate a Fireball that goes left or right depending on Lucifer positiom every 3 seconds
+	 * 
+	 * @param x
+	 * 		  need to know Lucifer x position to know the tirection to fire on
+	 * @param y
+	 * 		  need to know Lucifer y position to know when to start firing
+	 * 
+	 */
+	@Override
 	public void fire(double x, double y) {
 		if(this.hellShootingEnemyModel.isAlive() && this.hellShootingEnemyModel.isRanged() && y <= this.hellShootingEnemyModel.getY() + 50) {
 			if(this.fireRate == 0) {

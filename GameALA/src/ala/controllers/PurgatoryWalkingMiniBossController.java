@@ -6,11 +6,25 @@ import ala.models.PurgatoryWalkingMiniBossModel;
 import ala.models.StandardEnemyModel;
 import ala.views.PurgatoryWalkingMiniBossView;
 
-public class PurgatoryWalkingMiniBossController extends PurgatoryWalkingEnemyController {
+/**
+ * PurgatoryWalkingMiniBossController class
+ * 
+ */
+public class PurgatoryWalkingMiniBossController extends PurgatoryWalkingEnemyController implements WalkingEnemiesAbilitiesController {
 
+	//Attributes:
 	private PurgatoryWalkingMiniBossModel purgatoryWalkingMiniBossModel;
 	private PurgatoryWalkingMiniBossView purgatoryWalkingMiniBossView;
 	
+	//Constructors:
+	/**
+	 * Constructor
+	 * 
+	 * @param purgatoryWalkingMiniBossModel
+	 * @param purgatoryWalkingMiniBossView
+	 * @param dynamicObjectsInScene
+	 * 
+	 */
 	public PurgatoryWalkingMiniBossController(PurgatoryWalkingMiniBossModel purgatoryWalkingMiniBossModel, PurgatoryWalkingMiniBossView purgatoryWalkingMiniBossView, List<DynamicGameObjectController> dynamicObjectsInScene) {
 		super(purgatoryWalkingMiniBossModel, purgatoryWalkingMiniBossView, dynamicObjectsInScene);
 		this.purgatoryWalkingMiniBossModel = purgatoryWalkingMiniBossModel;
@@ -26,6 +40,11 @@ public class PurgatoryWalkingMiniBossController extends PurgatoryWalkingEnemyCon
 		this.purgatoryWalkingMiniBossView = purgatoryWalkingMiniBossView;
 	}
 	
+	/**
+	 * make the miniboss move left and right to walk on a platform
+	 * 
+	 */
+	@Override
 	public void moveEnemy() {
 		if(this.purgatoryWalkingMiniBossModel.isAlive()) {
 			if(this.purgatoryWalkingMiniBossModel.getDx() < 0) {

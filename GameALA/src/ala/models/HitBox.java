@@ -1,11 +1,25 @@
 package ala.models;
 
-public class HitBox {
+/**
+ * HitBox class
+ * 
+ */
+public class HitBox implements HitBoxFeatures {
 	private double leftX;
 	private double rightX;
 	private double highY;
 	private double lowY;
 
+	//Constructor:
+	/**
+	 * Constructor
+	 * 
+	 * @param leftX
+	 * @param rightX
+	 * @param highY
+	 * @param lowY
+	 * 
+	 */
 	public HitBox(double leftX, double rightX, double highY, double lowY) {
 	    this.leftX = leftX;
 	    this.rightX = rightX;
@@ -13,6 +27,7 @@ public class HitBox {
 	    this.lowY = lowY;
 	}
 
+	//Getters and setters:
 	public double getLeftX() {
 		return leftX;
 	}
@@ -38,6 +53,13 @@ public class HitBox {
 		this.lowY = lowY;
 	}
 
+	/**
+	  * check collisions between hitBox
+	  * 
+	  * @param otherHitBox
+	  * 
+	  */
+	@Override
 	public boolean checkCollision(HitBox otherHitBox) {
 		if(this.getRightX() >= otherHitBox.getLeftX() && this.getLeftX() <= otherHitBox.getRightX()) {
 			if(this.getHighY() <= otherHitBox.getLowY() && this.getLowY() >= otherHitBox.getHighY()) {
@@ -47,6 +69,16 @@ public class HitBox {
 		return false;
 	}
 
+	/**
+	  * move hitBox setting specific values
+	  * 
+	  * @param leftX
+	  * @param rightX
+	  * @param highY
+	  * @param lowY
+	  * 
+	  */
+	@Override
     public void manualHitBoxMovement(double leftX, double rightX, double highY, double lowY) {
     	this.setLeftX(leftX);
     	this.setRightX(rightX);

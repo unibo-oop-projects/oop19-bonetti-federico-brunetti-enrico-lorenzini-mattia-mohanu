@@ -1,5 +1,9 @@
 package ala.models;
 
+/**
+ * BackgroundPatternModel class
+ * 
+ */
 public class BackgroundPatternModel extends GameObjectModel {
 
 	//Attributes:
@@ -11,6 +15,7 @@ public class BackgroundPatternModel extends GameObjectModel {
     private static final int BACKGROUND_PATTERN_MODEL_HEIGHT = 0;//This is to avoid that the screen has an hitbox.
     private static final int BACKGROUND_PATTERN_MODEL_DAMAGE_ON_CONTACT = 0;//this could be interesting if in the future we want to implement a way to get damage at every objects in the screen.
     
+    //Constructor:
     public BackgroundPatternModel() {
     	super(BACKGROUND_PATTERN_MODEL_X, BACKGROUND_PATTERN_MODEL_Y, BACKGROUND_PATTERN_MODEL_R, BACKGROUND_PATTERN_MODEL_TYPE, BACKGROUND_PATTERN_MODEL_WIDTH, BACKGROUND_PATTERN_MODEL_HEIGHT, BACKGROUND_PATTERN_MODEL_DAMAGE_ON_CONTACT);
     	

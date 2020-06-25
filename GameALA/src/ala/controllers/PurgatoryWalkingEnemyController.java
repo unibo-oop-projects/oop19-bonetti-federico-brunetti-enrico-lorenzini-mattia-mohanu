@@ -8,11 +8,25 @@ import ala.models.StandardEnemyModel;
 import ala.views.PurgatoryWalkingEnemyView;
 import ala.views.PurgatoryWalkingMiniBossView;
 
-public class PurgatoryWalkingEnemyController extends StandardEnemyController {
+/**
+ * PurgatoryWalkingEnemyController class
+ * 
+ */
+public class PurgatoryWalkingEnemyController extends StandardEnemyController implements WalkingEnemiesAbilitiesController {
 
+	//Attributes:
 	private PurgatoryWalkingEnemyModel purgatoryWalkingEnemyModel;
 	private PurgatoryWalkingEnemyView purgatoryWalkingEnemyView;
-		
+	
+	//Constructors:
+	/**
+	 * Constructor
+	 * 
+	 * @param purgatoryWalkingEnemyModel
+	 * @param purgatoryWalkingEnemyView
+	 * @param dynamicObjectsInScene
+	 * 
+	 */
 	public PurgatoryWalkingEnemyController(PurgatoryWalkingEnemyModel purgatoryWalkingEnemyModel, PurgatoryWalkingEnemyView purgatoryWalkingEnemyView, List<DynamicGameObjectController> dynamicObjectsInScene) {
 		super(purgatoryWalkingEnemyModel, purgatoryWalkingEnemyView, dynamicObjectsInScene);
 		this.purgatoryWalkingEnemyModel = purgatoryWalkingEnemyModel;
@@ -20,10 +34,23 @@ public class PurgatoryWalkingEnemyController extends StandardEnemyController {
 		this.purgatoryWalkingEnemyView.purgatoryEnemyWalkingRight();
 	}
 	
+	/**
+	 * Constructor 2
+	 * 
+	 * @param purgatoryWalkingMiniBossModel
+	 * @param purgatoryWalkingMiniBossView
+	 * @param dynamicObjectsInScene
+	 * 
+	 */
 	public PurgatoryWalkingEnemyController(PurgatoryWalkingMiniBossModel purgatoryWalkingMiniBossModel, PurgatoryWalkingMiniBossView purgatoryWalkingMiniBossView, List<DynamicGameObjectController> dynamicObjectsInScene) {
 		super(purgatoryWalkingMiniBossModel, purgatoryWalkingMiniBossView, dynamicObjectsInScene);
 	}
 	
+	/**
+	 * make the purgatory enemy move left and right to walk on a platform
+	 * 
+	 */
+	@Override
 	public void moveEnemy() {
 		if(this.purgatoryWalkingEnemyModel.isAlive()) {
 			if(this.purgatoryWalkingEnemyModel.getDx() < 0) {
@@ -43,6 +70,7 @@ public class PurgatoryWalkingEnemyController extends StandardEnemyController {
 		}
 	}
 
+	//Getters and setters:
 	public PurgatoryWalkingEnemyView getPurgatoryWalkingEnemyView() {
 		return purgatoryWalkingEnemyView;
 	}

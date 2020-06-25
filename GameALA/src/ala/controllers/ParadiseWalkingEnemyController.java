@@ -7,14 +7,28 @@ import ala.models.ParadiseWalkingMiniBossModel;
 import ala.views.ParadiseWalkingEnemyView;
 import ala.views.ParadiseWalkingMiniBossView;
 
-public class ParadiseWalkingEnemyController extends StandardEnemyController {
+/**
+ * ParadiseWalkingEnemyController class
+ * 
+ */
+public class ParadiseWalkingEnemyController extends StandardEnemyController implements ParadiseWalkingEnemiesAbilitiesController {
 	
+	//Attributes:
 	private ParadiseWalkingEnemyModel paradiseWalkingEnemyModel;
 	private ParadiseWalkingEnemyView paradiseWalkingEnemyView;
 	
 	private int counter;
 	private double tempDx;
 		
+	//Constructors:
+	/**
+	 * Constructor 1
+	 * 
+	 * @param paradiseWalkingEnemyModel
+	 * @param paradiseWalkingEnemyView
+	 * @param dynamicObjectsInScene
+	 * 
+	 */
 	public ParadiseWalkingEnemyController(ParadiseWalkingEnemyModel paradiseWalkingEnemyModel, ParadiseWalkingEnemyView paradiseWalkingEnemyView, List<DynamicGameObjectController> dynamicObjectsInScene) {
 		super(paradiseWalkingEnemyModel, paradiseWalkingEnemyView, dynamicObjectsInScene);
 		this.paradiseWalkingEnemyModel = paradiseWalkingEnemyModel;
@@ -24,10 +38,23 @@ public class ParadiseWalkingEnemyController extends StandardEnemyController {
 		this.tempDx = 0;
 	}
 	
+	/**
+	 * Constructor 2
+	 * 
+	 * @param paradiseWalkingMiniBossModel
+	 * @param paradiseWalkingMiniBossView
+	 * @param dynamicObjectsInScene
+	 * 
+	 */
 	public ParadiseWalkingEnemyController(ParadiseWalkingMiniBossModel paradiseWalkingMiniBossModel, ParadiseWalkingMiniBossView paradiseWalkingMiniBossView, List<DynamicGameObjectController> dynamicObjectsInScene) {
 		super(paradiseWalkingMiniBossModel, paradiseWalkingMiniBossView, dynamicObjectsInScene);
 	}
 	
+	/**
+	 * Method that makes paradise enemies attack when Lucifer enter in his range 
+	 * 
+	 */
+	@Override
 	public void walkingEnemyAttack() {
 		if(this.paradiseWalkingEnemyModel.isAlive() && this.paradiseWalkingEnemyModel.isRanged()) {
 			if(this.paradiseWalkingEnemyModel.isAttacking()) {
@@ -47,6 +74,7 @@ public class ParadiseWalkingEnemyController extends StandardEnemyController {
 		}
 	}
 
+	//Getters and setters:
 	public int getCounter() {
 		return counter;
 	}

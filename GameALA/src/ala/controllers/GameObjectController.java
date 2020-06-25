@@ -3,6 +3,10 @@ package ala.controllers;
 import ala.models.GameObjectModel;
 import ala.views.GameObjectView;
 
+/**
+ * GameObjectController class
+ * 
+ */
 public abstract class GameObjectController{
 
     //Attributes:
@@ -10,6 +14,13 @@ public abstract class GameObjectController{
     private GameObjectView gameObjectView;
 
     //Constructors:
+    /**
+     * Contructor
+     * 
+     * @param gameObjectModel
+     * @param gameObjectView
+     * 
+     */
     public GameObjectController(GameObjectModel gameObjectModel, GameObjectView gameObjectView) {
     	this.gameObjectModel = gameObjectModel;
     	this.gameObjectView = gameObjectView;

@@ -5,6 +5,10 @@ import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.Pane;
 
+/**
+ * GameObjectView class
+ * 
+ */
 public abstract class GameObjectView {
 	//Attributes:
     private ImageView imageView;
@@ -12,6 +16,14 @@ public abstract class GameObjectView {
     private GameObjectModel gameObjectModel;
 
     //Constructor:
+    /**
+	  * Constructor
+	  * 
+	  * @param layer
+	  * @param image
+	  * @param gameObjectModel
+	  * 
+	  */
 	public GameObjectView(Pane layer, Image image, GameObjectModel gameObjectModel) {
         this.imageView = new ImageView(image);
         this.imageView.setRotate(gameObjectModel.getR());
@@ -41,15 +53,30 @@ public abstract class GameObjectView {
 	    this.imageView = imageView;
     }
     
-	//Methods:
+    /**
+     * add image to layer
+     * 
+     */
     public void addToLayer() {
         this.layer.getChildren().add(this.imageView);
     }
-
+    
+    /**
+     * remove image from layer
+     * 
+     */
     public void removeFromLayer() {
     	this.layer.getChildren().remove(this.imageView);
     }
     
+    /**
+     * relocate image
+     * 
+     * @param x
+     * 		  x position of the object
+     * @param y
+     * 		  y position of the object
+     */
     public void setTo(double x, double y) {
     	this.imageView.relocate(x, y);
     }

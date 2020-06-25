@@ -1,5 +1,9 @@
 package ala.models;
 
+/**
+ * BossParadiseLevelGeneratorModel class
+ * 
+ */
 public class BossParadiseLevelGeneratorModel extends NormalParadiseLevelGeneratorModel { //fare view e controllers dei vari gamebosslevel
 	//Attributes:
 	//Inferno Boss static variables:
@@ -13,6 +17,12 @@ public class BossParadiseLevelGeneratorModel extends NormalParadiseLevelGenerato
 	private MicheleModel micheleModel;
 	
 	//Constructor:
+	/**
+	 * Constructor
+	 * 
+	 * @param lvlNumber
+	 * 
+	 */
 	public BossParadiseLevelGeneratorModel(int lvlNumber) {
 		super(lvlNumber);
 		

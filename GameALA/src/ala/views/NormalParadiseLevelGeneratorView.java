@@ -5,6 +5,10 @@ import javafx.scene.Scene;
 import javafx.scene.layout.Pane;
 import javafx.stage.Stage;
 
+/**
+ * NormalParadiseLevelGeneratorView class
+ * 
+ */
 public class NormalParadiseLevelGeneratorView extends LevelGeneratorPatternView {
 
 	//Attributes:
@@ -14,6 +18,17 @@ public class NormalParadiseLevelGeneratorView extends LevelGeneratorPatternView 
     private ParadiseLevelBackgroundView paradiseLevelBackgroundView;//Da implementare. sarà identica al background del boss ma si 
                                                             //potrà muovere quindi sara dinamica in vosta dello scorrimento del livello.
 
+    //Constructor:
+    /**
+	  * Constructor
+	  * 
+	  * @param sceneRoot
+	  * @param gameLevelScene
+	  * @param stage
+	  * @param menuScene
+	  * @param normalParadiseLevelGeneratorModel
+	  * 
+	  */
     public NormalParadiseLevelGeneratorView(Pane sceneRoot, Scene gameLevelScene, Stage stage, Scene menuScene, NormalParadiseLevelGeneratorModel normalParadiseLevelGeneratorModel) {
     	super(sceneRoot, gameLevelScene, stage, menuScene, normalParadiseLevelGeneratorModel);
     	

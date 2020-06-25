@@ -13,7 +13,12 @@ import javafx.scene.shape.MoveTo;
 import javafx.scene.shape.Path;
 import javafx.util.Duration;
 
+/**
+ * MicheleView class
+ * 
+ */
 public class MicheleView implements Boss{
+	//Attributes:
 	private final static Image imgMicheleCalmPose = new Image(MicheleView.class.getResource("/Michele.gif").toExternalForm()); //"calm" pose
 	private final static Image imgMicheleFireAttack = new Image(MicheleView.class.getResource("/MicheleAtt.gif").toExternalForm());
 	private final static Image imgMicheleSwordAttack = new Image(MicheleView.class.getResource("/MicheleSwordAtt.gif").toExternalForm());
@@ -36,6 +41,17 @@ public class MicheleView implements Boss{
     
     private Thread father;
 
+    //Constructor:
+    /**
+	  * Constructor
+	  * 
+	  * @param micheleLayer
+	  * @param micheleModel
+	  * @param lightBallView
+	  * @param micheleHealthBar
+	  * @param father
+	  * 
+	  */
 	public MicheleView(Pane micheleLayer, MicheleModel micheleModel, LightBallView lightBallView, BossHealthView micheleHealthBar, Thread father) {
 		this.micheleModel = micheleModel;
 		this.michele = new MicheleVisualEntity(micheleLayer, imgMicheleCalmPose, micheleModel);
@@ -59,16 +75,28 @@ public class MicheleView implements Boss{
 		run();
 	}
 
+	/**
+	 * Michele fires LightBall
+	 * 
+	 */
 	public void micheleFire() {
 		michele.getImageView().setImage(imgMicheleFireAttack);
 		LightBall();
 	}
-
+	
+	/**
+	 * Set Michele to calm position
+	 * 
+	 */
 	public void micheleCalmPose() {
 		michele.getImageView().setImage(imgMicheleCalmPose);
 	}
 
 	@Override
+	/**
+	 * Run method for Michele's animation
+	 * 
+	 */
 	public void run() {
        	thread = new Thread() {
     		public void run() {
@@ -150,7 +178,11 @@ public class MicheleView implements Boss{
 		};
 		thread.start();
 	}
-
+	
+	/**
+	 * Counter for firing intervalls
+	 * 
+	 */
 	public void fireCounter() {
 		thread2 = new Thread() {
 			public void run() {
@@ -189,11 +221,19 @@ public class MicheleView implements Boss{
 		thread2.start();
 	}
 
+	/**
+	 * Stop all transitions when Michele dies
+	 * 
+	 */
 	public void stop() {
 		pTransition.stop();
 		transition.stop();
 	}
 
+	/**
+	 * Michele entering transition
+	 * 
+	 */
 	public void enterStageMichelePath(){
 		transition.setNode(getMichele());
 	   	transition.setDuration(Duration.millis(4000));
@@ -201,6 +241,10 @@ public class MicheleView implements Boss{
 	   	transition.play();
 	}
 
+	/**
+	 * Move Michele to left for first time
+	 * 
+	 */
 	public void micheleGoLeftFirstTime() {
 	   	pTransition.setNode(getMichele());
 	   	pTransition.setDuration(Duration.millis(1000));
@@ -215,6 +259,10 @@ public class MicheleView implements Boss{
 	   	path1.getElements().clear();
 	}
 	    
+	/**
+	 * Move Michele from left to center
+	 * 
+	 */
 	public void micheleFromLeftToCenter() {
 	   	pTransition.setNode(getMichele());
 	   	pTransition.setDuration(Duration.millis(1000));
@@ -230,6 +278,10 @@ public class MicheleView implements Boss{
 	   	path1.getElements().clear();
 	}
 	
+	/**
+	 * Move Michele
+	 * 
+	 */
 	public void movingMichele() {
 	   	pTransition.setNode(getMichele());
 	   	pTransition.setDuration(Duration.millis(2000));
@@ -245,6 +297,10 @@ public class MicheleView implements Boss{
 	   	path2.getElements().clear();
 	}
 	
+	/**
+	 * Michele LightBall attack
+	 * 
+	 */
 	public void LightBall() {
 		transition.setNode(lightBallView.getLayer());
 	   	transition.setDuration(Duration.millis(1000));
@@ -256,6 +312,10 @@ public class MicheleView implements Boss{
 		transition.play();
 	}
 	
+	/**
+	 * Michele sword attack in random directions
+	 * 
+	 */
 	public void micheleSwordAttack() {
 		michele.getImageView().setImage(MicheleView.imgMicheleSwordAttack);
 		int rand = random.nextInt(6);
@@ -328,6 +388,7 @@ public class MicheleView implements Boss{
 	   	pathSword.getElements().clear();
 	}
 	
+	//Getters and setters:
 	public static Image getImgMicheleCalmPose() {
 		return imgMicheleCalmPose;
 	}

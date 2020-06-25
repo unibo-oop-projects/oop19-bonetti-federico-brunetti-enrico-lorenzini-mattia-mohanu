@@ -1,5 +1,9 @@
 package ala.models;
 
+/**
+ * CerberoModel class
+ * 
+ */
 public class CerberoModel {
 	//Attributes:
 	private final static int CERBERO_TYPE = 8;
@@ -13,6 +17,15 @@ public class CerberoModel {
 	private FireRainModel fireRainModel;
 	
 	//Constructor:
+	/**
+	 * Constructor
+	 * 
+	 * @param x
+	 * @param y
+	 * @param fireBallModel
+	 * @param fireRainModel
+	 * 
+	 */
 	public CerberoModel(double x, double y, FireBallModel fireBallModel, FireRainModel fireRainModel) {
 		firstHead = new CerberoImportantHeadModel(x, y);
 		secondHead = new CerberoOtherHeadModel(x+100, y);

@@ -1,5 +1,9 @@
 package ala.models;
 
+/**
+ * FireRainModel class
+ * 
+ */
 public class FireRainModel {//FireBall Aggregator.
 	//Attributes:
 	private FireBallModel fireBallModelA;
@@ -9,6 +13,13 @@ public class FireRainModel {//FireBall Aggregator.
 	private static final double ROTATION = 270;
 	
 	//Constructor:
+	/**
+	 * Constructor
+	 * 
+	 * @param x
+	 * @param y
+	 * 
+	 */
     public FireRainModel( double x, double y) {
     	this.fireBallModelA = new FireBallModel( x, y, ROTATION, 8);
     	this.fireBallModelB = new FireBallModel( x+300, y, ROTATION, 8);

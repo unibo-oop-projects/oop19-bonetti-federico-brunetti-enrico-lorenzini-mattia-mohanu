@@ -7,11 +7,23 @@ import ala.views.DisplayManagerView;
 import ala.views.NormalHellLevelGeneratorView;
 import javafx.animation.AnimationTimer;
 
-public class NormalHellLevelGeneratorController extends LevelGeneratorPatternController{
+/**
+ * NormalHellLevelGeneratorController class
+ * 
+ */
+public class NormalHellLevelGeneratorController extends LevelGeneratorPatternController implements NormalLevelGeneratorController {
 	//Attributes:
 	NormalHellLevelGeneratorModel normalHellLevelGeneratorModel;
 	NormalHellLevelGeneratorView normalHellLevelGeneratorView;
 	
+	//Constructors:
+	/**
+	 * Constructor
+	 * 
+	 * @param normalHellLevelGeneratorModel
+	 * @param normalHellLevelGeneratorView
+	 * 
+	 */
     public NormalHellLevelGeneratorController(NormalHellLevelGeneratorModel normalHellLevelGeneratorModel, NormalHellLevelGeneratorView normalHellLevelGeneratorView) {
     	super(normalHellLevelGeneratorModel, normalHellLevelGeneratorView);
     	
@@ -30,6 +42,11 @@ public class NormalHellLevelGeneratorController extends LevelGeneratorPatternCon
 
     
 	//Methods:
+	/**
+	 * Create game loop
+	 * 
+	 */
+	@Override
 	public  void createGameLoop() {
 
 		this.normalHellLevelGeneratorModel.setGameLoop(new AnimationTimer()  {
@@ -83,7 +100,7 @@ public class NormalHellLevelGeneratorController extends LevelGeneratorPatternCon
 				 normalHellLevelGeneratorView.backToMenuScene();
 				 SoundModel.menuMusic();
 				 CurrentLevelModel.setCurrentLevel(1);
-				 CurrentLevelModel.unlock();
+				 DisplayManagerView.unlock();
 
 			 }
 			 
@@ -105,6 +122,11 @@ public class NormalHellLevelGeneratorController extends LevelGeneratorPatternCon
 	
 	//Methods:
 	//The following methods are used in the CreateGameLoop method.
+	/**
+	 * Method used in the CreateGameLoop method that moves objects in scene
+	 * 
+	 */
+	@Override
 	public void moveObjectsInScene() {
         // move attacks GameObjects internally
 		for(DynamicGameObjectController dynamicGameObjectController: getDynamicObjectsInScene()) {
@@ -133,6 +155,11 @@ public class NormalHellLevelGeneratorController extends LevelGeneratorPatternCon
 		}
 	}
 	
+	/**
+	 * Method used in the CreateGameLoop method that make hell enemies attack
+	 * 
+	 */
+	@Override
 	public void enemiesAttack() {
 		for(StandardEnemyController standardEnemyController: this.getEnemyCharactersInScene()) {
 		    if(standardEnemyController.getDynamicGameObjectModel().getType() == 4) {

@@ -8,7 +8,11 @@ import ala.views.ArrowView;
 import ala.views.ParadiseShootingEnemyView;
 import ala.views.ParadiseShootingMiniBossView;
 
-public class ParadiseShootingEnemyController extends StandardEnemyController {
+/**
+ * ParadiseShootingEnemyController class
+ * 
+ */
+public class ParadiseShootingEnemyController extends StandardEnemyController implements ParadiseShootingEnemiesAbilitiesController {
 	
 	//Attributes:
 	private ParadiseShootingEnemyModel paradiseShootingEnemyModel;
@@ -18,6 +22,14 @@ public class ParadiseShootingEnemyController extends StandardEnemyController {
 	private double tempDx;
 
 	//Constructors:
+	/**
+	 * Constructor 1
+	 * 
+	 * @param paradiseShootingEnemyModel
+	 * @param paradiseShootingEnemyView
+	 * @param dynamicObjectsInScene
+	 * 
+	 */
 	public ParadiseShootingEnemyController(ParadiseShootingEnemyModel paradiseShootingEnemyModel, ParadiseShootingEnemyView paradiseShootingEnemyView, List<DynamicGameObjectController> dynamicObjectsInScene) {
 		super(paradiseShootingEnemyModel, paradiseShootingEnemyView, dynamicObjectsInScene);
 		this.paradiseShootingEnemyModel = paradiseShootingEnemyModel;
@@ -27,6 +39,14 @@ public class ParadiseShootingEnemyController extends StandardEnemyController {
 		this.paradiseShootingEnemyView.angelWalk();
 	}
 	
+	/**
+	 * Constructor 2
+	 * 
+	 * @param paradiseShootingMiniBossModel
+	 * @param paradiseShootingMiniBossView
+	 * @param dynamicObjectsInScene
+	 * 
+	 */
 	public ParadiseShootingEnemyController(ParadiseShootingMiniBossModel paradiseShootingMiniBossModel, ParadiseShootingMiniBossView paradiseShootingMiniBossView, List<DynamicGameObjectController> dynamicObjectsInScene) {
 		super(paradiseShootingMiniBossModel, paradiseShootingMiniBossView, dynamicObjectsInScene);
 		this.fireRate = 0;
@@ -61,6 +81,11 @@ public class ParadiseShootingEnemyController extends StandardEnemyController {
 		this.tempDx = tempDx;
 	}
 
+	/**
+	 * Method that makes paradise enemies stop and shoot arrows consequently
+	 * 
+	 */
+	@Override
 	public void fire() {
 		if(this.paradiseShootingEnemyModel.isAlive() && this.paradiseShootingEnemyModel.isRanged()) {
 			if(this.paradiseShootingEnemyModel.isFiring()) {

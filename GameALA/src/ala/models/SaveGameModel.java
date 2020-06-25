@@ -9,6 +9,8 @@ import java.io.FileWriter;
 import java.io.IOException;
 
 /**
+ * SaveGamemodel class
+ * 
  *	This class takes care of saving and loading data 
  *	It save and load a int that indicate the level you have unlocked in the game
  */
@@ -40,7 +42,6 @@ public class SaveGameModel {
 				}
 			}
 			
-			//Load game method
 			/**
 			 * Load your progress from file saved_game, if there is no file it will set your progress to 0 (level 1) and throw FileNotFoundException
 			 * 

@@ -10,7 +10,12 @@ import ala.views.DisplayManagerView;
 import ala.views.GameObjectView;
 import javafx.animation.AnimationTimer;
 
-public class BossHellLevelGeneratorController extends NormalHellLevelGeneratorController{//FARE CLASSE PADRE CHE UNISCA I TRATTI COMUNI DI GAMEBOSSLEVELCONTROLLER E GAMELEVELCONTROLLER.
+   /**
+    * this class implements the iterations between Cerbero and the main character
+    * 
+    */
+
+public class BossHellLevelGeneratorController extends NormalHellLevelGeneratorController implements BossLevelPattern {
 
 	//Attributes:
 	private BossHellLevelGeneratorModel bossHellLevelGeneratorModel;
@@ -18,8 +23,13 @@ public class BossHellLevelGeneratorController extends NormalHellLevelGeneratorCo
 	
 	private CerberoController cerberoController;//private GameObjectBossController gameObjectBossController; SHOULD USE THIS!
 	
-	
-	//Constructor:
+	/**
+	 * Contructor
+	 * 
+	 * @param bossHellLevelGeneratorModel
+	 * @param bossHellLevelGeneratorView
+	 * 
+	 */
 	public BossHellLevelGeneratorController(BossHellLevelGeneratorModel bossHellLevelGeneratorModel, BossHellLevelGeneratorView bossHellLevelGeneratorView) {
 		super(bossHellLevelGeneratorModel, bossHellLevelGeneratorView);
 
@@ -44,6 +54,10 @@ public class BossHellLevelGeneratorController extends NormalHellLevelGeneratorCo
 	}
 
 	//Methods:
+	/**
+	 * it manage the program in sixtieth of second. Then execute every operation in this time.
+	 * 
+	 */
 	public void createGameLoop() {
 		this.bossHellLevelGeneratorModel.setGameLoop(new AnimationTimer()  {
       	     
@@ -73,7 +87,7 @@ public class BossHellLevelGeneratorController extends NormalHellLevelGeneratorCo
    				   
    				//Check collisions between all the objects into objectInScene list.
    				checkAliveObjectInSceneCollisions();
-   				checkCerberoCollisions();
+   				checkBossCollisions();
    				checkLuciferCollisions();
    				
    			     //Update and show debug info:
@@ -87,7 +101,7 @@ public class BossHellLevelGeneratorController extends NormalHellLevelGeneratorCo
 						 bossHellLevelGeneratorModel.getCerberoModel().getFirstHead().setHealth(0);
 						 if (getLuciferBasicController().getLuciferBasicModel().isAlive()) {
 							 CurrentLevelModel.setCurrentLevel(2);
-							 CurrentLevelModel.unlock();
+							 DisplayManagerView.unlock();
 							 DisplayManagerView.setMessage(true);
 							 } else {
 								 DisplayManagerView.setMessage(false);
@@ -104,6 +118,12 @@ public class BossHellLevelGeneratorController extends NormalHellLevelGeneratorCo
 	}
 
 	//Collisions between Lucifer and Other enemies , staticObjects or Dynamic objects and Bosses:
+	
+	/**
+	 * every kind of collision with the main character is spotted and managed by this method
+	 * 
+	 */
+	@Override
 	public void checkLuciferCollisions() {
 			       //check the collisions between all the GameObjects in the list objectInscene and them whit Lucifer, these collisions will be always in all levels.
 	       Iterator<StandardEnemyController> iterOnAliveHittedObjects = this.getEnemyCharactersInScene().iterator();
@@ -172,7 +192,12 @@ public class BossHellLevelGeneratorController extends NormalHellLevelGeneratorCo
 	}
 				   	     
 	//Collisions between Cerbero and Other In Scene entities:
-	public void checkCerberoCollisions() {
+	
+	/**
+	 * every kind of collision with the boss is spotted and managed by this method
+	 * 
+	 */
+	public void checkBossCollisions() {
 		       //check the collisions with Lucifer:
 			    //Search for collisions with static objects in scene.
 			     if( cerberoController.getImportantHeadController().getGameObjectModel().getHitBox().checkCollision(((LuciferController)getLuciferBasicController()).getGameObjectModel().getHitBox()) && ((LuciferController)getLuciferBasicController()).getGameObjectAliveModel().isAlive()) { 

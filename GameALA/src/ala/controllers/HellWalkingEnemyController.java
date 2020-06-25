@@ -8,11 +8,25 @@ import ala.models.StandardEnemyModel;
 import ala.views.HellWalkingEnemyView;
 import ala.views.HellWalkingMiniBossView;
 
-public class HellWalkingEnemyController extends StandardEnemyController {
+/**
+ * HellWalkingEnemyController class
+ * 
+ */
+public class HellWalkingEnemyController extends StandardEnemyController implements WalkingEnemiesAbilitiesController {
 
+	//Attributes:
 	private HellWalkingEnemyModel hellWalkingEnemyModel;
 	private HellWalkingEnemyView hellWalkingEnemyView;
 	
+	//Constructors
+	/**
+	 * Constructor 1
+	 * 
+	 * @param hellWalkingEnemyModel
+	 * @param hellWalkingEnemyView
+	 * @param dynamicObjectsInScene
+	 * 
+	 */
 	public HellWalkingEnemyController(HellWalkingEnemyModel hellWalkingEnemyModel, HellWalkingEnemyView hellWalkingEnemyView, List<DynamicGameObjectController> dynamicObjectsInScene) {
 		super(hellWalkingEnemyModel, hellWalkingEnemyView, dynamicObjectsInScene);
 		this.hellWalkingEnemyModel = hellWalkingEnemyModel;
@@ -20,10 +34,23 @@ public class HellWalkingEnemyController extends StandardEnemyController {
 		this.hellWalkingEnemyView.hellEnemyWalkingRight();
 	}
 	
+	/**
+	 * Constructor 2
+	 * 
+	 * @param hellWalkingMiniBossModel
+	 * @param hellWalkingMiniBossView
+	 * @param dynamicObjectsInScene
+	 * 
+	 */
 	public HellWalkingEnemyController(HellWalkingMiniBossModel hellWalkingMiniBossModel, HellWalkingMiniBossView hellWalkingMiniBossView, List<DynamicGameObjectController> dynamicObjectsInScene) {
 		super(hellWalkingMiniBossModel, hellWalkingMiniBossView, dynamicObjectsInScene);
 	}
 	
+	/**
+	 * make the enemy move left and right to walk on a platform
+	 * 
+	 */
+	@Override
 	public void moveEnemy() {
 		if(this.hellWalkingEnemyModel.isAlive()) {
 			if(this.hellWalkingEnemyModel.getDx() < 0) {
@@ -43,6 +70,7 @@ public class HellWalkingEnemyController extends StandardEnemyController {
 		}
 	}
 
+	//Getters and Setters:
 	public HellWalkingEnemyView getHellWalkingEnemyView() {
 		return hellWalkingEnemyView;
 	}

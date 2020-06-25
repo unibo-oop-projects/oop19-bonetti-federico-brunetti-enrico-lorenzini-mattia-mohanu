@@ -7,8 +7,13 @@ import javafx.scene.Scene;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 
-public class InputManagerView {
+/**
+ * InputManagerView class
+ * 
+ */
+public class InputManagerView implements InputView {
 
+	//Attributes:
 	 private BitSet keyboardBitSet = new BitSet();
 
 	 // -------------------------------------------------
@@ -24,11 +29,16 @@ public class InputManagerView {
 	
 	 
 	 Scene scene;
-	 
+	 //Constructor:
 	 public InputManagerView( Scene scene) {
 	  this.scene = scene;
 	 }
 	 
+	 /**
+	  * add listeners
+	  * 
+	  */
+	 @Override
 	 public void addListeners() {
 	  
 	  scene.addEventFilter(KeyEvent.KEY_PRESSED, keyPressedEventHandler);
@@ -36,6 +46,11 @@ public class InputManagerView {
 	  
 	 }
 
+	 /**
+	  * remove listeners
+	  * 
+	  */
+	 @Override
 	 public void removeListeners() {
 	  
 	  scene.removeEventFilter(KeyEvent.KEY_PRESSED, keyPressedEventHandler);
@@ -45,6 +60,8 @@ public class InputManagerView {
 
 	 /**
 	  * "Key Pressed" handler for all input events: register pressed key in the bitset
+	  * @param event
+	  * 	   register keyboard pression
 	  */
 	 private EventHandler<KeyEvent> keyPressedEventHandler = new EventHandler<KeyEvent>() {
 	  @Override
@@ -60,6 +77,8 @@ public class InputManagerView {
 	 
 	 /**
 	  * "Key Released" handler for all input events: unregister released key in the bitset
+	  * @param event
+	  * 	   register keyboard pression
 	  */
 	 private EventHandler<KeyEvent> keyReleasedEventHandler = new EventHandler<KeyEvent>() {
 	  @Override
@@ -71,7 +90,7 @@ public class InputManagerView {
 	  }
 	 };
 	 
-
+	 //Getters and setters:
 	 public boolean isMovingLeft() {
 	  return keyboardBitSet.get( leftKey.ordinal()) && !keyboardBitSet.get( rightKey.ordinal()); 
 	 }

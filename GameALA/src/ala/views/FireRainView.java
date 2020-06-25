@@ -3,6 +3,10 @@ package ala.views;
 import ala.models.FireRainModel;
 import javafx.scene.layout.Pane;
 
+/**
+ * FireRainView class
+ * 
+ */
 public class FireRainView {
 
 	//Attributes:
@@ -13,6 +17,13 @@ public class FireRainView {
 	private FireBallView fireBallViewC;
 
 	//Constructor:
+	/**
+	  * Constructor
+	  * 
+	  * @param fireRainLayer
+	  * @param fireRainModel
+	  * 
+	  */
 	public FireRainView(Pane fireRainLayer, FireRainModel fireRainModel){
 		this.fireRainModel = fireRainModel;
 		this.fireRainLayer = fireRainLayer;

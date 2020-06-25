@@ -3,6 +3,10 @@ package ala.controllers;
 import ala.models.DynamicGameObjectModel;
 import ala.views.DynamicGameObjectView;
 
+/**
+ * Dynamic Game Object controller class
+ * 
+ */
 public class DynamicGameObjectController extends GameObjectController {
 
 	//Attributes:
@@ -10,6 +14,13 @@ public class DynamicGameObjectController extends GameObjectController {
 	private DynamicGameObjectView dynamicGameObjectView;
 
 	//Constructor:
+	/**
+	 * Constructor
+	 * 
+	 * @param dynamicGameObjectModel
+	 * @param dynamicGameObjectView
+	 * 
+	 */
 	public DynamicGameObjectController(DynamicGameObjectModel dynamicGameObjectModel, DynamicGameObjectView dynamicGameObjectView) {
 		super(dynamicGameObjectModel, dynamicGameObjectView);
 		

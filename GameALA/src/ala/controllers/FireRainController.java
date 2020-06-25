@@ -3,6 +3,10 @@ package ala.controllers;
 import ala.models.FireRainModel;
 import ala.views.FireRainView;
 
+/**
+ * FireRain controller class
+ * 
+ */
 public class FireRainController {
 	//Attributes:
 	private FireRainModel fireRainModel;
@@ -13,6 +17,13 @@ public class FireRainController {
 	private FireBallController fireBallControllerC;
 	
 	//Constructor:
+	/**
+	 * Constructor
+	 * 
+	 * @param fireRainModel
+	 * @param fireRainView
+	 * 
+	 */
 	public FireRainController(FireRainModel fireRainModel, FireRainView fireRainView) {
 		this.fireRainModel = fireRainModel;
 		this.fireRainView = fireRainView;

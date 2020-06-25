@@ -7,6 +7,10 @@ import javafx.scene.Scene;
 import javafx.scene.layout.Pane;
 import javafx.stage.Stage;
 
+/**
+ * BossPurgatoryLevelGeneratorView class
+ * 
+ */
 public class BossPurgatoryLevelGeneratorView extends NormalPurgatoryLevelGeneratorView {
 	
 	//Attributes:
@@ -26,6 +30,16 @@ public class BossPurgatoryLevelGeneratorView extends NormalPurgatoryLevelGenerat
     private PurgatoryBossBackgroundView purgatoryBossBackgroundView;
     
 	//Constructor:
+    /**
+	  * Constructor
+	  * 
+	  * @param sceneRoot
+	  * @param levelScene
+	  * @param stage
+	  * @param menuScene
+	  * @param purgatoryGameBossLevelModel
+	  * 
+	  */
 	public BossPurgatoryLevelGeneratorView(Pane sceneRoot, Scene levelScene, Stage stage, Scene menuScene, BossPurgatoryLevelGeneratorModel purgatoryGameBossLevelModel) {
 		super(sceneRoot, levelScene, stage, menuScene, purgatoryGameBossLevelModel);
 
@@ -78,7 +92,6 @@ public class BossPurgatoryLevelGeneratorView extends NormalPurgatoryLevelGenerat
 	public CainoView getCainoView() {
 		return cainoView;
 	}
-
 
 	public BossPurgatoryLevelGeneratorModel getBossPurgatoryLevelGeneratorModel() {
 		return bossPurgatoryLevelGeneratorModel;
