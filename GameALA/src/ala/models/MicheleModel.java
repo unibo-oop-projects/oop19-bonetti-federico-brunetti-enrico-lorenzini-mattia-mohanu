@@ -18,11 +18,20 @@ public class MicheleModel extends GameObjectAliveModel {
 	private LightBallModel lightBallModel;
 
 	//Constructors:
+	/**
+	  * Constructor
+	  * 
+	  * @param x
+	  * @param y
+	  * @param lightBallModel
+	  * 
+	  */
 	public MicheleModel(double x, double y, LightBallModel lightBallModel) {
 		super(x, y, MICHELE_ROTATION , MICHELE_TYPE, MICHELE_WIDTH, MICHELE_HEIGHT, START_D, START_D, START_D, MICHELE_MAX_HEALTH, DAMAGE_ON_CONTACT);
 		this.lightBallModel = lightBallModel;
 	}
 
+	//Getters and setters
 	public LightBallModel getLightBallModel() {
 		return lightBallModel;
 	}

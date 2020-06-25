@@ -14,7 +14,13 @@ public class AsteroidController extends DynamicGameObjectController {
 	private AsteroidModel asteroidModel;
 	private AsteroidView asteroidView;
 	
-	//Constructor:
+	/**
+	  * Constructor
+	  * 
+	  * @param asteroidModel
+	  * @param asteroidView
+	  * 
+      */
 	public AsteroidController(AsteroidModel asteroidModel, AsteroidView asteroidView){
 		super(asteroidModel, asteroidView);
 		this.asteroidModel = asteroidModel;

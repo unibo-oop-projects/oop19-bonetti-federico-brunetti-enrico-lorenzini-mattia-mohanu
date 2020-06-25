@@ -17,6 +17,13 @@ public class PurgatoryShootingEnemyView extends StandardEnemyView {
 	private Pane layer;
 	
 	//Constructor:
+	/**
+	  * Constructor
+	  * 
+	  * @param layer
+	  * @param standardEnemyModel
+	  * 
+	  */
 	public PurgatoryShootingEnemyView(Pane layer, StandardEnemyModel standardEnemyModel) {
 		super(layer, PURGATORY_ENEMY_SHOOTING_LEFT, standardEnemyModel);
 		this.layer = layer;

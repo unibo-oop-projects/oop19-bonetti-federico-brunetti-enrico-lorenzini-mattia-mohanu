@@ -19,6 +19,16 @@ public class NormalHellLevelGeneratorView extends LevelGeneratorPatternView{
                                                             //potrà muovere quindi sara dinamica in vosta dello scorrimento del livello.
 
     //Constructor:
+    /**
+	  * Constructor
+	  * 
+	  * @param sceneRoot
+	  * @param gameLevelScene
+	  * @param stage
+	  * @param menuScene
+	  * @param normalHellLevelGeneratorModel
+	  * 
+	  */
     public NormalHellLevelGeneratorView(Pane sceneRoot, Scene gameLevelScene, Stage stage, Scene menuScene, NormalHellLevelGeneratorModel normalHellLevelGeneratorModel) {
     	super(sceneRoot, gameLevelScene, stage, menuScene, normalHellLevelGeneratorModel);
    

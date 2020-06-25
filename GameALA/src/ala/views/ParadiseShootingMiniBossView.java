@@ -17,6 +17,13 @@ public class ParadiseShootingMiniBossView extends StandardEnemyView {
 	private Pane layer;
 	
 	//Constructor:
+	/**
+	  * Constructor
+	  * 
+	  * @param layer
+	  * @param standardEnemyModel
+	  * 
+	  */
 	public ParadiseShootingMiniBossView(Pane layer, StandardEnemyModel standardEnemyModel) {
 		super(layer, PARADISE_MINI_BOSS_SHOOTING, standardEnemyModel);
 		this.layer = layer;

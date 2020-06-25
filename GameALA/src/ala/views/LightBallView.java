@@ -14,6 +14,13 @@ public class LightBallView extends DynamicGameObjectView{
 	private LightBallModel lightBallModel;
 	
 	//Constructor:
+	/**
+	  * Constructor
+	  * 
+	  * @param layer
+	  * @param lightBallModel
+	  * 
+	  */
 	public LightBallView(Pane layer, LightBallModel lightBallModel) {
 		super(layer, IMG_LIGHT_BALL, lightBallModel);
 		this.lightBallModel = lightBallModel;

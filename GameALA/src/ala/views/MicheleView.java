@@ -42,6 +42,16 @@ public class MicheleView implements Boss{
     private Thread father;
 
     //Constructor:
+    /**
+	  * Constructor
+	  * 
+	  * @param micheleLayer
+	  * @param micheleModel
+	  * @param lightBallView
+	  * @param micheleHealthBar
+	  * @param father
+	  * 
+	  */
 	public MicheleView(Pane micheleLayer, MicheleModel micheleModel, LightBallView lightBallView, BossHealthView micheleHealthBar, Thread father) {
 		this.micheleModel = micheleModel;
 		this.michele = new MicheleVisualEntity(micheleLayer, imgMicheleCalmPose, micheleModel);

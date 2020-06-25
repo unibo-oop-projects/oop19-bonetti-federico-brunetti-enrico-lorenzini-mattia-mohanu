@@ -17,6 +17,13 @@ public class HellWalkingMiniBossView extends StandardEnemyView {
 	private Pane layer;
 	
 	//Constructor:
+	/**
+	  * Constructor
+	  * 
+	  * @param layer
+	  * @param standardEnemyModel
+	  * 
+	  */
 	public HellWalkingMiniBossView(Pane layer, StandardEnemyModel standardEnemyModel) {
 		super(layer, HELL_MINI_BOSS_WALKING_LEFT, standardEnemyModel);
 		this.layer = layer;

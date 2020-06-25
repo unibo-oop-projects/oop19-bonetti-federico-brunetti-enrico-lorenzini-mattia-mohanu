@@ -4,7 +4,7 @@ package ala.models;
  * DebugInformations class
  * 
  */
-public class DebugInformations {
+public class DebugInformations implements DebugFeature {
 
 	 //Attributes:
 	 //Counters for debug label to update on the game loop
@@ -34,6 +34,7 @@ public class DebugInformations {
 	 * Method that calcolate FPS
 	 * 
 	 */
+	@Override
 	public void calculateFPS(){
     	this.frameCount++;
 	    long currTime = System.currentTimeMillis();

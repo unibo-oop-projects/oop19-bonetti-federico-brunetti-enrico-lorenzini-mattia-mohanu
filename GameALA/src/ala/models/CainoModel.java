@@ -18,6 +18,15 @@ public class CainoModel extends GameObjectAliveModel {
 	private AsteroidModel asteroidModel;
 	
 	//Constructor:
+	/**
+	 * Constructor
+	 * 
+	 * @param x
+	 * @param y
+	 * @param moonModel
+	 * @param asteroidModel
+	 * 
+	 */
 	public CainoModel(double x, double y, MoonModel moonModel, AsteroidModel asteroidModel) {
 		super(x, y, CAINO_ROTATION , CAINO_TYPE, CAINO_WIDTH, CAINO_HEIGHT, CAINO_D, CAINO_D, CAINO_D, CAINO_MAX_HEALTH, CAINO_ON_CONTACT);
 		this.moonModel = moonModel;

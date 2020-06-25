@@ -9,13 +9,21 @@ import ala.views.ParadiseWalkingMiniBossView;
  * ParadiseWalkingMiniBossController class
  * 
  */
-public class ParadiseWalkingMiniBossController extends ParadiseWalkingEnemyController {
+public class ParadiseWalkingMiniBossController extends ParadiseWalkingEnemyController implements ParadiseWalkingEnemiesAbilitiesController {
 
 	//Attributes:
 	private ParadiseWalkingMiniBossModel paradiseWalkingMiniBossModel;
 	private ParadiseWalkingMiniBossView paradiseWalkingMiniBossView;
 	
 	//Constructors:
+	/**
+	 * Constructor
+	 * 
+	 * @param paradiseWalkingMiniBossModel
+	 * @param paradiseWalkingMiniBossView
+	 * @param dynamicObjectsInScene
+	 * 
+	 */
 	public ParadiseWalkingMiniBossController(ParadiseWalkingMiniBossModel paradiseWalkingMiniBossModel, ParadiseWalkingMiniBossView paradiseWalkingMiniBossView, List<DynamicGameObjectController> dynamicObjectsInScene) {
 		super(paradiseWalkingMiniBossModel, paradiseWalkingMiniBossView, dynamicObjectsInScene);
 		this.paradiseWalkingMiniBossModel = paradiseWalkingMiniBossModel;
@@ -41,7 +49,7 @@ public class ParadiseWalkingMiniBossController extends ParadiseWalkingEnemyContr
 	}
 
 	/**
-	 * Method that makes paradise enemies attack when Lucifer enter in his range 
+	 * Method that makes paradise miniboss attack when Lucifer enter in his range 
 	 * 
 	 */
 	public void walkingEnemyAttack() {

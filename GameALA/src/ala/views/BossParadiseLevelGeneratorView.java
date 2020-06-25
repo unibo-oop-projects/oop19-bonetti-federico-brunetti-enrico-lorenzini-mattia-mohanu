@@ -26,6 +26,16 @@ public class BossParadiseLevelGeneratorView extends NormalParadiseLevelGenerator
     private ParadiseBossBackgroundView paradiseBossBackgroundView;
     
 	//Constructor:
+    /**
+	  * Constructor
+	  * 
+	  * @param sceneRoot
+	  * @param levelScene
+	  * @param stage
+	  * @param menuScene
+	  * @param bossParadiseLevelGeneratorModel
+	  * 
+	  */
 	public BossParadiseLevelGeneratorView(Pane sceneRoot, Scene levelScene, Stage stage, Scene menuScene, BossParadiseLevelGeneratorModel bossParadiseLevelGeneratorModel) {
 		super(sceneRoot, levelScene, stage, menuScene, bossParadiseLevelGeneratorModel);
 		

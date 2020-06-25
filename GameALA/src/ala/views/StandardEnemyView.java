@@ -8,9 +8,17 @@ import javafx.scene.layout.Pane;
  * StandardEnemyView class
  * 
  */
-public class StandardEnemyView extends GameObjectAliveView {
+public abstract class StandardEnemyView extends GameObjectAliveView {
 	
 	//Constructor:
+	/**
+	  * Constructor
+	  * 
+	  * @param layer
+	  * @param image
+	  * @param standardEnemyModel
+	  * 
+	  */
 	public StandardEnemyView(Pane layer, Image image, StandardEnemyModel standardEnemyModel) {
 		super(layer, image, standardEnemyModel);
 	}

@@ -11,7 +11,7 @@ import javafx.scene.input.KeyEvent;
  * InputManagerView class
  * 
  */
-public class InputManagerView {
+public class InputManagerView implements InputView {
 
 	//Attributes:
 	 private BitSet keyboardBitSet = new BitSet();
@@ -38,6 +38,7 @@ public class InputManagerView {
 	  * add listeners
 	  * 
 	  */
+	 @Override
 	 public void addListeners() {
 	  
 	  scene.addEventFilter(KeyEvent.KEY_PRESSED, keyPressedEventHandler);
@@ -49,6 +50,7 @@ public class InputManagerView {
 	  * remove listeners
 	  * 
 	  */
+	 @Override
 	 public void removeListeners() {
 	  
 	  scene.removeEventFilter(KeyEvent.KEY_PRESSED, keyPressedEventHandler);
@@ -58,7 +60,8 @@ public class InputManagerView {
 
 	 /**
 	  * "Key Pressed" handler for all input events: register pressed key in the bitset
-	  *
+	  * @param event
+	  * 	   register keyboard pression
 	  */
 	 private EventHandler<KeyEvent> keyPressedEventHandler = new EventHandler<KeyEvent>() {
 	  @Override
@@ -74,6 +77,8 @@ public class InputManagerView {
 	 
 	 /**
 	  * "Key Released" handler for all input events: unregister released key in the bitset
+	  * @param event
+	  * 	   register keyboard pression
 	  */
 	 private EventHandler<KeyEvent> keyReleasedEventHandler = new EventHandler<KeyEvent>() {
 	  @Override

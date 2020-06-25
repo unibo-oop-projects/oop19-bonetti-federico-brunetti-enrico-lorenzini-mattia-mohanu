@@ -32,7 +32,7 @@ import javafx.stage.Stage;
  * LevelGeneratorPatternView class
  * 
  */
-public class LevelGeneratorPatternView {
+public class LevelGeneratorPatternView implements LevelGeneratorView {
 
 	//Attributes:
 	//Game scene assigned to this level.
@@ -69,6 +69,16 @@ public class LevelGeneratorPatternView {
   	private LevelGeneratorPatternModel levelGeneratorPatternModel;//It isn't accessible from out of the class because if the controller wants to access it schould go to dirce access the model without pass from the view.
   	
   	//Constructor:
+  	/**
+	  * Constructor
+	  * 
+	  * @param sceneRoot
+	  * @param gameLevelScene
+	  * @param stage
+	  * @param menuScene
+	  * @param levelGeneratorPatternModel
+	  * 
+	  */
   	public LevelGeneratorPatternView(Pane sceneRoot, Scene gameLevelScene, Stage stage, Scene menuScene, LevelGeneratorPatternModel levelGeneratorPatternModel) {
   		
   		this.standardEnemyViews = new ArrayList<StandardEnemyView>();
@@ -100,7 +110,7 @@ public class LevelGeneratorPatternView {
   	
   	//Methods:
   	/**
-  	 * initializa game objects depending on level type
+  	 * initialize game objects depending on level type
   	 * 
   	 */
   	 private void initContentView() {
@@ -246,6 +256,7 @@ public class LevelGeneratorPatternView {
 	 * Add layers to scene
 	 * 
 	 */
+	@Override
 	public void addToScene() {
 		//Set up background View components:
 		this.sceneRoot.getChildren().add( BACKGROUND_LAYER);
@@ -267,6 +278,7 @@ public class LevelGeneratorPatternView {
 	 * Come back to menu scene
 	 * 
 	 */
+	@Override
 	public void backToMenuScene() {
 		this.stage.setScene(DisplayManagerView.getEndLevelScene());
 	}
@@ -274,7 +286,10 @@ public class LevelGeneratorPatternView {
 	/**
 	 * Move Camera fallowing Lucifer realtime position
 	 * 
+	 * @param luciferBasicModel
+	 * 
 	 */
+	@Override
 	public void moveCamera(LuciferBasicModel luciferBasicModel) {
 		
 		 this.luciferCamera.setTranslateY(-500 + luciferBasicModel.getY());

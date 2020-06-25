@@ -19,6 +19,12 @@ public class NormalParadiseLevelGeneratorModel extends LevelGeneratorPatternMode
     
     private static final int PARADISE_LVL_TYPE = 3;
     //Constructor:
+    /**
+	  * Constructor
+	  * 
+	  * @param lvlNumber
+	  * 
+	  */
     public NormalParadiseLevelGeneratorModel(int lvlNumber) {//Load game Level resources:
     	super(lvlNumber, PARADISE_LVL_TYPE);
     	this.debugInformations = new DebugInformations();

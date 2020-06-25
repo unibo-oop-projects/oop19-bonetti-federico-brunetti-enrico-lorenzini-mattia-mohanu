@@ -14,6 +14,13 @@ public class HellPlatformView extends GameObjectView{
 	private PlatformModel platformModel;
 
 	//Constructor:
+	/**
+	  * Constructor
+	  * 
+	  * @param layer
+	  * @param platformModel
+	  * 
+	  */
 	public HellPlatformView(Pane layer, PlatformModel platformModel) {
 		super(layer, IMG_HELL_PLATFORM, platformModel);
 		this.platformModel = platformModel;

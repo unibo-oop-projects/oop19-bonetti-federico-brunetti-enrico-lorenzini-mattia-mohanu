@@ -10,13 +10,21 @@ import ala.views.HellWalkingMiniBossView;
  * HellWalkingMiniBossController class
  * 
  */
-public class HellWalkingMiniBossController extends HellWalkingEnemyController {
+public class HellWalkingMiniBossController extends HellWalkingEnemyController implements WalkingEnemiesAbilitiesController {
 
 	//Attributes:
 	private HellWalkingMiniBossModel hellWalkingMiniBossModel;
 	private HellWalkingMiniBossView hellWalkingMiniBossView;
 	
 	//Constructors:
+	/**
+	 * Constructor 
+	 * 
+	 * @param hellWalkingMiniBossModel
+	 * @param hellWalkingMiniBossView
+	 * @param dynamicObjectsInScene
+	 * 
+	 */
 	public HellWalkingMiniBossController(HellWalkingMiniBossModel hellWalkingMiniBossModel, HellWalkingMiniBossView hellWalkingMiniBossView, List<DynamicGameObjectController> dynamicObjectsInScene) {
 		super(hellWalkingMiniBossModel, hellWalkingMiniBossView, dynamicObjectsInScene);
 		this.hellWalkingMiniBossModel = hellWalkingMiniBossModel;
@@ -36,6 +44,7 @@ public class HellWalkingMiniBossController extends HellWalkingEnemyController {
 	 * make the enemy move left and right to walk on a platform
 	 * 
 	 */
+	@Override
 	public void moveEnemy() {
 		if(this.hellWalkingMiniBossModel.isAlive()) {
 			if(this.hellWalkingMiniBossModel.getDx() < 0) {

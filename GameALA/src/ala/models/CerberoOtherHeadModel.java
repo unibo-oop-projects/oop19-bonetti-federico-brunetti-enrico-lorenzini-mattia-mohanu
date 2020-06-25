@@ -14,6 +14,13 @@ public class CerberoOtherHeadModel extends DynamicGameObjectModel{
 	private static final double DAMAGE = 2;
 	
 	//Constructor:
+	/**
+	 * Constructor
+	 * 
+	 * @param x
+	 * @param y
+	 * 
+	 */
 	CerberoOtherHeadModel(double x, double y) {
 		super(x, y, START_ROTATION, TYPE, HEIGHT, WIDTH, D, D, D, DAMAGE);
 	}

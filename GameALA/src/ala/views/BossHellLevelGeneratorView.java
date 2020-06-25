@@ -27,6 +27,16 @@ public class BossHellLevelGeneratorView extends NormalHellLevelGeneratorView{
 	private CerberoView cerberoView;
 	
 	//Constructor:
+	/**
+	  * Constructor
+	  * 
+	  * @param sceneRoot
+	  * @param levelScene
+	  * @param stage
+	  * @param menuScene
+	  * @param bossHellLevelGeneratorModel
+	  * 
+	  */
 	public BossHellLevelGeneratorView(Pane sceneRoot, Scene levelScene, Stage stage, Scene menuScene, BossHellLevelGeneratorModel bossHellLevelGeneratorModel) {
 		super(sceneRoot, levelScene, stage, menuScene, bossHellLevelGeneratorModel);
 		

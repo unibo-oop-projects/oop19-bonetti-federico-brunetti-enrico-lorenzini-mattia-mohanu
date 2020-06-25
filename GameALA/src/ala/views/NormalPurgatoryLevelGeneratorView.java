@@ -19,6 +19,16 @@ public class NormalPurgatoryLevelGeneratorView extends LevelGeneratorPatternView
                                                             //potrà muovere quindi sara dinamica in vosta dello scorrimento del livello.
 
     //Constructor:
+    /**
+	  * Constructor
+	  * 
+	  * @param sceneRoot
+	  * @param gameLevelScene
+	  * @param stage
+	  * @param menuScene
+	  * @param normalPurgatoryLevelGeneratorModel
+	  * 
+	  */
     public NormalPurgatoryLevelGeneratorView(Pane sceneRoot, Scene gameLevelScene, Stage stage, Scene menuScene, NormalPurgatoryLevelGeneratorModel normalPurgatoryLevelGeneratorModel) {
     	super(sceneRoot, gameLevelScene, stage, menuScene, normalPurgatoryLevelGeneratorModel);
     	

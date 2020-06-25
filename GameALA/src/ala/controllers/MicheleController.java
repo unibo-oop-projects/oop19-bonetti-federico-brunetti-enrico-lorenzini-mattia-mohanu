@@ -18,6 +18,14 @@ public class MicheleController extends GameObjectAliveController implements Boss
 	private LightBallController lightBallController;
 	
 	//Contructor:
+	/**
+	 * Constructor
+	 * 
+	 * @param micheleModel
+	 * @param micheleView
+	 * @param dynamicObjectsInScene
+	 * 
+	 */
 	public MicheleController(MicheleModel micheleModel, MicheleView micheleView, List<DynamicGameObjectController> dynamicObjectsInScene){
 		super(micheleModel, micheleView.getMicheleVisualEntity(), dynamicObjectsInScene);
 		this.micheleModel = micheleModel;
@@ -68,6 +76,8 @@ public class MicheleController extends GameObjectAliveController implements Boss
 	/**
 	 * Update Michele lifepoints
 	 * 
+	 * @param damage
+	 * 		  need to take trace of damage to decrease it from health bar
 	 */
 	public void gettingDamaged(double damage) {
 		super.gettingDamaged(damage);

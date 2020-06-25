@@ -8,7 +8,7 @@ import ala.views.GameObjectAliveView;
  * GameObjectAlive controller class
  * 
  */
-public class GameObjectAliveController extends DynamicGameObjectController{
+public abstract class GameObjectAliveController extends DynamicGameObjectController{
 	//Attributes:
 	private GameObjectAliveModel gameObjectAliveModel;
 	private GameObjectAliveView gameObjectAliveView;
@@ -16,6 +16,14 @@ public class GameObjectAliveController extends DynamicGameObjectController{
 	private static List<DynamicGameObjectController> dynamicObjectsInScene;
 	
 	//Constructor:
+	/**
+	 * Constructor
+	 * 
+	 * @param gameObjectAliveModel
+	 * @param gameObjectAliveView
+	 * @param dynamicObjectsInScene
+	 * 
+	 */
 	public GameObjectAliveController( GameObjectAliveModel gameObjectAliveModel, GameObjectAliveView gameObjectAliveView, List<DynamicGameObjectController> dynamicObjectsInScene) {
 		super(gameObjectAliveModel, gameObjectAliveView);
 		
@@ -50,6 +58,9 @@ public class GameObjectAliveController extends DynamicGameObjectController{
 	/**
 	 * update lifepoints of a GameObjectAlive object
 	 * 
+	 * @param damage
+	 * 		  need to know damage value to decrease health points
+	 * 
 	 */
 	public void gettingDamaged(double damage) {
     	this.gameObjectAliveModel.setHealth(this.gameObjectAliveModel.getHealth() - damage);
@@ -58,6 +69,8 @@ public class GameObjectAliveController extends DynamicGameObjectController{
 	/**
 	 * add a GameObjectAlive object to dynamicObjectInScene list
 	 * 
+	 * @param newDynamicGameObjectController
+	 * 		  need the DynamiObjectController to add to dynamicObjectsInScene list
 	 */
 	public void addNewObjectInScene(DynamicGameObjectController newDynamicGameObjectController) {
 		GameObjectAliveController.dynamicObjectsInScene.add(newDynamicGameObjectController);

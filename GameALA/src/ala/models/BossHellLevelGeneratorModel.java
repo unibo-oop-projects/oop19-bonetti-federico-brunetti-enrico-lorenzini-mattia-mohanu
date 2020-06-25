@@ -21,6 +21,12 @@ public class BossHellLevelGeneratorModel extends NormalHellLevelGeneratorModel{
 	
 	
 	//Constructor:
+	/**
+	 * Constructor
+	 * 
+	 * @param lvlNumber
+	 * 
+	 */
 	public BossHellLevelGeneratorModel(int lvlNumber) {
 		super(lvlNumber);
 		

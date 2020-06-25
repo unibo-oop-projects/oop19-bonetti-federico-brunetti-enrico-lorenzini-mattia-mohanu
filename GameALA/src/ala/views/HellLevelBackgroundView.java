@@ -17,6 +17,13 @@ public class HellLevelBackgroundView extends GameObjectView{
 	private BackgroundPatternModel backgroundPatternModel;
 	
 	//Constructor:
+	/**
+	  * Constructor
+	  * 
+	  * @param layer
+	  * @param gameObjectModel
+	  * 
+	  */
 	public HellLevelBackgroundView(Pane layer, GameObjectModel gameObjectModel) {
 		super(layer, HELL_LEVEL_BACKGROUND, gameObjectModel);
 		// TODO Auto-generated constructor stub

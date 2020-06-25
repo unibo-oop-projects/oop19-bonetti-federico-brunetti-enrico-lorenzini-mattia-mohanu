@@ -15,7 +15,14 @@ public class LightBallModel extends DynamicGameObjectModel {
 	private static final double DAMAGE_ON_CONTACT = 2;
 	
 	//Constructors:
-	
+	/**
+	  * Constructor
+	  * 
+	  * @param x
+	  * @param y
+	  * @param r
+	  * 
+	  */
 	public LightBallModel(double x, double y, double r) {
     	super( x, y, r, LIGHTBALL_TYPE, LIGHTBALL_WIDTH, LIGHTBALL_HEIGHT, LIGHTBALL_DELTA_X, LIGHTBALL_DELTA_Y, LIGHTBALL_DELTA_ROTATION, DAMAGE_ON_CONTACT);
     }

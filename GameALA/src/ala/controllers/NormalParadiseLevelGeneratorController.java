@@ -13,7 +13,7 @@ import javafx.animation.AnimationTimer;
  * NormalParadiseLevelGeneratorController class
  * 
  */
-public class NormalParadiseLevelGeneratorController extends LevelGeneratorPatternController {
+public class NormalParadiseLevelGeneratorController extends LevelGeneratorPatternController implements NormalLevelGeneratorController {
 
 	//Attributes:
 	NormalParadiseLevelGeneratorModel normalParadiseLevelGeneratorModel;
@@ -21,6 +21,13 @@ public class NormalParadiseLevelGeneratorController extends LevelGeneratorPatter
 	
   	private ParadiseShootingEnemyController shootingEnemyController;
 
+  	/**
+  	 * Constructor
+  	 * 
+  	 * @param normalParadiseLevelGeneratorModel
+  	 * @param normalParadiseLevelGeneratorView
+  	 * 
+  	 */
     public NormalParadiseLevelGeneratorController(NormalParadiseLevelGeneratorModel normalParadiseLevelGeneratorModel, NormalParadiseLevelGeneratorView normalParadiseLevelGeneratorView) {
     	super(normalParadiseLevelGeneratorModel, normalParadiseLevelGeneratorView);
     	this.normalParadiseLevelGeneratorModel = normalParadiseLevelGeneratorModel;
@@ -59,6 +66,7 @@ public class NormalParadiseLevelGeneratorController extends LevelGeneratorPatter
 	 * Create game loop
 	 * 
 	 */
+	@Override
 	public  void createGameLoop() {
 		this.normalParadiseLevelGeneratorModel.setGameLoop(new AnimationTimer()  {
      	     
@@ -70,8 +78,8 @@ public class NormalParadiseLevelGeneratorController extends LevelGeneratorPatter
 		    //Updates lucifer and Cerbero internal and on screen position and variables:
 		    // get keyboard input for: horizontal and jump movements
 		    
-		    ((LuciferFlyController)getLuciferBasicController()).luciferMoveFly( normalParadiseLevelGeneratorView.getInputManager().isMovingLeft(), normalParadiseLevelGeneratorView.getInputManager().isMovingRight());
-		    ((LuciferFlyController)getLuciferBasicController()).luciferAttackFly(getDynamicObjectsInScene(), normalParadiseLevelGeneratorView.getInputManager().isUsingMeleeAttack(), normalParadiseLevelGeneratorView.getInputManager().isUsingRangedAttack(), normalParadiseLevelGeneratorView.getInputManager().isUsingFinalAttack());
+		    ((LuciferFlyController)getLuciferBasicController()).moveLucifer( normalParadiseLevelGeneratorView.getInputManager().isMovingLeft(), normalParadiseLevelGeneratorView.getInputManager().isMovingRight());
+		    ((LuciferFlyController)getLuciferBasicController()).luciferAttack(getDynamicObjectsInScene(), normalParadiseLevelGeneratorView.getInputManager().isUsingMeleeAttack(), normalParadiseLevelGeneratorView.getInputManager().isUsingRangedAttack(), normalParadiseLevelGeneratorView.getInputManager().isUsingFinalAttack());
 		    ((LuciferFlyController)getLuciferBasicController()).exitLevel(normalParadiseLevelGeneratorView.getInputManager().isExitingLevel());
 		    ((LuciferFlyController)getLuciferBasicController()).updateLuciferData();
 		    ((LuciferFlyController)getLuciferBasicController()).getDynamicGameObjectModel().move();
@@ -132,6 +140,7 @@ public class NormalParadiseLevelGeneratorController extends LevelGeneratorPatter
 	 * Method used in the CreateGameLoop method that make paradise objects move
 	 * 
 	 */
+	@Override
 	public void moveObjectsInScene() {
         // move GameObjects internally
 		for(DynamicGameObjectController dynamicGameObjectController: getDynamicObjectsInScene()) {
@@ -172,6 +181,7 @@ public class NormalParadiseLevelGeneratorController extends LevelGeneratorPatter
 	 * Method used in the CreateGameLoop method that make paradise enemies attack
 	 * 
 	 */
+	@Override
 	public void enemiesAttack() {
 		for(StandardEnemyController standardEnemyController: this.getEnemyCharactersInScene()) {
 		    if(standardEnemyController.getDynamicGameObjectModel().getType() == 4) {

@@ -16,6 +16,14 @@ public class ArrowModel extends DynamicGameObjectModel {
 	private static final double DAMAGE_ON_CONTACT = 5;
 
 	//Constructor:
+	/**
+	 * Constructor
+	 * 
+	 * @param x
+	 * @param y
+	 * @param type
+	 * 
+	 */
 	public ArrowModel(double x, double y, int type) {
 		super(x, y, R, type, WIDTH, HEIGHT, DX, DY, DR, DAMAGE_ON_CONTACT);	
 	}

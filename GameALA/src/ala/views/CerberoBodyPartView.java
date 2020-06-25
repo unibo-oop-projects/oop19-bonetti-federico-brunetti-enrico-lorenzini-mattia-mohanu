@@ -10,6 +10,14 @@ import javafx.scene.layout.Pane;
  */
 public class CerberoBodyPartView extends GameObjectAliveView {
 	//Constructor:
+	/**
+	  * Constructor
+	  * 
+	  * @param layer
+	  * @param image
+	  * @param dynamicGameObjectModel
+	  * 
+	  */
 	public CerberoBodyPartView(Pane layer, Image image, DynamicGameObjectModel dynamicGameObjectModel) {
 		super(layer, image, dynamicGameObjectModel);
 	}

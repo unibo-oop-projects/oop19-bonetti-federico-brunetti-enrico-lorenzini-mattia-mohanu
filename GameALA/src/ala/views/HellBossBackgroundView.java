@@ -16,6 +16,13 @@ public class HellBossBackgroundView extends GameObjectView{
 	
 	private BackgroundPatternModel backgroundPatternModel;
 	
+	/**
+	  * Constructor
+	  * 
+	  * @param backgroundLayer
+	  * @param gameObjectModel
+	  * 
+	  */
 	public HellBossBackgroundView(Pane backgroundLayer, GameObjectModel gameObjectModel) {
 		super(backgroundLayer, HELL_BACKGROUND, gameObjectModel);
 	}

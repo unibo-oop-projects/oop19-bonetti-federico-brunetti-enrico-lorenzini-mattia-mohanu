@@ -11,6 +11,13 @@ public class LuciferFlyModel extends LuciferBasicModel {
 	private static final double LUCIFER_Y_SPEED = -1;
 	
 	//Constructors:
+	/**
+	  * Constructor
+	  * 
+	  * @param x
+	  * @param y
+	  * 
+	  */
 	public LuciferFlyModel(double x, double y) {
 		super(x, y, LUCIFER_X_SPEED, LUCIFER_Y_SPEED);
 	}

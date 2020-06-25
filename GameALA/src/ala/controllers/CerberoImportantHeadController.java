@@ -15,6 +15,14 @@ public class CerberoImportantHeadController extends GameObjectAliveController{
 	private CerberoBodyPartView importantHeadView;
 	
 	//Contructor:
+	/**
+	 * Constructor
+	 * 
+	 * @param importantHeadModel
+	 * @param importantHeadView
+	 * @param dynamicObjectsInScene
+	 * 
+	 */
 	public CerberoImportantHeadController(CerberoImportantHeadModel importantHeadModel,
 			CerberoBodyPartView importantHeadView, List<DynamicGameObjectController> dynamicObjectsInScene) {
 		super(importantHeadModel, importantHeadView, dynamicObjectsInScene);

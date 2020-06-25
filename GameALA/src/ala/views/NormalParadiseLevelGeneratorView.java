@@ -19,6 +19,16 @@ public class NormalParadiseLevelGeneratorView extends LevelGeneratorPatternView 
                                                             //potrà muovere quindi sara dinamica in vosta dello scorrimento del livello.
 
     //Constructor:
+    /**
+	  * Constructor
+	  * 
+	  * @param sceneRoot
+	  * @param gameLevelScene
+	  * @param stage
+	  * @param menuScene
+	  * @param normalParadiseLevelGeneratorModel
+	  * 
+	  */
     public NormalParadiseLevelGeneratorView(Pane sceneRoot, Scene gameLevelScene, Stage stage, Scene menuScene, NormalParadiseLevelGeneratorModel normalParadiseLevelGeneratorModel) {
     	super(sceneRoot, gameLevelScene, stage, menuScene, normalParadiseLevelGeneratorModel);
     	

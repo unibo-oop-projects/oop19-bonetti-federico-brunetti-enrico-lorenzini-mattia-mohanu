@@ -14,6 +14,13 @@ public class AsteroidView extends DynamicGameObjectView {
 	private AsteroidModel asteroidModel;
 	
 	//Constructor:
+	/**
+	  * Constructor
+	  * 
+	  * @param layer
+	  * @param asteroidModel
+	  * 
+	  */
 	public AsteroidView(Pane layer, AsteroidModel asteroidModel) {
 		super(layer, IMG_ASTEROID, asteroidModel);
 		this.asteroidModel = asteroidModel;

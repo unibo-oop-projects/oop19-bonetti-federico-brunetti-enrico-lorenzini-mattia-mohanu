@@ -13,7 +13,7 @@ import ala.views.PurgatoryShootingMiniBossView;
  * PurgatoryShootingEnemyController class 
  * 
  */
-public class PurgatoryShootingEnemyController extends StandardEnemyController {
+public class PurgatoryShootingEnemyController extends StandardEnemyController implements ShootingEnemiesAbilitiesController {
 
 	//Attributes:
 	private static final double R_LEFT = 0;
@@ -28,6 +28,14 @@ public class PurgatoryShootingEnemyController extends StandardEnemyController {
 	private int fireRate;
 
 	//Constructors:
+	/**
+	 * Constructor 1
+	 * 
+	 * @param purgatoryShootingEnemyModel
+	 * @param purgatoryShootingEnemyView
+	 * @param dynamicObjectsInScene
+	 * 
+	 */
 	public PurgatoryShootingEnemyController(PurgatoryShootingEnemyModel purgatoryShootingEnemyModel, PurgatoryShootingEnemyView purgatoryShootingEnemyView, List<DynamicGameObjectController> dynamicObjectsInScene) {
 		super(purgatoryShootingEnemyModel, purgatoryShootingEnemyView, dynamicObjectsInScene);
 		this.purgatoryShootingEnemyModel = purgatoryShootingEnemyModel;
@@ -36,6 +44,14 @@ public class PurgatoryShootingEnemyController extends StandardEnemyController {
 		this.purgatoryShootingEnemyView.purgatoryEnemyShootingLeft();
 	}
 	
+	/**
+	 * Constructor 2
+	 * 
+	 * @param purgatoryShootingMiniBossyModel
+	 * @param purgatoryShootingMiniBossView
+	 * @param dynamicObjectsInScene
+	 * 
+	 */
 	public PurgatoryShootingEnemyController(PurgatoryShootingMiniBossModel purgatoryShootingMiniBossModel, PurgatoryShootingMiniBossView purgatoryShootingMiniBossView, List<DynamicGameObjectController> dynamicObjectsInScene) {
 		super(purgatoryShootingMiniBossModel, purgatoryShootingMiniBossView, dynamicObjectsInScene);
 		this.fireRate = 0;
@@ -89,7 +105,12 @@ public class PurgatoryShootingEnemyController extends StandardEnemyController {
 	/**
 	 * Method that makes purgatory shooting enemies fire against Lucifer
 	 * 
+	 * @param x
+	 * 		  need to know Lucifer x position to fire on it
+	 * @param y
+	 * 		  need to know Lucifer y position to fire on it
 	 */
+	@Override
 	public void fire(double x, double y) {
 		if(this.purgatoryShootingEnemyModel.isAlive() && this.purgatoryShootingEnemyModel.isRanged() && y <= this.purgatoryShootingEnemyModel.getY() + 50) {
 			if(this.fireRate == 0) {

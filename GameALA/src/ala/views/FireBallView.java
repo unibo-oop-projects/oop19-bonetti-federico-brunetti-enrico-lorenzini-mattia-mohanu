@@ -14,6 +14,13 @@ public class FireBallView extends DynamicGameObjectView{
 	private FireBallModel fireBallModel;
 	
 	//Constructor:
+	/**
+	  * Constructor
+	  * 
+	  * @param layer
+	  * @param fireBallModel
+	  * 
+	  */
 	public FireBallView(Pane layer, FireBallModel fireBallModel) {
 		super(layer, IMG_FIRE_BALL, fireBallModel);
 		this.fireBallModel = fireBallModel;

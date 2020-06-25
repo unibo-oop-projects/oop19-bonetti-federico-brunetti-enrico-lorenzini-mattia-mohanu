@@ -53,6 +53,18 @@ public class CainoView implements Boss {
 	private Thread father;
 	
 	//Constructor:
+	/**
+	  * Constructor
+	  * 
+	  * @param cainoLayer
+	  * @param cainoModel
+	  * @param luciferModel
+	  * @param moonView
+	  * @param asteroidView
+	  * @param cainoHealthBar
+	  * @param father
+	  * 
+	  */
 	public CainoView(Pane cainoLayer, CainoModel cainoModel, LuciferModel luciferModel, MoonView moonView, AsteroidView asteroidView, BossHealthView cainoHealthBar, Thread father) {
 		this.caino = new CainoVisualEntity(cainoLayer, imgCainoCalmPoseLeft, cainoModel);
 		this.cainoLayer = cainoLayer;

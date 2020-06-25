@@ -8,7 +8,7 @@ import javafx.scene.layout.Pane;
  * LuciferView class
  * 
  */
-public class LuciferView extends LuciferBasicView {
+public class LuciferView extends LuciferBasicView implements LuciferAbilitiesView {
 
 	//Attributes:
     //Standard Lucifer sprites
@@ -24,6 +24,13 @@ public class LuciferView extends LuciferBasicView {
     private LuciferModel luciferModel;
     
     //Constructor:
+    /**
+	  * Constructor
+	  * 
+	  * @param layer
+	  * @param luciferModel
+	  * 
+	  */
     public LuciferView(Pane layer, LuciferModel luciferModel) {
     	super(layer, IMG_LUCIFER_CALM_POSE_RIGHT, luciferModel);
     	this.luciferModel = luciferModel;
@@ -107,6 +114,7 @@ public class LuciferView extends LuciferBasicView {
 	 * Return true il Lucifer sprite is right and False if is left
 	 * 
 	 */
+	@Override
 	public boolean luciferDirection() {
 		return (this.getImageView().getImage().equals(IMG_LUCIFER_CALM_POSE_RIGHT) || this.getImageView().getImage().equals(IMG_LUCIFER_WALK_RIGHT) || this.getImageView().getImage().equals(IMG_LUCIFER_FIREBALL_RIGHT) || this.getImageView().getImage().equals(IMG_LUCIFER_SCRATCH_RIGHT));
 	}

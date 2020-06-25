@@ -15,6 +15,17 @@ public class StatusBarView {
 	private double height;
 	
 	//Constructor:
+	/**
+	  * Constructor
+	  * 
+	  * @param layer
+	  * @param x
+	  * @param y
+	  * @param width
+	  * @param height
+	  * @param color
+	  * 
+	  */
 	public StatusBarView(Pane layer, double x, double y, double width, double height, Color color) {
 		this.bar = new Rectangle();
 		this.bar.setWidth(width);

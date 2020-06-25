@@ -16,6 +16,13 @@ public class PurgatoryLevelBackgroundView extends GameObjectView{
 	private BackgroundPatternModel backgroundPatternModel;
 	
 	//Constructors:
+	/**
+	  * Constructor
+	  * 
+	  * @param backgroundLayer
+	  * @param gameObjectyModel
+	  * 
+	  */
 	public PurgatoryLevelBackgroundView(Pane backgroundLayer, GameObjectModel gameObjectModel) {
 		super(backgroundLayer, PURGATORY_BACKGROUND, gameObjectModel);
 	}

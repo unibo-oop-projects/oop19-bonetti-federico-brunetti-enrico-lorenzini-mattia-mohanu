@@ -4,7 +4,7 @@ package ala.models;
  * LuciferBasicModel class
  * 
  */
-public class LuciferBasicModel extends GameObjectAliveModel {
+public abstract class LuciferBasicModel extends GameObjectAliveModel {
 
 	//Attributes:
 	private static final double LUCIFER_MAX_HEALTH = 100;
@@ -40,10 +40,26 @@ public class LuciferBasicModel extends GameObjectAliveModel {
 	private static final double RANGED_ATTACKS_SPREAD = 0.6; // dx of left and right bullets
 	
 	//Constructors:
+	/**
+	  * Constructor 1
+	  * 
+	  * @param x
+	  * @param y
+	  * 
+	  */
 	LuciferBasicModel(double x, double y) {
 		super(x, y, LUCIFER_R, LUCIFER_TYPE, LUCIFER_WIDTH, LUCIFER_HEIGHT, START_D, START_D, START_D, LUCIFER_MAX_HEALTH, LUCIFER_DAMAGE_ON_CONTACT);
 	}
 	
+	/**
+	  * Constructor 2
+	  * 
+	  * @param x
+	  * @param y
+	  * @param dx
+	  * @param dy
+	  * 
+	  */
 	LuciferBasicModel(double x, double y, double dX, double dY) {
 		super(x, y, LUCIFER_R, LUCIFER_TYPE, LUCIFER_WIDTH, LUCIFER_HEIGHT, dX, dY, START_D, LUCIFER_MAX_HEALTH, LUCIFER_DAMAGE_ON_CONTACT);
 	}
@@ -151,6 +167,9 @@ public class LuciferBasicModel extends GameObjectAliveModel {
 	
 	/**
 	  * check bounds to avoid Lucifer to exit from screen
+	  * 
+	  * @param isLeftPressed
+	  * @param isRightPressed
 	  * 
 	  */
 	public boolean checkBounds(boolean isLeftPressed, boolean isRightPressed) {

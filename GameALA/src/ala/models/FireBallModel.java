@@ -16,10 +16,31 @@ public class FireBallModel extends DynamicGameObjectModel{
 	//Constructors:
 	public FireBallModel() {}
 
+	/**
+	 * Constructor
+	 * 
+	 * @param x
+	 * @param y
+	 * @param r
+	 * @param type
+	 * @param dx
+	 * @param dy
+	 * @param damageOnContact
+	 * 
+	 */
 	public FireBallModel(double x, double y, double r, int type, double dx, double dy, double damageOnContact) {
     	super( x, y, r, type, FIREBALL_WIDTH, FIREBALL_HEIGHT, dx, dy, FIREBALL_DELTA_ROTATION, damageOnContact );
     }
 
+	/**
+	 * Constructor
+	 * 
+	 * @param x
+	 * @param y
+	 * @param r
+	 * @param type
+	 * 
+	 */
 	public FireBallModel(double x, double y, double r, int type) {
     	super( x, y, r, type, FIREBALL_WIDTH, FIREBALL_HEIGHT, FIREBALL_DELTA_X, FIREBALL_DELTA_Y, FIREBALL_DELTA_ROTATION, DAMAGE_ON_CONTACT);
 	}

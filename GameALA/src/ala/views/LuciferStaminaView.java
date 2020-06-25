@@ -14,6 +14,14 @@ public class LuciferStaminaView extends StatusBarView{
 	private final static Color LUCIFER_STAMINA_COLOR = Color.BLUE;
 	
 	//Constructor:
+	/**
+	  * Constructor
+	  * 
+	  * @param layer
+	  * @param x
+	  * @param y
+	  * 
+	  */
 	public LuciferStaminaView(Pane layer, double x, double y) {
 		super(layer, x, y, LUCIFER_STAMINA_WIDTH, LUCIFER_STAMINA_HEIGHT, LUCIFER_STAMINA_COLOR);
 	}

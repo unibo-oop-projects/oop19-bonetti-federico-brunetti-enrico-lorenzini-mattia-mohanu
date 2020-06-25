@@ -4,7 +4,7 @@ package ala.models;
  * LuciferModel class
  * 
  */
-public class LuciferModel extends LuciferBasicModel {
+public class LuciferModel extends LuciferBasicModel implements LuciferAbilitiesModel {
 	//Attributes:
 	private static final double MAX_JUMP_HEIGHT = 400;
 	private double currentJumpHeight = 0;
@@ -15,6 +15,13 @@ public class LuciferModel extends LuciferBasicModel {
 	private boolean luciferOnPlatform = false;
 
 	//Constructor:
+	/**
+	  * Constructor
+	  * 
+	  * @param x
+	  * @param y
+	  * 
+	  */
 	public LuciferModel(double x, double y) {
 		super(x, y);
 	}
@@ -56,6 +63,7 @@ public class LuciferModel extends LuciferBasicModel {
 	  * manage Lucifer jumps on platforms
 	  * 
 	  */
+	@Override
 	public void jumpManager() {
 		if(this.getDy() == 0 && !this.luciferOnPlatform) {
 			this.setDy(5);

@@ -15,6 +15,13 @@ public class ArrowView extends DynamicGameObjectView {
 	private ArrowModel arrowModel;
 	
 	//Constructor:
+	/**
+	  * Constructor
+	  * 
+	  * @param layer
+	  * @param arrowModel
+	  * 
+	  */
 	public ArrowView(Pane layer, ArrowModel arrowModel) {
 		super(layer, IMG_ARROW, arrowModel);
 		this.arrowModel = arrowModel;

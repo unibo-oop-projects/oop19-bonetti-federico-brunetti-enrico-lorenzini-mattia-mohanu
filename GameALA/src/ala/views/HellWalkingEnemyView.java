@@ -17,6 +17,13 @@ public class HellWalkingEnemyView extends StandardEnemyView {
 	private Pane layer;
 	
 	//Constructor:
+	/**
+	  * Constructor
+	  * 
+	  * @param layer
+	  * @param standardEnemyModel
+	  * 
+	  */
 	public HellWalkingEnemyView(Pane layer, StandardEnemyModel standardEnemyModel) {
 		super(layer, HELL_ENEMY_WALKING_LEFT, standardEnemyModel);
 		this.layer = layer;

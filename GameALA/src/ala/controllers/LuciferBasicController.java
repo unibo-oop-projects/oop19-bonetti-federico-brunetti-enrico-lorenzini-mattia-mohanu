@@ -9,13 +9,21 @@ import ala.views.LuciferBasicView;
  * LuciferBasicController class
  * 
  */
-public class LuciferBasicController extends GameObjectAliveController {
+public abstract class LuciferBasicController extends GameObjectAliveController {
 
 	//Attributes:
 	private LuciferBasicModel luciferBasicModel;
 	private LuciferBasicView luciferBasicView;
 	
 	//Constructors:
+	/**
+	 * Contructor
+	 * 
+	 * @param luciferBasicModel 
+	 * @param luciferBasicView
+	 * @param dynamicObjectsInScene
+	 * 
+	 */
 	public LuciferBasicController(LuciferBasicModel luciferBasicModel, LuciferBasicView luciferBasicView, List<DynamicGameObjectController> dynamicObjectsInScene) {
 		super(luciferBasicModel, luciferBasicView, dynamicObjectsInScene);
 		this.luciferBasicModel = luciferBasicModel;
@@ -41,6 +49,9 @@ public class LuciferBasicController extends GameObjectAliveController {
 	
 	/**
 	 * Update Lucifer's lifepoints
+	 * 
+	 * @param damage
+	 * 		  take trace of damage to decrease it from health bar
 	 * 
 	 */
 	public void gettingDamaged(double damage) {
@@ -78,6 +89,8 @@ public class LuciferBasicController extends GameObjectAliveController {
 	/**
 	 * Exit from level if esc is pressed
 	 * 
+	 * @param isEscPressed
+	 * 		  take trace if ESC is pressed on keyboard
 	 */
 	public void exitLevel(boolean isEscPressed) {
 			if (isEscPressed) {

@@ -16,6 +16,13 @@ public class ParadiseWalkingMiniBossModel extends ParadiseWalkingEnemyModel {
 	private static final double DR = 0;
 
 	//Constructor:
+	/**
+	  * Constructor
+	  * 
+	  * @param x
+	  * @param y
+	  * 
+	  */
 	public ParadiseWalkingMiniBossModel(double x, double y) {
 		super(x, y, R, DX, DY, DR, TYPE, HEALTH, DAMAGE_ON_CONTACT);
 	}

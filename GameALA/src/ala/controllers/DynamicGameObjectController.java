@@ -14,6 +14,13 @@ public class DynamicGameObjectController extends GameObjectController {
 	private DynamicGameObjectView dynamicGameObjectView;
 
 	//Constructor:
+	/**
+	 * Constructor
+	 * 
+	 * @param dynamicGameObjectModel
+	 * @param dynamicGameObjectView
+	 * 
+	 */
 	public DynamicGameObjectController(DynamicGameObjectModel dynamicGameObjectModel, DynamicGameObjectView dynamicGameObjectView) {
 		super(dynamicGameObjectModel, dynamicGameObjectView);
 		

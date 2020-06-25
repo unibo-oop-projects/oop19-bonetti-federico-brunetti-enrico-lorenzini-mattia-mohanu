@@ -13,6 +13,14 @@ public class MicheleVisualEntity extends GameObjectAliveView{
 	private static Image imgExplosion = new Image(MicheleView.class.getResource( "/bigExplosion.gif").toExternalForm());
 
 	//Constructor:
+	/**
+	  * Constructor
+	  * 
+	  * @param layer
+	  * @param image
+	  * @param dynamicGameObjectModel
+	  * 
+	  */
 	public MicheleVisualEntity(Pane layer, Image image, DynamicGameObjectModel dynamicGameObjectModel) {
 		super(layer, image, dynamicGameObjectModel);
 	}
