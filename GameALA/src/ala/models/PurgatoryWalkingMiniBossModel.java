@@ -16,6 +16,13 @@ public class PurgatoryWalkingMiniBossModel extends PurgatoryWalkingEnemyModel {
 	private static final double DR = 0;
 
 	//Constructor:
+	/**
+	  * Constructor
+	  * 
+	  * @param x
+	  * @param y
+	  * 
+	  */
 	public PurgatoryWalkingMiniBossModel(double x, double y) { 
 		super(x, y, R, DX, DY, DR, TYPE, HEALTH, DAMAGE_ON_CONTACT);
 	}

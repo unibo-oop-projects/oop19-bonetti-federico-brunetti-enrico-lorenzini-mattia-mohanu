@@ -18,6 +18,14 @@ public class PurgatoryShootingMiniBossController extends PurgatoryShootingEnemyC
 	private PurgatoryShootingMiniBossView purgatoryShootingMiniBossView;
 
 	//Constructor:
+	/**
+	 * Constructor
+	 * 
+	 * @param purgatoryShootingMiniBossyModel
+	 * @param purgatoryShootingMiniBossView
+	 * @param dynamicObjectsInScene
+	 * 
+	 */
 	public PurgatoryShootingMiniBossController(PurgatoryShootingMiniBossModel purgatoryShootingMiniBossModel, PurgatoryShootingMiniBossView purgatoryShootingMiniBossView, List<DynamicGameObjectController> dynamicObjectsInScene) {
 		super(purgatoryShootingMiniBossModel, purgatoryShootingMiniBossView, dynamicObjectsInScene);
 		this.purgatoryShootingMiniBossModel = purgatoryShootingMiniBossModel;
@@ -44,6 +52,11 @@ public class PurgatoryShootingMiniBossController extends PurgatoryShootingEnemyC
 
 	/**
 	 * Method that makes purgatory shooting miniboss fire against Lucifer
+	 *
+	 * @param x
+	 * 		  need to know Lucifer x position to fire on it
+	 * @param y
+	 * 		  need to know Lucifer y position to fire on it
 	 * 
 	 */
 	@Override

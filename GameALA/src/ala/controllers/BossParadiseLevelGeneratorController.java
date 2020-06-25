@@ -20,7 +20,13 @@ public class BossParadiseLevelGeneratorController extends NormalParadiseLevelGen
 
 	private MicheleController micheleController;
 	
-	//Constructor:
+	/**
+     * Constructor
+     * 
+     * @param bossParadiseLevelGeneratorModel
+     * @param bossParadiseLevelGeneratorView
+     * 
+     */
 	public BossParadiseLevelGeneratorController(BossParadiseLevelGeneratorModel bossParadiseLevelGeneratorModel, BossParadiseLevelGeneratorView bossParadiseLevelGeneratorView) {
 		super(bossParadiseLevelGeneratorModel, bossParadiseLevelGeneratorView);
 

@@ -28,6 +28,14 @@ public class HellShootingEnemyController extends StandardEnemyController impleme
 	private int fireRate;
 
 	//Constructors:
+	/**
+	 * Constructor 1
+	 * 
+	 * @param hellShootingEnemyModel
+	 * @param hellShootingEnemyView
+	 * @param dynamicObjectsInScene
+	 * 
+	 */
 	public HellShootingEnemyController(HellShootingEnemyModel hellShootingEnemyModel, HellShootingEnemyView hellShootingEnemyView, List<DynamicGameObjectController> dynamicObjectsInScene) {
 		super(hellShootingEnemyModel, hellShootingEnemyView, dynamicObjectsInScene);
 		this.hellShootingEnemyModel = hellShootingEnemyModel;
@@ -36,6 +44,14 @@ public class HellShootingEnemyController extends StandardEnemyController impleme
 		this.hellShootingEnemyView.hellEnemyShootingLeft();
 	}
 	
+	/**
+	 * Constructor 2
+	 * 
+	 * @param hellShootingMiniBossModel
+	 * @param hellShootingMiniBossView
+	 * @param dynamicObjectsInScene
+	 * 
+	 */
 	public HellShootingEnemyController(HellShootingMiniBossModel hellShootingMiniBossModel, HellShootingMiniBossView hellShootingMiniBossView, List<DynamicGameObjectController> dynamicObjectsInScene) {
 		super(hellShootingMiniBossModel, hellShootingMiniBossView, dynamicObjectsInScene);
 		this.fireRate = 0;
@@ -89,6 +105,11 @@ public class HellShootingEnemyController extends StandardEnemyController impleme
 	//Methods
 	/**
 	 * generate a Fireball that goes left or right depending on Lucifer positiom every 3 seconds
+	 * 
+	 * @param x
+	 * 		  need to know Lucifer x position to know the tirection to fire on
+	 * @param y
+	 * 		  need to know Lucifer y position to know when to start firing
 	 * 
 	 */
 	@Override

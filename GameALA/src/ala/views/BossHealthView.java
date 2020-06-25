@@ -13,6 +13,14 @@ public class BossHealthView extends StatusBarView {
 	private final static Color BOSS_HEALTH_COLOR = Color.RED;
 	
 	//Constructor:
+	/**
+	  * Constructor
+	  * 
+	  * @param layer
+	  * @param x
+	  * @param y
+	  * 
+	  */
 	public BossHealthView(Pane layer, double x, double y) {
 		super(layer, x, y, BOSS_HEALTH_WIDTH, BOSS_HEALTH_HEIGHT, BOSS_HEALTH_COLOR);
 	}

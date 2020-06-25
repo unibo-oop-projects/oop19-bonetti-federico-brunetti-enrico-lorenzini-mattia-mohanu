@@ -10,6 +10,13 @@ import ala.views.DynamicGameObjectView;
 public class MoonController extends DynamicGameObjectController{
 
 	//Constructor:
+	/**
+	 * Constructor
+	 * 
+	 * @param dynamicGameObjectModel
+	 * @param dynamicGameObjectView
+	 * 
+	 */
 	public MoonController(DynamicGameObjectModel dynamicGameObjectModel, DynamicGameObjectView dynamicGameObjectView) {
 		super(dynamicGameObjectModel, dynamicGameObjectView);
 	}

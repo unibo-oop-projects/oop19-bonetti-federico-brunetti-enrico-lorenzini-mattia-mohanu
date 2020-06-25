@@ -16,7 +16,15 @@ public class CainoController extends GameObjectAliveController implements BossPo
 	private MoonController moonController;
 	private AsteroidController asteroidController;
 	
-	//Constructor:
+	/**
+     * Constructor
+     * 
+     * @param cainoModel
+     * @param cainoView
+     * @param asteroidController
+     * @param dynamicObjectsInScene
+     * 
+     */
 	public CainoController(CainoModel cainoModel, CainoView cainoView, AsteroidController asteroidController, List<DynamicGameObjectController> dynamicObjectsInScene) {
 		super(cainoModel, cainoView.getCainoVisualEntity(), dynamicObjectsInScene);
 		this.cainoModel = cainoModel;
@@ -81,6 +89,9 @@ public class CainoController extends GameObjectAliveController implements BossPo
 	/**
 	 * 
 	 * Subtract the damage to the health of the boss. IT managed the respective lenght of the Health bar and the death of Michele.
+	 * 
+	 * @param damage
+	 * 		  need to know damage value to set how much decrease Cerbero's health bar
 	 */
 	public void gettingDamaged(double damage) {
 		super.gettingDamaged(damage);

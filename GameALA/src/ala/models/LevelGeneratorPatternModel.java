@@ -31,6 +31,13 @@ public abstract class LevelGeneratorPatternModel {
 	private LuciferBasicModel luciferBasicModel;
 	
 	//Constructor:
+	/**
+	  * Constructor
+	  * 
+	  * @param lvlNumber
+	  * @param lvlType
+	  * 
+	  */
 	public LevelGeneratorPatternModel(int lvlNumber, int lvlType) {
 		
 		this.standardEnemyModels = new ArrayList<StandardEnemyModel>();
@@ -67,6 +74,8 @@ public abstract class LevelGeneratorPatternModel {
 
 	/**
 	  * this method generate the level from top to bottom
+	  * 
+	  * @param levelMap
 	  * 
 	  */
 	private void readMapAndGenerateLevel(String[] levelMap) {

@@ -16,6 +16,13 @@ public abstract class StandardEnemyController extends GameObjectAliveController 
 	private StandardEnemyView standardEnemyView;
 
 	//Constructor:
+	/**
+	 * Constructor
+	 * 
+	 * @param standardEnemyModel
+	 * @param standardEnemyView
+	 * 
+	 */
 	public StandardEnemyController(StandardEnemyModel standardEnemyModel, StandardEnemyView standardEnemyView, List<DynamicGameObjectController> dynamicObjectsInScene) {
 		super(standardEnemyModel, standardEnemyView, dynamicObjectsInScene);
 		this.standardEnemyModel = standardEnemyModel;
@@ -57,8 +64,10 @@ public abstract class StandardEnemyController extends GameObjectAliveController 
 	}
 	
 	/**
-	 * method tha make StandardEnemyController get damage
+	 * method that make StandardEnemyController get damage
 	 * 
+	 * @param damage
+	 * 		  need to know damage value to decrease from health bar
 	 */
 	public void gettingDamaged(double damage) {
 		super.gettingDamaged(damage);

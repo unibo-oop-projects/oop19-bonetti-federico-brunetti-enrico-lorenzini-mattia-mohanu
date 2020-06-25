@@ -14,6 +14,13 @@ public class PlatformModel extends GameObjectModel {
 	private static final int PLATFORM_TYPE = 1;
 
 	//Constructor:
+	/**
+	  * Constructor
+	  * 
+	  * @param x
+	  * @param y
+	  * 
+	  */
 	public PlatformModel(double x, double y) {
 		super(x, y, PLATFORM_R, PLATFORM_TYPE, PLATFORM_WIDTH, PLATFORM_HEIGHT, PLATFORM_DAMAGE_ON_CONTACT);
 	}

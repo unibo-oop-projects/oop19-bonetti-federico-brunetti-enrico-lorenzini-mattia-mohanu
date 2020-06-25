@@ -16,6 +16,14 @@ public abstract class GameObjectView {
     private GameObjectModel gameObjectModel;
 
     //Constructor:
+    /**
+	  * Constructor
+	  * 
+	  * @param layer
+	  * @param image
+	  * @param gameObjectModel
+	  * 
+	  */
 	public GameObjectView(Pane layer, Image image, GameObjectModel gameObjectModel) {
         this.imageView = new ImageView(image);
         this.imageView.setRotate(gameObjectModel.getR());
@@ -64,6 +72,10 @@ public abstract class GameObjectView {
     /**
      * relocate image
      * 
+     * @param x
+     * 		  x position of the object
+     * @param y
+     * 		  y position of the object
      */
     public void setTo(double x, double y) {
     	this.imageView.relocate(x, y);

@@ -18,6 +18,14 @@ public class HellShootingMiniBossController extends HellShootingEnemyController 
 	private HellShootingMiniBossView hellShootingMiniBossView;
 
 	//Constructors:
+	/**
+	 * Constructor
+	 * 
+	 * @param hellShootingMiniBossModel
+	 * @param hellShootingMiniBossView
+	 * @param dynamicObjectsInScene
+	 * 
+	 */
 	public HellShootingMiniBossController(HellShootingMiniBossModel hellShootingMiniBossModel, HellShootingMiniBossView hellShootingMiniBossView, List<DynamicGameObjectController> dynamicObjectsInScene) {
 		super(hellShootingMiniBossModel, hellShootingMiniBossView, dynamicObjectsInScene);
 		this.hellShootingMiniBossModel = hellShootingMiniBossModel;
@@ -44,6 +52,11 @@ public class HellShootingMiniBossController extends HellShootingEnemyController 
 
 	/**
 	 * generate a Fireball that goes left or right depending on Lucifer positiom every 3 seconds
+	 * 
+	 * @param x
+	 * 		  need to know Lucifer x position to know the tirection to fire on
+	 * @param y
+	 * 		  need to know Lucifer y position to know when to start firing
 	 * 
 	 */
 	@Override

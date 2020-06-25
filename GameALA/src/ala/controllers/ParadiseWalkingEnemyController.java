@@ -21,6 +21,14 @@ public class ParadiseWalkingEnemyController extends StandardEnemyController impl
 	private double tempDx;
 		
 	//Constructors:
+	/**
+	 * Constructor 1
+	 * 
+	 * @param paradiseWalkingEnemyModel
+	 * @param paradiseWalkingEnemyView
+	 * @param dynamicObjectsInScene
+	 * 
+	 */
 	public ParadiseWalkingEnemyController(ParadiseWalkingEnemyModel paradiseWalkingEnemyModel, ParadiseWalkingEnemyView paradiseWalkingEnemyView, List<DynamicGameObjectController> dynamicObjectsInScene) {
 		super(paradiseWalkingEnemyModel, paradiseWalkingEnemyView, dynamicObjectsInScene);
 		this.paradiseWalkingEnemyModel = paradiseWalkingEnemyModel;
@@ -30,6 +38,14 @@ public class ParadiseWalkingEnemyController extends StandardEnemyController impl
 		this.tempDx = 0;
 	}
 	
+	/**
+	 * Constructor 2
+	 * 
+	 * @param paradiseWalkingMiniBossModel
+	 * @param paradiseWalkingMiniBossView
+	 * @param dynamicObjectsInScene
+	 * 
+	 */
 	public ParadiseWalkingEnemyController(ParadiseWalkingMiniBossModel paradiseWalkingMiniBossModel, ParadiseWalkingMiniBossView paradiseWalkingMiniBossView, List<DynamicGameObjectController> dynamicObjectsInScene) {
 		super(paradiseWalkingMiniBossModel, paradiseWalkingMiniBossView, dynamicObjectsInScene);
 	}

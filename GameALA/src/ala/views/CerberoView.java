@@ -39,6 +39,17 @@ public class CerberoView implements Boss{
     private Thread father;
 
     //Constructor:
+    /**
+	  * Constructor
+	  * 
+	  * @param cerberoLayer
+	  * @param cerberoModel
+	  * @param fireBallView
+	  * @param fireRainView
+	  * @param cerberoHealthBar
+	  * @param father
+	  * 
+	  */
     public CerberoView(Pane cerberoLayer, CerberoModel cerberoModel, FireBallView fireBallView, FireRainView fireRainView, BossHealthView cerberoHealthBar, Thread father) {
     	this.cerberoLayer = cerberoLayer;
       	body = new CerberoBodyPartView(cerberoLayer, imgCerberoBody, cerberoModel.getCerberoBody());
@@ -125,6 +136,10 @@ public class CerberoView implements Boss{
 	/**
 	  * Set Cerbero's heads positions
 	  * 
+	  * @param x
+	  * 	   Cerbero x position
+	  * @param y
+	  * 	   Cerbero y position
 	  */
 	public void setPos(double x, double y)
     {
@@ -139,6 +154,10 @@ public class CerberoView implements Boss{
 	/**
 	  * Align Cerbero's heads
 	  * 
+	  * @param x
+	  * 	   Cerbero x position
+	  * @param y
+	  * 	   Cerbero y position
 	  */
 	public void alignThreeHeads(double x, double y) {
     	this.firstHead.setTo(x, y);

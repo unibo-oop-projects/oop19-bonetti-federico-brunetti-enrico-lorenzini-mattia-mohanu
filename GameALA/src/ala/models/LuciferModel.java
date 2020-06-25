@@ -15,6 +15,13 @@ public class LuciferModel extends LuciferBasicModel implements LuciferAbilitiesM
 	private boolean luciferOnPlatform = false;
 
 	//Constructor:
+	/**
+	  * Constructor
+	  * 
+	  * @param x
+	  * @param y
+	  * 
+	  */
 	public LuciferModel(double x, double y) {
 		super(x, y);
 	}

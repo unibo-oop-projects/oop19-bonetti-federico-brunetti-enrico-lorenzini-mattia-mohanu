@@ -22,6 +22,14 @@ public class ParadiseShootingEnemyController extends StandardEnemyController imp
 	private double tempDx;
 
 	//Constructors:
+	/**
+	 * Constructor 1
+	 * 
+	 * @param paradiseShootingEnemyModel
+	 * @param paradiseShootingEnemyView
+	 * @param dynamicObjectsInScene
+	 * 
+	 */
 	public ParadiseShootingEnemyController(ParadiseShootingEnemyModel paradiseShootingEnemyModel, ParadiseShootingEnemyView paradiseShootingEnemyView, List<DynamicGameObjectController> dynamicObjectsInScene) {
 		super(paradiseShootingEnemyModel, paradiseShootingEnemyView, dynamicObjectsInScene);
 		this.paradiseShootingEnemyModel = paradiseShootingEnemyModel;
@@ -31,6 +39,14 @@ public class ParadiseShootingEnemyController extends StandardEnemyController imp
 		this.paradiseShootingEnemyView.angelWalk();
 	}
 	
+	/**
+	 * Constructor 2
+	 * 
+	 * @param paradiseShootingMiniBossModel
+	 * @param paradiseShootingMiniBossView
+	 * @param dynamicObjectsInScene
+	 * 
+	 */
 	public ParadiseShootingEnemyController(ParadiseShootingMiniBossModel paradiseShootingMiniBossModel, ParadiseShootingMiniBossView paradiseShootingMiniBossView, List<DynamicGameObjectController> dynamicObjectsInScene) {
 		super(paradiseShootingMiniBossModel, paradiseShootingMiniBossView, dynamicObjectsInScene);
 		this.fireRate = 0;

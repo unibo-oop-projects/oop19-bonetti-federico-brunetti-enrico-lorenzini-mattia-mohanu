@@ -21,6 +21,14 @@ public class LuciferBasicView extends GameObjectAliveView{
     private LuciferFinalAttackBarView luciferFinalAttackBarView;
     
     //Constructor:
+    /**
+	  * Constructor
+	  * 
+	  * @param layer
+	  * @param image
+	  * @param luciferBasicModel
+	  * 
+	  */
     public LuciferBasicView(Pane layer, Image image, LuciferBasicModel luciferBasicModel) {
     	super(layer, image, luciferBasicModel);
     	this.luciferBasicModel = luciferBasicModel;

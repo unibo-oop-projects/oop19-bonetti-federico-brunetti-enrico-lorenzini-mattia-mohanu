@@ -21,6 +21,13 @@ public class BossPurgatoryLevelGeneratorController extends NormalPurgatoryLevelG
 
 	private CainoController cainoController;
 	
+	/**
+     * Constructor
+     * 
+     * @param bossPurgatoryLevelGeneratorModel
+     * @param bossPurgatoryLevelGeneratorView
+     * 
+     */
 	public BossPurgatoryLevelGeneratorController(BossPurgatoryLevelGeneratorModel bossPurgatoryLevelGeneratorModel, BossPurgatoryLevelGeneratorView bossPurgatoryLevelGeneratorView) {
 		super(bossPurgatoryLevelGeneratorModel, bossPurgatoryLevelGeneratorView);
 

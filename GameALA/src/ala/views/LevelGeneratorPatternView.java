@@ -69,6 +69,16 @@ public class LevelGeneratorPatternView implements LevelGeneratorView {
   	private LevelGeneratorPatternModel levelGeneratorPatternModel;//It isn't accessible from out of the class because if the controller wants to access it schould go to dirce access the model without pass from the view.
   	
   	//Constructor:
+  	/**
+	  * Constructor
+	  * 
+	  * @param sceneRoot
+	  * @param gameLevelScene
+	  * @param stage
+	  * @param menuScene
+	  * @param levelGeneratorPatternModel
+	  * 
+	  */
   	public LevelGeneratorPatternView(Pane sceneRoot, Scene gameLevelScene, Stage stage, Scene menuScene, LevelGeneratorPatternModel levelGeneratorPatternModel) {
   		
   		this.standardEnemyViews = new ArrayList<StandardEnemyView>();
@@ -275,6 +285,8 @@ public class LevelGeneratorPatternView implements LevelGeneratorView {
 	
 	/**
 	 * Move Camera fallowing Lucifer realtime position
+	 * 
+	 * @param luciferBasicModel
 	 * 
 	 */
 	@Override

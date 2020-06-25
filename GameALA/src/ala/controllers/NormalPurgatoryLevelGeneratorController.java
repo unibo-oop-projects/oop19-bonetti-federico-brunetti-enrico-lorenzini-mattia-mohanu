@@ -17,6 +17,13 @@ public class NormalPurgatoryLevelGeneratorController extends LevelGeneratorPatte
 	NormalPurgatoryLevelGeneratorView normalPurgatoryLevelGeneratorView;
 	
 	//Constructor:
+	/**
+	 * Constructor
+	 * 
+	 * @param normalPurgatoryLevelGeneratorModel
+	 * @param normalPurgatoryLevelGeneratorView
+	 * 
+	 */
     public NormalPurgatoryLevelGeneratorController(NormalPurgatoryLevelGeneratorModel normalPurgatoryLevelGeneratorModel, NormalPurgatoryLevelGeneratorView normalPurgatoryLevelGeneratorView) {
     	super( normalPurgatoryLevelGeneratorModel, normalPurgatoryLevelGeneratorView);
 

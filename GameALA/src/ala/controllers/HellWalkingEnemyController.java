@@ -19,6 +19,14 @@ public class HellWalkingEnemyController extends StandardEnemyController implemen
 	private HellWalkingEnemyView hellWalkingEnemyView;
 	
 	//Constructors
+	/**
+	 * Constructor 1
+	 * 
+	 * @param hellWalkingEnemyModel
+	 * @param hellWalkingEnemyView
+	 * @param dynamicObjectsInScene
+	 * 
+	 */
 	public HellWalkingEnemyController(HellWalkingEnemyModel hellWalkingEnemyModel, HellWalkingEnemyView hellWalkingEnemyView, List<DynamicGameObjectController> dynamicObjectsInScene) {
 		super(hellWalkingEnemyModel, hellWalkingEnemyView, dynamicObjectsInScene);
 		this.hellWalkingEnemyModel = hellWalkingEnemyModel;
@@ -26,6 +34,14 @@ public class HellWalkingEnemyController extends StandardEnemyController implemen
 		this.hellWalkingEnemyView.hellEnemyWalkingRight();
 	}
 	
+	/**
+	 * Constructor 2
+	 * 
+	 * @param hellWalkingMiniBossModel
+	 * @param hellWalkingMiniBossView
+	 * @param dynamicObjectsInScene
+	 * 
+	 */
 	public HellWalkingEnemyController(HellWalkingMiniBossModel hellWalkingMiniBossModel, HellWalkingMiniBossView hellWalkingMiniBossView, List<DynamicGameObjectController> dynamicObjectsInScene) {
 		super(hellWalkingMiniBossModel, hellWalkingMiniBossView, dynamicObjectsInScene);
 	}

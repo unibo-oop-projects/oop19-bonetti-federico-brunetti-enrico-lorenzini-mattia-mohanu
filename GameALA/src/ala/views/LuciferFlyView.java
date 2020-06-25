@@ -19,6 +19,13 @@ public class LuciferFlyView extends LuciferBasicView {
     private LuciferFlyModel luciferFlyModel;
     
     //Constructor:
+    /**
+	  * Constructor
+	  * 
+	  * @param layer
+	  * @param luciferFlyModel
+	  * 
+	  */
     public LuciferFlyView(Pane layer, LuciferFlyModel luciferFlyModel) {
     	super(layer, IMG_LUCIFER_FLY, luciferFlyModel);
     	this.luciferFlyModel = luciferFlyModel;

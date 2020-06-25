@@ -20,11 +20,31 @@ public class ParadiseWalkingEnemyModel extends StandardEnemyModel implements Par
 	private boolean attacking;
 
 	//Constructors:
+	/**
+	  * Constructor
+	  * 
+	  * @param x
+	  * @param y
+	  * 
+	  */
 	public ParadiseWalkingEnemyModel(double x, double y) {
 		super(x, y, R, DX, DY, DR, TYPE, HEALTH, DAMAGE_ON_CONTACT, WIDTH, HEIGHT);
 		this.attacking = false;
 	}
 	
+	/**
+	  * Constructor
+	  * 
+	  * @param x
+	  * @param y
+	  * @param dx
+	  * @param dy
+	  * @param dr
+	  * @param type
+	  * @param health
+	  * @param damageOnContact
+	  * 
+	  */
 	public ParadiseWalkingEnemyModel(double x, double y, double r, double dx, double dy, double dr, int type, double health, double damageOnContact) {
 		super(x, y, R, dx, dy, dr, type, health, damageOnContact, WIDTH, HEIGHT);
 		this.attacking = false;

@@ -14,6 +14,13 @@ public abstract class GameObjectController{
     private GameObjectView gameObjectView;
 
     //Constructors:
+    /**
+     * Contructor
+     * 
+     * @param gameObjectModel
+     * @param gameObjectView
+     * 
+     */
     public GameObjectController(GameObjectModel gameObjectModel, GameObjectView gameObjectView) {
     	this.gameObjectModel = gameObjectModel;
     	this.gameObjectView = gameObjectView;

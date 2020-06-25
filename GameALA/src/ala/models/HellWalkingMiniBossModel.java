@@ -16,6 +16,13 @@ public class HellWalkingMiniBossModel extends HellWalkingEnemyModel {
 	private static final double DR = 0;
 
 	//Constructor:
+	/**
+	 * Constructor
+	 * 
+	 * @param x
+	 * @param y
+	 * 
+	 */
 	public HellWalkingMiniBossModel(double x, double y) {
 		super(x, y, R, DX, DY, DR, TYPE, HEALTH, DAMAGE_ON_CONTACT);
 	}

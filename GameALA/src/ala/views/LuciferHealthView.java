@@ -14,6 +14,14 @@ public class LuciferHealthView extends StatusBarView{
 	private final static Color LUCIFER_HEALTH_COLOR = Color.GREEN;
 	
 	//Constructor:
+	/**
+	  * Constructor
+	  * 
+	  * @param layer
+	  * @param x
+	  * @param y
+	  * 
+	  */
 	public LuciferHealthView(Pane layer, double x, double y) {
 		super(layer, x, y, LUCIFER_HEALTH_BAR_WIDTH, LUCIFER_HEALTH_BAR_HEIGHT, LUCIFER_HEALTH_COLOR);
 	}

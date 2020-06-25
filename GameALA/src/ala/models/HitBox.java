@@ -11,6 +11,15 @@ public class HitBox implements HitBoxFeatures {
 	private double lowY;
 
 	//Constructor:
+	/**
+	 * Constructor
+	 * 
+	 * @param leftX
+	 * @param rightX
+	 * @param highY
+	 * @param lowY
+	 * 
+	 */
 	public HitBox(double leftX, double rightX, double highY, double lowY) {
 	    this.leftX = leftX;
 	    this.rightX = rightX;
@@ -47,6 +56,8 @@ public class HitBox implements HitBoxFeatures {
 	/**
 	  * check collisions between hitBox
 	  * 
+	  * @param otherHitBox
+	  * 
 	  */
 	@Override
 	public boolean checkCollision(HitBox otherHitBox) {
@@ -60,6 +71,11 @@ public class HitBox implements HitBoxFeatures {
 
 	/**
 	  * move hitBox setting specific values
+	  * 
+	  * @param leftX
+	  * @param rightX
+	  * @param highY
+	  * @param lowY
 	  * 
 	  */
 	@Override

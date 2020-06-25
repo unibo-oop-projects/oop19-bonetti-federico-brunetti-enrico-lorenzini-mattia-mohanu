@@ -15,6 +15,13 @@ public class ScratchView extends DynamicGameObjectView {
 	private ScratchModel scratchModel;
 
 	//Constructor:
+	/**
+	  * Constructor
+	  * 
+	  * @param layer
+	  * @param scratchModel
+	  * 
+	  */
 	public ScratchView(Pane layer, ScratchModel scratchModel) {
 		super(layer, IMG_SCRATCH, scratchModel);
 		this.scratchModel = scratchModel;

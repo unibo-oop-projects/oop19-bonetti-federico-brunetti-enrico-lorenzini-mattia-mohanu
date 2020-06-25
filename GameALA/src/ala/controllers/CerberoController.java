@@ -21,6 +21,8 @@ public class CerberoController implements BossPositionController {
 	
 	//Constructor:
 	/**
+	 * Constructor
+	 * 
 	 * @param cerberoModel
 	 *        A refer to all the model components which are part of Cerbero
 	 * @param cerberoView
@@ -138,9 +140,11 @@ public class CerberoController implements BossPositionController {
 	}
 	
 	/**
-	    * check and update Cerbero's lifepoints
-	    * 
-	    */
+	  * check and update Cerbero's lifepoints
+	  * 
+	  * @param damage
+	  * 	   need to know damage value to set how much decrease Cerbero's health bar
+	  */
 	public void gettingDamaged(double damage) {
 		this.importantHeadController.gettingDamaged(damage);
 		cerberoView.getCerberoHealthBar().getStatusBar().setWidth(cerberoView.getCerberoHealthBar().getStatusBar().getWidth() - (damage*1000)/cerberoModel.getFirstHead().getMaxHealth());

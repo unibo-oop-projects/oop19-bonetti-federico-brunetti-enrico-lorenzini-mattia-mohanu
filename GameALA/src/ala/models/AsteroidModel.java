@@ -15,6 +15,14 @@ public class AsteroidModel extends DynamicGameObjectModel {
 	private static final double DAMAGE_ON_CONTACT = 2;
 	
 	//Constructors:
+	/**
+	 * Constructor
+	 * 
+	 * @param x
+	 * @param y
+	 * @param r
+	 * 
+	 */
 	public AsteroidModel(double x, double y, double r) {
     	super( x, y, r, ASTEROID_TYPE, ASTEROID_WIDTH, ASTEROID_HEIGHT, ASTEROID_DELTA_X, ASTEROID_DELTA_Y, ASTEROID_DELTA_ROTATION, DAMAGE_ON_CONTACT);
     }

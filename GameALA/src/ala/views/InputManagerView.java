@@ -60,7 +60,8 @@ public class InputManagerView implements InputView {
 
 	 /**
 	  * "Key Pressed" handler for all input events: register pressed key in the bitset
-	  *
+	  * @param event
+	  * 	   register keyboard pression
 	  */
 	 private EventHandler<KeyEvent> keyPressedEventHandler = new EventHandler<KeyEvent>() {
 	  @Override
@@ -76,6 +77,8 @@ public class InputManagerView implements InputView {
 	 
 	 /**
 	  * "Key Released" handler for all input events: unregister released key in the bitset
+	  * @param event
+	  * 	   register keyboard pression
 	  */
 	 private EventHandler<KeyEvent> keyReleasedEventHandler = new EventHandler<KeyEvent>() {
 	  @Override

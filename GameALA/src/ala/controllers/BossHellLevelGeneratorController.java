@@ -23,8 +23,13 @@ public class BossHellLevelGeneratorController extends NormalHellLevelGeneratorCo
 	
 	private CerberoController cerberoController;//private GameObjectBossController gameObjectBossController; SHOULD USE THIS!
 	
-	
-	//Constructor:
+	/**
+	 * Contructor
+	 * 
+	 * @param bossHellLevelGeneratorModel
+	 * @param bossHellLevelGeneratorView
+	 * 
+	 */
 	public BossHellLevelGeneratorController(BossHellLevelGeneratorModel bossHellLevelGeneratorModel, BossHellLevelGeneratorView bossHellLevelGeneratorView) {
 		super(bossHellLevelGeneratorModel, bossHellLevelGeneratorView);
 

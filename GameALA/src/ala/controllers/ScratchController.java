@@ -13,6 +13,13 @@ public class ScratchController extends DynamicGameObjectController {
 	private ScratchView scratchView;
 	
 	//Constructor:
+	/**
+	 * Constructor
+	 * 
+	 * @param scratchModel
+	 * @param scratchView
+	 * 
+	 */
 	public ScratchController(ScratchModel scratchModel, ScratchView scratchView) {
 		super(scratchModel, scratchView);
 		this.scratchModel = scratchModel;

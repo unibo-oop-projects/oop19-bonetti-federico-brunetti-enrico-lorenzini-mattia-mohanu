@@ -23,6 +23,18 @@ public abstract class GameObjectModel{
     //Constructors:
     public GameObjectModel() {}
     
+    /**
+	 * Constructor
+	 * 
+	 * @param x
+	 * @param y
+	 * @param r
+	 * @param type
+	 * @param width
+	 * @param height
+	 * @param damageOnContact
+	 * 
+	 */
     public GameObjectModel( double x, double y, double r, int type, double width, double height, double damageOnContact) {
         this.x = x;
         this.y = y;

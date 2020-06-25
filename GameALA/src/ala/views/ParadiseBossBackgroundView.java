@@ -17,6 +17,13 @@ public class ParadiseBossBackgroundView extends GameObjectView{
 	private BackgroundPatternModel backgroundPatternModel;
 	
 	//Constructor:
+	/**
+	  * Constructor
+	  * 
+	  * @param backgroundLayer
+	  * @param gameObjectModel
+	  * 
+	  */
 	public ParadiseBossBackgroundView(Pane backgroundLayer, GameObjectModel gameObjectModel) {
 		super(backgroundLayer, PARADISE_BOSS_BACKGROUND, gameObjectModel);
 	}

@@ -24,6 +24,13 @@ public class LuciferView extends LuciferBasicView implements LuciferAbilitiesVie
     private LuciferModel luciferModel;
     
     //Constructor:
+    /**
+	  * Constructor
+	  * 
+	  * @param layer
+	  * @param luciferModel
+	  * 
+	  */
     public LuciferView(Pane layer, LuciferModel luciferModel) {
     	super(layer, IMG_LUCIFER_CALM_POSE_RIGHT, luciferModel);
     	this.luciferModel = luciferModel;

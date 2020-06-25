@@ -19,6 +19,8 @@ public interface LevelGeneratorView {
 	/**
 	 * Move Camera fallowing Lucifer realtime position
 	 * 
+	 * @param luciferBasicModel
+	 * 
 	 */
 	public void moveCamera(LuciferBasicModel luciferBasicModel);
 }

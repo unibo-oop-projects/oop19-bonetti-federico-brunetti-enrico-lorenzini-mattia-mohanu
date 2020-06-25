@@ -14,6 +14,13 @@ public class PurgatoryPlatformView extends GameObjectView{
 	private PlatformModel platformModel;
 
 	//Constructor:
+	/**
+	  * Constructor
+	  * 
+	  * @param layer
+	  * @param platformModel
+	  * 
+	  */
 	public PurgatoryPlatformView(Pane layer, PlatformModel platformModel) {
 		super(layer, IMG_PURGATORY_PLATFORM, platformModel);
 		this.platformModel = platformModel;

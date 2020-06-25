@@ -11,6 +11,14 @@ import javafx.scene.layout.Pane;
 public class CainoVisualEntity extends GameObjectAliveView {
 
 	//Constructor:
+	/**
+	  * Constructor
+	  * 
+	  * @param layer
+	  * @param image
+	  * @param dynamicGameObjectModel
+	  * 
+	  */
 	public CainoVisualEntity(Pane layer, Image image, DynamicGameObjectModel dynamicGameObjectModel) {
 		super(layer, image, dynamicGameObjectModel);
 	}

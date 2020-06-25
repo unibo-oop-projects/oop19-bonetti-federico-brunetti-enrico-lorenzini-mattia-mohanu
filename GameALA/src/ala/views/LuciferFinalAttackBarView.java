@@ -14,6 +14,14 @@ public class LuciferFinalAttackBarView extends StatusBarView {
 	private final static Color FINAL_ATTACK_BAR_COLOR = Color.YELLOW;
 	
 	//Constructor:
+	/**
+	  * Constructor
+	  * 
+	  * @param layer
+	  * @param x
+	  * @param y
+	  * 
+	  */
 	public LuciferFinalAttackBarView(Pane layer, double x, double y) {
 		super(layer, x, y, FINAL_ATTACK_BAR_WIDTH, FINAL_ATTACK_BAR_HEIGHT, FINAL_ATTACK_BAR_COLOR);
 	}

@@ -18,6 +18,14 @@ public class ParadiseShootingMiniBossController extends ParadiseShootingEnemyCon
 	private ParadiseShootingMiniBossView paradiseShootingMiniBossView;
 
 	//Constructor:
+	/**
+	 * Constructor
+	 * 
+	 * @param paradiseShootingMiniBossModel
+	 * @param paradiseShootingMiniBossView
+	 * @param dynamicObjectsInScene
+	 * 
+	 */
 	public ParadiseShootingMiniBossController(ParadiseShootingMiniBossModel paradiseShootingMiniBossModel, ParadiseShootingMiniBossView paradiseShootingMiniBossView, List<DynamicGameObjectController> dynamicObjectsInScene) {
 		super(paradiseShootingMiniBossModel, paradiseShootingMiniBossView, dynamicObjectsInScene);
 		this.paradiseShootingMiniBossModel = paradiseShootingMiniBossModel;

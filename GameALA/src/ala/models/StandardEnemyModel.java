@@ -15,6 +15,22 @@ public abstract class StandardEnemyModel extends GameObjectAliveModel{
 	private boolean ranged;
 	
 	//Constructors:
+	/**
+	  * Constructor
+	  * 
+	  * @param x
+	  * @param y
+	  * @param r
+	  * @param dx
+	  * @param dy
+	  * @param dr
+	  * @param type
+	  * @param health
+	  * @param damageOnContact
+	  * @param width
+	  * @param height
+	  * 
+	  */
 	public StandardEnemyModel(double x, double y, double r, double dx, double dy, double dr, int type, double health, double damageOnContact, double width, double height) {
 		super(x, y, r, type, width, height, dx, dy, dr, health, damageOnContact);
 		this.deathAnimationCounter = STANDARD_DEATH_ANIMATION_COUNTER_VALUE;
@@ -57,6 +73,9 @@ public abstract class StandardEnemyModel extends GameObjectAliveModel{
 
 	/**
 	  * check if Lucifer is in range of enemy attacks
+	  * 
+	  * @param luciferY
+	  * 	   take trace of Lucifer y position
 	  * 
 	  */
 	public void checkRanged(double luciferY) {

@@ -17,6 +17,14 @@ public class PurgatoryWalkingMiniBossController extends PurgatoryWalkingEnemyCon
 	private PurgatoryWalkingMiniBossView purgatoryWalkingMiniBossView;
 	
 	//Constructors:
+	/**
+	 * Constructor
+	 * 
+	 * @param purgatoryWalkingMiniBossModel
+	 * @param purgatoryWalkingMiniBossView
+	 * @param dynamicObjectsInScene
+	 * 
+	 */
 	public PurgatoryWalkingMiniBossController(PurgatoryWalkingMiniBossModel purgatoryWalkingMiniBossModel, PurgatoryWalkingMiniBossView purgatoryWalkingMiniBossView, List<DynamicGameObjectController> dynamicObjectsInScene) {
 		super(purgatoryWalkingMiniBossModel, purgatoryWalkingMiniBossView, dynamicObjectsInScene);
 		this.purgatoryWalkingMiniBossModel = purgatoryWalkingMiniBossModel;

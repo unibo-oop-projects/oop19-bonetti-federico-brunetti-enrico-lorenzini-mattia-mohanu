@@ -19,6 +19,14 @@ public class PurgatoryWalkingEnemyController extends StandardEnemyController imp
 	private PurgatoryWalkingEnemyView purgatoryWalkingEnemyView;
 	
 	//Constructors:
+	/**
+	 * Constructor
+	 * 
+	 * @param purgatoryWalkingEnemyModel
+	 * @param purgatoryWalkingEnemyView
+	 * @param dynamicObjectsInScene
+	 * 
+	 */
 	public PurgatoryWalkingEnemyController(PurgatoryWalkingEnemyModel purgatoryWalkingEnemyModel, PurgatoryWalkingEnemyView purgatoryWalkingEnemyView, List<DynamicGameObjectController> dynamicObjectsInScene) {
 		super(purgatoryWalkingEnemyModel, purgatoryWalkingEnemyView, dynamicObjectsInScene);
 		this.purgatoryWalkingEnemyModel = purgatoryWalkingEnemyModel;
@@ -26,6 +34,14 @@ public class PurgatoryWalkingEnemyController extends StandardEnemyController imp
 		this.purgatoryWalkingEnemyView.purgatoryEnemyWalkingRight();
 	}
 	
+	/**
+	 * Constructor 2
+	 * 
+	 * @param purgatoryWalkingMiniBossModel
+	 * @param purgatoryWalkingMiniBossView
+	 * @param dynamicObjectsInScene
+	 * 
+	 */
 	public PurgatoryWalkingEnemyController(PurgatoryWalkingMiniBossModel purgatoryWalkingMiniBossModel, PurgatoryWalkingMiniBossView purgatoryWalkingMiniBossView, List<DynamicGameObjectController> dynamicObjectsInScene) {
 		super(purgatoryWalkingMiniBossModel, purgatoryWalkingMiniBossView, dynamicObjectsInScene);
 	}

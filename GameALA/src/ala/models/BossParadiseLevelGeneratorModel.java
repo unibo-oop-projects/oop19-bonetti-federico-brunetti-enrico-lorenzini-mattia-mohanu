@@ -17,6 +17,12 @@ public class BossParadiseLevelGeneratorModel extends NormalParadiseLevelGenerato
 	private MicheleModel micheleModel;
 	
 	//Constructor:
+	/**
+	 * Constructor
+	 * 
+	 * @param lvlNumber
+	 * 
+	 */
 	public BossParadiseLevelGeneratorModel(int lvlNumber) {
 		super(lvlNumber);
 		

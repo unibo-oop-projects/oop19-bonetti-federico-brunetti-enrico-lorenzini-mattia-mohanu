@@ -14,7 +14,7 @@ public interface NormalLevelGeneratorController {
 	public void moveObjectsInScene();
 	
 	/**
-	 * Method used in the CreateGameLoop method that make hell enemies attack
+	 * Method used in the CreateGameLoop method that make enemies attack
 	 * 
 	 */
 	public void enemiesAttack();

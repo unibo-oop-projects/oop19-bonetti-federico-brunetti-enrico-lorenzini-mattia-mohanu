@@ -16,6 +16,14 @@ public class ParadiseWalkingMiniBossController extends ParadiseWalkingEnemyContr
 	private ParadiseWalkingMiniBossView paradiseWalkingMiniBossView;
 	
 	//Constructors:
+	/**
+	 * Constructor
+	 * 
+	 * @param paradiseWalkingMiniBossModel
+	 * @param paradiseWalkingMiniBossView
+	 * @param dynamicObjectsInScene
+	 * 
+	 */
 	public ParadiseWalkingMiniBossController(ParadiseWalkingMiniBossModel paradiseWalkingMiniBossModel, ParadiseWalkingMiniBossView paradiseWalkingMiniBossView, List<DynamicGameObjectController> dynamicObjectsInScene) {
 		super(paradiseWalkingMiniBossModel, paradiseWalkingMiniBossView, dynamicObjectsInScene);
 		this.paradiseWalkingMiniBossModel = paradiseWalkingMiniBossModel;

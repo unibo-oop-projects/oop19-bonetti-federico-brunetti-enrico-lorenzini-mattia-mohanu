@@ -54,6 +54,13 @@ public abstract class LevelGeneratorPatternController {
     private LuciferBasicController luciferBasicController;
     
     //Constructor:
+    /**
+	 * Constructor
+	 * 
+	 * @param levelGeneratorPatternModel
+	 * @param levelGeneratorPatternView
+	 * 
+	 */
     public LevelGeneratorPatternController(LevelGeneratorPatternModel levelGeneratorPatternModel, LevelGeneratorPatternView levelGeneratorPatternView) {
         this.enemyCharactersInScene = new ArrayList<StandardEnemyController>();
         this.dynamicObjectsInScene = new ArrayList<DynamicGameObjectController>();
@@ -182,7 +189,10 @@ public abstract class LevelGeneratorPatternController {
 	}
 	
 	//Methods:
-	//These are all general methods, that group behaviors we usually want to be the same in all the levels.
+	/**
+	 * These are all general methods, that group behaviors we usually want to be the same in all the levels.
+	 * 
+	 */
 	public void removeGameObjectsIfNotVisible() {//Boss attacks cannot be removed because they use the seme instance of an object to do every attack, so after they couldn't attack again. This problem derive from the impossibility to menage an external list from inside a thread.
 		Iterator<DynamicGameObjectController> iterOnDynamicObjects = getDynamicObjectsInScene().iterator();
 		while( iterOnDynamicObjects.hasNext()) {

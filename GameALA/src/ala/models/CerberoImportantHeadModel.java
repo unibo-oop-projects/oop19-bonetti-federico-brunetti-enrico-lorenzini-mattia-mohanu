@@ -15,6 +15,13 @@ public class CerberoImportantHeadModel extends GameObjectAliveModel {
 	private static final double DAMAGE = 2;
 	
 	//Constructor:
+	/**
+	 * Constructor
+	 * 
+	 * @param x
+	 * @param y
+	 * 
+	 */
 	CerberoImportantHeadModel(double x, double y) {
 		super(x, y, START_ROTATION, TYPE, HEIGHT, WIDTH, D, D, D, MAX_HEALTH, DAMAGE);
 	}

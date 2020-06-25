@@ -14,6 +14,13 @@ public class LightBallController extends DynamicGameObjectController {
 	private LightBallView lightBallView;
 	
 	//Constructor:
+	/**
+	 * Constructor
+	 * 
+	 * @param lightBallModel
+	 * @param lightBallView
+	 * 
+	 */
 	public LightBallController(LightBallModel lightBallModel, LightBallView lightBallView){
 		super(lightBallModel, lightBallView);
 		this.lightBallModel = lightBallModel;

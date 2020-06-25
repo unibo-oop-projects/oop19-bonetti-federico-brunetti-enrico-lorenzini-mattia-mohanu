@@ -21,6 +21,14 @@ public class LuciferController extends LuciferBasicController implements Lucifer
     private LuciferView luciferView;
     
     //Constructors:
+    /**
+     * Constructor
+     * 
+     * @param luciferModel
+     * @param luciferView
+     * @param dynamicObjectsInScene
+     * 
+     */
 	public LuciferController(LuciferModel luciferModel, LuciferView luciferView, List<DynamicGameObjectController> dynamicObjectsInScene) {
 		super(luciferModel, luciferView, dynamicObjectsInScene); //make this variable constants
 		this.luciferModel = luciferModel;
@@ -48,6 +56,10 @@ public class LuciferController extends LuciferBasicController implements Lucifer
 	/**
 	 * Make Lucifer move with keyboard pression
 	 * 
+	 * @param isLeftPressed
+	 * @param isRightPressed
+	 * @param isJumpPressed
+	 * 		  
 	 */
 	@Override
 	public void moveLucifer(boolean isLeftPressed, boolean isRightPressed, boolean isJumpPressed) {
@@ -97,6 +109,11 @@ public class LuciferController extends LuciferBasicController implements Lucifer
 
 	/**
 	 * Make Lucifer attack with keyboard pression
+	 * 
+	 * @param objectsInScene
+	 * @param isMeleeAttackPressed
+	 * @param isRangedAttackPressed
+	 * @param isFinalAttackPressed
 	 * 
 	 */
 	@Override

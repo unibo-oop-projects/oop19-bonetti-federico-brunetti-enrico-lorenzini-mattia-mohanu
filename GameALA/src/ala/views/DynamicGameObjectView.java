@@ -13,6 +13,14 @@ public abstract class DynamicGameObjectView extends GameObjectView{
 	private DynamicGameObjectModel dynamicGameObjectModel;
 
 	//Constructor:
+	/**
+	  * Constructor
+	  * 
+	  * @param layer
+	  * @param image
+	  * @param dynamicGameObjectModel
+	  * 
+	  */
 	public DynamicGameObjectView(Pane layer, Image image, DynamicGameObjectModel dynamicGameObjectModel) {
 		super(layer, image, dynamicGameObjectModel);
 		this.dynamicGameObjectModel = dynamicGameObjectModel;

@@ -17,6 +17,13 @@ public class FireRainView {
 	private FireBallView fireBallViewC;
 
 	//Constructor:
+	/**
+	  * Constructor
+	  * 
+	  * @param fireRainLayer
+	  * @param fireRainModel
+	  * 
+	  */
 	public FireRainView(Pane fireRainLayer, FireRainModel fireRainModel){
 		this.fireRainModel = fireRainModel;
 		this.fireRainLayer = fireRainLayer;

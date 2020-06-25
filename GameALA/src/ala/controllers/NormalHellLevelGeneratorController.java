@@ -17,6 +17,13 @@ public class NormalHellLevelGeneratorController extends LevelGeneratorPatternCon
 	NormalHellLevelGeneratorView normalHellLevelGeneratorView;
 	
 	//Constructors:
+	/**
+	 * Constructor
+	 * 
+	 * @param normalHellLevelGeneratorModel
+	 * @param normalHellLevelGeneratorView
+	 * 
+	 */
     public NormalHellLevelGeneratorController(NormalHellLevelGeneratorModel normalHellLevelGeneratorModel, NormalHellLevelGeneratorView normalHellLevelGeneratorView) {
     	super(normalHellLevelGeneratorModel, normalHellLevelGeneratorView);
     	

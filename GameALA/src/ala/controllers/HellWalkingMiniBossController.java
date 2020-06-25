@@ -17,6 +17,14 @@ public class HellWalkingMiniBossController extends HellWalkingEnemyController im
 	private HellWalkingMiniBossView hellWalkingMiniBossView;
 	
 	//Constructors:
+	/**
+	 * Constructor 
+	 * 
+	 * @param hellWalkingMiniBossModel
+	 * @param hellWalkingMiniBossView
+	 * @param dynamicObjectsInScene
+	 * 
+	 */
 	public HellWalkingMiniBossController(HellWalkingMiniBossModel hellWalkingMiniBossModel, HellWalkingMiniBossView hellWalkingMiniBossView, List<DynamicGameObjectController> dynamicObjectsInScene) {
 		super(hellWalkingMiniBossModel, hellWalkingMiniBossView, dynamicObjectsInScene);
 		this.hellWalkingMiniBossModel = hellWalkingMiniBossModel;

@@ -14,6 +14,14 @@ public abstract class GameObjectAliveView extends DynamicGameObjectView{
     private static final Image IMG_EXPLOSION = new Image(LuciferBasicView.class.getResource( "/explosion.gif").toExternalForm());
     
     //Constructor:
+    /**
+	  * Constructor
+	  * 
+	  * @param layer
+	  * @param image
+	  * @param dynamicGameObjectModel
+	  * 
+	  */
 	public GameObjectAliveView(Pane layer, Image image, DynamicGameObjectModel dynamicGameObjectModel) {
 		super(layer, image, dynamicGameObjectModel);
 	}
